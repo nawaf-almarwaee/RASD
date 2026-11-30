@@ -1,65 +1,55 @@
-# RASD | رَصْد — Flood-susceptibility & early-warning platform for the Makkah and Al-Bahah basins
+# RASD research toolkit (roadmap to a Q1 paper)
 
-**Live site:** https://nawaf-almarwaee.github.io/RASD/
-**Version:** 1.2 · Graduation project, Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University (Jeddah)
+Scripts that implement work packages WP1–WP9 of the supervisor review (26 Nov 2026).
+Google Earth Engine (GEE) scripts download/derive the heavy data; Python scripts do the analysis.
+Every Python script was tested end-to-end on synthetic data; the gauge analyses (00a, 00b) were run on the real MEWA data (see `results_now/`).
 
-> ⚠️ Alerts and indices on this platform are for **research and awareness only** and do not replace official warnings from the National Center for Meteorology (NCM) or Civil Defense.
+## Install (once)
+```
+pip install -r requirements.txt
+```
+GEE: sign in at https://code.earthengine.google.com, create a repository called `RASD`, paste each file of `gee/` as a script,
+and replace `YOUR_USERNAME` in every file.
 
-## Purpose
-RASD combines a GIS/AHP flood-susceptibility framework with live multi-model rainfall forecasts, weather radar, a historical rainfall atlas, return-period analysis and an exploratory scenario lab, in a bilingual (Arabic/English) web interface.
+## Run order
+| Step | File | Work package | Needs |
+|---|---|---|---|
+| 0 | `gee/00_study_area.js` | boundary | final boundary shapefile uploaded as an asset |
+| 1 | `gee/01_sentinel1_flood_mapping.js` | WP1 | event dates (edit list) |
+| 2 | `gee/02_optical_flood_check.js` | WP1 | – (2009/2011 events: Landsat) |
+| 3 | `gee/03_conditioning_factors.js` | WP2 | – (exports 30 m GeoTIFFs to Google Drive) |
+| 4 | `gee/04_satellite_rainfall_at_gauges.js` | WP5 | `data/gauges.csv` uploaded as an asset |
+| 5 | `gee/05_cmip6_at_gauges.js` | WP7 | same asset |
+| – | download the Drive folder `RASD_GEE` into `data/` | | |
+| 6 | `python/00a_gauge_extremes_baseline.py` | §5 Gumbel corrections | – (already run) |
+| 7 | `python/01_factors_hydrology.py` | WP2 | `data/factor_elev.tif` (+ other exports, lithology shapefile) |
+| 8 | `python/02_rain_regression_kriging.py` | WP2/WP5 | `data/gauges.csv` |
+| 9 | `python/00b_interpolation_cv.py` | §4.2-8 | – |
+| 10 | `python/03_reclassify.py` | WP2 | edit `RULES` if needed (documents every threshold) |
+| 11 | `python/04_inventory.py` | WP1 | `data/S1_flood_points_*.csv`, `data/flood_records_manual.csv` |
+| 12 | `python/05_multicollinearity.py` | WP2 | – |
+| 13 | `python/06_ahp_robustness.py` | WP3 | `data/ahp_pairwise_<expert>.csv` (template in `templates/`) |
+| 14 | `python/07_geoai_models.py` | WP4 | – (raise `N_ITER` to 50–100 for the final run) |
+| 15 | `python/08_rainfall_products.py` | WP5 | `data/rain_CHIRPS.csv`, `rain_ERA5Land.csv`, `rain_IMERG.csv` |
+| 16 | `python/09_alert_hindcast.py` | WP6 | internet; `templates/cities.csv` (FSI class per city), `templates/flood_days.csv` |
+| 17 | `python/10_cmip6_design_storms.py` | WP7 | `data/cmip6_*.csv` |
+| 18 | `python/11_uncertainty.py` | WP8 | outputs of 02, 06, 07 |
 
-## Structure
-| File | Description |
-|---|---|
-| `index.html` | The whole platform (single self-contained page; data embedded as JSON) |
-| `app.py`, `requirements.txt` | Optional Streamlit wrapper that serves `index.html` |
-| `README.md` | This file |
-| `LICENSE` | MIT licence (code) |
-| `LICENSE-DATA.md` | CC BY 4.0 for derived data, with third-party exceptions |
-| `CITATION.cff` | Citation metadata (GitHub "Cite this repository" button, Zenodo) |
-| `research-toolkit/` | GEE + Python scripts for the Q1 roadmap work packages (WP1–WP9); see its README |
+All outputs go to `outputs/` (tables named after the paper: Table2 AHP matrix, Table3 VIF, Table4 model performance, Table5 alert scores; figures Fig5–Fig10).
 
-## Pages
-- **Overview** — live forecasts (Open-Meteo: best match, ECMWF, GFS, ICON, consensus), RainViewer radar + 48-h forecast player, city "risk now" index, event log, safety advice.
-- **Rainfall** — 26 MEWA gauges (1964–2013): monthly means, annual totals; return periods by GEV (L-moments) with 90 % bootstrap CIs, compared with Gumbel (moments, L-moments, MLE), GEV-MLE and LP3 using KS/AD tests; modified Mann–Kendall (TFPW) trends; CSV downloads.
-- **Rainfall atlas** — IDW (power 2, 0.04°) and climatologically aided interpolation of observed years only; Mann–Kendall trend test.
-- **Scenario lab** — storm simulator, Clausius–Clapeyron sensitivity test (not a climate projection), experimental ML rainfall interpolation (Random Forest vs IDW).
-- **Methodology** — AHP weights (CR = 0.011), sensitivity sliders, references, Q1 roadmap status, interpolation comparison (IDW vs kriging), architecture, data-sources table, citation, disclaimer, team.
-
-## How to run
-Open `index.html` in any modern browser, or serve the folder with any static server (e.g. GitHub Pages). An internet connection is needed for the base maps, forecasts and radar.
-
-Optional Streamlit: `pip install -r requirements.txt` then `streamlit run app.py`.
-
-## Data sources
-| Dataset | Provider | Resolution | Period | Licence |
-|---|---|---|---|---|
-| Rain gauges (26) | Ministry of Environment, Water and Agriculture (MEWA) | daily, points | 1964–2013 | Provided to the project; redistribution requires MEWA permission |
-| Land cover | ESA WorldCover | 10 m | 2021 | CC BY 4.0 |
-| Soil | ISRIC SoilGrids | 250 m | — | CC BY 4.0 |
-| Geology | Saudi Geological Survey | 1:250 000 | — | SGS terms (pending) |
-| DEM (current / planned) | ETOPO5 (NOAA) / Copernicus GLO-30 or FABDEM | ~9 km / 30 m | — | Public domain / per provider |
-| Forecasts & historical forecasts | Open-Meteo (ECMWF, GFS, ICON) | 0.5° sampled grid | live, 7 days | CC BY 4.0 |
-| Rain radar | RainViewer (NCM radars) | tiles to zoom 7 | last 2 h | Free for personal/educational use, attribution required |
-| Base maps | Esri, OpenTopoMap | — | — | Esri terms; CC BY-SA |
-
-## How to cite
-Almarwaee, N. Y., Alabbsi, T. S., Al-Zubaidi, M. T., & Smida, H. S. (2026). *RASD: a flood-susceptibility and early-warning platform for the Makkah and Al-Bahah basins, Saudi Arabia* (Version 1.2) [Web platform]. King Abdulaziz University. https://nawaf-almarwaee.github.io/RASD/
-
-## Contact
-Please open an issue: https://github.com/nawaf-almarwaee/RASD/issues
-
-## Archiving with a DOI (Zenodo)
-1. Sign in to https://zenodo.org with GitHub → Settings ▸ GitHub → switch ON `nawaf-almarwaee/RASD`.
-2. On GitHub: Releases ▸ Draft a new release ▸ tag `v1.2` ▸ Publish.
-3. Zenodo creates the DOI automatically; add the DOI badge to this README and to the paper's Data Availability statement.
+## Important notes
+- **Sentinel-1 starts in Oct 2014.** The 2009 and 2011 Jeddah floods must come from Landsat and documented records (accuracy noted per point).
+- **Previous-runs forecasts exist only from January 2024**, so the lead-time hindcast (WP6) covers 2024–2025 events. Earlier events can be analysed with the Historical Forecast API (short lead only) or ERA5 as a "perfect forecast" reference – state this in the paper.
+- **Rainfall–elevation collinearity:** a regression-kriging rainfall map is partly a linear function of elevation. Step 12 removes the worst factor stepwise while any VIF > 10. If `rain` and `elev` collide, prefer the CHIRPS max-1-day rainfall layer (`factor_rx1day_chirps.tif`) as the rainfall factor.
+- `09_alert_hindcast.py` tunes alert thresholds on one year and tests on the other; with very few flood days the scores are unstable – add every documented flood day (civil defence, NCM, news) for all cities.
+- `06_ahp_robustness.py` falls back to the platform weights if no pairwise matrix is supplied, and says so in the output; the paper needs the real matrix.
+- Template files with "VERIFY" must be checked against official sources before use.
+- Copy the MEWA workbook `Rainfall_Stations_Makkah_Region.xlsx` into `data/` yourself – it is **not** included because MEWA data may not be redistributed (do not commit it to the public repository).
 
 
-## Team
-
-- **Supervisor:** Dr. Habib Saleh Smida
-- Nawaf Yahya Almarwaee
-- Tariq Salah Alabbsi
-- Mohammed Thafer Al-Zubaidi
-
-Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University, Jeddah, Saudi Arabia.
+## Data-integrity safeguards (RASD maintenance update)
+- `04_inventory.py` excludes manual/news flood records unless `verified` is explicitly `yes/true/1/verified`; unverified city-level reports are not model labels.
+- `06_ahp_robustness.py` requires all ten configured factor rasters and exact grid alignment before producing an FSI. It will stop rather than silently renormalise a partial factor set.
+- `09_alert_hindcast.py` will not run against city susceptibility values marked provisional unless `--allow-provisional-susceptibility` is explicitly supplied for an exploratory run. Such runs must not be reported as validation of the final FSI. The old fallback that tuned thresholds on the full dataset when a training year had no flood events has been removed; affected folds are skipped and reported as not estimable.
+- Synthetic hindcast mode now uses deterministic SHA-256-derived random seeds. Synthetic results are software checks only, never evidence of forecast skill.
+- `app.py` is a working Streamlit wrapper for the canonical `index.html`; the static GitHub Pages deployment remains unchanged.

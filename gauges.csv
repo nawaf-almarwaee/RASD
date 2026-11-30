@@ -1,0 +1,27 @@
+code,name,lat,lon,z,z_source,mean_annual_mm
+J102,Bahrah Al-Jadidah,21.43304,39.70124,116.0,station register,50.3
+J107,Ghumayqah,20.31646,40.45122,84.0,station register,65.2
+J108,Al-Lith,20.1498,40.28122,6.0,station register,59.8
+J112,Umm Al-Birak,23.43289,39.23459,210.0,station register,44.2
+J113,Al-Furayn,21.36637,40.1179,520.0,station register,147.6
+J114,Makkah Al-Mukarramah,21.43304,39.81791,280.0,station register,81.2
+J116,Al-Shubah,22.58295,39.63458,317.0,station register,63.3
+J121,Al-Hajrah,20.22979,41.05121,390.0,station register,162.8
+J131,Al-Fayjah,19.46985,41.60119,370.0,station register,182.6
+J134,Jeddah (Directorate),21.4997,39.20125,11.0,station register,52.3
+J137,Hisn Al-Habs,19.96981,41.3312,398.0,station register,231.3
+J139,Wadi Duqah,19.73317,41.03453,80.0,station register,66.0
+J140,Rabigh,22.81627,39.03459,8.0,station register,38.8
+J204,Al-Kurr (Lower),21.34971,40.20123,720.0,station register,154.0
+J205,Mid-Scarp Al-Hada (Upper Al-Kurr),21.34971,40.2179,910.0,station register,170.1
+J214,Mudrikah,21.98299,39.98457,710.0,station register,101.9
+J220,Al-Madhaha,22.36963,39.82124,470.0,station register,63.1
+J239,Al-Barzah,21.96633,39.68457,350.0,station register,64.3
+TA002,Hima Sisad,21.3,40.5,1500.0,station register,148.2
+TA004,Taif - Al-Qudayrah,21.4,40.45,1530.0,station register,122.0
+TA005,Turabah,21.18333,41.66667,1126.0,station register,49.3
+TA104,Kalakh,21.29639,40.79694,1463.0,ETOPO5 (no surveyed elevation) – replace with 30 m DEM value,98.5
+TA106,Wadi Muharram,21.37,40.31,1600.0,ETOPO5 (no surveyed elevation) – replace with 30 m DEM value,185.5
+TA109,Al-Shafa,21.06944,40.31194,1943.0,ETOPO5 (no surveyed elevation) – replace with 30 m DEM value,269.6
+TA206,Taif,21.28333,40.4,1680.0,station register,165.8
+TA233,Buqran,21.13333,40.65,1650.0,station register,210.3

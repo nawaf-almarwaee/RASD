@@ -1,0 +1,11 @@
+factor,elev,dist_stream,slope,drain_dens,rain,twi,lulc,soil,litho,curv
+elev,1,,,,,,,,,
+dist_stream,,1,,,,,,,,
+slope,,,1,,,,,,,
+drain_dens,,,,1,,,,,,
+rain,,,,,1,,,,,
+twi,,,,,,1,,,,
+lulc,,,,,,,1,,,
+soil,,,,,,,,1,,
+litho,,,,,,,,,1,
+curv,,,,,,,,,,1

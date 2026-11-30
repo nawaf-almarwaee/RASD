@@ -1,0 +1,5 @@
+event_id,date,lat,lon,source,method,accuracy_m,location_note,verified
+Jeddah_storm_7_Dec_2025,2025-12-07,21.5,39.2,"NCM via Okaz (Dec 2025)",record/news,5000,"city/district level – refine with photos, SAR or field visit",no
+Jeddah_floods_2022,2022-11-24,21.4,39.22,"NCM; Saudi Gazette",record/news,5000,"city/district level – refine with photos, SAR or field visit",no
+Jeddah_floods_2011,2011-01-26,21.48,39.26,"Arab News; MEWA J134",record/news,5000,"city/district level – refine with photos, SAR or field visit",no
+Jeddah_flood_disaster_2009,2009-11-25,21.45,39.27,"Arab News; Wikipedia",record/news,5000,"city/district level – refine with photos, SAR or field visit",no
