@@ -1,0 +1,65 @@
+# RASD | رَصْد — Flood-susceptibility & early-warning platform for the Makkah and Al-Bahah basins
+
+**Live site:** https://nawaf-almarwaee.github.io/RASD/
+**Version:** 1.2 · Graduation project, Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University (Jeddah)
+
+> ⚠️ Alerts and indices on this platform are for **research and awareness only** and do not replace official warnings from the National Center for Meteorology (NCM) or Civil Defense.
+
+## Purpose
+RASD combines a GIS/AHP flood-susceptibility framework with live multi-model rainfall forecasts, weather radar, a historical rainfall atlas, return-period analysis and an exploratory scenario lab, in a bilingual (Arabic/English) web interface.
+
+## Structure
+| File | Description |
+|---|---|
+| `index.html` | The whole platform (single self-contained page; data embedded as JSON) |
+| `app.py`, `requirements.txt` | Optional Streamlit wrapper that serves `index.html` |
+| `README.md` | This file |
+| `LICENSE` | MIT licence (code) |
+| `LICENSE-DATA.md` | CC BY 4.0 for derived data, with third-party exceptions |
+| `CITATION.cff` | Citation metadata (GitHub "Cite this repository" button, Zenodo) |
+| `research-toolkit/` | GEE + Python scripts for the Q1 roadmap work packages (WP1–WP9); see its README |
+
+## Pages
+- **Overview** — live forecasts (Open-Meteo: best match, ECMWF, GFS, ICON, consensus), RainViewer radar + 48-h forecast player, city "risk now" index, event log, safety advice.
+- **Rainfall** — 26 MEWA gauges (1964–2013): monthly means, annual totals; return periods by GEV (L-moments) with 90 % bootstrap CIs, compared with Gumbel (moments, L-moments, MLE), GEV-MLE and LP3 using KS/AD tests; modified Mann–Kendall (TFPW) trends; CSV downloads.
+- **Rainfall atlas** — IDW (power 2, 0.04°) and climatologically aided interpolation of observed years only; Mann–Kendall trend test.
+- **Scenario lab** — storm simulator, Clausius–Clapeyron sensitivity test (not a climate projection), experimental ML rainfall interpolation (Random Forest vs IDW).
+- **Methodology** — AHP weights (CR = 0.011), sensitivity sliders, references, Q1 roadmap status, interpolation comparison (IDW vs kriging), architecture, data-sources table, citation, disclaimer, team.
+
+## How to run
+Open `index.html` in any modern browser, or serve the folder with any static server (e.g. GitHub Pages). An internet connection is needed for the base maps, forecasts and radar.
+
+Optional Streamlit: `pip install -r requirements.txt` then `streamlit run app.py`.
+
+## Data sources
+| Dataset | Provider | Resolution | Period | Licence |
+|---|---|---|---|---|
+| Rain gauges (26) | Ministry of Environment, Water and Agriculture (MEWA) | daily, points | 1964–2013 | Provided to the project; redistribution requires MEWA permission |
+| Land cover | ESA WorldCover | 10 m | 2021 | CC BY 4.0 |
+| Soil | ISRIC SoilGrids | 250 m | — | CC BY 4.0 |
+| Geology | Saudi Geological Survey | 1:250 000 | — | SGS terms (pending) |
+| DEM (current / planned) | ETOPO5 (NOAA) / Copernicus GLO-30 or FABDEM | ~9 km / 30 m | — | Public domain / per provider |
+| Forecasts & historical forecasts | Open-Meteo (ECMWF, GFS, ICON) | 0.5° sampled grid | live, 7 days | CC BY 4.0 |
+| Rain radar | RainViewer (NCM radars) | tiles to zoom 7 | last 2 h | Free for personal/educational use, attribution required |
+| Base maps | Esri, OpenTopoMap | — | — | Esri terms; CC BY-SA |
+
+## How to cite
+Almarwaee, N. Y., Alabbsi, T. S., Al-Zubaidi, M. T., & Smida, H. S. (2026). *RASD: a flood-susceptibility and early-warning platform for the Makkah and Al-Bahah basins, Saudi Arabia* (Version 1.2) [Web platform]. King Abdulaziz University. https://nawaf-almarwaee.github.io/RASD/
+
+## Contact
+Please open an issue: https://github.com/nawaf-almarwaee/RASD/issues
+
+## Archiving with a DOI (Zenodo)
+1. Sign in to https://zenodo.org with GitHub → Settings ▸ GitHub → switch ON `nawaf-almarwaee/RASD`.
+2. On GitHub: Releases ▸ Draft a new release ▸ tag `v1.2` ▸ Publish.
+3. Zenodo creates the DOI automatically; add the DOI badge to this README and to the paper's Data Availability statement.
+
+
+## Team
+
+- **Supervisor:** Dr. Habib Saleh Smida
+- Nawaf Yahya Almarwaee
+- Tariq Salah Alabbsi
+- Mohammed Thafer Al-Zubaidi
+
+Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University, Jeddah, Saudi Arabia.

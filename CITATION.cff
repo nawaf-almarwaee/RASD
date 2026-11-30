@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use RASD, please cite it as below."
+title: "RASD: a flood-susceptibility and early-warning platform for the Makkah and Al-Bahah basins, Saudi Arabia"
+version: "1.2"
+date-released: "2026-11-30"
+url: "https://nawaf-almarwaee.github.io/RASD/"
+repository-code: "https://github.com/nawaf-almarwaee/RASD"
+license: MIT
+authors:
+  - family-names: "Almarwaee"
+    given-names: "Nawaf Yahya"
+    affiliation: "Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University"
+  - family-names: "Alabbsi"
+    given-names: "Tariq Salah"
+    affiliation: "Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University"
+  - family-names: "Al-Zubaidi"
+    given-names: "Mohammed Thafer"
+    affiliation: "Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University"
+  - family-names: "Smida"
+    given-names: "Habib Saleh"
+    affiliation: "Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University"
+keywords: [flash flood, susceptibility, AHP, GeoAI, early warning, Saudi Arabia]
