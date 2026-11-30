@@ -1,0 +1,17 @@
+numpy
+pandas
+scipy
+matplotlib
+openpyxl
+rasterio
+geopandas
+pysheds
+jenkspy
+scikit-learn
+xgboost
+lightgbm
+shap
+statsmodels
+lmoments3
+pymannkendall
+pykrige

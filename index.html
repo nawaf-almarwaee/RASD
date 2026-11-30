@@ -429,6 +429,73 @@ select{border:1px solid var(--line);background:#f3f8f7;border-radius:9px;padding
   #printReport .kp b{display:block;font-size:20px}
 }
 @media(max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2,.rgrid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr)}nav button{padding:8px 10px}header{gap:12px}.upd .txt{display:none}}
+
+/* RASD Geospatial UI — approved dark navy/teal visual system */
+:root{--bg:#07131d;--card:#0d1d2a;--line:#1e3545;--ink:#e7f1f5;--ink2:#a8bdc9;--muted:#7893a2;--teal:#31c5b2;--teal2:#20a997;--tealSoft:#123b42;--head:#0a2635;--head2:#071a27;--dark1:#071d2a;--dark2:#061520;--sh:0 10px 30px rgba(0,0,0,.24)}
+html,body{background:radial-gradient(ellipse at 50% -20%,#143448 0%,#07131d 55%);color:var(--ink)}
+header{background:rgba(5,19,29,.94);border-bottom:1px solid rgba(75,137,155,.24);backdrop-filter:blur(16px);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.card{background:linear-gradient(145deg,rgba(16,39,54,.96),rgba(10,27,40,.96));border-color:rgba(93,145,164,.2);box-shadow:var(--sh)}
+.kpi .ic,.ic{background:rgba(35,174,157,.13);color:#54d6c4}
+.seg{background:#0a1d2a;border-color:#294354}.seg button{color:#a8bdc9}.seg button.on{background:#174354;color:#eaffff;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+select{background:#102838;border-color:#2b4a5c;color:#e7f1f5}
+.chip{background:#0d2636;border-color:#294657;color:#b8cbd4}.chip.on{background:#126d70;border-color:#1aa99a;color:#fff}
+.stage{min-height:620px}.stage #map{border:1px solid rgba(94,157,176,.35);background:#071722}
+#map .leaflet-tile-pane{filter:saturate(.9) contrast(1.05)}
+#map .leaflet-control-zoom a{background:#0d2636;color:#e7f1f5;border-color:#294657}
+#map .leaflet-control-attribution{background:rgba(5,18,27,.78);color:#9bb3bf}#map .leaflet-control-attribution a{color:#63cfc1}
+#map .leaflet-tooltip.clab{color:#f1ffff;text-shadow:0 1px 4px #07131d,0 0 5px #07131d}
+.legrow,.sub,.foot,.citysel,.rainbar{color:var(--ink2)}
+.pill{background:#103e39;color:#75e2c2}.pill.watch{background:#493719;color:#ffd37b}.pill.alert{background:#4a202b;color:#ff9da5}
+.tabw{background:#0b2231;border-color:#294657}.tabw .tabh{background:#123849;color:#e7f1f5}.tabw .tabl{color:#d9e8ee}.tabw .mi{border-color:#294657}
+.cite,.defbox{background:#0b2231;border-color:#294657;color:#b8cbd4}.cite b,.defbox b{color:#e7f1f5}
+.disc{background:#382b17;border-color:#705322;color:#ffdc9b}
+.rmx th{background:#123044;color:#e7f1f5}.rmx td{background:#0c2230;color:#dce9ee;border-color:#294657}
+.sheet .sbox{background:#0d1d2a;color:#e7f1f5}.sheet .sx{background:#18384a;color:#fff}
+.player{background:rgba(4,19,29,.94);border:1px solid rgba(89,160,177,.25);backdrop-filter:blur(14px)}
+.modelT{background:rgba(8,29,42,.94);color:#e7f1f5}
+@media(max-width:760px){.stage{min-height:480px!important}.maphd{flex-wrap:wrap}.maphd #baseSeg{order:5;width:100%;display:flex}.maphd #baseSeg button{flex:1;font-size:10.5px;padding:6px 4px}}
+
+/* RASD Geospatial UI — completion pass: dark surfaces for every component (screen only; print stays light) */
+@media screen{
+.seg button.on,.player .seg button.on{background:#174354;color:#eaffff}
+.compass{background:#0d2636;border-color:#294657;color:#e7f1f5}
+#map,#atMap,#labMap{background:#0a1c28}
+.infob{background:#0d2636;border-color:#2b4a5c;color:#63d3c4}
+.tabw .mi .pl{background:#103e39;color:#75e2c2}.tabw .mi .pl.r1{background:#493719;color:#ffd37b}.tabw .mi .pl.r2{background:#4a202b;color:#ff9da5}
+.sheet .sx{background:#18384a;color:#fff}
+.defbox{background:#0b2231}
+.rmx td.l0{background:#103e39;color:#bff3e3}.rmx td.l1{background:#493719;color:#ffe2a6}.rmx td.l2{background:#4a202b;color:#ffc2c7}
+.player .plev.on{background:#ffe08a;color:#1b2a33}
+.arrive .ac{background:#0d2636;border-color:#294657;color:#e7f1f5}.arrive .ac.r1{background:#3a2e16}.arrive .ac.r2{background:#3d1c24}
+.leaflet-tooltip.callout{background:#0d2636;color:#e7f1f5;border-color:#2b4a5c}.leaflet-tooltip.callout.rain{background:#0e2c3e}
+.leaflet-tooltip.callout:before{border-top-color:#0d2636!important}
+.fmk{background:#0d2636;color:#e7f1f5}
+.fc7 .d .b,.fac .bw,.impbar .b,.srow .bar,.dots i{background:#1d3a4b}
+.rk,.ev,.fac,.team div,.mini div,.kgrid div,.qbox{background:#0b2231;border-color:#294657;color:#e7f1f5}
+.rk.r2{background:#2a1820}.rk .lv,.lv,.st.done,.tag.obs{background:#103e39;color:#75e2c2}.rk.r1 .lv,.lv.l1,.st.prog{background:#493719;color:#ffd37b}.rk.r2 .lv,.lv.l2{background:#4a202b;color:#ff9da5}
+.st.part{background:#16324f;color:#9cc7ff}.st.na,.st.no,.tag.na{background:#1b2f3b;color:#a8bdc9}.tag.proj{background:#2e2244;color:#d4bfff}
+.cr{background:#0f3036;color:#cfe3e9}.cr b{color:#7fe3cf}
+.srow:hover{background:#10293a}
+.sens .tr{background:#163142}.sens .tr .b0{background:#2c5163}
+.btn{background:#123849;border-color:#2b4a5c;color:#e7f1f5}.btn:hover{border-color:#31c5b2}
+.modal .box{background:#0d1d2a;color:#e7f1f5;border:1px solid #294657}
+.labtabs button{background:#0d2636;border-color:#294657;color:#cfe0e7}.labtabs button small{color:#8fa9b6}.labtabs button.on{background:#174354;border-color:#31c5b2;color:#fff}
+.fld select,.fld input[type=number]{background:#102838;border-color:#2b4a5c;color:#e7f1f5}
+.honest{background:#382b17;border-color:#705322;color:#ffdc9b}
+.modelT{background:rgba(8,29,42,.94);color:#e7f1f5}
+.mini .v,.kgrid .v{color:#f1fbff}
+.chart .tip,.tip{background:#0d2636;color:#e7f1f5;border-color:#2b4a5c}
+svg .tick text{fill:#a8bdc9}
+svg .tick line,svg .grid line{stroke:#294657}
+svg .domain{stroke:#3b5a6b}
+input[type=range]{accent-color:#31c5b2}
+table.tbl th{background:#123044;color:#e7f1f5}table.tbl td{border-color:#294657;color:#dce9ee}
+.leaflet-tooltip{background:#0d2636;color:#e7f1f5;border-color:#2b4a5c;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.leaflet-tooltip-top:before{border-top-color:#0d2636}.leaflet-tooltip-bottom:before{border-bottom-color:#0d2636}.leaflet-tooltip-left:before{border-left-color:#0d2636}.leaflet-tooltip-right:before{border-right-color:#0d2636}
+#map .leaflet-tooltip.clab{background:transparent;border:0;box-shadow:none}
+.leaflet-control-layers{background:#0d2636;color:#e7f1f5;border-color:#294657}
+a{color:#63cfc1}
+}
 </style>
 </head>
 <body>
@@ -499,7 +566,7 @@ select{border:1px solid var(--line);background:#f3f8f7;border-radius:9px;padding
       <div class="maphd">
         <h3 data-i="mapH">منطقة الدراسة / خريطة تفاعلية</h3>
         <span class="sp"></span>
-        <div class="seg" id="baseSeg"><button data-b="street" class="on" data-i="bStreet">شوارع</button><button data-b="light" data-i="bLight">فاتحة</button><button data-b="topo" data-i="bTopo">تضاريس</button><button data-b="sat" data-i="bSat">قمر صناعي</button></div>
+        <div class="seg" id="baseSeg" aria-label="نمط الخريطة"><button data-b="sat" class="on" data-i="bSat">قمر صناعي</button><button data-b="terrain" data-i="bTopo">تضاريس</button><button data-b="hybrid" data-i="bHybrid">هجين</button></div>
         <button class="compass" id="tiltBtn" title="3D"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 18-5-4-5 4z"/></svg></button>
       </div>
       <div class="rainbar"><b data-i="rainFc">🌧️ الأمطار المتوقعة:</b>
@@ -757,7 +824,7 @@ const I18N = {
  mm:['ملم','mm'], k2h:['درجة الحرارة الآن','Temperature now'], k3h:['الرطوبة النسبية','Relative humidity'], k4h:['حالة التنبيه','Alert status'],
  k4s:['بناءً على التوقع وعتبات إرشادية','Forecast vs. indicative thresholds'], gH:['مؤشر الأمطار المتوقعة','Forecast rain gauge'], city:['المدينة:','City:'],
  gFoot:['مجموع 24 ساعة القادمة · مقياس 0–50 ملم','Next 24 h total · 0–50 mm scale'], mapH:['منطقة الدراسة / خريطة تفاعلية','Study area / interactive map'],
- bStreet:['شوارع','Streets'], bLight:['فاتحة','Light'], bTopo:['تضاريس','Terrain'], bSat:['قمر صناعي','Satellite'], rainFc:['🌧️ الأمطار المتوقعة:','🌧️ Forecast rain:'],
+ bStreet:['شوارع','Streets'], bLight:['فاتحة','Light'], bTopo:['تضاريس','Terrain'], bSat:['قمر صناعي','Satellite'], bHybrid:['هجين','Hybrid'], rainFc:['🌧️ الأمطار المتوقعة:','🌧️ Forecast rain:'],
  off:['إيقاف','Off'], rmH:['خارطة الطريق للنشر العلمي (Q1)','Roadmap to a Q1 publication'], rmSub:['حالة حزم العمل التسع المطلوبة من مراجعة المشرف (26 نوفمبر 2026). الأدوات البرمجية لكل حزمة جاهزة في مجلد research-toolkit في المستودع.','Status of the nine work packages requested in the supervisor review (26 Nov 2026). Scripts for every package are in the research-toolkit folder of the repository.'], icvH:['مقارنة طرق استيفاء الأمطار','Rainfall interpolation comparison'], icvSub:['تحقق بترك محطة واحدة في كل مرة (26 محطة) لمعدل الأمطار السنوي.','Leave-one-station-out validation (26 gauges) of mean annual rainfall.'], archH:['بنية المنصة','Platform architecture'], howCalc:['كيف تُحسب؟','How is it computed?'], dlSt:['جدول المحطات (CSV)','Stations table (CSV)'], dlGu:['جدول فترات الرجوع (CSV)','Return-period table (CSV)'], srcH:['مصادر البيانات','Data sources'], aboutH:['عن المنصة والاستشهاد','About & citation'], discH:['إخلاء مسؤولية','Disclaimer'], openAll:['عرض الكل ›','View all ›'], evTab:['سجل الأحداث','Event log'], plEv:['عاصفة 7 ديسمبر 2025','Storm of 7 Dec 2025'], mdlH:['🌐 النموذج:','🌐 Model:'], mBest:['أفضل تطابق','Best match'], mCons:['اتفاق النماذج','Consensus'], plFc:['توقع 48 ساعة','48-h forecast'], plRd:['رصد الرادار','Radar obs.'], today:['اليوم','Today'], tmrw:['غداً','Tomorrow'], aftr:['بعد غد','Day 3'], week:['7 أيام','7 days'],
  lSt:['المحطات','Stations'], lWadi:['الأودية','Wadis'], lFl:['السيول التاريخية','Past floods'], lRadar:['رادار حي (RainViewer)','Live radar (RainViewer)'], lFsi:['قابلية السيول FSI','Susceptibility FSI'],
  legRain:['الأمطار المتوقعة (ملم):','Forecast rainfall (mm):'], legSt:['المعدل السنوي للأمطار في المحطات (ملم):','Mean annual rainfall at gauges (mm):'], legRisk:['درجة الخطورة في المدن:','City risk level:'],
@@ -832,24 +899,17 @@ function drawGauge(v){
 }
 
 /* ---------- map ---------- */
-// light basemap: Esri World Light Gray (no API key needed) + its reference labels
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
-const streetBase=()=>L.tileLayer(ESRI+'World_Street_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors',maxZoom:19});
-const satBase=()=>L.featureGroup([L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri, Maxar, Earthstar Geographics',maxZoom:19}),
-  L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19}),
-  L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,opacity:.8})]);
-const baseSwitch=m=>{ const st=streetBase().addTo(m); L.control.layers({[t('شوارع','Streets')]:st,[t('فاتحة','Light')]:lightBase(),[t('قمر صناعي','Satellite')]:satBase()},null,{position:'topleft'}).addTo(m); };
-const lightBase=()=>L.featureGroup([
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors',maxZoom:16}),
-  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16,opacity:.7})]);
-const map = L.map('map',{zoomSnap:.25}).setView([21.2,40.6],7);
-const BASES = {
-  street: streetBase(),
-  light: lightBase(),
-  topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenTopoMap © OpenStreetMap',maxZoom:15}),
-  sat: satBase()
-};
-let base = BASES.street.addTo(map);
+const imagery=()=>L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri, Maxar, Earthstar Geographics',maxZoom:19});
+const labels=()=>L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{attribution:'Labels © Esri',maxZoom:19});
+const transport=()=>L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{attribution:'Transportation © Esri',maxZoom:19,opacity:.9});
+const terrain=()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenTopoMap © OpenStreetMap',maxZoom:15});
+const mkBases=()=>({sat:L.featureGroup([imagery()]), terrain:L.featureGroup([terrain()]), hybrid:L.featureGroup([imagery(),labels(),transport()])});
+// each map gets its own layer objects (a Leaflet layer can only live on one map)
+const baseSwitch=m=>{ const B=mkBases(); B.sat.addTo(m); L.control.layers({[t('قمر صناعي','Satellite')]:B.sat,[t('تضاريس','Terrain')]:B.terrain,[t('هجين','Hybrid')]:B.hybrid},null,{position:'topleft'}).addTo(m); };
+const map = L.map('map',{zoomSnap:.25,preferCanvas:true}).setView([21.2,40.6],7);
+const BASES = mkBases();
+let base = BASES.sat.addTo(map);
 const lowzUpd=()=>map.getContainer().classList.toggle('lowz', map.getZoom()<9);
 map.on('zoomend',lowzUpd); setTimeout(lowzUpd,0);
 document.querySelectorAll('#baseSeg button').forEach(b=>b.onclick=()=>{
@@ -1982,7 +2042,7 @@ $('printBtn').onclick=()=>{
 
 /* ---------- language ---------- */
 $('langBtn').onclick=()=>{ LANG = LANG==='en'?'ar':'en'; try{localStorage.setItem('rasd_lang',LANG);}catch(e){} rerenderAll(); };
-const VERSION='1.2', BUILD_DATE='2026-11-30', SITE='https://nawaf-almarwaee.github.io/RASD/', REPO='https://github.com/nawaf-almarwaee/RASD';
+const VERSION='2.0', BUILD_DATE='2026-11-30', SITE='https://nawaf-almarwaee.github.io/RASD/', REPO='https://github.com/nawaf-almarwaee/RASD';
 const AFF=['قسم علوم الأرض والجيوفيزياء، كلية التعدين، جامعة الملك عبدالعزيز، جدة','Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University, Jeddah'];
 const SRC=[
  [['محطات الأمطار (26 محطة)','Rain gauges (26)'],['وزارة البيئة والمياه والزراعة','MEWA'],['نقاط · يومي','Points · daily'],'1964–2013','WGS 84 (EPSG:4326)',['بيانات رسمية مقدّمة للمشروع؛ لإعادة النشر يلزم إذن الوزارة','Official data provided to the project; redistribution requires MEWA permission']],
@@ -1995,7 +2055,7 @@ const SRC=[
  [['توقعات الأمطار (ECMWF، GFS، ICON)','Rain forecasts (ECMWF, GFS, ICON)'],['Open-Meteo','Open-Meteo'],['شبكة 0.5° (عيّنات)','0.5° grid (sampled)'],['مباشر، 7 أيام','Live, 7 days'],'EPSG:4326','CC BY 4.0'],
  [['أرشيف التوقعات (عاصفة 7 ديسمبر 2025)','Historical forecasts (7 Dec 2025 storm)'],['Open-Meteo Historical Forecast','Open-Meteo Historical Forecast'],['شبكة 0.5°','0.5° grid'],'2025-12-06/09','EPSG:4326','CC BY 4.0'],
  [['رادار الأمطار','Rain radar'],['RainViewer (رادارات NCM)','RainViewer (NCM radars)'],['بلاطات حتى مستوى 7','Tiles up to zoom 7'],['آخر ساعتين','Last 2 h'],'Web Mercator (EPSG:3857)',['مجاني للاستخدام الشخصي والتعليمي مع ذكر المصدر','Free for personal/educational use with attribution']],
- [['الخرائط الأساسية','Base maps'],['Esri (Street, Imagery, Light Gray)؛ OpenTopoMap','Esri (Street, Imagery, Light Gray); OpenTopoMap'],'—','—','EPSG:3857',['شروط Esri؛ OpenTopoMap: CC BY-SA','Esri terms; OpenTopoMap: CC BY-SA']],
+ [['الخرائط الأساسية','Base maps'],['Esri (World Imagery, Boundaries &amp; Places, Transportation)؛ OpenTopoMap','Esri (World Imagery, Boundaries &amp; Places, Transportation); OpenTopoMap'],'—','—','EPSG:3857',['شروط Esri؛ OpenTopoMap: CC BY-SA','Esri terms; OpenTopoMap: CC BY-SA']],
  [['السيول التاريخية','Past flood events'],['المركز الوطني للأرصاد، أخبار، سجلات المحطات','NCM, news, gauge records'],['نقاط','Points'],'1968–2025','EPSG:4326',['انظر مصدر كل حدث','See each event']]
 ];
 const tt=v=>Array.isArray(v)?(LANG==='en'?v[1]:v[0]):v;
@@ -2018,7 +2078,7 @@ function drawPW(){ const el=$('pwTable'); if(!el) return;
   const v=x=>x.includes('/')?1/(+x.split('/')[1]):+x;
   const cs=PW[0].map((_,j)=>PW.reduce((a,r)=>a+v(r[j]),0));
   const w=PW.map(r=>r.reduce((a,x,j)=>a+v(x)/cs[j],0)/10);
-  el.innerHTML='<tr><th></th>'+PW_F.map((f,i)=>`<th title="${tt(f)}" style="text-align:center">F${i+1}</th>`).join('')+`<th style="text-align:center">${t('الوزن %','Weight %')}</th></tr>`+PW.map((r,i)=>`<tr><th style="text-align:left;white-space:nowrap">F${i+1} · ${tt(PW_F[i])}</th>`+r.map((x,j)=>`<td class="num" style="text-align:center${i===j?';background:#eef7f5':''}">${x}</td>`).join('')+`<td class="num" style="text-align:center"><b>${(w[i]*100).toFixed(2)}</b></td></tr>`).join('');
+  el.innerHTML='<tr><th></th>'+PW_F.map((f,i)=>`<th title="${tt(f)}" style="text-align:center">F${i+1}</th>`).join('')+`<th style="text-align:center">${t('الوزن %','Weight %')}</th></tr>`+PW.map((r,i)=>`<tr><th style="text-align:left;white-space:nowrap">F${i+1} · ${tt(PW_F[i])}</th>`+r.map((x,j)=>`<td class="num" style="text-align:center${i===j?';background:#174354;color:#7f9aa8':''}">${x}</td>`).join('')+`<td class="num" style="text-align:center"><b>${(w[i]*100).toFixed(2)}</b></td></tr>`).join('');
   $('pwNote').innerHTML=t('⚠️ <b>مصفوفة مؤقتة</b> (المثال المعتمد في منهجية المشروع) وتعطي نفس الأوزان ونسبة الاتساق المعروضة (CR = 0.011). الارتفاع والمسافة عن الأودية لهما نفس الوزن (13.67%) <b>عن قصد</b>، لأن صفّيهما في المصفوفة متطابقان. ستُستبدل بمصفوفة لجنة الخبراء عند اعتمادها، مع اختبار متانة الأوزان (مونت كارلو).','⚠️ <b>Provisional matrix</b> (the worked example in the project methodology); it reproduces the weights and CR shown (CR = 0.011). Elevation and distance to wadis share the same weight (13.67%) <b>by design</b>, because their rows are identical. It will be replaced by the expert-panel matrix once agreed, with a Monte-Carlo robustness test.');
 }
 function drawRoadmap(){
