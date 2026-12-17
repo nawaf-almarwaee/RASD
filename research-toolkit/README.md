@@ -22,6 +22,8 @@ and replace `YOUR_USERNAME` in every file.
 | 5 | `gee/05_cmip6_at_gauges.js` | WP7 | same asset |
 | – | download the Drive folder `RASD_GEE` into `data/` | | |
 | 6 | `python/00a_gauge_extremes_baseline.py` | §5 Gumbel corrections | – (already run) |
+| 6b | `python/00c_soil_dsmw.py` | WP2 soil | FAO DSMW polygons (`data/soil/DSMW.shp` or internet: Esri World Soils feature service) + texture/legend tables in `templates/` |
+| 6c | `python/00d_lithology_sgs.py` | WP2 lithology | `data/geology/Geological_Map.shp` (+.shx .dbf .prj) – SGS 1:250k clipped by the supervisor |
 | 7 | `python/01_factors_hydrology.py` | WP2 | `data/factor_elev.tif` (+ other exports, lithology shapefile) |
 | 8 | `python/02_rain_regression_kriging.py` | WP2/WP5 | `data/gauges.csv` |
 | 9 | `python/00b_interpolation_cv.py` | §4.2-8 | – |
@@ -34,6 +36,7 @@ and replace `YOUR_USERNAME` in every file.
 | 16 | `python/09_alert_hindcast.py` | WP6 | internet; `templates/cities.csv` (FSI class per city), `templates/flood_days.csv` |
 | 17 | `python/10_cmip6_design_storms.py` | WP7 | `data/cmip6_*.csv` |
 | 18 | `python/11_uncertainty.py` | WP8 | outputs of 02, 06, 07 |
+| 19 | `python/12_gsod_event_check.py` | WP5/WP6 | `data/gsod/` (NOAA GSOD 2014–Aug 2025, supplied by the supervisor) |
 
 All outputs go to `outputs/` (tables named after the paper: Table2 AHP matrix, Table3 VIF, Table4 model performance, Table5 alert scores; figures Fig5–Fig10).
 
@@ -53,3 +56,15 @@ All outputs go to `outputs/` (tables named after the paper: Table2 AHP matrix, T
 - `09_alert_hindcast.py` will not run against city susceptibility values marked provisional unless `--allow-provisional-susceptibility` is explicitly supplied for an exploratory run. Such runs must not be reported as validation of the final FSI. The old fallback that tuned thresholds on the full dataset when a training year had no flood events has been removed; affected folds are skipped and reported as not estimable.
 - Synthetic hindcast mode now uses deterministic SHA-256-derived random seeds. Synthetic results are software checks only, never evidence of forecast skill.
 - `app.py` is a working Streamlit wrapper for the canonical `index.html`; the static GitHub Pages deployment remains unchanged.
+
+
+## Supervisor data received (17 Dec 2026)
+| File received | Stored as | Used by |
+|---|---|---|
+| `Pluie_province_Makkah_2014_2026.xlsx` – NOAA GSOD daily rain at Jeddah KAIA, Makkah, Mina, Arafat, Taif (2014 – Aug 2025) + CHIRPS at the same points | `data/gsod/*.csv` | `12_gsod_event_check.py`, `08_rainfall_products.py`, `09_alert_hindcast.py` |
+| `Soil_complete_table_legend_123_codes.xlsx` – FAO DSMW legend (DOMSOI codes) | `templates/soil_dsmw_legend_DOMSOI.csv`, `templates/soil_fao_106_units.csv` | `00c_soil_dsmw.py` |
+| `BasicFilesSC.xls` – DSMW texture per mapping unit (% coarse / medium / heavy, topography) | `templates/soil_dsmw_texture_TEXUNIT.csv` | `00c_soil_dsmw.py` (hydrologic soil group A–D) |
+| Esri *World Soils Map* feature service (DSMW polygons) | downloaded by `00c_soil_dsmw.py` | soil factor |
+| `Geological_Map.shp.xml` – metadata of the SGS 1:250 000 map (KSA_0250K) clipped to the study area | – (the .shp/.shx/.dbf/.prj files are still needed) | `00d_lithology_sgs.py` |
+
+**GSOD findings so far** (run `12_gsod_event_check.py`): flag `I` (no report) covers ~92 % of days, so those days are treated as missing, not dry; the Makkah station stops in 2018. Of 8 dated floods since 2014, 4 had ≥ 33 mm at a station the same day (2014-05-08, 2021-04-27, 2022-11-24, 2025-01-06) and 4 were not captured – localised storms away from the 5 stations. Daily CHIRPS misses most rain days (POD 0.27, FAR 0.76); monthly agreement is fair (r = 0.59).

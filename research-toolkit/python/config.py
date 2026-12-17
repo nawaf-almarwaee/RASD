@@ -12,6 +12,7 @@ BOUNDARY = DATA / 'RASD_boundary.shp'                   # final study area
 BASINS = DATA / 'watersheds.shp'                        # basin polygons (used for spatial CV folds)
 LITHOLOGY = DATA / 'lithology_SGS.shp'                  # digitised SGS 1:250k map, field 'litho_class' (1–5)
 LITHO_FIELD = 'litho_class'
+SOIL_DSMW = DATA / 'soil_DSMW.shp'                     # from 00c_soil_dsmw.py (FAO DSMW, field 'hsg' 1–4)
 GAUGES = DATA / 'gauges.csv'                            # code, name, lat, lon, z
 STREAM_THRESHOLD_KM2 = 1.0   # contributing area that starts a wadi channel
 RANDOM_STATE = 42

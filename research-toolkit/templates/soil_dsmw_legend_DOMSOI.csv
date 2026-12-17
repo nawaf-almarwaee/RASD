@@ -1,0 +1,124 @@
+Code,Soil_Type,Category
+Af,Ferric Acrisols,Soil unit
+Ag,Gleyic Acrisols,Soil unit
+Ah,Humic Acrisols,Soil unit
+Ao,Orthic Acrisols,Soil unit
+Ap,Plinthic Acrisols,Soil unit
+Bc,Chromic Cambisols,Soil unit
+Bd,Dystric Cambisols,Soil unit
+Be,Eutric Cambisols,Soil unit
+Bf,Ferralic Cambisols,Soil unit
+Bg,Gleyic Cambisols,Soil unit
+Bh,Humic Cambisols,Soil unit
+Bk,Calcic Cambisols,Soil unit
+Bv,Vertic Cambisols,Soil unit
+Bx,Gelic Cambisols,Soil unit
+C,Chernozems,Soil unit
+Cg,Glossic Chernozems,Soil unit
+Ch,Haplic Chernozems,Soil unit
+Ck,Calcic Chernozems,Soil unit
+Cl,Luvic Chernozems,Soil unit
+DS,Dunes or shifting sands,Non-soil / map feature
+Dd,Dystric Podzoluvisols,Soil unit
+De,Eutric Podzoluvisols,Soil unit
+Dg,Gleyic Podzoluvisols,Soil unit
+E,Rendzinas,Soil unit
+Fa,Acric Ferralsols,Soil unit
+Fh,Humic Ferralsols,Soil unit
+Fo,Orthic Ferralsols,Soil unit
+Fp,Plinthic Ferralsols,Soil unit
+Fr,Rhodic Ferralsols,Soil unit
+Fx,Xanthic Ferralsols,Soil unit
+G,Gleysols,Soil unit
+GL,Glacier,Non-soil / map feature
+Gc,Calcaric Gleysols,Soil unit
+Gd,Dystric Gleysols,Soil unit
+Ge,Eutric Gleysols,Soil unit
+Gh,Humic Gleysols,Soil unit
+Gm,Mollic Gleysols,Soil unit
+Gp,Plinthic Gleysols,Soil unit
+Gx,Gelic Gleysols,Soil unit
+Hc,Calcaric Phaeozems,Soil unit
+Hg,Gleyic Phaeozems,Soil unit
+Hh,Haplic Phaeozems,Soil unit
+Hl,Luvic Phaeozems,Soil unit
+I,Lithosols,Soil unit
+J,Fluvisols,Soil unit
+Jc,Calcaric Fluvisols,Soil unit
+Jd,Dystric Fluvisols,Soil unit
+Je,Eutric Fluvisols,Soil unit
+Jt,Thionic Fluvisols,Soil unit
+K,Kastanozems,Soil unit
+Kh,Haplic Kastanozems,Soil unit
+Kk,Calcic Kastanozems,Soil unit
+Kl,Luvic Kastanozems,Soil unit
+L,Luvisols,Soil unit
+La,Albic Luvisols,Soil unit
+Lc,Chromic Luvisols,Soil unit
+Lf,Ferric Luvisols,Soil unit
+Lg,Gleyic Luvisols,Soil unit
+Lk,Calcic Luvisols,Soil unit
+Lo,Orthic Luvisols,Soil unit
+Lp,Plinthic Luvisols,Soil unit
+Lv,Vertic Luvisols,Soil unit
+Mg,Gleyic Greyzems,Soil unit
+Mo,Orthic Greyzems,Soil unit
+ND,No data,Non-soil / map feature
+Nd,Dystric Nitosols,Soil unit
+Ne,Eutric Nitosols,Soil unit
+Nh,Humic Nitosols,Soil unit
+O,Histosols,Soil unit
+Od,Dystric Histosols,Soil unit
+Oe,Eutric Histosols,Soil unit
+Ox,Gelic Histosols,Soil unit
+Pg,Gleyic Podzols,Soil unit
+Ph,Humic Podzols,Soil unit
+Pl,Leptic Podzols,Soil unit
+Po,Orthic Podzols,Soil unit
+Pp,Placic Podzols,Soil unit
+Qa,Albic Arenosols,Soil unit
+Qc,Cambic Arenosols,Soil unit
+Qf,Ferralic Arenosols,Soil unit
+Ql,Luvic Arenosols,Soil unit
+R,Regosols,Soil unit
+RK,Rock debris or desert detritus,Non-soil / map feature
+Rc,Calcaric Regosols,Soil unit
+Rd,Dystric Regosols,Soil unit
+Re,Eutric Regosols,Soil unit
+Rx,Gelic Regosols,Soil unit
+S,Solonetz,Soil unit
+ST,Salt flats,Non-soil / map feature
+Sg,Gleyic Solonetz,Soil unit
+Sm,Mollic Solonetz,Soil unit
+So,Orthic Solonetz,Soil unit
+Th,Humic Andosols,Soil unit
+Tm,Mollic Andosols,Soil unit
+To,Ochric Andosols,Soil unit
+Tv,Vitric Andosols,Soil unit
+U,Rankers,Soil unit
+V,Vertisols,Soil unit
+Vc,Chromic Vertisols,Soil unit
+Vp,Pellic Vertisols,Soil unit
+W,Planosols,Soil unit
+WR,Inland water or ocean,Non-soil / map feature
+Wd,Dystric Planosols,Soil unit
+We,Eutric Planosols,Soil unit
+Wh,Humic Planosols,Soil unit
+Wm,Mollic Planosols,Soil unit
+Ws,Solodic Planosols,Soil unit
+X,Xerosols,Soil unit
+Xh,Haplic Xerosols,Soil unit
+Xk,Calcic Xerosols,Soil unit
+Xl,Luvic Xerosols,Soil unit
+Xy,Gypsic Xerosols,Soil unit
+Y,Yermosols,Soil unit
+Yh,Haplic Yermosols,Soil unit
+Yk,Calcic Yermosols,Soil unit
+Yl,Luvic Yermosols,Soil unit
+Yt,Takyric Yermosols,Soil unit
+Yy,Gypsic Yermosols,Soil unit
+Z,Solonchaks,Soil unit
+Zg,Gleyic Solonchaks,Soil unit
+Zm,Mollic Solonchaks,Soil unit
+Zo,Orthic Solonchaks,Soil unit
+Zt,Takyric Solonchaks,Soil unit

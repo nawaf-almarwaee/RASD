@@ -34,3 +34,8 @@ This snapshot does not claim that the final FSI map, GeoAI model skill, flood-al
 - A contrast audit of all five tabs reports no text below a 3:1 contrast ratio.
 - Basemap buttons are bilingual (قمر صناعي / تضاريس / هجين ↔ Satellite / Terrain / Hybrid); data-sources table updated to the Esri layers actually used.
 - Version bumped to 2.0 in the platform, README and CITATION.cff.
+
+## 2.0.1 — supervisor data (17 Dec 2026)
+- Platform: new methodology card comparing NOAA GSOD gauge rain (2014 – Aug 2025) with every dated flood since 2014 (4 of 8 confirmed, 4 missed by the 5 gauges); data-sources table now lists FAO DSMW soils (adopted), SoilGrids (alternative), the clipped SGS 1:250k geology, GSOD and CHIRPS; roadmap WP2/WP5/WP6 and the progress tracker updated.
+- Toolkit: `data/gsod/` (daily, monthly, stations, GSOD-vs-CHIRPS statistics); `templates/` soil legend and texture tables, `flood_events_dated.csv`, updated `flood_days.csv`; new scripts `00c_soil_dsmw.py` (hydrologic soil group A–D from DSMW texture), `00d_lithology_sgs.py` (five permeability classes from the SGS map, with a supervisor override table) and `12_gsod_event_check.py`; `01_factors_hydrology.py` uses the DSMW soil layer when present.
+- Still needed: the Geological_Map .shp/.shx/.dbf/.prj files and a DSMW export (or internet access for `00c`).

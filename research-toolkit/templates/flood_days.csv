@@ -1,4 +1,5 @@
 date,city,source,verified
 2025-12-07,Jeddah,"NCM (135 mm) via Okaz, Dec 2025",yes
-2025-01-06,Jeddah,"news reports – VERIFY date and impacts",no
-2025-01-06,Makkah,"news reports – VERIFY date and impacts",no
+2025-01-06,Makkah,"Sky News Arabia 1579914 (Al-Sharaie flooding); GSOD Jeddah KAIA 38.1 mm same day",yes
+2025-01-06,Jeddah,"news reports – VERIFY impacts; GSOD Jeddah KAIA 38.1 mm (rain confirmed, impacts not yet)",no
+2024-08-06,Makkah,"Sabq 8g9Q0y- (vehicle swept, southern Makkah plans); GSOD shows only 2 mm – localised storm",yes

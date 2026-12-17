@@ -3,7 +3,7 @@ and align every other layer to the same grid.  Output: outputs/factors/<name>.ti
 
 Run:  python 01_factors_hydrology.py
 Inputs (data/): factor_elev.tif + GEE exports (factor_lulc.tif, factor_clay.tif, factor_sand.tif, factor_ndvi.tif,
-                factor_built.tif, factor_rain_chirps.tif or rain_gauge_rk.tif), lithology_SGS.shp (optional).
+                factor_built.tif, factor_rain_chirps.tif or rain_gauge_rk.tif), lithology_SGS.shp (from 00d), soil_DSMW.shp (from 00c) (optional).
 """
 import numpy as np, rasterio, warnings
 if not hasattr(np, 'in1d'): np.in1d = np.isin          # pysheds compatibility with NumPy ≥ 2.4
@@ -69,6 +69,11 @@ def main():
         c, s_ = clay / 10, sand / 10
         hsg = np.select([s_ >= 85, (s_ >= 50) & (c < 20), c < 40], [1, 2, 3], 4).astype('float32')
         save('soil', np.where(valid & np.isfinite(c), hsg, np.nan), prof)
+    if C.SOIL_DSMW.exists():   # supervisor-supplied FAO DSMW soils take priority over the SoilGrids texture proxy
+        import geopandas as gpd
+        sg = gpd.read_file(C.SOIL_DSMW).to_crs(prof['crs'])
+        hs = rasterize(((geom, v) for geom, v in zip(sg.geometry, sg['hsg'])), out_shape=dem.shape, transform=tr, fill=0)
+        save('soil', np.where(valid & (hs > 0), hs, np.nan).astype('float32'), prof)
     if C.LITHOLOGY.exists():
         import geopandas as gpd
         g = gpd.read_file(C.LITHOLOGY).to_crs(prof['crs'])
