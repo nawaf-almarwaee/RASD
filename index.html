@@ -496,6 +496,55 @@ table.tbl th{background:#123044;color:#e7f1f5}table.tbl td{border-color:#294657;
 .leaflet-control-layers{background:#0d2636;color:#e7f1f5;border-color:#294657}
 a{color:#63cfc1}
 }
+
+/* ---- project credit inside the header (between nav and controls) ---- */
+header .proj{margin-inline:auto;min-width:0;max-width:600px;display:flex;flex-direction:column;justify-content:center;line-height:1.35;text-align:center;padding:0 10px}
+header .proj~.upd{margin-inline-start:0}
+header .proj .p1{color:#ff6b6b;font-weight:800;font-size:12.5px;letter-spacing:.2px}
+header .proj .p2{color:#f1f7fa;font-weight:600;font-size:11.5px}
+header .proj .p3{color:#9fb6c2;font-size:11px}
+header .proj div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .proj{flex:1 1 0}
+@media(min-width:1101px){header nav{flex:0 0 auto} header nav button{white-space:nowrap} header .upd{flex:0 0 auto} header .upd .txt{white-space:nowrap}}
+@media(min-width:1101px) and (max-width:1650px){header{gap:16px} header nav button{padding-inline:11px} header .proj .p3{font-size:10.5px} header .proj .p2{font-size:11px} header .upd .txt,header .upd>svg,header .upd .sep{display:none}}
+@media(max-width:1100px){header .proj{display:none}}
+@media print{header .proj .p1{color:#b3261e}}
+/* ---- overview fits one laptop screen (no page scrolling) ---- */
+@media screen and (min-width:1100px) and (min-height:600px){
+ #p-ov.on{display:flex!important;flex-direction:column;gap:10px;height:var(--ovH,calc(100vh - 150px));min-height:520px;overflow:hidden}
+ body.ovon main{padding-top:10px!important;padding-bottom:10px!important}
+ #p-ov .maphd{margin-bottom:6px} #p-ov .maphd h3{font-size:15px}
+ #p-ov .rainbar{margin:0 0 4px;font-size:12px;row-gap:4px}
+ #p-ov .chips{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;margin:4px 0 8px;padding-bottom:2px;scrollbar-width:thin}
+ #p-ov .chips>*{flex:0 0 auto}
+ #p-ov .mapcard{padding:12px 14px 8px}
+ #p-ov .mapcard .legrow{margin-top:3px;font-size:11px;gap:8px}
+ #p-ov .legbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 18px;margin-top:6px}
+ #p-ov .legbar .legrow{margin:0!important;flex:0 1 auto}
+ #p-ov .legbar .legrow.off{display:none}
+ #p-ov>.grid{margin:0!important;gap:12px}
+ #p-ov>.g4{flex:0 0 auto}
+ #p-ov>.g4 .kpi{min-height:0;padding:12px 16px 10px;gap:2px}
+ #p-ov>.g4 .kpi .v{font-size:28px}
+ #p-ov>.g4 .kpi .v.status{font-size:22px}
+ #p-ov>.g4 .kpi .s{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #p-ov>.g3{flex:1 1 0;min-height:0;align-items:stretch}
+ #p-ov>.g3>.card{min-height:0;display:flex;flex-direction:column}
+ #p-ov>.g3>.mapcard .stage{min-height:0!important;flex:1 1 0}
+ #p-ov>.g3>.gauge,#p-ov>.g3>.compact{padding:14px 14px 10px}
+ #p-ov>.g3>.gauge svg{max-width:150px!important}
+ #p-ov #wRisk,#p-ov #wEv{flex:1 1 0;min-height:70px;overflow:auto}
+ #p-ov>.g2,#p-ov>#credit{display:none!important}
+}
+
+@media screen and (min-width:1100px) and (min-height:600px) and (max-height:820px){
+ #p-ov>.g4 .kpi{padding:8px 14px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+ #p-ov>.g4 .kpi .hd{font-size:13px;gap:8px;min-width:0} #p-ov>.g4 .kpi .hd .ic{transform:scale(.8)}
+ #p-ov>.g4 .kpi .v{font-size:21px;flex:0 0 auto} #p-ov>.g4 .kpi .v u{font-size:12px} #p-ov>.g4 .kpi .s{display:none}
+ #p-ov>.g4 .kpi .badge{top:-9px}
+ #p-ov .rainbar .st{display:none}
+ #p-ov>.g3>.gauge svg{max-width:120px!important}
+}
 </style>
 </head>
 <body>
@@ -514,6 +563,7 @@ a{color:#63cfc1}
     <button data-p="lab" data-i="navLab">مختبر السيناريوهات</button>
     <button data-p="method" data-i="navMethod">المنهجية</button>
   </nav>
+  <div class="proj" id="projBox"></div>
   <div class="upd">
     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     <div class="txt"><div class="l1" data-i="lastUpd">آخر تحديث للطقس</div><div class="l2" id="updT">…</div></div>
@@ -870,6 +920,7 @@ function showPage(p){
   curPage=p;
   document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+  document.body.classList.toggle('ovon',p==='ov'); if(p==='ov') setTimeout(fitOv,30);
   if(p==='ov'){ setTimeout(()=>{map.invalidateSize(); drawChart();},50); }
   if(p==='rain') drawRain();
   if(p==='method') drawMethod();
@@ -2044,7 +2095,7 @@ $('printBtn').onclick=()=>{
 /* ---------- language ---------- */
 $('langBtn').onclick=()=>{ LANG = LANG==='en'?'ar':'en'; try{localStorage.setItem('rasd_lang',LANG);}catch(e){} rerenderAll(); };
 const VERSION='2.0', BUILD_DATE='2026-11-30', SITE='https://nawaf-almarwaee.github.io/RASD/', REPO='https://github.com/nawaf-almarwaee/RASD';
-const AFF=['قسم علوم الأرض والجيوفيزياء، كلية التعدين، جامعة الملك عبدالعزيز، جدة','Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University, Jeddah'];
+const AFF=['قسم جيولوجيا المياه، كلية التعدين، جامعة الملك عبدالعزيز، جدة','Hydrogeology Department, Faculty of Mining, King Abdulaziz University, Jeddah'];
 const SRC=[
  [['محطات الأمطار (26 محطة)','Rain gauges (26)'],['وزارة البيئة والمياه والزراعة','MEWA'],['نقاط · يومي','Points · daily'],'1964–2013','WGS 84 (EPSG:4326)',['بيانات رسمية مقدّمة للمشروع؛ لإعادة النشر يلزم إذن الوزارة','Official data provided to the project; redistribution requires MEWA permission']],
  [['الغطاء الأرضي WorldCover','ESA WorldCover'],['وكالة الفضاء الأوروبية','ESA'],'10 m','2021','EPSG:4326','CC BY 4.0'],
@@ -2135,7 +2186,22 @@ function csvDl(name,rows){ const esc=v=>{ v=v==null?'':String(v); return /[",\n]
 function dlStations(){ csvDl('RASD_stations.csv',[['code','name_ar','name_en','governorate','lat','lon','elev_m','mean_annual_mm','years_used'],...R.map(s=>{ const L0=LANG; LANG='ar'; const a=SN(s.code); LANG='en'; const e=SN(s.code); LANG=L0; return [s.code,a,e,s.gov,s.lat,s.lon,s.elev??'',+(+s.mean).toFixed(1),s.yearsUsed]; })]); }
 function dlGumbel(){ csvDl('RASD_return_periods_GEV.csv',[['code','n_years','method','best_fit_AD','T2_mm','T5_mm','T10_mm','T25_mm','T50_mm','T100_mm','T100_CI90_low','T100_CI90_high','T100_Gumbel_MoM','T100_Gumbel_LMom','T100_GEV_MLE','T100_LP3','AD_GEV_LMom','KS_p_GEV_LMom','trend_TFPW_Z','trend_p','sen_slope_mm_per_yr','observed_max_mm','design_values_valid'],...GUM.map(g=>{ const c=gumCI(g,100); return [g.code,g.n,g.method,g.best,g.T2,g.T5,g.T10,g.T25,g.T50,g.T100,c[0],c[1],g.alt['Gumbel-MoM'][5],g.alt['Gumbel-LMom'][5],g.alt['GEV-MLE'][5],g.alt['LP3'][5],g.ad['GEV-LMom'],g.ksp['GEV-LMom'],g.tr?g.tr.Z:'',g.tr?g.tr.p:'',g.tr?g.tr.sen:'',g.obs,g.n>=GUM_MIN_N?'yes':'no (n<15)']; })]); }
 ['dlStations','dlStations2'].forEach(id=>$(id).onclick=dlStations); ['dlGumbel','dlGumbel2'].forEach(id=>$(id).onclick=dlGumbel);
-function drawCredit(){ $('credit').innerHTML=t('مشروع تخرج — ','Graduation project — ')+tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
+/* overview = one screen on laptops */
+function fitOv(){ const pg=document.getElementById('p-ov'); if(!pg) return;
+  const mc=pg.querySelector('.mapcard'); if(mc && !mc.querySelector('.legbar')){ const lb=document.createElement('div'); lb.className='legbar'; const rows=[...mc.children].filter(e=>e.classList.contains('legrow')||e.id==='fsiLegend'); if(rows.length){ rows[0].before(lb); rows.forEach(r=>lb.appendChild(r)); } }
+  const h=document.querySelector('header'), m=document.querySelector('main');
+  const pad=m?parseFloat(getComputedStyle(m).paddingTop)+parseFloat(getComputedStyle(m).paddingBottom):30;
+  const H=innerHeight-(h?h.offsetHeight:0)-pad;
+  pg.style.setProperty('--ovH',Math.max(520,H)+'px');
+  document.body.classList.toggle('ovon', pg.classList.contains('on'));
+  try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); if(!fitOv.done || map.getZoom()>12){ map.fitBounds(HOME,{paddingTopLeft:[60,10],paddingBottomRight:[20,10]}); fitOv.done=true; } },80); }catch(e){}
+}
+addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
+function drawCredit(){ const pb=$('projBox'); if(pb){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
+    const nm=m=>LANG==='en'?m.name[1]:m.name[0];
+    pb.innerHTML=`<div class="p1">${t('مشروع تخرج','Graduation project')}</div><div class="p2">${t('جامعة الملك عبدالعزيز — قسم جيولوجيا المياه، كلية التعدين','King Abdulaziz University — Hydrogeology Department, Faculty of Mining')}</div><div class="p3">${(sup?t('إشراف: ','Supervisor: ')+nm(sup)+' · ':'')+st.map(nm).join(' · ')}</div>`;
+    pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
+  $('credit').innerHTML=t('مشروع تخرج — ','Graduation project — ')+tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
 function rerenderAll(){
   map.closePopup(); drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); renderLive(); rainStatus(); drawChart(); renderArrive(); if(plOn) plBuild(); else drawRainField();
   cityMk.forEach((m,i)=>m.setTooltipContent(CN(CITIES[i])));
