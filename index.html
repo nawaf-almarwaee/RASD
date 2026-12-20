@@ -2423,13 +2423,17 @@ if(window.visualViewport) visualViewport.addEventListener('resize',()=>{clearTim
 addEventListener('orientationchange',()=>setTimeout(fitOv,300));
 /* overview = one screen on laptops */
 document.querySelectorAll('#gTabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#gTabs button').forEach(x=>x.classList.toggle('on',x===b)); $('gCard').dataset.gt=b.dataset.g; });
-function fitOv(){ try{ requestAnimationFrame(fitArrive); }catch(e){} const pg=document.getElementById('p-ov'); if(!pg) return;
+/* laptops/desktops: show the dashboard at 75% (like browser zoom 75%) so more fits; ?zoom=100 turns it off */
+function uiZoom(){ let z=1; try{ const q=new URLSearchParams(location.search).get('zoom'); const fine=matchMedia('(pointer:fine)').matches||!('ontouchstart' in window);
+  if(q) z=Math.min(1.5,Math.max(.5,parseFloat(q)/100))||1; else if(fine&&innerWidth>=1100&&innerHeight>=600&&innerWidth<2200) z=.75; }catch(e){}
+  if(document.body&&document.body.style.zoom!==String(z)){ document.body.style.zoom=z; try{ map.invalidateSize(); }catch(e){} } return z; }
+function fitOv(){ uiZoom(); try{ requestAnimationFrame(fitArrive); }catch(e){} const pg=document.getElementById('p-ov'); if(!pg) return;
   const mc=pg.querySelector('.mapcard'); if(mc && !mc.querySelector('.legbar')){ const lb=document.createElement('div'); lb.className='legbar'; const rows=[...mc.children].filter(e=>e.classList.contains('legrow')||e.id==='fsiLegend'); if(rows.length){ rows[0].before(lb); rows.forEach(r=>lb.appendChild(r)); } }
   try{ const st=$('stage'), ar=$('arrive'); if(st&&ar&&ar.parentNode!==st) st.appendChild(ar); const lb=document.querySelector('#p-ov .legbar'); if(st&&lb&&lb.parentNode!==st) st.appendChild(lb); }catch(e){} 
   const h=document.querySelector('header'), m=document.querySelector('main');
   const pad=m?parseFloat(getComputedStyle(m).paddingTop)+parseFloat(getComputedStyle(m).paddingBottom):30;
-  const vh=(window.visualViewport?visualViewport.height:innerHeight); const H=vh-(h?h.offsetHeight:0)-pad;
-  pg.style.setProperty('--ovH',Math.max(innerWidth<1100||vh<600?180:440,H)+'px');
+  const vh=(window.visualViewport?visualViewport.height:innerHeight), z=parseFloat(document.body.style.zoom)||1; const H=vh/z-(h?h.offsetHeight:0)-pad;
+  pg.style.setProperty('--ovH',Math.max(innerWidth<1100||vh<600?180:440/z*0.75,H)+'px');
   document.body.classList.toggle('ovon', pg.classList.contains('on'));
   try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); try{ map.setMinZoom(0); const z0=map.getBoundsZoom(HOME,false,L.point(20,20)); map.setMaxBounds(HOME.pad(0.25)); map.options.maxBoundsViscosity=0.9; map.setMinZoom(Math.max(4,Math.floor((z0-0.5)*4)/4)); }catch(e){} if(!fitOv.done || map.getZoom()>12 || map.getZoom()<map.getMinZoom()){ map.fitBounds(HOME,{padding:[10,10]}); fitOv.done=true; } },80); }catch(e){}
 }
