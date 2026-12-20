@@ -51,7 +51,7 @@ def fallback(dom):
     return {'Q': 1, 'I': 4, 'Z': 4, 'Y': 2, 'X': 2, 'J': 2, 'R': 2}.get(k, 3)
 
 def main():
-    bnd = gpd.read_file(C.BOUNDARY).to_crs(4326)
+    bnd = gpd.read_file(C.BOUNDARY).to_crs(4326); bnd['geometry'] = bnd.geometry.make_valid().buffer(0)
     g = gpd.read_file(LOCAL).to_crs(4326) if LOCAL.exists() else download(bnd.total_bounds)
     g = gpd.clip(g, bnd)
     tex = pd.read_csv(C.ROOT / 'templates' / 'soil_dsmw_texture_TEXUNIT.csv').drop_duplicates('MU')

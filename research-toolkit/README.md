@@ -68,3 +68,8 @@ All outputs go to `outputs/` (tables named after the paper: Table2 AHP matrix, T
 | `Geological_Map.shp.xml` – metadata of the SGS 1:250 000 map (KSA_0250K) clipped to the study area | – (the .shp/.shx/.dbf/.prj files are still needed) | `00d_lithology_sgs.py` |
 
 **GSOD findings so far** (run `12_gsod_event_check.py`): flag `I` (no report) covers ~92 % of days, so those days are treated as missing, not dry; the Makkah station stops in 2018. Of 8 dated floods since 2014, 4 had ≥ 33 mm at a station the same day (2014-05-08, 2021-04-27, 2022-11-24, 2025-01-06) and 4 were not captured – localised storms away from the 5 stations. Daily CHIRPS misses most rain days (POD 0.27, FAR 0.76); monthly agreement is fair (r = 0.59).
+
+## 2.1 — soil and lithology classified (21 Dec 2026)
+- `00c_soil_dsmw.py` on the supervisor's clipped FAO DSMW (`data/soil/DSMW.shp`, 12 units): hydrologic soil groups A 21,732 · B 54,866 · C 73,288 · D 943 km² → `data/soil_DSMW.shp`.
+- `00d_lithology_sgs.py` on SGS KSA_0250K (10,670 polygons after clipping to the boundary): classes 1 56,038 · 2 7,474 · 3 31,582 · 4 26,975 · 5 28,822 km² → `data/lithology_SGS.shp` (field `litho_cls`; not committed – SGS data, 54 MB). 29 units fell to class 4 by default: review `results_now/lithology_classes.csv`.
+- Simplified web layers for the platform: `data/web/geology_classes.json`, `data/web/soil_dsmw.json`.

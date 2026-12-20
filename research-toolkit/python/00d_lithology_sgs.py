@@ -37,6 +37,9 @@ def classify(text):
 def main():
     if not SRC.exists(): raise SystemExit(f'Missing {SRC} – copy Geological_Map.shp/.shx/.dbf/.prj into data/geology/.')
     g = gpd.read_file(SRC)
+    if C.BOUNDARY.exists():   # the supplied map is clipped to a rectangle; keep only the study area
+        bnd = gpd.read_file(C.BOUNDARY).to_crs(g.crs); bnd['geometry'] = bnd.geometry.make_valid().buffer(0)
+        g['geometry'] = g.geometry.make_valid(); g = gpd.clip(g, bnd); g = g[~g.geometry.is_empty]
     cols = [c for c in ('Litho_FMLY', 'Gross_Lith', 'Main_Litho', 'Label', 'Symbol') if c in g.columns]
     g['_txt'] = g[cols].astype(str).agg(' | '.join, axis=1)
     g[['litho_class', 'rule']] = g._txt.apply(lambda s: pd.Series(classify(s)))
@@ -45,7 +48,7 @@ def main():
         m = g.Label.isin(o.index); g.loc[m, 'litho_class'] = g.loc[m, 'Label'].map(o); g.loc[m, 'rule'] = 'supervisor override'
     g['litho_class'] = g.litho_class.astype(int)
     keep = [c for c in ('Symbol', 'Label', 'Litho_FMLY', 'Gross_Lith') if c in g.columns]
-    g[keep + ['litho_class', 'rule', 'geometry']].to_file(C.LITHOLOGY)
+    g[keep + ['litho_class', 'rule', 'geometry']].rename(columns={'litho_class': C.LITHO_FIELD}).to_file(C.LITHOLOGY)
     a = g.to_crs(C.CRS); a['km2'] = a.area / 1e6
     (C.OUT / 'tables').mkdir(exist_ok=True)
     t = a.groupby(keep + ['litho_class', 'rule'], dropna=False).km2.sum().round(1).reset_index().sort_values('km2', ascending=False)

@@ -1,0 +1,436 @@
+Symbol,Label,Litho_FMLY,Gross_Lith,litho_class,rule,km2
+Qu,"Quaternary sand, gravel, and silt deposits",Sedimentary surficial deposits,Surficial deposits,1,alluv,22205.2
+QNb,Quaternary-Neogene flood basalt,Igneous extrusive rocks,Flood basalt,3,basalt,12485.2
+Qa,Quaternary alluvium,Sedimentary surficial deposits,Surficial deposits,1,alluv,11862.2
+Qe,Quaternary eolian sand sheets and dunes,Sedimentary surficial deposits,Surficial deposits,1,alluv,5768.9
+Nbh,Hammah Neogene Alkali olivine flood basalt,Igneous extrusive rocks,Flood basalt,3,basalt,4837.3
+QNp,"Quaternary-Neogene pediment, cobble, pebbles, conglomerate, sand, and gravel sheets",Sedimentary surficial deposits,Surficial deposits,1,alluv,3817.6
+Nbr,Rahat alkali olivine basalt and basanite,Igneous extrusive rocks,Flood basalt,3,basalt,3606.2
+Qg,Quaternary gravel sheets and terraces,Sedimentary surficial deposits,Surficial deposits,1,alluv,3199.6
+ngn,"Nu’man complex, monzogranite gneiss",Igneous intrusive rocks,Plutonic rocks,4,shale,2603.5
+qgn,"Qiya complex, granite gneiss",Metamorphic rocks,Layered rocks,4,shale,2404.0
+Qgs,"Quaternary gravel, sand, boulder Scree",Sedimentary surficial deposits,Surficial deposits,1,alluv,2015.9
+Qs,Quaternary sabkhah deposits,Sedimentary surficial deposits,Surficial deposits,1,alluv,1932.9
+hdgg,"Hadhaq complex, monzogranite gneiss",Metamorphic rocks,Layered rocks,4,shale,1601.8
+jdgt,"Jidh suite, granodiorite, monzogranite, and tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,1587.3
+QNbn,Quaternary-Neogene basanite and nepheline Hawaiite,Igneous extrusive rocks,Flood basalt,3,basalt,1549.2
+Qat,Quaternary alluvial terraces,Sedimentary surficial deposits,Surficial deposits,1,alluv,1438.8
+bbhw,"Hawiyah formation, metamorphosed basaltic and andesitic volcaniclastic rocks",Igneous extrusive rocks,Layered rocks,4,shale,1406.5
+kmst,"Kamil suite, Shiwan complex, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,1405.7
+bwt,"Buwwah suite, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,1390.3
+Qf,Quaternary alluvial fan and flood plain deposits,Sedimentary surficial deposits,Surficial deposits,1,alluv,1374.8
+xmo,Orthogneiss and orthoschist,Metamorphic rocks,Sheared rocks,4,shale,1197.2
+bbss,"Bidah belt sedimentary rocks, undivided",Sedimentary rocks,Layered rocks,2,sandstone,1077.8
+Qt,Quaternay talus deposits,Sedimentary surficial deposits,Surficial deposits,1,alluv,1063.2
+andt,"An Nimas complex, diorite and tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,980.8
+krqd,"Khasrah complex, quartz diorite, diorite, tonalite, and trondhjemite",Igneous intrusive rocks,Plutonic rocks,5,granit,980.1
+kmy,"Kamil suite, Shamiyah complex, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,971.2
+tam,"Tamran formation, undivided",Polylithologic rocks,Layered rocks,4,unmatched,903.3
+kwgr,"Kawr suite, monzogranite and syenogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,893.3
+dhtt,"Dhukhr complex, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,884.1
+bbsg,"Bidah belt graywacke, carbonaceous chert, argillite, and slate",Sedimentary rocks,Layered rocks,4,shale,881.5
+Nb,Neogene flood basalt,Igneous extrusive rocks,Flood basalt,3,basalt,867.7
+bbvb,"Bidah belt amygdaloidal basalt flows, greenstone, and chlorite schist",Igneous extrusive rocks,Layered rocks,4,shale,855.3
+bbmb,"Bidah belt metabasalt, meta-andesite, and mafic pyroclastic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,850.1
+lia,Al Lith belt amphibolite schist,Metamorphic rocks,Layered rocks,4,shale,840.5
+bwdi,"Buwwah suite, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,799.3
+tyva,Tayyah belt andesitic rocks,Igneous extrusive rocks,Layered rocks,2,sandstone,754.9
+bbkm,Khumrah greenstone,Igneous extrusive rocks,Layered rocks,4,shale,751.3
+lim,Al Lith belt metabasalt and amphibolite,Metamorphic rocks,Layered rocks,4,shale,706.6
+mayv,"Muwayh formation, mafic to felsic volcanic rocks",Igneous extrusive rocks,Layered rocks,4,shale,703.2
+krdb,"Khasrah complex, diorite and gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,699.4
+Qc,Quaternary coral reef limestone,Sedimentary surficial deposits,Surficial deposits,1,alluv,696.9
+dmdb,"Makkah suite, Milh complex, diorite and gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,677.2
+sah,"Samran group, Shayban formation, quartzofeldspathic and lithic volcaniclastics, and mafic volcanic rocks",Igneous extrusive rocks,Layered rocks,2,sandstone,633.2
+ahl,"Al Hawiyah suite, Layyah granite and granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,614.2
+liqb,"Al Lith belt Qilak formation, basalt and dacite",Metamorphic rocks,Layered rocks,3,basalt,587.5
+kwga,"Kawr suite, alkali-feldspar granite",Igneous intrusive rocks,Plutonic rocks,5,granit,587.4
+bbam,Bidah belt amphibolite and biotite schist,Metamorphic rocks,Layered rocks,4,shale,563.1
+saa,"Samran group, Amudan formation, sericite-chlorite schist, andesite, rhyolite, and basaltic rocks",Polylithologic rocks,Layered rocks,4,shale,559.6
+kmj,"Ju’ranah complex, tonalite and granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,555.1
+lab,"Thalath complex, gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,542.8
+dmdq,"Makkah suite, Milh complex, diorite and quartz diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,533.6
+lis,"Al Lith belt Sa’diyah formation, amphibolite and metasedimentary rocks",Metamorphic rocks,Layered rocks,4,shale,528.2
+krdt,"Khasrah complex, tonalite and quartz diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,525.0
+kwgs,"Kawr suite, syenogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,524.3
+ahq,"Al Hawiyah suite, Qaym biotite-hornblende monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,518.8
+sivs,"Siham group, andesite, basalt, pyroclastic, rhyolite, microdiorite, and sediments",Polylithologic rocks,Layered rocks,3,basalt,487.2
+Qb,Quaternary flood basalt,Igneous extrusive rocks,Flood basalt,3,basalt,475.6
+ahz,"Al Hawiyah suite, Qazayel monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,451.1
+sjf,"Sarjuj formation, basalt, andesite, mafic agglomerate, and mafic breccia",Igneous extrusive rocks,Layered rocks,3,basalt,446.6
+bbve,Bidah belt epiclastic and volcaniclastic rocks,Igneous extrusive rocks,Layered rocks,2,sandstone,444.7
+hdgn,"Hadhaq complex, mylonitic orthogneiss",Metamorphic rocks,Layered rocks,4,shale,441.1
+sibb,"Siham group, Bahjah formation, basaltic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,436.8
+bwdt,"Buwwah suite, diorite and tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,429.8
+kmd,"Dighbij complex, quartz diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,427.3
+san,"Samran group, Nida formation, chloritic schist, amphibole, sericite, marble and quartzite",Polylithologic rocks,Layered rocks,4,shale,424.4
+brq,"Birak group, Qahah formation, mafic to felsic epiclastic rocks, conglomerate, and volcanic rocks",Polylithologic rocks,Layered rocks,2,sandstone,423.9
+Km,Khurma sandstone and conglomerate,Sedimentary rocks,Layered rocks,2,sandstone,416.8
+ugm,Unassigned monzogranite,Igneous intrusive rocks,Plutonic rocks,5,granit,408.7
+mayv,"Muwayh formation, mafic to felsic volcanic rocks",Igneous extrusive rocks,Layered rocks,2,sandstone,407.5
+Nuh,"Umm Himar formation, chalcedonic rocks, limestone, and dolomite",Sedimentary rocks,Layered rocks,2,sandstone,400.5
+jddi,"Jidh suite, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,392.0
+liqa,"Al Lith belt Qilak formation, amphibolit schist",Metamorphic rocks,Layered rocks,4,shale,389.3
+sif,"Siham group, Farthan formation, undivided",Polylithologic rocks,Layered rocks,4,unmatched,385.4
+hybm,"Humaymah suite, melanocratic gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,361.0
+nbmg,"Nabitah gneiss suite, Musayrah granodiorite and granite",Metamorphic rocks,Metamorphosed plutonic rock,4,shale,347.9
+bbvm,"Bidah belt mafic volcanic rocks, undivided",Igneous extrusive rocks,Layered rocks,4,shale,345.3
+tyvd,Tayyah belt dacitic volcaniclastic rocks,Igneous extrusive rocks,Layered rocks,3,basalt,342.4
+jjq,"Jaf Jaf complex, quartz monzodiorite, quartz diorite, and diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,333.0
+kwgm,"Kawr suite, monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,325.8
+krdg,"Khasrah complex, diorite and granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,316.1
+hos,"Hali group, quartzite, metasiltstone, conglomerate, feldspathic graywacke, and marble",Metamorphic rocks,Layered rocks,2,sandstone,307.2
+hydi,"Humaymah suite, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,301.1
+liqm,"Al Lith belt Qilak formation, metamorphosed agglomerate and ash-fall tuff",Metamorphic rocks,Layered rocks,4,shale,300.9
+gkkf,"Ghamr group, Kharzah formation, silicic rocks",Polylithologic rocks,Layered rocks,4,unmatched,287.2
+byas,"Bani Ghayy group, Arfan formation, sandstone, wacke, grit, siltstone, and conglomerate",Sedimentary rocks,Layered rocks,2,sandstone,286.4
+brl,"Birak group, Labunah formation, mafic and minor felsec volcanic rocks, with cherty rocks and marble",Igneous extrusive rocks,Layered rocks,4,shale,282.8
+ktra,"Rawdah formation, basalt, andesite, lithic tuff, and agglomerate",Igneous extrusive rocks,Layered rocks,3,basalt,281.3
+bymg,"Bani Ghayy group, Majayrib formation, tuffaceeous graywacke sand stones and siltstones",Polylithologic rocks,Layered rocks,1,alluv,280.2
+Qbn,"Quaternary basanite, and nephiline Hawaiite",Igneous extrusive rocks,Flood basalt,3,basalt,275.5
+argm,Ar Rahah monzogranite,Igneous intrusive rocks,Plutonic rocks,5,granit,265.3
+sam,"Samran group, Madrakah formation",Polylithologic rocks,Layered rocks,4,unmatched,255.0
+tamv,"Tamran formation, volcanic rocks",Igneous extrusive rocks,Layered rocks,4,shale,253.8
+gkmp,"Ghamr group, Mislah formation, silicic lavas and pyroclastic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,251.7
+sibs,"Siham group, Bahjah formation, shale and tuffs",Polylithologic rocks,Layered rocks,4,shale,251.1
+gmxn,"Mughah complex, An Nayzah schist and gneiss, amphobolite, quartzite, metarhyolite, and meta-andesite",Metamorphic rocks,Layered rocks,4,shale,250.4
+xmu,"Peridotite, serpentinite, metagabbro in fault zones",Metamorphic rocks,Sheared rocks,4,shale,249.7
+utd,"Unassigned tonalite, quartz diorite, and diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,249.0
+byg,"Bani Ghayy group, Ghabiyah formation",Polylithologic rocks,Layered rocks,4,unmatched,244.1
+bbhwg,"Hawiyah formation, greenschist and quartzofeldspathic sericite schist",Igneous extrusive rocks,Layered rocks,4,shale,241.5
+shkf,"Shwas belt Khutnah formation, feldspathic and lithic graywacke",Sedimentary rocks,Layered rocks,4,unmatched,241.1
+bbsm,"Bidah belt sedimentary and metasedimentary rocks, undivided",Sedimentary rocks,Layered rocks,2,sandstone,233.2
+hygm,"Humaymah suite, monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,230.5
+tiwa,"At Ta’if group, Wuhayt formation, amphibolite and quartzofeldspathic schist",Metamorphic rocks,Layered rocks,4,shale,224.6
+mmdb,"Salim complex, diorite and gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,221.5
+hlgc,"Haml suite, calc-alkalic and alkalic granite",Igneous intrusive rocks,Plutonic rocks,5,granit,221.4
+zfm,"Zibarah group, Madiq formation, basalt and basaltic tuff",Igneous extrusive rocks,Layered rocks,3,basalt,216.8
+Qbc,Quaternary basaltic cinder cones,Igneous extrusive rocks,Flood basalt,3,basalt,213.0
+hlgm,"Haml suite, monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,206.0
+liqm,"Al Lith belt Qilak formation, metamorphosed agglomerate and ash-fall tuff",Metamorphic rocks,Layered rocks,3,basalt,203.4
+bwbu,"Buwwah suite, gabbro and metagabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,199.5
+sqdb,"Makkah suite, Sharqah complex, gabbro, norite, and diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,198.7
+nsru,"Shayma Nasir group, Uaibikh formation, Andesitic to dacitic lava, volcaniclastics, basalt, rhyolite, and conglomerate",Igneous extrusive rocks,Layered rocks,2,sandstone,197.0
+bwbt,"Buwwah suite, biotite-hornblende tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,196.2
+sah,"Samran group, Shayban formation, quartzofeldspathic and lithic volcaniclastics, and mafic volcanic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,194.0
+hygd,"Humaymah suite, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,192.1
+zfj,"Zibarah group, Jumum formation, amphibolite, amphibole schist, and quartz-feldspar paragneiss",Metamorphic rocks,Layered rocks,4,shale,191.8
+sivt,"Siham group, Tandub formation, andesitic and basaltic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,191.5
+raht,"Rabigh suite, Hajar complex, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,187.9
+sivc,"Siham group, Tandub formation, shale and tuffs",Polylithologic rocks,Layered rocks,4,shale,183.8
+Nd,"Dafina sandstone, conglomerate, and shale",Sedimentary rocks,Layered rocks,2,sandstone,183.7
+bymc,"Bani Ghayy group, Majayrib formation, boulder conglomerate and graywacke conglomerate",Sedimentary rocks,Layered rocks,2,sandstone,181.6
+hddn,"Hadhaq complex, diorite gneiss",Metamorphic rocks,Layered rocks,4,shale,177.5
+ahb,"Al Hawiyah suite, Bashamah granophyre",Igneous intrusive rocks,Plutonic rocks,5,granit,176.7
+atg,"Al Harmah complex, granodiorite and monzongranite",Igneous intrusive rocks,Plutonic rocks,5,granit,174.9
+tiw,"At Ta’if group, Wuhayt formation, undifferentiated rocks",Metamorphic rocks,Layered rocks,4,unmatched,172.1
+krba,"Khasrah complex, gabbro and anorthosite",Igneous intrusive rocks,Plutonic rocks,5,granit,172.0
+jdgd,"Jidh suite, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,169.1
+sahc,"Samran group, Shayban formation, graywacke and conglomerate",Polylithologic rocks,Layered rocks,2,sandstone,167.9
+ktvd,Khadra belt metamorphosed dacitic flow and pyroclastic rocks,Igneous extrusive rocks,Layered rocks,3,basalt,162.3
+ug,Unassigned granite,Igneous intrusive rocks,Plutonic rocks,5,granit,157.7
+yrd,"Ruwayhah suite, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,154.4
+nbmy,"Nabitah gneiss suite, Umm al Hashiyah granodiorite and monzogranite migmatite",Metamorphic rocks,Metamorphosed plutonic rock,4,shale,152.7
+kmsd,"Kamil suite, Shiwan complex, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,150.5
+igt,Hishash granite,Igneous intrusive rocks,Plutonic rocks,5,granit,150.5
+atgd,"Al Harmah complex, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,149.1
+ahh,"Al Hawiyah suite, Halgah complex, Bahitah monzogranite and syenogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,148.5
+bljr,"Ablah group, Jerub formation, andesitic, dacitic and rhyolitic pyroclastic rocks",Igneous extrusive rocks,Layered rocks,4,shale,147.5
+byav,"Bani Ghayy group, Arfan formation, basaltic, andestitic, and rhyolitic volcanic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,143.9
+krdb,"Khasrah complex, diorite and gabbro",Igneous intrusive rocks,Plutonic rocks,4,shale,141.5
+saf,"Samran group, Fayidah formation",Polylithologic rocks,Layered rocks,4,unmatched,139.6
+QNbb,Quaternary-Neogene Buqum flood basalt,Igneous extrusive rocks,Flood basalt,3,basalt,139.5
+ugt,Unassigned granodiorite and tonalite,Igneous intrusive rocks,Plutonic rocks,5,granit,138.8
+Nbl,Hadan alkali olivine basalt and limestone,Igneous extrusive rocks,Flood basalt,2,sandstone,138.6
+udi,Unassigned diorite,Igneous intrusive rocks,Plutonic rocks,5,granit,138.0
+sbga,"Ash Sha’ib group, paragneiss, greenstone, greenschist, and amphibolite",Metamorphic rocks,Layered rocks,4,shale,136.0
+hagm,"Hashafat complex, monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,135.9
+hkub,Hakran serpentinite and gabbro,Igneous intrusive rocks,Plutonic rocks,4,shale,135.5
+bbvt,"Bidah belt volcanic breccia, flow breccia, and lithic tuff",Igneous extrusive rocks,Layered rocks,3,basalt,134.3
+jdgg,"Jidh suite, granite and granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,133.7
+yrt,"Ruwayhah suite, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,132.1
+shqa,"Shwas belt Qirshah formation, andesitic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,130.4
+Nbd,Baid tuffaceous sandstone and siltstone,Sedimentary surficial deposits,Surficial deposits,1,alluv,130.0
+udz,"Unassigned diorite, quartz diorite, and monzodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,129.9
+tih,"At Ta’if group, Muhrim formation",Metamorphic rocks,Layered rocks,4,unmatched,127.8
+ftg,Filh granodiorite,Igneous intrusive rocks,Plutonic rocks,5,granit,124.3
+jjg,"Jaf Jaf complex, granodiorite and monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,122.3
+hyb,"Humaymah suite, gabbro and layered gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,121.3
+hdtg,"Hadhaq complex, granodiorite gneiss",Metamorphic rocks,Layered rocks,4,shale,121.1
+zxdb,"Zafrah suite, metagabbro and metadiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,120.5
+hlgp,"Haml suite, porphyroblastic granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,120.1
+bwdj,"Buwwah suite, foliated, trondhjemite, granodiorite and tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,117.2
+kknf,Khaniq formation,Igneous extrusive rocks,Layered rocks,4,unmatched,117.1
+brlb,"Birak group, Labunah formation, basalt and chert",Polylithologic rocks,Layered rocks,3,basalt,116.7
+zxum,"Zafrah suite, serpentinite, listwanite, and talc shists",Igneous intrusive rocks,Plutonic rocks,4,shale,114.6
+kmht,"Hafnah complex, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,113.3
+bltf,"Ablah group, Thurat formation, conglomeratic volcanic wacke, stromatolitic marble, sandstone, and siltstone",Sedimentary rocks,Layered rocks,2,sandstone,110.5
+Nsk,Khulays formation,Polylithologic rocks,Layered rocks,4,unmatched,110.2
+jdgd,"Jidh suite, granodiorite",Igneous intrusive rocks,Plutonic rocks,4,shale,108.2
+zgb,"Qunnah complex, gabbro and norite",Igneous intrusive rocks,Plutonic rocks,5,granit,107.3
+kmq,"Kamil suite, Qattanah complex, granodiorite and granite",Igneous intrusive rocks,Plutonic rocks,5,granit,105.7
+sfga,"Subh suite, alkali-feldspar granite",Igneous intrusive rocks,Plutonic rocks,5,granit,104.3
+sahs,"Samran group, Shayban formation, chloritic schist, amphibole, sericite, marble and quartzite",Polylithologic rocks,Layered rocks,4,shale,104.3
+ubm,Unassigned metagabbro,Igneous intrusive rocks,Plutonic rocks,5,granit,103.1
+ghm,Digham formation,Polylithologic rocks,Layered rocks,4,unmatched,102.9
+Ngb,Neogene gabbro and granophyre dike,Igneous intrusive rocks,Plutonic rocks,5,granit,102.1
+kmt,"Kamil suite, Thufir trondhjemite",Igneous intrusive rocks,Plutonic rocks,5,granit,101.3
+gkmi,"Ghamr group, Mislah formation, intermidiate volcanic and volcaniclastic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,101.1
+ktwz,"Wozariyah formation, volcaniclastic, shale, siltstone, and marble",Polylithologic rocks,Layered rocks,4,shale,99.2
+zfs,"Sulayman formation, mafic tuff, lapilli tuff, greenschist, and chlorite-quartz schist",Polylithologic rocks,Layered rocks,4,shale,98.8
+ubu,Unassigned gabbro and metagabbro,Igneous intrusive rocks,Plutonic rocks,5,granit,97.5
+tamv,"Tamran formation, volcanic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,97.1
+srgd,"Shir complex, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,96.0
+bymv,"Bani Ghayy group, Majayrib formation, basaltic, andesitic, and rhyolite volcanic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,95.9
+sibr,"Siham group, Bahjah formation, rhyolitic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,95.8
+jjd,"Jaf Jaf complex, diorite and tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,95.5
+aogr,"Al Hafoor suite, monzogranite and granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,94.4
+qdgn,"Qudayd suite, orthogneiss",Metamorphic rocks,Layered rocks,4,shale,92.8
+yrj,"Ruwayhah suite, trondhjemite",Igneous intrusive rocks,Plutonic rocks,5,granit,91.5
+hlgd,"Haml suite, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,91.4
+brqa,"Birak group, Qahah formation, andesitic and dacitic to rhyolitic tuffs, and breccias",Igneous intrusive rocks,Plutonic rocks,3,basalt,90.7
+gkmu,"Ghamr group, Mislah formation, undifferentiated",Polylithologic rocks,Layered rocks,4,unmatched,90.6
+sak,"Samran group, Kashab formation",Polylithologic rocks,Layered rocks,4,unmatched,90.1
+hyb,"Humaymah suite, gabbro and layered gabbro",Igneous intrusive rocks,Plutonic rocks,4,shale,88.3
+Nbs,Sita alkali basalt and trachyte,Igneous extrusive rocks,Flood basalt,2,sandstone,87.9
+QNbc,Quaternary-Neogene basaltic cinder cones,Igneous extrusive rocks,Flood basalt,3,basalt,87.7
+srdi,"Shir complex, Diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,86.7
+andq,"An Nimas complex, quartz diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,86.2
+Nss,"Shumaysi formation, sandstone, mudstone, conglomerate, and limestone",Sedimentary surficial deposits,Layered rocks,1,alluv,86.2
+brs,"Birak group, Suri formation, basaltic and rhyolitic lava and volcaniclastics",Igneous extrusive rocks,Layered rocks,4,shale,85.1
+byag,"Bani Ghayy group, Arfan formation, graywacke sandstones and siltstones",Sedimentary rocks,Layered rocks,2,sandstone,84.6
+tyss,Tayyah belt sedimentary rocks,Sedimentary rocks,Layered rocks,2,sandstone,84.4
+limb,Al Lith belt metabasalt and meta-andisite,Metamorphic rocks,Layered rocks,3,basalt,83.5
+bbhw,"Hawiyah formation, metamorphosed basaltic and andesitic volcaniclastic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,82.2
+rabm,"Rabigh suite, Bustan complex, monzogranite and quartz monzodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,82.1
+krgg,"Khasrah complex, granodiorite and monzogranite",Igneous intrusive rocks,Plutonic rocks,4,shale,80.1
+hyga,"Humaymah suite, alkali-feldspar granite",Igneous intrusive rocks,Plutonic rocks,5,granit,79.0
+shkv,"Shwas belt Khutnah formation, metamorphosed sedimentary rocks, volcaniclastic wacke and conglomerate",Sedimentary rocks,Layered rocks,2,sandstone,79.0
+tyva,Tayyah belt andesitic rocks,Igneous extrusive rocks,Layered rocks,3,basalt,76.8
+nsrt,"Shayma Nasir group, Talha formation, basaltic to andesitic lava, volcaniclastics, rhyolite, and conglomerate",Igneous extrusive rocks,Layered rocks,2,sandstone,76.1
+hftt,"Hufayriyah complex, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,74.9
+tam,"Tamran formation, undivided",Polylithologic rocks,Layered rocks,4,shale,74.8
+wmg,"Hawamidah complex, granodiorite and granite",Igneous intrusive rocks,Plutonic rocks,5,granit,74.7
+igd,Hishash granodiorite,Igneous intrusive rocks,Plutonic rocks,5,granit,74.7
+zfmv,"Zibarah group, Madiq formation, mafic to silicic metavolcanic rocks and volcaniclastics",Igneous extrusive rocks,Layered rocks,4,shale,74.4
+rmum,"Thamrah suite, Tharwah complex, serpentinite, peridotite, and gabbro",Igneous intrusive rocks,Plutonic rocks,4,shale,73.5
+srqd,"Shir complex, quartz diorite to tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,73.5
+bwda,"Buwwah suite, diorite and tonalite agmatite",Igneous intrusive rocks,Plutonic rocks,5,granit,73.4
+mtt,Samd tonalite,Igneous intrusive rocks,Plutonic rocks,5,granit,73.2
+xmp,"Paraschist, paragneiss, and phyllonite",Metamorphic rocks,Sheared rocks,4,shale,72.1
+shqv,"Shwas belt Qirshah formation, metabasalt, andesite, and rhyolite",Igneous extrusive rocks,Layered rocks,4,shale,72.0
+Ql,Quaternary loessic sand and silt,Sedimentary surficial deposits,Surficial deposits,1,alluv,70.7
+ub,Unassigned gabbro,Igneous intrusive rocks,Plutonic rocks,5,granit,70.6
+tamc,"Tamran formation, conglomerate, sandstone, and graywacke",Sedimentary rocks,Layered rocks,2,sandstone,70.5
+Nsn,"Neogene sedimentary rocks, undivided",Sedimentary surficial deposits,Layered rocks,1,alluv,70.5
+xma,Amphibolite and amphibole gneiss,Metamorphic rocks,Layered rocks,4,shale,69.2
+kmsg,"Kamil suite, Shiwan complex, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,68.8
+ktsw,"Suwaydah formation, andesitic rocks and flows, pyroclastic flows, breccias, and tuff",Igneous extrusive rocks,Layered rocks,4,shale,67.4
+dmtt,"Makkah suite, Milh complex, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,66.8
+brqa,"Birak group, Qahah formation, andesitic and dacitic to rhyolitic tuffs, and breccias",Igneous extrusive rocks,Layered rocks,3,basalt,66.2
+bbvf,"Bidah belt mafic and felsic volcanic rocks, undivided",Igneous extrusive rocks,Layered rocks,3,basalt,65.0
+gmxs,"Mughah complex, schist and gneiss",Metamorphic rocks,Layered rocks,4,shale,65.0
+tia,"At Ta’if group, Abbasah formation, mafic and felsic metalavas and metavolcaniclastic rocks",Metamorphic rocks,Layered rocks,4,shale,64.9
+hatt,"Hashafat complex, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,63.2
+sbgs,"Ash Sha’ib group, paragneiss, quartzose gneiss and schist, quartzite, and marble",Metamorphic rocks,Layered rocks,4,shale,62.2
+gkma,"Ghamr group, Mislah formation, andesitic and dacitic lava and volcaniclastics, and basaltic rocks",Igneous extrusive rocks,Layered rocks,2,sandstone,61.9
+ktvs,"Khadra belt volcanic and sedimentary rocks, undivided",Polylithologic rocks,Layered rocks,4,shale,61.6
+ryg,Rumayda biotite granite,Igneous intrusive rocks,Plutonic rocks,5,granit,61.5
+hrgm,Gharamil monzogranite,Igneous intrusive rocks,Plutonic rocks,5,granit,60.9
+stdq,"As Sutayyan complex, quartz diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,60.5
+fun,"Furayh group, Naslah formation, volcanic and sedimentary rocks",Polylithologic rocks,Layered rocks,3,basalt,59.8
+brs,"Birak group, Suri formation, basaltic and rhyolitic lava and volcaniclastics",Igneous extrusive rocks,Layered rocks,3,basalt,59.5
+siba,"Siham group, Bahjah formation, andesitic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,58.5
+bbve,Bidah belt epiclastic and volcaniclastic rocks,Igneous extrusive rocks,Layered rocks,4,shale,58.2
+shqc,"Shwas belt Qirshah formation, conglomerate, arkose, and siltstone",Sedimentary rocks,Layered rocks,2,sandstone,58.1
+nsrw,"Shayma Nasir group, Tuwayyimah formation",Polylithologic rocks,Layered rocks,4,unmatched,57.9
+fhd,Fuhud porphyritic microdiorite,Igneous intrusive rocks,Plutonic rocks,3,basalt,57.2
+krdi,"Khasrah complex, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,56.8
+dhgb,"Dhukhr complex, Bari granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,56.6
+aodi,"Al Hafoor suite, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,56.6
+byjg,"Bani Ghayy group, Jarbuah formation, graywacke and arkose",Sedimentary rocks,Layered rocks,2,sandstone,56.4
+awt,Alawah tonalite,Igneous intrusive rocks,Plutonic rocks,5,granit,56.3
+ktvr,"Khadra belt rhyolit, lithic tuff, ash-flow tuff, and flow",Igneous extrusive rocks,Layered rocks,3,basalt,56.0
+mayv,"Muwayh formation, mafic to felsic volcanic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,55.0
+byn,"Bani Ghayy group, Numan formation, graywacke, conglomerate, and sandstone",Sedimentary rocks,Layered rocks,2,sandstone,55.0
+Nah,Hadat Ash Sham formation,Sedimentary rocks,Layered rocks,4,unmatched,54.9
+Nss,"Shumaysi formation, sandstone, mudstone, conglomerate, and limestone",Sedimentary rocks,Layered rocks,2,sandstone,54.9
+bljr,"Ablah group, Jerub formation, andesitic, dacitic and rhyolitic pyroclastic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,54.7
+ktvt,"Khadra belt dacite tuff and basalt flow, and andesite",Igneous extrusive rocks,Layered rocks,3,basalt,54.3
+ktva,"Khadra belt andesitic and dacitic rocks and flows, pyroclastic flows, breccias, and tuff",Igneous extrusive rocks,Layered rocks,4,shale,54.2
+ahr,"Al Hawiyah suite, Rahwah granite",Igneous intrusive rocks,Plutonic rocks,5,granit,53.7
+nbt,"Nabitah gneiss suite, Tathlith gneiss",Metamorphic rocks,Metamorphosed plutonic rock,4,shale,53.4
+hfgt,"Hufayriyah complex, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,52.6
+ffd,"Fatima group, Daf formation",Polylithologic rocks,Layered rocks,4,unmatched,52.4
+bbss,"Bidah belt sedimentary rocks, undivided",Sedimentary rocks,Layered rocks,4,shale,51.6
+byal,"Bani Ghayy group, Arfan formation, strotomatolatic and clastic limestones, marble, and carbonate breccia",Sedimentary rocks,Layered rocks,2,sandstone,50.1
+bwgg,"Buwwah suite, granodiorite and granite",Igneous intrusive rocks,Plutonic rocks,4,shale,49.0
+tia,"At Ta’if group, Abbasah formation, mafic and felsic metalavas and metavolcaniclastic rocks",Metamorphic rocks,Layered rocks,3,basalt,48.8
+brlm,"Birak group, Labunah formation, marble",Sedimentary rocks,Layered rocks,4,shale,48.8
+tim,Misarrah formation,Metamorphic rocks,Layered rocks,4,unmatched,48.1
+Nbc,Neogene basaltic cinder cones,Igneous extrusive rocks,Flood basalt,3,basalt,47.8
+rahq,"Rabigh suite, Hajar complex, quartz diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,46.1
+sivg,"Siham group, Tandub formation, polymictic graywack conglomerate grits and tuffs",Polylithologic rocks,Layered rocks,2,sandstone,45.3
+bwst,"Buwwah suite, syenite and trondhjemite",Igneous intrusive rocks,Plutonic rocks,5,granit,45.1
+krqd,"Khasrah complex, quartz diorite, diorite, and gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,44.9
+mhvm,"Mahd group, Haf formation, Za‘anah mafic volcanic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,43.6
+qte,"Qettan formation, sandstone, conglomerate, mafic to felsic volcanic rocks, and limestone",Sedimentary rocks,Layered rocks,2,sandstone,43.2
+krnb,"Khasrah complex, noritic gabbro and anorthosite",Igneous intrusive rocks,Plutonic rocks,5,granit,42.8
+ytg,Abbasiyah granodiorite,Igneous intrusive rocks,Plutonic rocks,5,granit,40.8
+zfb,"Bahrah formation, sericite-chlorite schist and quartz-feldspar-sericite-chlorite schist epidote-tremolit",Metamorphic rocks,Layered rocks,4,shale,40.1
+bbvg,Bidah belt volcanic graywacke,Sedimentary rocks,Layered rocks,3,basalt,39.5
+jdgt,"Jidh suite, granodiorite, monzogranite, and tonalite",Igneous intrusive rocks,Plutonic rocks,4,shale,38.7
+shqr,"Shwas belt Qirshah formation, rhyolitic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,38.6
+nbab,"Nabitah gneiss suite, Abss granodiorite and tonalite gneiss",Metamorphic rocks,Metamorphosed plutonic rock,4,shale,37.6
+sbam,"Ash Sha’ib group, amphibolite",Metamorphic rocks,Layered rocks,4,shale,36.7
+jdgm,"Jidh suite, monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,36.4
+ugg,Unassigned granite and granodiorite,Igneous intrusive rocks,Plutonic rocks,5,granit,36.4
+udq,Unassigned diorite and quartz diorite,Igneous intrusive rocks,Plutonic rocks,5,granit,35.3
+hytt,"Humaymah suite, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,34.5
+siab,"Siham group, Aysari formation, basaltic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,33.9
+Nus,"Usfan formation, sandstone, ferruginous, conglomerate and fosiliferous limestone",Sedimentary rocks,Layered rocks,2,sandstone,32.8
+kwtg,"Kawr suite, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,32.8
+mayq,"Muwayh formation, quartzite",Metamorphic rocks,Layered rocks,4,shale,32.7
+ffu,"Fatima group, undivided",Polylithologic rocks,Layered rocks,4,unmatched,32.5
+krgg,"Khasrah complex, granodiorite and monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,32.2
+krba,"Khasrah complex, gabbro and anorthosite",Igneous intrusive rocks,Plutonic rocks,4,shale,31.6
+limb,Al Lith belt metabasalt and meta-andisite,Metamorphic rocks,Layered rocks,4,shale,31.6
+mzvm,"Milhah formation, volcanic and sedimentary rocks",Polylithologic rocks,Layered rocks,2,sandstone,31.0
+kmhq,"Hafnah complex, quartz monzonite",Igneous intrusive rocks,Plutonic rocks,5,granit,29.5
+rabt,"Rabigh suite, Bustan complex, tonalite and granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,29.4
+lir,Al Lith belt metarhyolite,Polylithologic rocks,Layered rocks,4,shale,29.0
+rabg,"Rabigh suite, Bustan complex, granodiorite and quartz monzodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,28.4
+tyvb,Tayyah belt basalt and volcaniclastic rock,Igneous extrusive rocks,Layered rocks,3,basalt,28.1
+tyvm,"Tayyah belt mafic volcanic rocks, undivided",Igneous extrusive rocks,Layered rocks,3,basalt,27.2
+ugd,Unassigned granodiorite,Igneous intrusive rocks,Plutonic rocks,5,granit,27.1
+hhgm,"Hadb ash Sharar suite, Assharah monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,26.3
+kmsm,"Kamil suite, Shiwan complex, monzogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,26.1
+rmnb,"Thamrah suite, Nasir gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,25.6
+antt,"An Nimas complex, tonalite and trondhjemite",Igneous intrusive rocks,Plutonic rocks,5,granit,25.1
+gkma,"Ghamr group, Mislah formation, andesitic and dacitic lava and volcaniclastics, and basaltic rocks",Igneous extrusive rocks,Layered rocks,3,basalt,24.9
+Qm,Quaternary marine and coastal plan deposits,Sedimentary surficial deposits,Surficial deposits,1,alluv,24.4
+rahb,"Rabigh suite, Hajar complex, gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,24.3
+hybu,"Humaymah suite, gabbro and norite",Igneous intrusive rocks,Plutonic rocks,5,granit,24.1
+dmtt,"Makkah suite, Milh complex, tonalite",Igneous intrusive rocks,Plutonic rocks,4,shale,23.6
+ibtg,Bari granodiorite,Igneous intrusive rocks,Plutonic rocks,5,granit,23.1
+usg,Unassigned syenogranite,Igneous intrusive rocks,Plutonic rocks,5,granit,22.8
+ktsw,"Suwaydah formation, andesitic rocks and flows, pyroclastic flows, breccias, and tuff",Igneous extrusive rocks,Layered rocks,3,basalt,22.3
+ktva,"Khadra belt andesitic and dacitic rocks and flows, pyroclastic flows, breccias, and tuff",Igneous extrusive rocks,Layered rocks,3,basalt,22.3
+PAsb,Buraykah formation,Sedimentary rocks,Layered rocks,4,unmatched,21.5
+hygd,"Humaymah suite, granodiorite",Igneous intrusive rocks,Plutonic rocks,4,shale,21.1
+bbvm,"Bidah belt mafic volcanic rocks, undivided",Igneous extrusive rocks,Layered rocks,3,basalt,20.3
+sifa,"Siham group, Farthan formation, andesitic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,20.0
+siac,"Siham group, Aysari formation, graywack conglomerate grits and tuffs",Polylithologic rocks,Layered rocks,2,sandstone,19.6
+sudi,"Shufayyah complex, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,19.3
+rabd,"Rabigh suite, Bustan complex, gabbro, diorite, and quartz diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,19.2
+rmsb,"Thamrah suite, Ash Shaaf gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,18.9
+byac,"Bani Ghayy group, Arfan formation, boulder conglomerate",Sedimentary rocks,Layered rocks,2,sandstone,18.7
+sina,"Siham group, Nawm formation, andesitic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,18.7
+shqa,"Shwas belt Qirshah formation, andesitic rocks",Igneous extrusive rocks,Layered rocks,2,sandstone,18.3
+sinb,"Siham group, Nawm formation, basaltic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,18.1
+Nu,"Ubhur formation, sedimentary rocks, undivided",Sedimentary rocks,Layered rocks,4,unmatched,17.9
+labm,"Thalath complex, metagabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,16.8
+sifb,"Siham group, Farthan formation, basaltic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,16.5
+byab,"Bani Ghayy group, Arfan formation, basalt and andesite",Igneous extrusive rocks,Layered rocks,3,basalt,16.4
+bbhwd,"Hawiyah formation, quartz porphyry, and porphyritic rhyolite sills and dikes",Igneous extrusive rocks,Layered rocks,4,shale,16.3
+gsym,"Misr complex, monzogranite and gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,16.0
+uga,Unassigned alkali-feldspar granite,Igneous intrusive rocks,Plutonic rocks,5,granit,15.8
+kwdb,"Kawr suite, diabase and gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,15.6
+ffs,"Fatima group, Shubayrim formation",Sedimentary rocks,Layered rocks,4,unmatched,15.1
+tam,"Tamran formation, undivided",Polylithologic rocks,Layered rocks,3,basalt,14.3
+ffb,"Fatima group, Baqar formation",Sedimentary rocks,Layered rocks,4,unmatched,14.2
+dsu,"Dakhbag formation, sandstone, siltstone, and limestone",Sedimentary rocks,Layered rocks,2,sandstone,13.5
+sins,"Siham group, Nawm formation, carboneceous shale and tuffs",Polylithologic rocks,Layered rocks,4,shale,13.3
+hlmd,"Haml suite, monzodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,12.9
+dmdq,"Makkah suite, Milh complex, diorite and quartz diorite",Igneous intrusive rocks,Plutonic rocks,4,shale,11.7
+gkks,"Ghamr group, Kharzah formation, sedimentary rocks",Sedimentary rocks,Layered rocks,4,unmatched,11.1
+agd,Hada granodiorite,Igneous intrusive rocks,Plutonic rocks,5,granit,10.8
+jdgc,"Jidh suite, calc-alkalic granite",Igneous intrusive rocks,Plutonic rocks,5,granit,10.8
+gsys,"Misr complex, syenite and gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,10.6
+yssm,"Suwaylih suite, monzonite, quartz monzonite, and syenite",Igneous intrusive rocks,Plutonic rocks,5,granit,10.5
+ndgr,Najd granite,Igneous intrusive rocks,Plutonic rocks,5,granit,10.1
+byaa,"Bani Ghayy group, Arfan formation, andesite and rhyolite",Igneous extrusive rocks,Layered rocks,3,basalt,9.0
+tam,"Tamran formation, undivided",Polylithologic rocks,Layered rocks,2,sandstone,8.7
+sif,"Siham group, Farthan formation, undivided",Polylithologic rocks,Layered rocks,3,basalt,8.6
+jdgy,"Jidh suite, alkalic to calc alkalic granite and granite porphyry",Igneous intrusive rocks,Plutonic rocks,5,granit,8.4
+ktss,"Khadra belt sedimentary rocks, undivided",Sedimentary rocks,Layered rocks,2,sandstone,8.2
+sia,"Siham group, Aysari formation, andesitic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,8.2
+andt,"An Nimas complex, diorite and tonalite",Igneous intrusive rocks,Plutonic rocks,4,shale,8.0
+bya,"Bani Ghayy group, Arfan formation",Igneous extrusive rocks,Layered rocks,4,unmatched,8.0
+zxbn,"Zafrah suite, gabbronorite",Igneous intrusive rocks,Plutonic rocks,5,granit,7.9
+aotg,"Al Hafoor suite, granodiorite and tonalite",Igneous intrusive rocks,Plutonic rocks,4,shale,7.3
+hbf,"Habid formation, graywacke, siltstone, conglomerate, and tuff",Sedimentary rocks,Layered rocks,2,sandstone,7.2
+sin,"Siham group, An Nayzah formation, schist, gneiss, amphibolite, quartzite, marble, meta-andesite, and granodiorite",Igneous extrusive rocks,Layered rocks,4,shale,7.1
+kngr,Hanak granite,Igneous intrusive rocks,Plutonic rocks,5,granit,7.1
+byq,"Bani Ghayy group, Qettan formation",Sedimentary rocks,Layered rocks,2,sandstone,7.0
+yrb,"Ruwayhah suite, metagabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,6.9
+udr,"Rhyolite dikes, sills, and plugs",Igneous rocks (plugs),Plutonic rocks,3,basalt,6.9
+gugs,Umm Gerad granite,Igneous intrusive rocks,Plutonic rocks,5,granit,6.5
+ugdy,Unassigned granite ring dikes,Igneous intrusive rocks,Plutonic rocks,5,granit,6.3
+bbqs,"Bidah belt ferruginous metaquartzite, sericite schist, and quartz-feldspar schist",Sedimentary rocks,Layered rocks,4,shale,6.1
+sivn,"Siham group, metamorphosed schist, gneiss, amphibolite, metarhyolite, and jasper",Igneous extrusive rocks,Layered rocks,4,shale,6.0
+hdts,"Hadhaq complex, granodiorite gneiss",Metamorphic rocks,Layered rocks,4,shale,5.8
+hld,"Haml suite, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,5.7
+Nbs,Sita alkali basalt and trachyte,Igneous extrusive rocks,Flood basalt,3,basalt,5.4
+bymr,"Bani Ghayy group, Majayrib formation, porphyritic rhyolite flows, sills, and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,5.3
+xmu,"Peridotite, serpentinite, metagabbro in fault zones",Metamorphic rocks,Sheared rocks,2,sandstone,5.3
+lia,Al Lith belt amphibolite schist,Metamorphic rocks,Layered rocks,2,sandstone,5.2
+mvf,Mukhayyat felsite,Igneous extrusive rocks,Plutonic rocks,3,basalt,5.1
+upg,Unassigned pegmatite,Igneous intrusive rocks,Plutonic rocks,5,granit,5.1
+PAg,Paleogene granite and granophyre dike,Igneous intrusive rocks,Plutonic rocks,5,granit,4.9
+Nhc,"Hasak formation, conglomerate",Sedimentary rocks,Layered rocks,2,sandstone,4.8
+sudb,"Shufayyah complex, diorite and gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,4.8
+bbvf,"Bidah belt mafic and felsic volcanic rocks, undivided",Igneous extrusive rocks,Layered rocks,4,shale,4.7
+hlgs,"Haml suite, syenogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,4.5
+Nk,Khulaysiyah formation,Sedimentary rocks,Layered rocks,4,unmatched,4.5
+umg,Unassigned microgranite,Igneous intrusive rocks,Plutonic rocks,5,granit,4.5
+sivr,"Siham group, Tandub formation, thinly bedded rhyolitic flows and tuffs",Polylithologic rocks,Layered rocks,3,basalt,4.3
+sugt,"Shufayyah complex, granodiorite, tonalite, and quartz diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,4.3
+dhbu,"Dhukhr complex, gabbro",Igneous intrusive rocks,Plutonic rocks,5,granit,4.3
+sits,"Siham group, Tandub formation, shale and tuffs",Polylithologic rocks,Layered rocks,4,shale,3.8
+dhgd,"Dhukhr complex, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,3.8
+snd,Sawan dolomite,Sedimentary rocks,Layered rocks,2,sandstone,3.8
+sifg,"Siham group, Farthan formation, graywack conglomerate grits and tuffs",Polylithologic rocks,Layered rocks,2,sandstone,3.8
+ahz,"Al Hawiyah suite, Qazayel monzogranite",Igneous intrusive rocks,Plutonic rocks,4,shale,3.7
+unu,Unassigned ultramafic rocks,Igneous intrusive rocks,Plutonic rocks,5,granit,3.7
+hlsy,"Haml suite, syenite",Igneous intrusive rocks,Plutonic rocks,5,granit,3.4
+sial,"Siham group, Aysari formation, calc-arenite marble",Sedimentary rocks,Layered rocks,4,shale,3.2
+mayl,"Muwayh formation, limestone",Sedimentary rocks,Layered rocks,2,sandstone,3.1
+sibg,"Siham group, Bahjah formation, graywacke, sandstone, and siltstones",Polylithologic rocks,Layered rocks,2,sandstone,3.1
+ut,Unassigned tonalite,Igneous intrusive rocks,Plutonic rocks,5,granit,3.0
+jddi,"Jidh suite, diorite",Igneous intrusive rocks,Plutonic rocks,3,basalt,2.9
+yrd,"Ruwayhah suite, diorite",Igneous intrusive rocks,Plutonic rocks,4,shale,2.8
+hlt,"Haml suite, tonalite",Igneous intrusive rocks,Plutonic rocks,5,granit,2.6
+byms,"Bani Ghayy group, Majayrib formation, tuffaceous graywacke siltstones",Polylithologic rocks,Layered rocks,4,shale,2.6
+tyvm,"Tayyah belt mafic volcanic rocks, undivided",Igneous extrusive rocks,Layered rocks,2,sandstone,2.5
+bbsg,"Bidah belt graywacke, carbonaceous chert, argillite, and slate",Sedimentary rocks,Layered rocks,2,sandstone,2.2
+ubn,Unassigned gabbronorite,Igneous intrusive rocks,Plutonic rocks,5,granit,2.1
+stdi,"As Sutayyan complex, diorite",Igneous intrusive rocks,Plutonic rocks,5,granit,1.8
+gkms,"Ghamr group, Mislah formation, sedimentary rocks",Sedimentary rocks,Layered rocks,4,unmatched,1.7
+upr,Unassigned peridotite,Igneous intrusive rocks,Plutonic rocks,5,granit,1.7
+kmjg,"Kamil suite, Ju’ranah complex, granodiorite",Igneous intrusive rocks,Plutonic rocks,5,granit,1.6
+ngns,"Nu’man complex, syenogranite",Igneous intrusive rocks,Plutonic rocks,5,granit,1.5
+bbss,"Bidah belt sedimentary rocks, undivided",Sedimentary rocks,Layered rocks,3,basalt,1.4
+bljr,"Ablah group, Jerub formation, andesitic, dacitic and rhyolitic pyroclastic rocks",Polylithologic rocks,Layered rocks,4,shale,1.2
+Jhu,"Hanifa formation, Ulayyah member",Sedimentary rocks,Layered rocks,2,sandstone,1.0
+sifl,"Siham group, Farthan formation, calc-arenite marble",Sedimentary rocks,Layered rocks,4,shale,1.0
+sivt,"Siham group, Tandub formation, andesitic and basaltic flows and tuffs",Igneous extrusive rocks,Layered rocks,4,shale,1.0
+sqdb,"Makkah suite, Sharqah complex, gabbro, norite, and diorite",Igneous intrusive rocks,Plutonic rocks,4,shale,0.8
+sibl,"Siham group, Bahjah formation, calc-arenite marble",Sedimentary rocks,Layered rocks,4,shale,0.8
+PAq,"Qarn Al Himar formation, purple sandstone and minor conglomerate",Sedimentary rocks,Layered rocks,2,sandstone,0.7
+shqa,"Shwas belt Qirshah formation, andesitic rocks",Igneous extrusive rocks,Layered rocks,4,shale,0.7
+argd,Ar Rahah granodiorite,Igneous intrusive rocks,Plutonic rocks,5,granit,0.6
+sif,"Siham group, Farthan formation, undivided",Polylithologic rocks,Layered rocks,2,sandstone,0.5
+unu,Unassigned ultramafic rocks,Igneous intrusive rocks,Plutonic rocks,4,shale,0.5
+lia,Al Lith belt amphibolite schist,Sedimentary rocks,Layered rocks,4,shale,0.5
+xmu,"Peridotite, serpentinite, metagabbro in fault zones",Igneous intrusive rocks,Plutonic rocks,4,shale,0.3
+Nla,Neogene laterite,Sedimentary surficial deposits,Surficial deposits,1,alluv,0.3
+liqb,"Al Lith belt Qilak formation, basalt and dacite",Metamorphic rocks,Layered rocks,4,shale,0.3
+ubo,Unassigned olivine gabbro,Igneous intrusive rocks,Plutonic rocks,5,granit,0.3
+siar,"Siham group, Aysari formation, rhyolitic flows and tuffs",Igneous extrusive rocks,Layered rocks,3,basalt,0.3
+byml,"Bani Ghayy group, Majayrib formation, limestone",Sedimentary rocks,Layered rocks,2,sandstone,0.2
+upx,Unassigned pyroxenite,Igneous extrusive rocks,Layered rocks,4,unmatched,0.1
+andi,"An Nimas complex, diorite",Polylithologic rocks,Layered rocks,5,granit,0.1
+fuqd,"Furayh group, Qidirah formation, dacitic lithic tuff",Igneous extrusive rocks,Layered rocks,3,basalt,0.1
+tiws,"At Ta’if group, Wuhayt formation, Skarn",Metamorphic rocks,Layered rocks,4,unmatched,0.1
+hlga,"Haml suite, alkali-feldspar granite",Igneous intrusive rocks,Plutonic rocks,5,granit,0.0
