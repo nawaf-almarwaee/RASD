@@ -642,6 +642,54 @@ header .proj a:hover{color:#5fe0cf;border-bottom-color:#5fe0cf}
  #p-ov .mapcard{padding:8px 10px 6px!important}
 }
 @media screen and (max-width:1099.98px){ #p-ov .chips{overflow-x:auto!important} #p-ov .chips>*{flex:0 0 auto!important;overflow:visible;text-overflow:clip} }
+/* ---- v2.3: slimmer header & KPIs, controls beside each other, legends on the map, risk tab ---- */
+header .proj .psup,header .proj .psup a{color:#f5c84c!important}
+header .proj .pstu,header .proj .pstu a{color:#62e3a4!important}
+.badge.in{position:static!important;display:inline-flex;transform:none!important;margin-inline-start:6px;vertical-align:middle}
+.badge.in .n{display:none}
+.badge.in .t{font-size:10px;padding:1px 7px;border-radius:6px}
+.gtabs{display:none}
+#p-ov .stage .arrive:empty{display:none}
+@media screen and (min-width:1100px) and (min-height:600px){
+ header{height:50px!important;padding-top:0!important;padding-bottom:0!important}
+ header .brand svg{width:28px;height:28px} header .brand b{font-size:20px} header .brand small{font-size:9px;letter-spacing:2px}
+ header .hbtn{height:28px;min-width:30px;font-size:12px}
+ header .proj .p1{font-size:11px!important} header .proj .p2{font-size:10.5px!important} header .proj .p3{font-size:10px!important}
+ header .proj{line-height:1.25!important}
+ #p-ov>.g4 .kpi{padding:3px 10px!important;border-radius:12px}
+ #p-ov>.g4 .kpi .hd{font-size:11.5px!important}
+ #p-ov>.g4 .kpi .hd .ic{transform:scale(.6)!important;margin:-8px -6px}
+ #p-ov>.g4 .kpi .v{font-size:17px!important} #p-ov>.g4 .kpi .v.status{font-size:14px!important} #p-ov>.g4 .kpi .v u{font-size:10px!important}
+ #p-ov>.g4 .kpi .s,#p-ov>.g4 .kpi:first-child .s{font-size:10.5px!important}
+ #p-ov{gap:8px!important}
+ #p-ov .maptop{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;margin-bottom:6px}
+ #p-ov .maptop .maphd,#p-ov .maptop .rainbar{display:contents!important}
+ #p-ov .maptop .maphd .sp{display:none}
+ #p-ov .maptop h3{font-size:13px!important;margin:0 0 0 6px!important;white-space:nowrap}
+ #p-ov .maptop #baseSeg button{padding:3px 8px!important;font-size:11px!important}
+ #p-ov .maptop #tiltBtn{width:26px;height:26px;padding:4px}
+ #p-ov .maptop .rainbar>b{font-size:11px;white-space:nowrap}
+ #p-ov .maptop .chips{margin:0!important;flex:0 1 auto;min-width:0}
+ #p-ov .maptop .chips>*{font-size:11px!important;padding:3px 7px!important}
+ #p-ov .stage .arrive{position:absolute;top:8px;right:8px;left:52px;z-index:900;margin:0!important;background:rgba(7,22,31,.86);border:1px solid #244453;border-radius:10px;padding:4px 8px!important;justify-content:flex-start!important;backdrop-filter:blur(4px)}
+ #p-ov .stage .legbar{position:absolute;left:8px;bottom:54px;z-index:900;margin:0!important;flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap!important;width:max-content;max-width:calc(100% - 230px);background:rgba(7,22,31,.86);border:1px solid #244453;border-radius:10px;padding:4px 10px!important;gap:2px 14px!important;backdrop-filter:blur(4px)}
+ #p-ov .stage .legbar .legrow{font-size:10px!important}
+ #p-ov .stage.tilt .arrive,#p-ov .stage.tilt .legbar{display:none!important}
+ #p-ov .stage{perspective:1100px}
+ .gtabs{display:flex;gap:3px;background:rgba(255,255,255,.04);border:1px solid #294657;border-radius:10px;padding:2px;margin-bottom:6px;flex:0 0 auto}
+ .gtabs button{flex:1 1 0;border:0;background:transparent;color:#a8bdc9;font:inherit;font-size:11px;font-weight:600;padding:5px 2px;border-radius:8px;cursor:pointer;white-space:nowrap}
+ .gtabs button.on{background:#174354;color:#fff;box-shadow:inset 0 0 0 1px #31c5b2}
+ #gCard[data-gt="g"] #wRisk{display:none!important}
+ #gCard[data-gt="r"]>*:not(.gtabs):not(#wRisk){display:none!important}
+ #gCard[data-gt="r"] #wRisk{display:flex!important;flex-direction:column;flex:1 1 0;min-height:0;overflow:auto}
+}
+@media screen and (max-width:1099.98px), screen and (max-height:599.98px){
+ #p-ov .maptop{display:contents}
+ #p-ov .stage .arrive{position:absolute;top:6px;right:6px;left:46px;z-index:900;margin:0!important;background:rgba(7,22,31,.85);border-radius:9px;padding:3px 6px!important;font-size:10.5px}
+ #p-ov .stage .legbar{display:none!important}
+}
+.stage.tilt #map{box-shadow:0 40px 60px -20px rgba(0,0,0,.6),0 0 0 3px #22424f!important}
+#gCard[data-gt="r"] #wRisk .tabl{font-size:11px}
 /* ===== full-screen on every device ===== */
 main{max-width:none!important}
 .ovtabs{display:none}
@@ -737,8 +785,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
 <section class="page on" id="p-ov">
   <div class="grid g4">
     <div class="card kpi">
-      <div class="badge"><span class="n">1</span><span class="t" data-i="liveFc">توقع مباشر</span></div>
-      <div class="hd"><span data-i="k1h">أعلى أمطار متوقعة (24 ساعة)</span><span class="ic end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 19l-1 2M12 18l-1 3M16 19l-1 2"/></svg></span></div>
+      <div class="hd"><span data-i="k1h">أعلى أمطار متوقعة (24 ساعة)</span><span class="badge in"><span class="n">1</span><span class="t" data-i="liveFc">توقع مباشر</span></span><span class="ic end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 19l-1 2M12 18l-1 3M16 19l-1 2"/></svg></span></div>
       <div class="v"><span class="num" id="k1">—</span><u data-i="mm">ملم</u></div>
       <div class="s" id="k1s"></div>
     </div>
@@ -761,7 +808,8 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
 
   <div class="ovtabs" id="ovTabs"><button data-t="map" class="on" data-i="ovtMap">🗺️ الخريطة</button><button data-t="risk" data-i="ovtRisk">⚠️ مؤشر الخطر</button><button data-t="wx" data-i="ovtWx">🌦️ الطقس والأحداث</button></div>
   <div class="grid g3">
-    <div class="card gauge">
+    <div class="card gauge" id="gCard" data-gt="g">
+      <div class="gtabs" id="gTabs"><button data-g="g" class="on" data-i="gtFc">🌧️ التوقعات</button><button data-g="r" data-i="gtRisk">⚠️ مؤشر الخطر</button></div>
       <h3 style="align-self:stretch"><span data-i="gH">مؤشر الأمطار المتوقعة</span> <span class="i" id="gInfo">i</span></h3>
       <svg id="gauge" viewBox="0 0 240 180"></svg>
       <div class="pill" id="gPill">—</div>
@@ -772,6 +820,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     </div>
 
     <div class="card mapcard">
+      <div class="maptop">
       <div class="maphd">
         <h3 data-i="mapH">منطقة الدراسة / خريطة تفاعلية</h3>
         <span class="sp"></span>
@@ -793,6 +842,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
         <button class="atlasbtn" id="goAtlas" title="أطلس الأمطار المرصودة">🕰️ <span data-i="goAtlas">الأطلس</span></button>
         <button class="chip" data-l="fsi" title="قابلية السيول FSI" id="fsiChip">▦ <span data-i="lFsi">القابلية FSI</span></button>
       </div>
+      </div>
       <div class="stage" id="stage"><div class="shadow"></div><div id="map"></div><div class="radarT" id="radarT"></div><div class="modelT" id="modelT"></div>
         <div class="player" id="player"><button class="plb" id="plPlay" title="Play">▶</button>
           <span class="plsrc" id="plSrc">📡 <span data-i="plRd">رصد الرادار</span> ← 🔮 <span data-i="plFc">توقع 48 ساعة</span></span>
@@ -807,8 +857,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     </div>
 
     <div class="card dark compact">
-      <div class="badge"><span class="n">2</span><span class="t" data-i="liveMon">رصد مباشر</span></div>
-      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M17 8h4v4"/></svg><span data-i="wxMon">رصد الأحوال الجوية</span></h3>
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M17 8h4v4"/></svg><span data-i="wxMon">رصد الأحوال الجوية</span><span class="badge in"><span class="n">2</span><span class="t" data-i="liveMon">رصد مباشر</span></span></h3>
       <div class="stbox" id="stBox"><div class="ck" id="stCk">✓</div><div><div class="tt" id="stT">…</div><div class="dd" id="stD"></div></div></div>
       <div class="ditem"><div class="di">🌧️</div><div><div class="k" data-i="rainNow">يمطر الآن في</div><div class="vv" id="d1">—</div><div class="x" id="d1x"></div></div></div>
       <div class="ditem"><div class="di">📅</div><div><div class="k" data-i="max7">أعلى أمطار متوقعة خلال 7 أيام</div><div class="vv" id="d2">—</div><div class="x" id="d2x"></div></div></div>
@@ -1030,7 +1079,7 @@ let WX=null, sel=CITIES.findIndex(c=>c.en==='Makkah'), mode='hist', stCode='TA10
 /* ---------- static i18n ---------- */
 const I18N = {
  brand:['رَصْد','RASD'], navOv:['نظرة عامة','Overview'], navRain:['الأمطار','Rainfall'], navMethod:['المنهجية','Methodology'],
- lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], k1h:['أعلى أمطار متوقعة (24 ساعة)','Max forecast rain (24 h)'],
+ lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], gtFc:['🌧️ التوقعات','🌧️ Forecast'], gtRisk:['⚠️ مؤشر الخطر','⚠️ Risk index'], k1h:['أعلى أمطار متوقعة (24 ساعة)','Max forecast rain (24 h)'],
  mm:['ملم','mm'], k2h:['درجة الحرارة الآن','Temperature now'], k3h:['الرطوبة النسبية','Relative humidity'], k4h:['حالة التنبيه','Alert status'],
  k4s:['بناءً على التوقع وعتبات إرشادية','Forecast vs. indicative thresholds'], gH:['مؤشر الأمطار المتوقعة','Forecast rain gauge'], city:['المدينة:','City:'],
  gFoot:['مجموع 24 ساعة القادمة · مقياس 0–50 ملم','Next 24 h total · 0–50 mm scale'], mapH:['منطقة الدراسة / خريطة تفاعلية','Study area / interactive map'],
@@ -2370,8 +2419,10 @@ document.addEventListener('click',e=>{ const b=e.target.closest('#ovTabs button'
 if(window.visualViewport) visualViewport.addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
 addEventListener('orientationchange',()=>setTimeout(fitOv,300));
 /* overview = one screen on laptops */
+document.querySelectorAll('#gTabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#gTabs button').forEach(x=>x.classList.toggle('on',x===b)); $('gCard').dataset.gt=b.dataset.g; });
 function fitOv(){ try{ requestAnimationFrame(fitArrive); }catch(e){} const pg=document.getElementById('p-ov'); if(!pg) return;
   const mc=pg.querySelector('.mapcard'); if(mc && !mc.querySelector('.legbar')){ const lb=document.createElement('div'); lb.className='legbar'; const rows=[...mc.children].filter(e=>e.classList.contains('legrow')||e.id==='fsiLegend'); if(rows.length){ rows[0].before(lb); rows.forEach(r=>lb.appendChild(r)); } }
+  try{ const st=$('stage'), ar=$('arrive'); if(st&&ar&&ar.parentNode!==st) st.appendChild(ar); const lb=document.querySelector('#p-ov .legbar'); if(st&&lb&&lb.parentNode!==st) st.appendChild(lb); }catch(e){} 
   const h=document.querySelector('header'), m=document.querySelector('main');
   const pad=m?parseFloat(getComputedStyle(m).paddingTop)+parseFloat(getComputedStyle(m).paddingBottom):30;
   const vh=(window.visualViewport?visualViewport.height:innerHeight); const H=vh-(h?h.offsetHeight:0)-pad;
@@ -2382,7 +2433,7 @@ function fitOv(){ try{ requestAnimationFrame(fitArrive); }catch(e){} const pg=do
 addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
 function drawCredit(){ const pb=$('projBox'); if(pb){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
     const nm=m=>LANG==='en'?m.name[1]:m.name[0];
-    const A=(u,x)=>u?`<a href="${u}" target="_blank" rel="noopener">${x}</a>`:x, nml=m=>A(m.link,nm(m));
+    const A=(u,x)=>u?`<a href="${u}" target="_blank" rel="noopener">${x}</a>`:x, nml=m=>`<span class="${m.role[1]==='Supervisor'?'psup':'pstu'}">${A(m.link,nm(m))}</span>`;
     pb.innerHTML=`<div class="p1">${t('مشروع تخرج','Graduation project')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${A('https://kau.edu.sa/faculty/earth-sciences',t('قسم جيولوجيا المياه، كلية التعدين','Hydrogeology Department, School of Mines'))}</div><div class="p3">${(sup?t('إشراف: ','Supervisor: ')+nml(sup)+' · ':'')+st.map(nml).join(' · ')}</div>`;
     pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
   $('credit').innerHTML=t('مشروع تخرج — ','Graduation project — ')+tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
