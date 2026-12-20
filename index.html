@@ -546,6 +546,67 @@ header .proj{flex:1 1 0}
  #p-ov>.g3>.gauge svg{max-width:120px!important}
 }
 
+
+/* ---- overview polish: one-line chips, one-line arrivals, compact player ---- */
+#p-ov .chips{display:flex;flex-wrap:nowrap!important;overflow:hidden!important;gap:4px!important;scrollbar-width:none}
+#p-ov .chips>*{flex:0 1 auto!important;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,.78vw,12.5px);padding:3px clamp(5px,.5vw,10px);gap:3px}
+#p-ov .arrive{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;justify-content:flex-start;white-space:nowrap;scrollbar-width:none;margin-top:5px;gap:5px}
+#p-ov .arrive::-webkit-scrollbar,#p-ov .chips::-webkit-scrollbar{display:none}
+#p-ov .arrive>*{flex:0 0 auto}
+#p-ov .arrive .ac{padding:2px 8px;font-size:11px}
+@media screen and (min-width:1100px) and (min-height:600px){
+ #p-ov>.g3>.gauge,#p-ov>.g3>.compact{overflow-y:auto;scrollbar-width:thin}
+}
+@media screen and (min-width:1100px) and (min-height:600px) and (max-height:900px){
+ #p-ov .legbar{flex-wrap:nowrap;overflow:hidden;gap:2px 14px;margin-top:4px}
+ #p-ov .legbar .legrow{flex:0 1 auto;min-width:0;font-size:10.5px}
+ #p-ov .player{padding:4px 10px!important;gap:8px!important;bottom:8px!important}
+ #p-ov .player .plticks{display:none!important}
+ #p-ov .player .plb{width:28px;height:28px;font-size:13px}
+}
+
+/* ---- laptop/desktop overview: big map, slim sides, compact KPIs (v2.1) ---- */
+@media screen and (min-width:1100px) and (min-height:600px){
+ header nav button{font-size:11.5px!important;padding:4px 8px!important}
+ header nav{gap:2px!important}
+ #p-ov>.g3{grid-template-columns:minmax(175px,.5fr) minmax(0,3.3fr) minmax(185px,.55fr)!important;gap:10px!important}
+ #p-ov>.g3>.gauge,#p-ov>.g3>.compact{padding:10px 10px 8px!important;font-size:12px}
+ #p-ov>.g3>.gauge svg{max-width:100px!important}
+ #p-ov>.g4{gap:10px!important}
+ #p-ov>.g4 .kpi{padding:6px 12px!important;flex-direction:row!important;align-items:center;justify-content:flex-start;gap:10px!important;min-height:0!important}
+ #p-ov>.g4 .kpi .hd{font-size:12.5px!important;gap:6px;flex:0 0 auto;white-space:nowrap}
+ #p-ov>.g4 .kpi .hd .ic{transform:scale(.72)!important;margin:-6px -4px}
+ #p-ov>.g4 .kpi .v{font-size:20px!important;flex:0 0 auto;order:3;margin-inline-start:auto}
+ #p-ov>.g4 .kpi .v u{font-size:11px!important}
+ #p-ov>.g4 .kpi .v.status{font-size:17px!important}
+ #p-ov>.g4 .kpi .s{display:block!important;order:2;flex:1 1 auto;min-width:0;font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#9fb6c2;text-align:center}
+ #p-ov>.g4 .kpi .badge{top:-9px}
+ #p-ov>.g4 .kpi:first-child .s{display:none!important}
+ #p-ov .maphd{margin-bottom:4px!important} #p-ov .maphd h3{font-size:14px!important}
+ #p-ov .rainbar{flex-wrap:nowrap!important;gap:5px!important;font-size:11px!important;white-space:nowrap;margin:0 0 4px!important}
+ #p-ov .rainbar .seg button{padding:3px 7px!important;font-size:11px!important}
+ #p-ov .rainbar .st{display:none!important}
+ #p-ov .stage{padding-bottom:46px;box-sizing:border-box}
+ #p-ov .stage #map{bottom:46px}
+ #p-ov .player{left:0!important;right:0!important;bottom:0!important;width:auto!important;max-width:none!important;transform:none!important;padding:4px 10px!important;gap:8px!important;border-radius:10px;box-shadow:none!important;background:#0c2733!important;border:1px solid #23414f}
+ #p-ov .player .plticks{display:none!important}
+ #p-ov .player .plb{width:28px;height:28px;font-size:13px}
+ #p-ov .player .pltrack{flex:1 1 auto}
+ #p-ov .arrive{overflow:hidden!important;gap:4px!important;margin-top:4px!important}
+ #p-ov .arrive>b{flex:0 0 auto;font-size:11px}
+ #p-ov .arrive{justify-content:space-between!important}
+ #p-ov .arrive .ac{flex:0 0 auto!important;font-size:clamp(9.5px,.7vw,11.5px)!important;padding:2px 5px!important}
+ #p-ov .arrive .ac .num{font-weight:700}
+}
+@media screen and (min-width:1100px) and (max-width:1399px) and (min-height:600px){
+ #p-ov .arrive{gap:3px!important}
+ #p-ov .arrive>b{font-size:10px!important}
+ #p-ov .arrive .ac{font-size:9.5px!important;padding:1px 4px!important}
+}
+@media screen and (min-width:1500px) and (min-height:600px){
+ header{position:relative}
+ header .proj{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:380px;width:380px}
+}
 /* ===== full-screen on every device ===== */
 main{max-width:none!important}
 .ovtabs{display:none}
@@ -686,13 +747,13 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
         <span class="st" id="rainSt"></span></div>
       <div class="chips" id="chips">
         <button class="chip on" data-l="st">● <span data-i="lSt">المحطات</span></button>
-        <button class="chip" data-l="basin">⬡ <span data-i="lBasin">الأحواض المائية</span></button>
+        <button class="chip" data-l="basin" title="الأحواض المائية">⬡ <span data-i="lBasin">الأحواض</span></button>
         <button class="chip on" data-l="wadi">〰 <span data-i="lWadi">الأودية</span></button>
         <button class="chip on" data-l="fl">⚠ <span data-i="lFl">السيول التاريخية</span></button>
-        <button class="chip" data-l="radar" id="radarChip">📡 <span data-i="lRadar">رادار حي (RainViewer)</span></button>
-        <button class="chip" data-l="idw">🗺️ <span data-i="lIdw">المعدل السنوي (IDW)</span></button>
-        <button class="atlasbtn" id="goAtlas">🕰️ <span data-i="goAtlas">أطلس الأمطار المرصودة</span></button>
-        <button class="chip" data-l="fsi" id="fsiChip">▦ <span data-i="lFsi">قابلية السيول FSI</span></button>
+        <button class="chip" data-l="radar" title="رادار حي (RainViewer)" id="radarChip">📡 <span data-i="lRadar">رادار حي</span></button>
+        <button class="chip" data-l="idw" title="المعدل السنوي للأمطار (IDW)">🗺️ <span data-i="lIdw">المعدل السنوي</span></button>
+        <button class="atlasbtn" id="goAtlas" title="أطلس الأمطار المرصودة">🕰️ <span data-i="goAtlas">الأطلس</span></button>
+        <button class="chip" data-l="fsi" title="قابلية السيول FSI" id="fsiChip">▦ <span data-i="lFsi">القابلية FSI</span></button>
       </div>
       <div class="stage" id="stage"><div class="shadow"></div><div id="map"></div><div class="radarT" id="radarT"></div><div class="modelT" id="modelT"></div>
         <div class="player" id="player"><button class="plb" id="plPlay" title="Play">▶</button>
@@ -937,7 +998,7 @@ const I18N = {
  gFoot:['مجموع 24 ساعة القادمة · مقياس 0–50 ملم','Next 24 h total · 0–50 mm scale'], mapH:['منطقة الدراسة / خريطة تفاعلية','Study area / interactive map'],
  bStreet:['شوارع','Streets'], bLight:['فاتحة','Light'], bTopo:['تضاريس','Terrain'], bSat:['قمر صناعي','Satellite'], bHybrid:['هجين','Hybrid'], ovtMap:['🗺️ الخريطة','🗺️ Map'], ovtRisk:['⚠️ مؤشر الخطر','⚠️ Risk'], ovtWx:['🌦️ الطقس والأحداث','🌦️ Weather & events'], rainFc:['🌧️ الأمطار المتوقعة:','🌧️ Forecast rain:'],
  off:['إيقاف','Off'], rmH:['خارطة الطريق للنشر العلمي (Q1)','Roadmap to a Q1 publication'], rmSub:['حالة حزم العمل التسع المطلوبة من مراجعة المشرف (26 نوفمبر 2026). الأدوات البرمجية لكل حزمة جاهزة في مجلد research-toolkit في المستودع.','Status of the nine work packages requested in the supervisor review (26 Nov 2026). Scripts for every package are in the research-toolkit folder of the repository.'], icvH:['مقارنة طرق استيفاء الأمطار','Rainfall interpolation comparison'], icvSub:['تحقق بترك محطة واحدة في كل مرة (26 محطة) لمعدل الأمطار السنوي.','Leave-one-station-out validation (26 gauges) of mean annual rainfall.'], archH:['بنية المنصة','Platform architecture'], howCalc:['كيف تُحسب؟','How is it computed?'], dlSt:['جدول المحطات (CSV)','Stations table (CSV)'], dlGu:['جدول فترات الرجوع (CSV)','Return-period table (CSV)'], srcH:['مصادر البيانات','Data sources'], aboutH:['عن المنصة والاستشهاد','About & citation'], discH:['إخلاء مسؤولية','Disclaimer'], openAll:['عرض الكل ›','View all ›'], evTab:['سجل الأحداث','Event log'], plEv:['عاصفة 7 ديسمبر 2025','Storm of 7 Dec 2025'], mdlH:['🌐 النموذج:','🌐 Model:'], mBest:['أفضل تطابق','Best match'], mCons:['اتفاق النماذج','Consensus'], plFc:['توقع 48 ساعة','48-h forecast'], plRd:['رصد الرادار','Radar obs.'], today:['اليوم','Today'], tmrw:['غداً','Tomorrow'], aftr:['بعد غد','Day 3'], week:['7 أيام','7 days'],
- lSt:['المحطات','Stations'], lWadi:['الأودية','Wadis'], lFl:['السيول التاريخية','Past floods'], lRadar:['رادار حي (RainViewer)','Live radar (RainViewer)'], lFsi:['قابلية السيول FSI','Susceptibility FSI'],
+ lSt:['المحطات','Stations'], lWadi:['الأودية','Wadis'], lFl:['السيول التاريخية','Past floods'], lRadar:['رادار حي','Live radar'], lFsi:['القابلية FSI','FSI'],
  legRain:['الأمطار المتوقعة (ملم):','Forecast rainfall (mm):'], legSt:['المعدل السنوي للأمطار في المحطات (ملم):','Mean annual rainfall at gauges (mm):'], legRisk:['درجة الخطورة في المدن:','City risk level:'],
  refH:['مبررات اختيار العوامل ومصادرها','Factor justification & references'], refSub:['كل عامل من العوامل العشرة مستخدم على نطاق واسع في دراسات قابلية السيول المنشورة. الأرقام بين الأقواس تشير لقائمة المراجع.','Each of the ten factors is widely used in published flood-susceptibility studies. Bracketed numbers refer to the reference list.'], refList:['المراجع','References'], teamH:['فريق المشروع','Project team'], pwH:['مصفوفة المقارنة الزوجية (10 × 10)','Pairwise comparison matrix (10 × 10)'], pwSub:['مقياس ساعاتي 1–9. القيمة في الخلية = أهمية عامل الصف مقارنة بعامل العمود، والخلية المقابلة مقلوبها. الأوزان = متوسط صفوف المصفوفة المعيارية.','Saaty 1–9 scale. Each cell = importance of the row factor relative to the column factor; the mirrored cell is its reciprocal. Weights = row means of the normalised matrix.'],
  liveMon:['رصد مباشر','Live'], wxMon:['رصد الأحوال الجوية','Weather monitor'], rainNow:['يمطر الآن في','Raining now in'],
@@ -959,7 +1020,7 @@ const I18N = {
  reset:['إعادة الأوزان الأصلية','Reset weights'], consH:['اختبار الاتساق (Saaty)','Consistency test (Saaty)'], crAcc:['مقبول لأن القيمة أقل من 0.10','Acceptable (below 0.10)'],
  lam:['القيمة الذاتية العظمى','Maximum eigenvalue'], ci:['مؤشر الاتساق = (λ − n) / (n − 1)','Consistency index = (λ − n) / (n − 1)'], ri:['المؤشر العشوائي لـ n = 10','Random index for n = 10'],
  progH:['تقدّم العمل في المشروع','Project progress'],
- navAtlas:['أطلس الأمطار','Rainfall atlas'], navLab:['مختبر السيناريوهات','Scenario lab'], rankH:['أكثر المدن أمطاراً متوقعة (24 ساعة)','Wettest cities, next 24 h'], lBasin:['الأحواض المائية','Watersheds'], tStorm:['محاكي العاصفة','Storm simulator'], tStormS:['ماذا لو؟','What if?'], tClim:['التغير المناخي','Climate change'], tClimS:['سيناريوهات المستقبل','Future scenarios'], tAI:['استيفاء الأمطار بالتعلم الآلي','ML rainfall interpolation'], tAIs:['تجريبي · Random Forest','experimental · Random Forest'], lIdw:['المعدل السنوي (IDW)','Annual mean (IDW)'], goAtlas:['أطلس الأمطار المرصودة','Observed rainfall atlas'],
+ navAtlas:['أطلس الأمطار','Rainfall atlas'], navLab:['مختبر السيناريوهات','Scenario lab'], rankH:['أكثر المدن أمطاراً متوقعة (24 ساعة)','Wettest cities, next 24 h'], lBasin:['الأحواض','Basins'], tStorm:['محاكي العاصفة','Storm simulator'], tStormS:['ماذا لو؟','What if?'], tClim:['التغير المناخي','Climate change'], tClimS:['سيناريوهات المستقبل','Future scenarios'], tAI:['استيفاء الأمطار بالتعلم الآلي','ML rainfall interpolation'], tAIs:['تجريبي · Random Forest','experimental · Random Forest'], lIdw:['المعدل السنوي','Annual mean'], goAtlas:['الأطلس','Atlas'],
  legIdw:['المعدل السنوي للأمطار – IDW (ملم/سنة):','Mean annual rainfall – IDW (mm/yr):'], atMean:['المعدل العام','Long-term mean'], atMonthB:['شهري','Monthly'], atYearB:['سنة بسنة (مرصود)','Year by year (observed)'],
  atFar:['أبعد من 50 كم عن أقرب محطة (ثقة منخفضة)','> 50 km from nearest gauge (low confidence)'], atGaugeH:['متوسط الأمطار على منطقة الدراسة','Area-average rainfall'], atMethH:['كيف تُحسب الخرائط؟','How are the maps made?'],
  atSerH:['متوسط الأمطار السنوي المرصود على منطقة الدراسة','Observed area-average annual rainfall'],
@@ -1797,8 +1858,13 @@ function renderArrive(){
     for(let k=s0;k<Math.min(s0+48,tm.length);k++) if((p[k]||0)>=0.5){ const pk=d3.max(p.slice(k,Math.min(s0+48,tm.length))); return {i,k:k-s0,t:tm[k],pk}; }
     return null; }).filter(Boolean).sort((a,b)=>a.k-b.k);
   if(!rows.length){ el.innerHTML=`<b>⏱ ${t('وصول المطر للمدن:','Rain arrival:')}</b> <span>${t('لا أمطار متوقعة على المدن خلال 48 ساعة القادمة','No rain expected over the cities in the next 48 h')}</span>`; return; }
-  el.innerHTML=`<b>⏱ ${t('وصول المطر للمدن (48 ساعة):','Rain arrival (next 48 h):')}</b>`+rows.map(r=>`<span class="ac${r.pk>=5?' r2':r.pk>=1?' r1':''}" data-c="${r.i}" title="${t('أعلى شدة','peak')} ${f(r.pk,1)} ${t('ملم/س','mm/h')}">${CN(CITIES[r.i])} · <span class="num">${r.k===0?t('الآن','now'):hrLbl(r.t)}</span></span>`).join('');
+  el.innerHTML=`<b title="${t('خلال 48 ساعة القادمة','next 48 h')}">⏱ ${t('وصول المطر:','Rain arrives:')}</b>`+rows.map(r=>`<span class="ac${r.pk>=5?' r2':r.pk>=1?' r1':''}" data-c="${r.i}" title="${hrLbl(r.t)} · ${t('أعلى شدة','peak')} ${f(r.pk,1)} ${t('ملم/س','mm/h')}">${CN(CITIES[r.i]).replace('مكة المكرمة','مكة')} <span class="num">${r.k===0?t('الآن','now'):(LANG==='en'?'+'+r.k+'h':'+'+r.k+'س')}</span></span>`).join('');
   el.querySelectorAll('.ac').forEach(a=>a.onclick=()=>{ const i=+a.dataset.c; selectCity(i); map.flyTo([CITIES[i].lat,CITIES[i].lon],9,{duration:1}); });
+  fitArrive();
+}
+function fitArrive(){ const el=$('arrive'); if(!el) return; el.querySelectorAll('.ac').forEach(x=>x.style.display=''); const m=el.querySelector('.acmore'); if(m) m.remove();
+  if(el.scrollWidth<=el.clientWidth+1) return; const acs=[...el.querySelectorAll('.ac')]; const more=document.createElement('span'); more.className='ac acmore'; el.appendChild(more); let hid=[];
+  for(let k=acs.length-1;k>0&&el.scrollWidth>el.clientWidth+1;k--){ acs[k].style.display='none'; hid.unshift(acs[k].textContent); more.textContent='+'+hid.length; more.title=hid.join(' · '); }
 }
 
 document.querySelectorAll('#rainSeg button').forEach(b=>b.onclick=()=>{
@@ -1818,8 +1884,8 @@ function renderCity(){
   const c=CITIES[sel];
   if(!WX){ drawGauge(null); $('k2s').textContent=$('k3s').textContent=''; return; }
   const w=WX[sel];
-  $('k2').textContent=f(w.current.temperature_2m,1); $('k2s').textContent=CN(c)+' · '+t('قراءة مباشرة','live reading');
-  $('k3').textContent=f(w.current.relative_humidity_2m); $('k3s').textContent=CN(c)+' · '+t('رياح','wind')+' '+f(w.current.wind_speed_10m)+' km/h';
+  $('k2').textContent=f(w.current.temperature_2m,1); $('k2s').textContent=(w.current.apparent_temperature!=null?t('المحسوس ','Feels ')+f(w.current.apparent_temperature,1)+'° · ':'')+t('رياح ','Wind ')+f(w.current.wind_speed_10m)+t(' كم/س',' km/h')+' · '+CN(c);
+  $('k3').textContent=f(w.current.relative_humidity_2m); $('k3s').textContent=CN(c)+' · '+t('قراءة مباشرة','live reading');
   drawGauge(next24(w));
   const dd=w.daily, mx=Math.max(10,d3.max(dd.precipitation_sum)||0);
   $('fc7').innerHTML=`<div class="h">${t('توقعات 7 أيام — ','7-day outlook — ')}${CN(c)}</div>`+dd.time.map((d,j)=>{ const v=dd.precipitation_sum.at(j)||0, pr=dd.precipitation_probability_max.at(j);
@@ -1830,7 +1896,7 @@ let wxForce=false, wxStale='';
 async function loadWX(){ wxStale='';
   $('updT').textContent=t('جارٍ التحميل…','Loading…');
   const url='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+'&longitude='+CITIES.map(c=>c.lon).join(',')+
-    '&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m'+
+    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m'+
     '&hourly=precipitation,precipitation_probability&daily=precipitation_sum,precipitation_probability_max&forecast_days=7&timezone=Asia%2FRiyadh';
   try{ const c=JSON.parse(localStorage.getItem('rasd_wx1')||'null'); if(!wxForce&&c&&Date.now()-c.ts<30*60e3){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); renderLive(); return; } }catch(e){}
   wxForce=false;
@@ -2261,7 +2327,7 @@ document.addEventListener('click',e=>{ const b=e.target.closest('#ovTabs button'
 if(window.visualViewport) visualViewport.addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
 addEventListener('orientationchange',()=>setTimeout(fitOv,300));
 /* overview = one screen on laptops */
-function fitOv(){ const pg=document.getElementById('p-ov'); if(!pg) return;
+function fitOv(){ try{ requestAnimationFrame(fitArrive); }catch(e){} const pg=document.getElementById('p-ov'); if(!pg) return;
   const mc=pg.querySelector('.mapcard'); if(mc && !mc.querySelector('.legbar')){ const lb=document.createElement('div'); lb.className='legbar'; const rows=[...mc.children].filter(e=>e.classList.contains('legrow')||e.id==='fsiLegend'); if(rows.length){ rows[0].before(lb); rows.forEach(r=>lb.appendChild(r)); } }
   const h=document.querySelector('header'), m=document.querySelector('main');
   const pad=m?parseFloat(getComputedStyle(m).paddingTop)+parseFloat(getComputedStyle(m).paddingBottom):30;
@@ -2287,6 +2353,7 @@ function rerenderAll(){
 /* ---------- init ---------- */
 drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); drawGauge(null); setMode('hist'); renderRisk(); loadWX();
 setInterval(loadWX, 15*60*1000);
+let hidAt=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden){ hidAt=Date.now(); return; } if(hidAt&&Date.now()-hidAt>10*60e3){ try{loadWX();}catch(e){} try{loadRainGrid();}catch(e){} } });
 loadRainGrid(); setInterval(loadRainGrid, 3*60*60*1000);
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawChart(); if(curPage==='rain')drawRain(); if(curPage==='atlas'){ atMap&&atMap.invalidateSize(); drawAtChart(); } if(curPage==='lab'&&labMap) labMap.invalidateSize();},200);});
 </script>
