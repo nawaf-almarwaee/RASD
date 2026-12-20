@@ -545,6 +545,55 @@ header .proj{flex:1 1 0}
  #p-ov .rainbar .st{display:none}
  #p-ov>.g3>.gauge svg{max-width:120px!important}
 }
+
+/* ===== full-screen on every device ===== */
+main{max-width:none!important}
+.ovtabs{display:none}
+/* phones, tablets, and short windows: overview = one screen, panels switch with tabs */
+@media screen and (max-width:1099.98px), screen and (max-height:599.98px){
+ body.ovon main{padding:8px 8px 8px!important}
+ #p-ov.on{display:flex!important;flex-direction:column;gap:8px;height:var(--ovH,calc(100dvh - 120px));overflow:hidden}
+ #p-ov>.grid{margin:0!important}
+ #p-ov>.g4{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;flex:0 0 auto}
+ #p-ov>.g4 .kpi{padding:6px 6px 5px;min-height:0;gap:1px;border-radius:12px;align-items:center;text-align:center}
+ #p-ov>.g4 .kpi .badge,#p-ov>.g3 .badge,#p-ov>.g4 .kpi .s{display:none!important}
+ #p-ov>.g4 .kpi .hd{font-size:10px;line-height:1.25;gap:4px;flex-direction:column-reverse;align-items:center;justify-content:center;min-height:0}
+ #p-ov>.g4 .kpi .hd>span[data-i]{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #p-ov>.g4 .kpi .hd .ic{transform:scale(.72);margin:-6px 0}
+ #p-ov>.g4 .kpi .v{font-size:17px;justify-content:center} #p-ov>.g4 .kpi .v u{font-size:10px} #p-ov>.g4 .kpi .v.status{font-size:14px}
+ .ovtabs{display:flex;gap:4px;flex:0 0 auto;background:rgba(255,255,255,.04);border:1px solid #294657;border-radius:12px;padding:3px}
+ .ovtabs button{flex:1 1 0;border:0;background:transparent;color:#a8bdc9;font:inherit;font-size:12.5px;font-weight:600;padding:7px 4px;border-radius:9px;cursor:pointer;white-space:nowrap}
+ .ovtabs button.on{background:#174354;color:#fff;box-shadow:inset 0 0 0 1px #31c5b2}
+ #p-ov>.g3{display:block!important;flex:1 1 0;min-height:0;position:relative}
+ #p-ov>.g3>.card{display:none!important;height:100%;margin:0!important}
+ #p-ov[data-ovt="map"]>.g3>.mapcard,#p-ov:not([data-ovt])>.g3>.mapcard{display:flex!important;flex-direction:column;padding:10px 10px 6px}
+ #p-ov[data-ovt="risk"]>.g3>.gauge{display:flex!important;flex-direction:column;overflow:auto}
+ #p-ov[data-ovt="wx"]>.g3>.compact{display:flex!important;flex-direction:column;overflow:auto}
+ #p-ov .mapcard .stage{min-height:0!important;flex:1 1 0}
+ #p-ov .maphd{margin-bottom:6px;gap:6px} #p-ov .maphd h3{font-size:14px}
+ #p-ov .rainbar,#p-ov .chips{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;margin:0 0 6px}
+ #p-ov .rainbar>*,#p-ov .chips>*{flex:0 0 auto} #p-ov .rainbar .st{display:none}
+ #p-ov .legbar{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:14px;margin-top:5px;scrollbar-width:none;white-space:nowrap}
+ #p-ov .legbar .legrow{margin:0!important;flex:0 0 auto;font-size:10.5px} #p-ov .legbar .legrow.off{display:none}
+ #p-ov>.g2,#p-ov>#credit{display:none!important}
+}
+@media screen and (max-width:1099.98px){ header nav button{white-space:nowrap} header .upd .txt,header .upd>svg,header .upd .sep{display:none} }
+@media screen and (max-width:760px){
+ header .upd .hbtn{padding:6px 9px}
+ #p-ov>.g4 .kpi .hd .ic{display:none}
+ #p-ov>.g4 .kpi .hd>span[data-i]{-webkit-line-clamp:1;display:block;white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+ #p-ov>.g4 .kpi{padding:6px 4px}
+ #p-ov .maphd h3{display:none}
+ #p-ov .maphd .seg button{padding:5px 10px;font-size:12px}
+ #p-ov .player{left:6px!important;right:6px!important;bottom:6px!important;width:auto!important;max-width:none!important;transform:none!important;padding:4px 8px!important;gap:6px!important;flex-wrap:nowrap!important}
+ #p-ov .player .plsrc,#p-ov .player .plev,#p-ov .player .plticks{display:none!important}
+ #p-ov .player .pltrack{flex:1 1 auto;min-width:60px}
+}
+@media screen and (max-height:500px){
+ #p-ov>.g4,#p-ov .maphd,#p-ov .legbar,#p-ov .rainbar{display:none!important}
+ header nav button{padding-top:5px;padding-bottom:5px}
+ header{padding-top:4px!important;padding-bottom:4px!important}
+}
 </style>
 </head>
 <body>
@@ -601,6 +650,7 @@ header .proj{flex:1 1 0}
     </div>
   </div>
 
+  <div class="ovtabs" id="ovTabs"><button data-t="map" class="on" data-i="ovtMap">🗺️ الخريطة</button><button data-t="risk" data-i="ovtRisk">⚠️ مؤشر الخطر</button><button data-t="wx" data-i="ovtWx">🌦️ الطقس والأحداث</button></div>
   <div class="grid g3">
     <div class="card gauge">
       <h3 style="align-self:stretch"><span data-i="gH">مؤشر الأمطار المتوقعة</span> <span class="i" id="gInfo">i</span></h3>
@@ -875,7 +925,7 @@ const I18N = {
  mm:['ملم','mm'], k2h:['درجة الحرارة الآن','Temperature now'], k3h:['الرطوبة النسبية','Relative humidity'], k4h:['حالة التنبيه','Alert status'],
  k4s:['بناءً على التوقع وعتبات إرشادية','Forecast vs. indicative thresholds'], gH:['مؤشر الأمطار المتوقعة','Forecast rain gauge'], city:['المدينة:','City:'],
  gFoot:['مجموع 24 ساعة القادمة · مقياس 0–50 ملم','Next 24 h total · 0–50 mm scale'], mapH:['منطقة الدراسة / خريطة تفاعلية','Study area / interactive map'],
- bStreet:['شوارع','Streets'], bLight:['فاتحة','Light'], bTopo:['تضاريس','Terrain'], bSat:['قمر صناعي','Satellite'], bHybrid:['هجين','Hybrid'], rainFc:['🌧️ الأمطار المتوقعة:','🌧️ Forecast rain:'],
+ bStreet:['شوارع','Streets'], bLight:['فاتحة','Light'], bTopo:['تضاريس','Terrain'], bSat:['قمر صناعي','Satellite'], bHybrid:['هجين','Hybrid'], ovtMap:['🗺️ الخريطة','🗺️ Map'], ovtRisk:['⚠️ مؤشر الخطر','⚠️ Risk'], ovtWx:['🌦️ الطقس والأحداث','🌦️ Weather & events'], rainFc:['🌧️ الأمطار المتوقعة:','🌧️ Forecast rain:'],
  off:['إيقاف','Off'], rmH:['خارطة الطريق للنشر العلمي (Q1)','Roadmap to a Q1 publication'], rmSub:['حالة حزم العمل التسع المطلوبة من مراجعة المشرف (26 نوفمبر 2026). الأدوات البرمجية لكل حزمة جاهزة في مجلد research-toolkit في المستودع.','Status of the nine work packages requested in the supervisor review (26 Nov 2026). Scripts for every package are in the research-toolkit folder of the repository.'], icvH:['مقارنة طرق استيفاء الأمطار','Rainfall interpolation comparison'], icvSub:['تحقق بترك محطة واحدة في كل مرة (26 محطة) لمعدل الأمطار السنوي.','Leave-one-station-out validation (26 gauges) of mean annual rainfall.'], archH:['بنية المنصة','Platform architecture'], howCalc:['كيف تُحسب؟','How is it computed?'], dlSt:['جدول المحطات (CSV)','Stations table (CSV)'], dlGu:['جدول فترات الرجوع (CSV)','Return-period table (CSV)'], srcH:['مصادر البيانات','Data sources'], aboutH:['عن المنصة والاستشهاد','About & citation'], discH:['إخلاء مسؤولية','Disclaimer'], openAll:['عرض الكل ›','View all ›'], evTab:['سجل الأحداث','Event log'], plEv:['عاصفة 7 ديسمبر 2025','Storm of 7 Dec 2025'], mdlH:['🌐 النموذج:','🌐 Model:'], mBest:['أفضل تطابق','Best match'], mCons:['اتفاق النماذج','Consensus'], plFc:['توقع 48 ساعة','48-h forecast'], plRd:['رصد الرادار','Radar obs.'], today:['اليوم','Today'], tmrw:['غداً','Tomorrow'], aftr:['بعد غد','Day 3'], week:['7 أيام','7 days'],
  lSt:['المحطات','Stations'], lWadi:['الأودية','Wadis'], lFl:['السيول التاريخية','Past floods'], lRadar:['رادار حي (RainViewer)','Live radar (RainViewer)'], lFsi:['قابلية السيول FSI','Susceptibility FSI'],
  legRain:['الأمطار المتوقعة (ملم):','Forecast rainfall (mm):'], legSt:['المعدل السنوي للأمطار في المحطات (ملم):','Mean annual rainfall at gauges (mm):'], legRisk:['درجة الخطورة في المدن:','City risk level:'],
@@ -2186,13 +2236,17 @@ function csvDl(name,rows){ const esc=v=>{ v=v==null?'':String(v); return /[",\n]
 function dlStations(){ csvDl('RASD_stations.csv',[['code','name_ar','name_en','governorate','lat','lon','elev_m','mean_annual_mm','years_used'],...R.map(s=>{ const L0=LANG; LANG='ar'; const a=SN(s.code); LANG='en'; const e=SN(s.code); LANG=L0; return [s.code,a,e,s.gov,s.lat,s.lon,s.elev??'',+(+s.mean).toFixed(1),s.yearsUsed]; })]); }
 function dlGumbel(){ csvDl('RASD_return_periods_GEV.csv',[['code','n_years','method','best_fit_AD','T2_mm','T5_mm','T10_mm','T25_mm','T50_mm','T100_mm','T100_CI90_low','T100_CI90_high','T100_Gumbel_MoM','T100_Gumbel_LMom','T100_GEV_MLE','T100_LP3','AD_GEV_LMom','KS_p_GEV_LMom','trend_TFPW_Z','trend_p','sen_slope_mm_per_yr','observed_max_mm','design_values_valid'],...GUM.map(g=>{ const c=gumCI(g,100); return [g.code,g.n,g.method,g.best,g.T2,g.T5,g.T10,g.T25,g.T50,g.T100,c[0],c[1],g.alt['Gumbel-MoM'][5],g.alt['Gumbel-LMom'][5],g.alt['GEV-MLE'][5],g.alt['LP3'][5],g.ad['GEV-LMom'],g.ksp['GEV-LMom'],g.tr?g.tr.Z:'',g.tr?g.tr.p:'',g.tr?g.tr.sen:'',g.obs,g.n>=GUM_MIN_N?'yes':'no (n<15)']; })]); }
 ['dlStations','dlStations2'].forEach(id=>$(id).onclick=dlStations); ['dlGumbel','dlGumbel2'].forEach(id=>$(id).onclick=dlGumbel);
+document.addEventListener('click',e=>{ const b=e.target.closest('#ovTabs button'); if(!b) return;
+  document.querySelectorAll('#ovTabs button').forEach(x=>x.classList.toggle('on',x===b));
+  const pg=document.getElementById('p-ov'); pg.dataset.ovt=b.dataset.t;
+  if(b.dataset.t==='map') setTimeout(()=>{ try{ map.invalidateSize(); }catch(_){} },60); });
 /* overview = one screen on laptops */
 function fitOv(){ const pg=document.getElementById('p-ov'); if(!pg) return;
   const mc=pg.querySelector('.mapcard'); if(mc && !mc.querySelector('.legbar')){ const lb=document.createElement('div'); lb.className='legbar'; const rows=[...mc.children].filter(e=>e.classList.contains('legrow')||e.id==='fsiLegend'); if(rows.length){ rows[0].before(lb); rows.forEach(r=>lb.appendChild(r)); } }
   const h=document.querySelector('header'), m=document.querySelector('main');
   const pad=m?parseFloat(getComputedStyle(m).paddingTop)+parseFloat(getComputedStyle(m).paddingBottom):30;
-  const H=innerHeight-(h?h.offsetHeight:0)-pad;
-  pg.style.setProperty('--ovH',Math.max(520,H)+'px');
+  const vh=(window.visualViewport?visualViewport.height:innerHeight); const H=vh-(h?h.offsetHeight:0)-pad;
+  pg.style.setProperty('--ovH',Math.max(innerWidth<1100||vh<600?180:520,H)+'px');
   document.body.classList.toggle('ovon', pg.classList.contains('on'));
   try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); if(!fitOv.done || map.getZoom()>12){ map.fitBounds(HOME,{paddingTopLeft:[60,10],paddingBottomRight:[20,10]}); fitOv.done=true; } },80); }catch(e){}
 }
