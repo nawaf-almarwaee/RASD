@@ -511,7 +511,7 @@ header .proj{flex:1 1 0}
 @media print{header .proj .p1{color:#b3261e}}
 /* ---- overview fits one laptop screen (no page scrolling) ---- */
 @media screen and (min-width:1100px) and (min-height:600px){
- #p-ov.on{display:flex!important;flex-direction:column;gap:10px;height:var(--ovH,calc(100vh - 150px));min-height:520px;overflow:hidden}
+ #p-ov.on{display:flex!important;flex-direction:column;gap:10px;height:var(--ovH,calc(100vh - 150px));min-height:440px;overflow:hidden}
  body.ovon main{padding-top:10px!important;padding-bottom:10px!important}
  #p-ov .maphd{margin-bottom:6px} #p-ov .maphd h3{font-size:15px}
  #p-ov .rainbar{margin:0 0 4px;font-size:12px;row-gap:4px}
@@ -577,7 +577,12 @@ main{max-width:none!important}
  #p-ov .legbar .legrow{margin:0!important;flex:0 0 auto;font-size:10.5px} #p-ov .legbar .legrow.off{display:none}
  #p-ov>.g2,#p-ov>#credit{display:none!important}
 }
-@media screen and (max-width:1099.98px){ header nav button{white-space:nowrap} header .upd .txt,header .upd>svg,header .upd .sep{display:none} }
+@media screen and (max-width:1099.98px){ header nav button{white-space:nowrap} header .upd .txt,header .upd>svg,header .upd .sep{display:none}
+ header{height:auto!important;flex-wrap:wrap!important;padding:8px 12px!important;gap:6px 10px!important}
+ header nav{order:3;width:100%;overflow-x:auto;display:flex;scrollbar-width:none}
+ header .upd{margin-inline-start:auto}
+}
+@media screen and (max-width:760px) and (max-height:600px){ #p-ov .maphd,#p-ov .legbar{display:none!important} }
 @media screen and (max-width:760px){
  header .upd .hbtn{padding:6px 9px}
  #p-ov>.g4 .kpi .hd .ic{display:none}
@@ -594,6 +599,10 @@ main{max-width:none!important}
  header nav button{padding-top:5px;padding-bottom:5px}
  header{padding-top:4px!important;padding-bottom:4px!important}
 }
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+@media screen and (max-width:340px){ #p-ov>.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important} .ovtabs button{font-size:11px} header .upd .hbtn{padding:5px 7px;font-size:11px} }
 </style>
 </head>
 <body>
@@ -620,6 +629,7 @@ main{max-width:none!important}
     <button class="hbtn" id="refresh" title="تحديث">⟳</button>
     <button class="hbtn" id="qrBtn" title="QR">▦ QR</button>
     <button class="hbtn" id="printBtn" title="PDF">🖨 PDF</button>
+    <button class="hbtn" id="fsBtn" title="ملء الشاشة / Full screen">⛶</button>
     <button class="hbtn" id="langBtn">EN</button>
   </div>
 </header>
@@ -1002,10 +1012,10 @@ function drawGauge(v){
 
 /* ---------- map ---------- */
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
-const imagery=()=>L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri, Maxar, Earthstar Geographics',maxZoom:19});
-const labels=()=>L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{attribution:'Labels © Esri',maxZoom:19});
-const transport=()=>L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{attribution:'Transportation © Esri',maxZoom:19,opacity:.9});
-const terrain=()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenTopoMap © OpenStreetMap',maxZoom:15});
+const imagery=()=>L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri, Maxar, Earthstar Geographics',maxZoom:19,detectRetina:true});
+const labels=()=>L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{attribution:'Labels © Esri',maxZoom:19,detectRetina:true});
+const transport=()=>L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{attribution:'Transportation © Esri',maxZoom:19,opacity:.9,detectRetina:true});
+const terrain=()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenTopoMap © OpenStreetMap',maxZoom:15,maxNativeZoom:17,detectRetina:true});
 const mkBases=()=>({sat:L.featureGroup([imagery()]), terrain:L.featureGroup([terrain()]), hybrid:L.featureGroup([imagery(),labels(),transport()])});
 // each map gets its own layer objects (a Leaflet layer can only live on one map)
 const baseSwitch=m=>{ const B=mkBases(); B.sat.addTo(m); L.control.layers({[t('قمر صناعي','Satellite')]:B.sat,[t('تضاريس','Terrain')]:B.terrain,[t('هجين','Hybrid')]:B.hybrid},null,{position:'topleft'}).addTo(m); };
@@ -1153,7 +1163,7 @@ async function startRadar(){
   try{
     const r=await fetch('https://api.rainviewer.com/public/weather-maps.json'); const j=await r.json();
     radarFrames=(j.radar&&j.radar.past||[]).slice(-12);
-    radarLayers=radarFrames.map(fr=>L.tileLayer(j.host+fr.path+'/256/{z}/{x}/{y}/2/1_1.png',{opacity:0,maxNativeZoom:7,maxZoom:18,zIndex:300,attribution:'Radar © RainViewer'}).addTo(map));
+    radarLayers=radarFrames.map(fr=>L.tileLayer(j.host+fr.path+(devicePixelRatio>1?'/512/':'/256/')+'{z}/{x}/{y}/2/1_1.png',{opacity:0,maxNativeZoom:7,maxZoom:18,zIndex:300,attribution:'Radar © RainViewer'}).addTo(map));
     if(!radarFrames.length) throw new Error('empty');
     radarIdx=radarFrames.length-1; showRadar(radarIdx);
     if(plOn){ plBuild(true); return; }
@@ -2240,13 +2250,23 @@ document.addEventListener('click',e=>{ const b=e.target.closest('#ovTabs button'
   document.querySelectorAll('#ovTabs button').forEach(x=>x.classList.toggle('on',x===b));
   const pg=document.getElementById('p-ov'); pg.dataset.ovt=b.dataset.t;
   if(b.dataset.t==='map') setTimeout(()=>{ try{ map.invalidateSize(); }catch(_){} },60); });
+/* full-screen toggle (projectors / presentations) */
+(function(){ const b=document.getElementById('fsBtn'); if(!b) return;
+  const can=document.fullscreenEnabled||document.webkitFullscreenEnabled; if(!can){ b.style.display='none'; return; }
+  b.addEventListener('click',()=>{ const d=document, el=d.documentElement;
+    if(d.fullscreenElement||d.webkitFullscreenElement){ (d.exitFullscreen||d.webkitExitFullscreen).call(d); }
+    else { (el.requestFullscreen||el.webkitRequestFullscreen).call(el); } });
+  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{ b.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'🗗':'⛶'; setTimeout(fitOv,150); }));
+})();
+if(window.visualViewport) visualViewport.addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
+addEventListener('orientationchange',()=>setTimeout(fitOv,300));
 /* overview = one screen on laptops */
 function fitOv(){ const pg=document.getElementById('p-ov'); if(!pg) return;
   const mc=pg.querySelector('.mapcard'); if(mc && !mc.querySelector('.legbar')){ const lb=document.createElement('div'); lb.className='legbar'; const rows=[...mc.children].filter(e=>e.classList.contains('legrow')||e.id==='fsiLegend'); if(rows.length){ rows[0].before(lb); rows.forEach(r=>lb.appendChild(r)); } }
   const h=document.querySelector('header'), m=document.querySelector('main');
   const pad=m?parseFloat(getComputedStyle(m).paddingTop)+parseFloat(getComputedStyle(m).paddingBottom):30;
   const vh=(window.visualViewport?visualViewport.height:innerHeight); const H=vh-(h?h.offsetHeight:0)-pad;
-  pg.style.setProperty('--ovH',Math.max(innerWidth<1100||vh<600?180:520,H)+'px');
+  pg.style.setProperty('--ovH',Math.max(innerWidth<1100||vh<600?180:440,H)+'px');
   document.body.classList.toggle('ovon', pg.classList.contains('on'));
   try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); if(!fitOv.done || map.getZoom()>12){ map.fitBounds(HOME,{paddingTopLeft:[60,10],paddingBottomRight:[20,10]}); fitOv.done=true; } },80); }catch(e){}
 }
