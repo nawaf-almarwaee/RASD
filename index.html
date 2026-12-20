@@ -607,6 +607,41 @@ header .proj{flex:1 1 0}
  header{position:relative}
  header .proj{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:380px;width:380px}
 }
+
+/* ---- v2.2: page menu, clickable credit, two-line KPIs, slimmer sides ---- */
+.navmore{display:none}
+header .proj a{color:inherit;text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.35)}
+header .proj a:hover{color:#5fe0cf;border-bottom-color:#5fe0cf}
+@media screen and (min-width:1100px){
+ header nav{position:relative;display:flex;align-items:center}
+ .navmore{display:inline-flex!important;align-items:center;gap:4px}
+ .navdd{display:none;position:absolute;top:calc(100% + 8px);inset-inline-start:0;min-width:190px;flex-direction:column;gap:2px;padding:6px;background:#0d2433;border:1px solid #2a4a5a;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.45);z-index:3000}
+ header nav.open .navdd{display:flex}
+ .navdd button{text-align:start;width:100%;font-size:13px!important;padding:8px 12px!important}
+}
+@media screen and (max-width:1099.98px){ .navdd{display:contents} }
+@media screen and (min-width:1200px){
+ header{position:relative}
+ header .upd{margin-inline-start:auto!important}
+ header .proj{position:absolute!important;left:57%;top:50%;transform:translate(-50%,-50%);width:400px;max-width:400px;margin:0!important}
+}
+@media screen and (min-width:1100px) and (min-height:600px){
+ #p-ov>.g4 .kpi{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hd v" "s v";column-gap:10px;row-gap:1px;align-items:center;padding:6px 12px 6px!important}
+ #p-ov>.g4 .kpi .hd{grid-area:hd;font-size:12.5px!important}
+ #p-ov>.g4 .kpi .v{grid-area:v;margin:0!important}
+ #p-ov>.g4 .kpi .s,#p-ov>.g4 .kpi:first-child .s{grid-area:s;display:block!important;text-align:start!important;font-size:11px!important;color:#a9c0cb}
+ #p-ov>.g4 .kpi .badge,#p-ov>.g3 .badge{top:auto!important;bottom:-8px;inset-inline-start:auto;left:10px;gap:3px;transform:scale(.82);transform-origin:left bottom}
+ #p-ov>.g3 .badge{bottom:auto;top:-8px!important;transform:scale(.75)} #p-ov>.g3 .badge .t{display:none}
+ #p-ov .legbar{flex-wrap:wrap!important;row-gap:2px!important}
+ #p-ov>.g3{grid-template-columns:minmax(160px,.42fr) minmax(0,3.7fr) minmax(165px,.46fr)!important}
+ #p-ov>.g3>.gauge,#p-ov>.g3>.compact{font-size:11px!important;padding:8px 8px 6px!important}
+ #p-ov>.g3>.gauge h3,#p-ov>.g3>.compact h3{font-size:13px!important}
+ #p-ov>.g3>.gauge svg{max-width:104px!important}
+ #p-ov>.g3>.compact .stbox{padding:8px!important}
+ #p-ov>.g3>.compact .stbox *{font-size:11.5px}
+ #p-ov .mapcard{padding:8px 10px 6px!important}
+}
+@media screen and (max-width:1099.98px){ #p-ov .chips{overflow-x:auto!important} #p-ov .chips>*{flex:0 0 auto!important;overflow:visible;text-overflow:clip} }
 /* ===== full-screen on every device ===== */
 main{max-width:none!important}
 .ovtabs{display:none}
@@ -677,10 +712,13 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
   </div>
   <nav id="nav">
     <button data-p="ov" class="on" data-i="navOv">نظرة عامة</button>
+    <button class="navmore" id="navMore" type="button" aria-haspopup="true" aria-expanded="false">☰ <span id="navMoreT">الصفحات</span> ▾</button>
+    <div class="navdd" id="navDD">
     <button data-p="rain" data-i="navRain">الأمطار</button>
     <button data-p="atlas" data-i="navAtlas">أطلس الأمطار</button>
     <button data-p="lab" data-i="navLab">مختبر السيناريوهات</button>
     <button data-p="method" data-i="navMethod">المنهجية</button>
+    </div>
   </nav>
   <div class="proj" id="projBox"></div>
   <div class="upd">
@@ -717,7 +755,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     <div class="card kpi">
       <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span><span data-i="k4h">حالة التنبيه</span></div>
       <div class="v status" id="k4">—</div>
-      <div class="s" data-i="k4s">بناءً على التوقع وعتبات إرشادية</div>
+      <div class="s" id="k4s"></div>
     </div>
   </div>
 
@@ -961,10 +999,10 @@ const D = window.FD_DATA, R = window.FD_RAIN, GUM = window.FD_GUMBEL;
 const SITE_URL = 'https://nawaf-almarwaee.github.io/RASD/';
 // ✏️ team — edit names here
 const TEAM = [
- {role:['المشرف','Supervisor'], name:['د. الحبيب صالح صميدة','Dr. Habib Saleh Smida'], cite:'Smida, H. S.'},
- {role:['عضو الفريق','Team member'], name:['نواف يحيى المروعي','Nawaf Yahya Almarwaee'], cite:'Almarwaee, N. Y.'},
- {role:['عضو الفريق','Team member'], name:['طارق صلاح العباسي','Tariq Salah Alabbsi'], cite:'Alabbsi, T. S.'},
- {role:['عضو الفريق','Team member'], name:['محمد ظافر الزبيدي','Mohammed Thafer Al-Zubaidi'], cite:'Al-Zubaidi, M. T.'}
+ {role:['المشرف','Supervisor'], name:['د. الحبيب صالح صميدة','Dr. Habib Saleh Smida'], cite:'Smida, H. S.', link:''},
+ {role:['عضو الفريق','Team member'], name:['نواف يحيى المروعي','Nawaf Yahya Almarwaee'], cite:'Almarwaee, N. Y.', link:'https://www.linkedin.com/in/nawaf-almarwaee-63880b232'},
+ {role:['عضو الفريق','Team member'], name:['طارق صلاح العباسي','Tariq Salah Alabbsi'], cite:'Alabbsi, T. S.', link:''},
+ {role:['عضو الفريق','Team member'], name:['محمد ظافر الزبيدي','Mohammed Thafer Al-Zubaidi'], cite:'Al-Zubaidi, M. T.', link:''}
 ];
 const $ = id => document.getElementById(id);
 let LANG = 'ar';
@@ -1036,10 +1074,13 @@ function applyStatic(){
 
 /* ---------- navigation ---------- */
 let curPage='ov';
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.p));
+document.querySelectorAll('#nav button[data-p]').forEach(b=>b.onclick=()=>{ $('nav').classList.remove('open'); $('navMore').setAttribute('aria-expanded','false'); showPage(b.dataset.p); });
+$('navMore').onclick=e=>{ e.stopPropagation(); const o=$('nav').classList.toggle('open'); $('navMore').setAttribute('aria-expanded',o?'true':'false'); };
+document.addEventListener('click',e=>{ if(!e.target.closest('#nav')){ $('nav').classList.remove('open'); $('navMore').setAttribute('aria-expanded','false'); } });
+function navMoreLbl(){ const b=document.querySelector('#navDD button.on'); $('navMoreT').textContent=b?b.textContent:t('الصفحات','Pages'); $('navMore').classList.toggle('on',!!b); }
 function showPage(p){
   curPage=p;
-  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.p===p));
+  document.querySelectorAll('#nav button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); try{navMoreLbl();}catch(e){}
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
   document.body.classList.toggle('ovon',p==='ov'); if(p==='ov') setTimeout(fitOv,30);
   if(p==='ov'){ setTimeout(()=>{map.invalidateSize(); drawChart();},50); }
@@ -1661,7 +1702,7 @@ function applyGrid(o){
 }
 async function loadRainGrid(force){
   rainErr=false; rainErrMsg='';
-  try{ const c=JSON.parse(localStorage.getItem('rasd_grid5')||'null'); if(!force&&c&&Date.now()-c.ts<40*60e3){ applyGrid(c); return; } }catch(e){}
+  try{ const c=JSON.parse(localStorage.getItem('rasd_grid5')||'null'); if(!force&&c&&c.ts<=Date.now()&&Date.now()-c.ts<40*60e3){ applyGrid(c); return; } }catch(e){}
   rainStatus(t('جارٍ تحميل خريطة الأمطار…','Loading rain map…'));
   const E=()=>gLat.map(()=>gLon.map(()=>null));
   const o={ts:Date.now(),G:E(),H:E(),C:E(),D:null,T:null};
@@ -1858,7 +1899,7 @@ function renderArrive(){
     for(let k=s0;k<Math.min(s0+48,tm.length);k++) if((p[k]||0)>=0.5){ const pk=d3.max(p.slice(k,Math.min(s0+48,tm.length))); return {i,k:k-s0,t:tm[k],pk}; }
     return null; }).filter(Boolean).sort((a,b)=>a.k-b.k);
   if(!rows.length){ el.innerHTML=`<b>⏱ ${t('وصول المطر للمدن:','Rain arrival:')}</b> <span>${t('لا أمطار متوقعة على المدن خلال 48 ساعة القادمة','No rain expected over the cities in the next 48 h')}</span>`; return; }
-  el.innerHTML=`<b title="${t('خلال 48 ساعة القادمة','next 48 h')}">⏱ ${t('وصول المطر:','Rain arrives:')}</b>`+rows.map(r=>`<span class="ac${r.pk>=5?' r2':r.pk>=1?' r1':''}" data-c="${r.i}" title="${hrLbl(r.t)} · ${t('أعلى شدة','peak')} ${f(r.pk,1)} ${t('ملم/س','mm/h')}">${CN(CITIES[r.i]).replace('مكة المكرمة','مكة')} <span class="num">${r.k===0?t('الآن','now'):(LANG==='en'?'+'+r.k+'h':'+'+r.k+'س')}</span></span>`).join('');
+  el.innerHTML=`<b title="${t('بعد كم ساعة يبدأ المطر في كل مدينة (خلال 48 ساعة)','Hours until rain starts in each city (next 48 h)')}">⏱ ${t('يبدأ المطر بعد:','Rain starts in:')}</b>`+rows.map(r=>`<span class="ac${r.pk>=5?' r2':r.pk>=1?' r1':''}" data-c="${r.i}" title="${hrLbl(r.t)} · ${t('أعلى شدة','peak')} ${f(r.pk,1)} ${t('ملم/س','mm/h')}">${CN(CITIES[r.i]).replace('مكة المكرمة','مكة')} <b>${r.k===0?t('الآن','now'):(LANG==='en'?r.k+'h':r.k+'س')}</b></span>`).join('');
   el.querySelectorAll('.ac').forEach(a=>a.onclick=()=>{ const i=+a.dataset.c; selectCity(i); map.flyTo([CITIES[i].lat,CITIES[i].lon],9,{duration:1}); });
   fitArrive();
 }
@@ -1884,8 +1925,8 @@ function renderCity(){
   const c=CITIES[sel];
   if(!WX){ drawGauge(null); $('k2s').textContent=$('k3s').textContent=''; return; }
   const w=WX[sel];
-  $('k2').textContent=f(w.current.temperature_2m,1); $('k2s').textContent=(w.current.apparent_temperature!=null?t('المحسوس ','Feels ')+f(w.current.apparent_temperature,1)+'° · ':'')+t('رياح ','Wind ')+f(w.current.wind_speed_10m)+t(' كم/س',' km/h')+' · '+CN(c);
-  $('k3').textContent=f(w.current.relative_humidity_2m); $('k3s').textContent=CN(c)+' · '+t('قراءة مباشرة','live reading');
+  $('k2').textContent=f(w.current.temperature_2m,1); $('k2s').textContent=(w.current.apparent_temperature!=null?t('تحس بها ','Feels like ')+f(w.current.apparent_temperature,0)+'° · ':'')+t('الرياح ','Wind ')+f(w.current.wind_speed_10m)+t(' كم/س',' km/h')+' · '+CN(c);
+  $('k3').textContent=f(w.current.relative_humidity_2m); $('k3s').textContent=t('نسبة بخار الماء في الهواء · ','Moisture in the air · ')+CN(c);
   drawGauge(next24(w));
   const dd=w.daily, mx=Math.max(10,d3.max(dd.precipitation_sum)||0);
   $('fc7').innerHTML=`<div class="h">${t('توقعات 7 أيام — ','7-day outlook — ')}${CN(c)}</div>`+dd.time.map((d,j)=>{ const v=dd.precipitation_sum.at(j)||0, pr=dd.precipitation_probability_max.at(j);
@@ -1893,12 +1934,13 @@ function renderCity(){
 }
 let wxErr=false, wxTime=null;
 let wxForce=false, wxStale='';
+function wxFresh(wx){ try{ const d=new Date(Date.now()+3*3600e3).toISOString().slice(0,10); return wx&&wx[0]&&wx[0].daily&&wx[0].daily.time[0]>=d; }catch(e){ return false; } }
 async function loadWX(){ wxStale='';
   $('updT').textContent=t('جارٍ التحميل…','Loading…');
   const url='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+'&longitude='+CITIES.map(c=>c.lon).join(',')+
     '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m'+
     '&hourly=precipitation,precipitation_probability&daily=precipitation_sum,precipitation_probability_max&forecast_days=7&timezone=Asia%2FRiyadh';
-  try{ const c=JSON.parse(localStorage.getItem('rasd_wx1')||'null'); if(!wxForce&&c&&Date.now()-c.ts<30*60e3){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); renderLive(); return; } }catch(e){}
+  try{ const c=JSON.parse(localStorage.getItem('rasd_wx1')||'null'); if(!wxForce&&c&&c.ts<=Date.now()&&Date.now()-c.ts<30*60e3&&wxFresh(c.wx)){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); renderLive(); return; } }catch(e){}
   wxForce=false;
   try{
     const r=await fetch(url); if(!r.ok) throw new Error(r.status);
@@ -1922,6 +1964,7 @@ function renderSummary(){
   const n24=WX.map(next24), mx=d3.max(n24), mi=n24.indexOf(mx), lv=LV(mx);
   $('k1').textContent=f(mx,1); $('k1s').textContent=mx>0?(t('الأعلى في ','Highest in ')+CN(CITIES[mi])):t('لا أمطار متوقعة في أي مدينة','No rain expected in any city');
   $('k4').textContent=LVTXT()[lv]; $('k4').className='v status '+(lv==='ok'?'':lv);
+  $('k4s').textContent = lv==='ok'?t('أقل من 10 ملم متوقعة خلال 24 ساعة','Under 10 mm expected in 24 h'):lv==='watch'?t('10–25 ملم متوقعة خلال 24 ساعة: راقب الأودية','10–25 mm expected in 24 h: watch the wadis'):t('25 ملم أو أكثر خلال 24 ساعة: احتمال سيول','25 mm or more in 24 h: flood risk');
   $('stBox').className='stbox '+(lv==='ok'?'':lv); $('stCk').textContent = lv==='ok'?'✓':'!';
   $('stT').textContent = lv==='ok'?t('الوضع طبيعي','All normal'):lv==='watch'?t('أمطار متوسطة متوقعة','Moderate rain expected'):t('احتمال سيول','Flood risk');
   $('stD').textContent = lv==='ok' ? t('لا توجد أمطار مؤثرة متوقعة خلال 24 ساعة القادمة في مدن منطقة الدراسة.','No significant rain expected in the next 24 hours in the study-area cities.')
@@ -2334,12 +2377,13 @@ function fitOv(){ try{ requestAnimationFrame(fitArrive); }catch(e){} const pg=do
   const vh=(window.visualViewport?visualViewport.height:innerHeight); const H=vh-(h?h.offsetHeight:0)-pad;
   pg.style.setProperty('--ovH',Math.max(innerWidth<1100||vh<600?180:440,H)+'px');
   document.body.classList.toggle('ovon', pg.classList.contains('on'));
-  try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); if(!fitOv.done || map.getZoom()>12){ map.fitBounds(HOME,{paddingTopLeft:[60,10],paddingBottomRight:[20,10]}); fitOv.done=true; } },80); }catch(e){}
+  try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); try{ map.setMinZoom(0); const z0=map.getBoundsZoom(HOME,false,L.point(20,20)); map.setMaxBounds(HOME.pad(0.25)); map.options.maxBoundsViscosity=0.9; map.setMinZoom(Math.max(4,Math.floor((z0-0.5)*4)/4)); }catch(e){} if(!fitOv.done || map.getZoom()>12 || map.getZoom()<map.getMinZoom()){ map.fitBounds(HOME,{padding:[10,10]}); fitOv.done=true; } },80); }catch(e){}
 }
 addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
 function drawCredit(){ const pb=$('projBox'); if(pb){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
     const nm=m=>LANG==='en'?m.name[1]:m.name[0];
-    pb.innerHTML=`<div class="p1">${t('مشروع تخرج','Graduation project')}</div><div class="p2">${t('جامعة الملك عبدالعزيز — قسم جيولوجيا المياه، كلية التعدين','King Abdulaziz University — Hydrogeology Department, Faculty of Mining')}</div><div class="p3">${(sup?t('إشراف: ','Supervisor: ')+nm(sup)+' · ':'')+st.map(nm).join(' · ')}</div>`;
+    const A=(u,x)=>u?`<a href="${u}" target="_blank" rel="noopener">${x}</a>`:x, nml=m=>A(m.link,nm(m));
+    pb.innerHTML=`<div class="p1">${t('مشروع تخرج','Graduation project')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${A('https://kau.edu.sa/faculty/earth-sciences',t('قسم جيولوجيا المياه، كلية التعدين','Hydrogeology Department, School of Mines'))}</div><div class="p3">${(sup?t('إشراف: ','Supervisor: ')+nml(sup)+' · ':'')+st.map(nml).join(' · ')}</div>`;
     pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
   $('credit').innerHTML=t('مشروع تخرج — ','Graduation project — ')+tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
 function rerenderAll(){
