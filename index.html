@@ -555,7 +555,7 @@ header .proj{flex:1 1 0}
 #p-ov .arrive>*{flex:0 0 auto}
 #p-ov .arrive .ac{padding:2px 8px;font-size:11px}
 @media screen and (min-width:1100px) and (min-height:600px){
- #p-ov>.g3>.gauge,#p-ov>.g3>.compact{overflow-y:auto;scrollbar-width:thin}
+ #p-ov>.g3>.gauge,#p-ov>.g3>.compact{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
 }
 @media screen and (min-width:1100px) and (min-height:600px) and (max-height:900px){
  #p-ov .legbar{flex-wrap:nowrap;overflow:hidden;gap:2px 14px;margin-top:4px}
@@ -671,7 +671,7 @@ header .proj .pstu,header .proj .pstu a{color:#62e3a4!important}
  #p-ov .maptop .rainbar>b{font-size:11px;white-space:nowrap}
  #p-ov .maptop .chips{margin:0!important;flex:0 1 auto;min-width:0}
  #p-ov .maptop .chips>*{font-size:11px!important;padding:3px 7px!important}
- #p-ov .stage .arrive{position:absolute;top:8px;right:8px;left:52px;z-index:900;margin:0!important;background:rgba(7,22,31,.86);border:1px solid #244453;border-radius:10px;padding:4px 8px!important;justify-content:flex-start!important;backdrop-filter:blur(4px)}
+ #p-ov .stage .arrive{position:absolute;top:8px;right:8px;left:auto;max-width:calc(100% - 64px);z-index:900;margin:0!important;background:rgba(7,22,31,.86);border:1px solid #244453;border-radius:10px;padding:4px 8px!important;justify-content:flex-start!important;backdrop-filter:blur(4px)}
  #p-ov .stage .legbar{position:absolute;left:8px;bottom:54px;z-index:900;margin:0!important;flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap!important;width:max-content;max-width:calc(100% - 230px);background:rgba(7,22,31,.86);border:1px solid #244453;border-radius:10px;padding:4px 10px!important;gap:2px 14px!important;backdrop-filter:blur(4px)}
  #p-ov .stage .legbar .legrow{font-size:10px!important}
  #p-ov .stage.tilt .arrive,#p-ov .stage.tilt .legbar{display:none!important}
@@ -1183,6 +1183,9 @@ const bnd = L.geoJSON(D.boundary,{style:()=>({color:'#0c4449',weight:2,fillColor
   onEachFeature:(ft,l)=>l.bindTooltip(()=>(LANG==='en'?ft.properties.region:ft.properties.region_ar)+' · '+f(ft.properties.area_km2)+' km²',{sticky:true,direction:'top'})}).addTo(map);
 map.fitBounds(bnd.getBounds(),{paddingTopLeft:[120,10],paddingBottomRight:[20,10]});
 const HOME = bnd.getBounds();
+/* dim everything outside the study area so the eye stays on it */
+try{ const holes=[]; bnd.eachLayer(l=>{ let ll=l.getLatLngs(); const walk=a=>{ if(!a.length) return; if(a[0] instanceof L.LatLng){ holes.push(a); return; } if(Array.isArray(a[0])&&a[0].length&&a[0][0] instanceof L.LatLng){ holes.push(a[0]); return; } a.forEach(walk); }; walk(ll); });
+  window.outMask=L.polygon([[[-85,-180],[-85,180],[85,180],[85,-180]],...holes],{stroke:false,fillColor:'#04121a',fillOpacity:.5,interactive:false}).addTo(map); outMask.bringToBack(); }catch(e){}
 const zoomCls=()=>$('map').classList.toggle('lowz',map.getZoom()<8); map.on('zoomend',zoomCls); zoomCls();
 
 // stations
