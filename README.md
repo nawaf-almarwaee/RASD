@@ -63,3 +63,9 @@ Please open an issue: https://github.com/nawaf-almarwaee/RASD/issues
 - Mohammed Thafer Al-Zubaidi
 
 Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University, Jeddah, Saudi Arabia.
+
+## GIS and research workspace
+- **Geospatial data**: compare the 70 existing approximate basins, export a licensed basin GeoJSON, browse layer provenance and the quality of 26 gauge records.
+- **Research & validation**: FSI readiness, manual ten-factor WLC sandbox, annual rainfall chronological experiment with regional baseline, experimental AHP sensitivity, and import-based historical alert reconciliation. The actual validated FSI and operational alert verification remain pending approved scientific inputs.
+- **Research workspace**: local named revisions, reproducible configuration import/rerun, aggregate JSON/CSV/XLSX, and printable bilingual PDF with optional reference basin outline. No cloud synchronization or raw gauge export in this workspace.
+- Reproduction and acceptance checks: [Phase 1](RASD_PHASE1_REVIEW.md), [Phase 2](RASD_PHASE2_REVIEW.md), [Phases 3–4](RASD_PHASE34_REVIEW.md). Run `node tests/ui-regression.cjs` and `node tests/research-regression.cjs`; browser QA instructions are in the review notes.
