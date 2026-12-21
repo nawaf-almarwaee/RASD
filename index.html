@@ -1107,6 +1107,16 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
 }
 @media print{#welcome{display:none!important}}
 </style>
+
+<style id="mobile-polish">
+@media screen and (max-width:760px){
+html,body{max-width:100%;overflow-x:hidden} header{padding-inline:8px!important;gap:5px!important} header #nav{max-width:100%;overflow-x:auto!important;scrollbar-width:thin;overscroll-behavior-inline:contain} header #nav button{flex-shrink:0;min-height:40px} header .upd{gap:3px!important} header .upd .hbtn{min-width:34px!important;min-height:36px!important} header .brand svg{width:30px;height:30px} header .brand b{font-size:21px!important}
+#p-ov>.g4{gap:5px!important} #p-ov>.g4 .kpi{padding:6px!important;min-width:0} #p-ov>.g4 .kpi .hd{flex:1;min-width:0} #p-ov>.g4 .kpi .v{font-size:15px!important} #p-ov>.g4 .kpi .v.status{font-size:10px!important;max-width:48%;overflow-wrap:anywhere}
+#p-ov .maptop{gap:5px!important;padding:5px!important} #p-ov .maptop .maphd{gap:5px!important} #p-ov .maptop #baseSeg button,#p-ov .maptop #layerToggle{min-height:36px} #p-ov .maptop #gsQ{font-size:16px!important;min-height:38px} #p-ov .maptop #rainSeg,#p-ov .maptop #modelSeg{min-width:0;overflow-x:auto;justify-content:space-between!important} #p-ov .maptop #rainSeg button,#p-ov .maptop #modelSeg button{flex:1 0 auto;min-height:34px;font-size:11px!important;padding:4px 6px!important} #p-ov .maptop #chips:not([hidden]){max-width:100%;overflow:auto;overscroll-behavior:contain}
+#p-ov #stage{min-height:clamp(340px,58svh,620px)!important;flex:1 0 auto!important} #p-ov #player{inset-inline:6px!important;bottom:22px!important;gap:6px!important;padding:6px!important;max-width:calc(100% - 12px)} #p-ov #player .pltrack{min-width:0;flex:1} #p-ov #player .plb{min-width:40px;min-height:40px} #p-ov #player .pltime{font-size:11px!important;max-width:30%;white-space:normal} #p-ov #map .leaflet-control-attribution{font-size:9px!important;max-width:100%;white-space:normal} #p-ov #map .leaflet-control-zoom a{width:36px;height:36px;line-height:36px} #p-ov .arrive{font-size:11px!important;max-width:100%;overflow-wrap:anywhere}
+}
+@media screen and (max-width:360px){header .upd .hbtn{min-width:30px!important;padding:4px!important} #p-ov>.g4 .kpi .hd>span[data-i]{font-size:10px!important} #p-ov .maptop #modelSeg button{font-size:10px!important}}
+</style>
 </head>
 <body>
 <section id="welcome" hidden aria-labelledby="welcomeTitle">
