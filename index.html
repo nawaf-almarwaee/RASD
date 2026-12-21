@@ -942,6 +942,16 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
   @media (max-width:760px) { #p-atlas .fit>.mapcard .stage, #p-lab .fit>.mapcard .stage { min-height:360px!important; flex:0 0 360px; } #p-atlas #atChart { min-height:260px!important; } #p-atlas .fit .side>.card, #p-lab .fit .side>.card { flex:0 0 auto!important; } #p-lab .fit .side .ctl, #p-lab .fit .side .scroll { max-height:none; overflow:visible; } }
   @media (prefers-reduced-motion:reduce) { .page.on { animation:none; } .tcard, #map, .card { transition:none; } .tcard:hover { transform:none; } }
 }
+@media print {
+  html,body { background:#fff!important; color:#10262a!important; }
+  #printReport { background:#fff!important; color:#10262a!important; font-size:11px; line-height:1.4; }
+  #printReport h2 { margin:10px 0 4px; }
+  #printReport td,#printReport th { padding:3px 5px; color:#10262a; }
+  #printReport .kp div { padding:5px; background:#fff; }
+  #printReport .kp b { font-size:17px; }
+  #printReport tr { break-inside:avoid; }
+  #printReport thead { display:table-header-group; }
+}
 </style>
 </head>
 <body>
