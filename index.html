@@ -785,6 +785,16 @@ body.uiz>header,body.uiz #p-ov>.g4,body.uiz #p-ov>.g3>.gauge>*,body.uiz #p-ov>.g
 .stools select{background:#0b2231;border:1px solid var(--c-line);border-radius:9px;color:#fff;padding:5px 6px;font:inherit;font-size:12.5px}
 .srow .a{font-size:14px!important} .srow .b{font-size:12px!important} .srow .c{font-size:14px!important}
 .navdd button{display:flex;align-items:center;gap:6px}
+
+/* ---- v3.2: search, opacity, share ---- */
+.gsearch{position:relative;flex:0 1 260px;min-width:150px}
+.gsearch input{width:100%;box-sizing:border-box;background:#0b2231;border:1px solid #2a4a5a;border-radius:9px;color:#fff;padding:5px 10px;font:inherit;font-size:13px}
+.gsres{display:none;position:absolute;top:calc(100% + 4px);inset-inline-start:0;width:100%;min-width:240px;max-height:320px;overflow:auto;background:#0d2433;border:1px solid #2a4a5a;border-radius:10px;box-shadow:0 14px 30px rgba(0,0,0,.45);z-index:3000;padding:4px}
+.gsres button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:start;background:none;border:0;color:#e9f2f5;font:inherit;font-size:13px;padding:7px 9px;border-radius:7px;cursor:pointer}
+.gsres button:hover{background:#174354} .gsres small{color:#8ea7b3;font-size:11.5px;white-space:nowrap} .gsres .none{padding:8px;color:#8ea7b3;font-size:12.5px}
+.opac{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#b3c7d1;white-space:nowrap} .opac input{width:90px;accent-color:#2ec4b0}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0d2433;border:1px solid #31c5b2;color:#e9f2f5;padding:10px 16px;border-radius:12px;z-index:9999;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:90vw;word-break:break-all}
+@media screen and (max-width:1099.98px){ .gsearch{flex:1 1 100%;order:9} .opac{display:none} }
 /* ===== full-screen on every device ===== */
 main{max-width:none!important}
 .ovtabs{display:none}
@@ -871,6 +881,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     <div class="txt"><div class="l1" data-i="lastUpd">آخر تحديث للطقس</div><div class="l2" id="updT">…</div></div>
     <span class="sep"></span>
     <button class="hbtn" id="refresh" title="تحديث">⟳</button>
+    <button class="hbtn" id="shareBtn" title="انسخ رابطاً يحفظ الصفحة والطبقات والموقع">🔗</button>
     <button class="hbtn" id="qrBtn" title="QR">▦ QR</button>
     <button class="hbtn" id="printBtn" title="PDF">🖨 PDF</button>
     <button class="hbtn" id="fsBtn" title="ملء الشاشة / Full screen">⛶</button>
@@ -922,7 +933,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
         <h3 data-i="mapH">منطقة الدراسة / خريطة تفاعلية</h3>
         <span class="sp"></span>
         <div class="seg" id="baseSeg" aria-label="نمط الخريطة"><button data-b="sat" class="on" data-i="bSat">قمر صناعي</button><button data-b="terrain" data-i="bTopo">تضاريس</button><button data-b="hybrid" data-i="bHybrid">هجين</button></div>
-        <button class="compass" id="tiltBtn" title="3D"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 18-5-4-5 4z"/></svg></button><i class="brk" style="--o:0"></i>
+        <button class="compass" id="tiltBtn" title="3D"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 18-5-4-5 4z"/></svg></button><div class="gsearch" id="gsWrap"><input type="search" id="gsQ" placeholder="🔎 ابحث: مدينة، محطة، حوض" autocomplete="off" aria-label="بحث"><div class="gsres" id="gsRes"></div></div><label class="opac" title="شفافية طبقات الصخور والتربة والقابلية"><span data-i="opacL">الشفافية</span><input type="range" id="opR" min="15" max="90" value="55"></label><i class="brk" style="--o:0"></i>
       </div>
       <div class="rainbar"><b data-i="rainFc">🌧️ الأمطار المتوقعة:</b>
         <div class="seg" id="rainSeg"><button data-r="off" data-i="off">إيقاف</button><button data-r="d0" class="on" data-i="today">اليوم</button><button data-r="d1" data-i="tmrw">غداً</button><button data-r="d2" data-i="aftr">بعد غد</button><button data-r="w" data-i="week">7 أيام</button></div>
@@ -1185,7 +1196,7 @@ let WX=null, sel=CITIES.findIndex(c=>c.en==='Makkah'), mode='hist', stCode='TA10
 /* ---------- static i18n ---------- */
 const I18N = {
  brand:['رَصْد','RASD'], navOv:['نظرة عامة','Overview'], navRain:['الأمطار','Rainfall'], navMethod:['المنهجية','Methodology'],
- lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], gtFc:['🌧️ التوقعات','🌧️ Forecast'], myLoc:['موقعي','My location'], lGeo:['الصخور','Lithology'], lSoil:['التربة','Soils'], wtWx:['🌦️ رصد الأحوال','🌦️ Weather'], wtEv:['📜 سجل الأحداث','📜 Events'], gtRisk:['⚠️ مؤشر الخطر','⚠️ Risk index'], k1h:['أعلى أمطار متوقعة (24 ساعة)','Max forecast rain (24 h)'],
+ lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], gtFc:['🌧️ التوقعات','🌧️ Forecast'], myLoc:['موقعي','My location'], opacL:['الشفافية','Opacity'], lGeo:['الصخور','Lithology'], lSoil:['التربة','Soils'], wtWx:['🌦️ رصد الأحوال','🌦️ Weather'], wtEv:['📜 سجل الأحداث','📜 Events'], gtRisk:['⚠️ مؤشر الخطر','⚠️ Risk index'], k1h:['أعلى أمطار متوقعة (24 ساعة)','Max forecast rain (24 h)'],
  mm:['ملم','mm'], k2h:['درجة الحرارة الآن','Temperature now'], k3h:['الرطوبة النسبية','Relative humidity'], k4h:['حالة التنبيه','Alert status'],
  k4s:['بناءً على التوقع وعتبات إرشادية','Forecast vs. indicative thresholds'], gH:['مؤشر الأمطار المتوقعة','Forecast rain gauge'], city:['المدينة:','City:'],
  gFoot:['مجموع 24 ساعة القادمة · مقياس 0–50 ملم','Next 24 h total · 0–50 mm scale'], mapH:['منطقة الدراسة / خريطة تفاعلية','Study area / interactive map'],
@@ -1422,7 +1433,7 @@ async function toggleGeo(on){
   if(geoLayer){ map.removeLayer(geoLayer); geoLayer=null; } $('geoLegend').style.display=on?'flex':'none';
   if(!on) return; $('geoLegend').innerHTML=legHtml(t('الصخور (هيئة المساحة 1:250k):','Lithology (SGS 1:250k):'),GEO_COL,GEO_SH(),t('· الجريان يزيد من اليمين لليسار','· runoff increases →'));
   try{ const gj=await loadGJ('geology_classes'); if(!document.querySelector('#chips .chip[data-l="geo"]').classList.contains('on')) return;
-    geoLayer=L.geoJSON(gj,{style:ft=>({color:'#0b1d27',weight:.4,fillColor:GEO_COL[ft.properties.litho_cls-1],fillOpacity:.55}),
+    geoLayer=L.geoJSON(gj,{style:ft=>({color:'#0b1d27',weight:.4,fillColor:GEO_COL[ft.properties.litho_cls-1],fillOpacity:LOP}),
       onEachFeature:(ft,l)=>{ const p=ft.properties; l.bindPopup(()=>`<b>${GEO_NM()[p.litho_cls-1]}</b><br>${t('الفئة','Class')} ${p.litho_cls} / 5 · ${LANG==='en'?p.Litho_FMLY:(FMLY_AR[p.Litho_FMLY]||p.Litho_FMLY)}<br><span class="num">${f(p.km2)}</span> ${t('كم² ضمن هذه المجموعة','km² in this group')}<br><small>${t('المصدر: هيئة المساحة الجيولوجية السعودية','Source: Saudi Geological Survey')}</small>`); }}).addTo(map); geoLayer.bringToBack(); if(window.outMask) outMask.bringToBack();
   }catch(e){ $('geoLegend').innerHTML+=` <span style="color:#ff8a80">${t('تعذّر تحميل الطبقة','Layer failed to load')}</span>`; }
 }
@@ -1430,10 +1441,46 @@ async function toggleSoil(on){
   if(soilLayer){ map.removeLayer(soilLayer); soilLayer=null; } $('soilLegend').style.display=on?'flex':'none';
   if(!on) return; $('soilLegend').innerHTML=legHtml(t('التربة (مجموعات هيدرولوجية):','Soil (hydrologic groups):'),HSG_COL,HSG_NM());
   try{ const gj=await loadGJ('soil_dsmw'); if(!document.querySelector('#chips .chip[data-l="soil"]').classList.contains('on')) return;
-    soilLayer=L.geoJSON(gj,{style:ft=>({color:'#2a1a10',weight:.6,fillColor:HSG_COL[ft.properties.hsg-1],fillOpacity:.55}),
+    soilLayer=L.geoJSON(gj,{style:ft=>({color:'#2a1a10',weight:.6,fillColor:HSG_COL[ft.properties.hsg-1],fillOpacity:LOP}),
       onEachFeature:(ft,l)=>{ const p=ft.properties; l.bindPopup(()=>`<b>${LANG==='en'?p.soil_name:(SOIL_AR[p.soil_name]||p.soil_name)}</b><br>${t('الوحدة','Unit')} <span class="num">${p.FAOSOIL}</span> · ${t('المجموعة الهيدرولوجية','Hydrologic group')} <b>${'ABCD'[p.hsg-1]}</b><br>${t('مؤشر القوام','Texture index')} <span class="num">${p.T_index}</span> · <span class="num">${f(p.km2)}</span> ${t('كم²','km²')}<br><small>${t('المصدر: FAO — DSMW','Source: FAO DSMW')}</small>`); }}).addTo(map); soilLayer.bringToBack(); if(window.outMask) outMask.bringToBack();
   }catch(e){ $('soilLegend').innerHTML+=` <span style="color:#ff8a80">${t('تعذّر تحميل الطبقة','Layer failed to load')}</span>`; }
 }
+
+/* ---------- unified search: cities, stations, basins ---------- */
+function gsItems(){ const out=[];
+  CITIES.forEach((c,i)=>out.push({k:'c',i,n:CN(c),s:t('مدينة','City'),ll:[c.lat,c.lon]}));
+  try{ R.forEach(r=>out.push({k:'s',code:r.code,n:SN(r.code)+' · '+r.code,s:t('محطة أمطار','Rain gauge'),ll:[r.lat,r.lon]})); }catch(e){}
+  try{ BAS.features.forEach((ft,i)=>{ const p=ft.properties; if(p.ar||p.en) out.push({k:'b',i,n:BN(ft),s:t('حوض','Basin')}); }); }catch(e){}
+  return out; }
+function gsRun(){ const q=$('gsQ').value.trim().toLowerCase(), box=$('gsRes'); if(!q){ box.innerHTML=''; box.style.display='none'; return; }
+  const hits=gsItems().filter(x=>x.n.toLowerCase().includes(q)).slice(0,8);
+  box.innerHTML=hits.length?hits.map((h,k)=>`<button type="button" data-k="${k}"><b>${h.n}</b><small>${h.s}</small></button>`).join(''):`<div class="none">${t('لا توجد نتائج','No results')}</div>`; box.style.display='block';
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const h=hits[+b.dataset.k]; box.style.display='none'; $('gsQ').value=h.n.split(' · ')[0];
+    if(curPage!=='ov') showPage('ov');
+    if(h.k==='c'){ selectCity(h.i); map.flyTo(h.ll,10,{duration:1}); }
+    else if(h.k==='s'){ try{ stCode=h.code; }catch(e){} map.flyTo(h.ll,11,{duration:1}); L.popup().setLatLng(h.ll).setContent(`<b>${h.n}</b><br>${h.s}`).openOn(map); }
+    else if(h.k==='b'){ const ft=BAS.features[h.i]; const lay=L.geoJSON(ft); map.flyToBounds(lay.getBounds(),{padding:[30,30],duration:1}); if(!basinLayer) toggleLayer('basin',true); }
+  }); }
+$('gsQ').addEventListener('input',gsRun); $('gsQ').addEventListener('focus',gsRun);
+document.addEventListener('click',e=>{ if(!e.target.closest('#gsWrap')) $('gsRes').style.display='none'; });
+/* ---------- overlay opacity ---------- */
+let LOP=.55; $('opR').addEventListener('input',e=>{ LOP=+e.target.value/100; [geoLayer,soilLayer,fsiLayer].forEach(l=>{ if(l) l.setStyle({fillOpacity:LOP}); }); });
+/* ---------- share link that keeps page, base map, layers, city and view ---------- */
+function stateHash(){ const c=map.getCenter(); const ls=[...document.querySelectorAll('#chips .chip.on')].map(x=>x.dataset.l).filter(Boolean);
+  const b=(document.querySelector('#baseSeg button.on')||{dataset:{}}).dataset.b||'sat';
+  return '#p='+curPage+'&b='+b+'&l='+ls.join(',')+'&c='+sel+'&v='+c.lat.toFixed(3)+','+c.lng.toFixed(3)+','+map.getZoom().toFixed(2)+'&lang='+LANG; }
+$('shareBtn').onclick=async()=>{ const u=location.origin+location.pathname+location.search+stateHash(); history.replaceState(null,'',stateHash());
+  let ok=false; try{ await navigator.clipboard.writeText(u); ok=true; }catch(e){}
+  const tst=document.createElement('div'); tst.className='toast'; tst.textContent=ok?t('تم نسخ الرابط: يفتح على نفس الصفحة والطبقات والموقع','Link copied: opens the same page, layers and view'):u; document.body.appendChild(tst); setTimeout(()=>tst.remove(),3500); };
+function applyHash(){ try{ const h=new URLSearchParams(location.hash.slice(1)); if(!h.get('p')) return;
+  if(h.get('lang')&&h.get('lang')!==LANG) $('langBtn').click();
+  const b=h.get('b'); if(b){ const bb=document.querySelector(`#baseSeg button[data-b="${b}"]`); if(bb) bb.click(); }
+  const ls=(h.get('l')||'').split(',').filter(Boolean); document.querySelectorAll('#chips .chip[data-l]').forEach(x=>{ const want=ls.includes(x.dataset.l); if(want!==x.classList.contains('on')&&!x.hasAttribute('disabled')) toggleLayer(x.dataset.l,want); });
+  const c=h.get('c'); if(c!=null&&CITIES[+c]) selectCity(+c);
+  if(h.get('p')!=='ov') showPage(h.get('p'));
+  const v=(h.get('v')||'').split(',').map(Number); if(v.length===3&&v.every(isFinite)) setTimeout(()=>{ fitOv.done=true; map.setView([v[0],v[1]],v[2]); },400);
+}catch(e){} }
+setTimeout(applyHash,900);
 /* ---------- FSI (final susceptibility map) ---------- */
 const FSI_COL=['#1a9850','#91cf60','#fee08b','#fc8d59','#d73027'];
 const FSI_NM=()=>[t('منخفضة جداً','Very low'),t('منخفضة','Low'),t('متوسطة','Moderate'),t('عالية','High'),t('عالية جداً','Very high')];
