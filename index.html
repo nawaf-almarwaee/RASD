@@ -1127,7 +1127,7 @@ html,body{max-width:100%;overflow-x:hidden} header{padding-inline:8px!important;
   <div class="introKau" id="introKau"></div>
   <h1 id="welcomeTitle"></h1>
   <p id="introDesc"></p>
-  <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button></div>
+  <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button><a href="live-weather.html" style="display:inline-block;padding:12px 20px;border:1px solid #2dd4bf;border-radius:12px;color:#0f766e;background:#f0fdfa;font-weight:700">الطقس المباشر | Live weather</a></div>
   <div id="introStats"></div>
   <small id="introNote"></small>
  </div>
@@ -1968,7 +1968,7 @@ function showRadar(i){
   if(!radarFrames[i]) return; radarIdx=i; $('radarT').classList.add('on');
   radarLayers.forEach((l,k)=>l.setOpacity(k===i?.75:0));
   const d=new Date(radarFrames[i].time*1000);
-  $('radarT').innerHTML=`📡 ${t('رصد رادار الأمطار — RainViewer (رادارات المركز الوطني للأرصاد NCM)','Rain radar observation — RainViewer (NCM radar network)')} · <span class="num">${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span>`;
+  $('radarT').innerHTML=`📡 ${t('رصد رادار الأمطار — RainViewer (التغطية غير متحققة)','Rain radar observation — RainViewer (coverage not independently verified)')} · <span class="num">${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span>`;
 }
 function stopRadar(){ clearInterval(radarTimer); radarTimer=null; radarFrames=[]; radarLayers.forEach(l=>map.removeLayer(l)); radarLayers=[]; $('radarT').classList.remove('on'); }
 
@@ -2994,7 +2994,7 @@ const SRC=[
  [['الأحواض المائية','Watersheds'],['مشتقة من فريق المشروع (DEM)','Derived by the project team (DEM)'],['مضلعات','Polygons'],'—','EPSG:4326','CC BY 4.0'],
  [['توقعات الأمطار (ECMWF، GFS، ICON)','Rain forecasts (ECMWF, GFS, ICON)'],['Open-Meteo','Open-Meteo'],['شبكة 0.5° (عيّنات)','0.5° grid (sampled)'],['مباشر، 7 أيام','Live, 7 days'],'EPSG:4326','CC BY 4.0'],
  [['أرشيف التوقعات (عاصفة 7 ديسمبر 2025)','Historical forecasts (7 Dec 2025 storm)'],['Open-Meteo Historical Forecast','Open-Meteo Historical Forecast'],['شبكة 0.5°','0.5° grid'],'2025-12-06/09','EPSG:4326','CC BY 4.0'],
- [['رادار الأمطار','Rain radar'],['RainViewer (رادارات NCM)','RainViewer (NCM radars)'],['بلاطات حتى مستوى 7','Tiles up to zoom 7'],['آخر ساعتين','Last 2 h'],'Web Mercator (EPSG:3857)',['مجاني للاستخدام الشخصي والتعليمي مع ذكر المصدر','Free for personal/educational use with attribution']],
+ [['رادار الأمطار','Rain radar'],['RainViewer (التغطية غير متحققة)','RainViewer (coverage not independently verified)'],['بلاطات حتى مستوى 7','Tiles up to zoom 7'],['آخر ساعتين','Last 2 h'],'Web Mercator (EPSG:3857)',['مجاني للاستخدام الشخصي والتعليمي مع ذكر المصدر','Free for personal/educational use with attribution']],
  [['الخرائط الأساسية','Base maps'],['Esri (World Imagery, Boundaries &amp; Places, Transportation)؛ OpenTopoMap','Esri (World Imagery, Boundaries &amp; Places, Transportation); OpenTopoMap'],'—','—','EPSG:3857',['شروط Esri؛ OpenTopoMap: CC BY-SA','Esri terms; OpenTopoMap: CC BY-SA']],
  [['السيول التاريخية','Past flood events'],['المركز الوطني للأرصاد، أخبار، سجلات المحطات','NCM, news, gauge records'],['نقاط','Points'],'1968–2025','EPSG:4326',['انظر مصدر كل حدث','See each event']]
 ];
