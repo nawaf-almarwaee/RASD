@@ -1213,8 +1213,8 @@ html body #p-ov>.g4>.kpi>.s{display:block!important;width:100%!important;white-s
  <div class="introCopy">
   <h1 id="welcomeTitle"></h1>
   <p id="introDesc"></p>
-  <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button><a id="enterWeather" href="https://nawaf-almarwaee.github.io/RASD/live-weather.html" style="position:relative;z-index:20;pointer-events:auto;touch-action:manipulation">الطقس المباشر</a></div>
-  <div id="introStats"></div><a href="modern-rain.html" id="modernRainLink" style="display:block;color:#5eead4;margin:8px 0;position:relative;z-index:20">أطلس الأمطار الحديثة 2014–2026</a><p id="modernRecordNote" style="font-size:13px;color:#b8ced6;margin:0 0 12px"></p>
+  <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button><a id="enterWeather" href="#p=ov" style="position:relative;z-index:20;pointer-events:auto;touch-action:manipulation">الطقس المباشر</a></div>
+  <div id="introStats"></div><p id="modernRecordNote" style="font-size:13px;color:#b8ced6;margin:0 0 12px"></p>
   <small id="introNote"></small>
  </div>
  <button id="introReset"></button>
@@ -1424,7 +1424,7 @@ html body #p-ov>.g4>.kpi>.s{display:block!important;width:100%!important;white-s
         <div class="seg" id="atSeg"><button data-a="mean" class="on" data-i="atMean">المعدل العام</button><button data-a="month" data-i="atMonthB">شهري</button><button data-a="year" data-i="atYearB">سنة بسنة (مرصود)</button></div>
         <select id="atMonth" style="display:none"></select></div>
       <div class="yearbar" id="atYearBar" style="display:none;margin:2px 0 6px"><button class="playbtn" id="atPlay">▶</button><input type="range" id="atYear" min="1970" max="2012" value="1996" step="1"><span class="yl num" id="atYearLbl">1996</span><span class="tag" id="atTag"></span></div>
-      <div class="stage"><div id="atMap"></div></div>
+      <div class="stage"><div id="atMap"></div></div><details id="modernAtlas"><summary>الأمطار الحديثة 2014–2026 | Modern rainfall</summary><div id="modernTable"></div></details>
       <div class="legrow" style="margin-top:6px"><b id="atLegT"></b><div class="rlegend" id="atLeg"></div><span style="display:inline-flex;align-items:center;gap:5px"><i style="width:14px;height:10px;border-radius:2px;background:repeating-linear-gradient(45deg,#fff 0 2px,#9fb1b3 2px 4px);display:inline-block;border:1px solid #c9d6d4"></i><span data-i="atFar">أبعد من 50 كم عن أقرب محطة (ثقة منخفضة)</span></span></div>
       <div class="note" id="atNote"></div>
     </div>
@@ -3476,7 +3476,7 @@ const actions={
  qrBtn:['رمز QR','QR code','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4h-3 M14 20v1 M21 14v.1'],
  printBtn:['طباعة تقرير PDF','Print PDF report','M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z']
 };
-function homeLabels(){ $('modernRainLink').textContent=t('أطلس الأمطار الحديثة 2014–2026','Modern rainfall atlas 2014–2026'); $('modernRecordNote').textContent=t('الأمطار الحديثة: GSOD 2014–2025 وCHIRPS 2014–2026 (حتى أكتوبر)، خمس محطات في مكة؛ السجلات غير متصلة.','Modern rainfall: GSOD 2014–2025 and CHIRPS 2014–October 2026, five Makkah stations; discontinuous records.');
+function homeLabels(){  $('modernRecordNote').textContent=t('الأمطار الحديثة: GSOD 2014–2025 وCHIRPS 2014–2026 (حتى أكتوبر)، خمس محطات في مكة؛ السجلات غير متصلة.','Modern rainfall: GSOD 2014–2025 and CHIRPS 2014–October 2026, five Makkah stations; discontinuous records.');
  homeBrand.setAttribute('aria-label',t('العودة إلى الرئيسية','Back to home'));
  homeBrand.title=homeBrand.getAttribute('aria-label');
  for(const [id,[ar,en,d]] of Object.entries(actions)){
@@ -3486,7 +3486,7 @@ function homeLabels(){ $('modernRainLink').textContent=t('أطلس الأمطا�
  $('introGuide').textContent=t('دليل الاستخدام','Guide');
  $('welcomeTitle').innerHTML=t('رَصْد الأمطار<span>ودراسة السيول</span>','Rainfall atlas<span>and flood research</span>');
  $('introDesc').textContent=t('استكشف أحواض مكة المكرمة والباحة، وقارن سجلات الأمطار التاريخية على خريطة تفاعلية.','Explore the watersheds of Makkah and Al-Bahah and compare historical rainfall records on an interactive map.');
- $('enterMap').textContent=t('استكشف المنصة  ←','Explore the map  →'); $('enterWeather').textContent=t('الطقس المباشر','Live weather'); $('enterWeather').onclick=e=>{e.preventDefault();e.stopPropagation();window.location.assign('https://nawaf-almarwaee.github.io/RASD/live-weather.html');};
+ $('enterMap').textContent=t('استكشف المنصة  ←','Explore the map  →'); $('enterWeather').textContent=t('الطقس المباشر','Live weather'); $('enterWeather').onclick=e=>{e.preventDefault();e.stopPropagation();$('enterMap').click();$('rainSeg').querySelector('[data-r="d0"]').click();};
  $('enterTeam').textContent=t('الفريق العلمي','Research team');
  $('introReset').textContent=t('نطاق الدراسة','Study extent');
  const years=R.flatMap(s=>s.years.map(v=>v[0]));
@@ -3570,5 +3570,5 @@ E('mapExpand').onclick=()=>expand(!document.body.classList.contains('mapExpanded
 })();
 </script>
 <script>(function(){const tools=document.getElementById('mapTools'),stage=document.getElementById('stage'),side=document.getElementById('sideLayers'),toggle=document.getElementById('layerToggle');if(!tools||!stage||!side||!toggle)return;stage.appendChild(tools);if(window.L){L.DomEvent.disableClickPropagation(tools);L.DomEvent.disableScrollPropagation(tools)}side.onclick=()=>toggle.click();function localize(){side.textContent=document.documentElement.lang==='en'?'Layers':'الطبقات'}document.getElementById('langBtn')?.addEventListener('click',()=>setTimeout(localize,0));localize();})();</script>
-</body>
+<script>(function(){const D={"source":"Pluie_province_Makkah_2014_2026.xlsx / Annuel","stations":["Jeddah KAIA","Makkah","Mina","Arafat","Taif"],"rows":[{"year":2014,"gsod":[48.5,87.3,1,16,156.8],"coverage":[99,98,7,7,95],"chirps":[46.3,74.7,93.5,113.9,160.1]},{"year":2015,"gsod":[23.1,92.7,65.8,120.3,193.6],"coverage":[98,95,7,76,96],"chirps":[39.9,65.9,76.5,96.6,127.5]},{"year":2016,"gsod":[6.1,46.8,12.2,100.7,188.7],"coverage":[99,96,6,99,96],"chirps":[30.3,59.5,74.3,103.2,124.4]},{"year":2017,"gsod":[7.4,28.9,null,81.3,120.9],"coverage":[99,97,0,99,97],"chirps":[29.3,56.4,76.1,99.2,146.4]},{"year":2018,"gsod":[92.7,7,0,262.7,340.5],"coverage":[98,58,5,98,96],"chirps":[79.7,112.5,125.9,140,201]},{"year":2019,"gsod":[7.5,0,null,203.6,147],"coverage":[99,0,0,99,96],"chirps":[42.5,61.6,77.9,90.4,120.2]},{"year":2020,"gsod":[74.5,null,null,90.8,107.3],"coverage":[98,0,0,96,96],"chirps":[42.1,64.9,82.5,101.1,137.4]},{"year":2021,"gsod":[131.2,null,0,104.8,217.6],"coverage":[99,0,7,97,95],"chirps":[42.3,66.9,82.9,111.7,122.2]},{"year":2022,"gsod":[161.2,null,28.9,45.2,128],"coverage":[98,0,47,58,96],"chirps":[95.5,109.4,119.8,143,140]},{"year":2023,"gsod":[103.7,null,72.1,0,291.9],"coverage":[98,0,97,7,95],"chirps":[79.9,111.6,128.9,159.1,195.6]},{"year":2024,"gsod":[15.9,null,125.4,0,220.7],"coverage":[95,0,93,7,93],"chirps":[37.7,115.1,136,170.7,163.6]},{"year":2025,"gsod":[66,null,54.1,0,23],"coverage":[64,0,64,8,60],"chirps":[95.7,138,153.1,171.2,133.8]},{"year":2026,"gsod":[null,null,null,null,null],"coverage":[0,0,0,0,0],"chirps":[16.3,27.7,42.5,60.6,109]}]}, coords=[[21.679564,39.156536],[21.4333333,39.7666666],[21.4166666,39.8666666],[21.3333333,39.9666666],[21.483418,40.544334]], names=['جدة – المطار','مكة','منى','عرفات','الطائف'];function table(i){return '<b>'+names[i]+' / '+D.stations[i]+'</b><div style="max-height:230px;overflow:auto"><table><thead><tr><th>Year</th><th>GSOD mm</th><th>Coverage %</th><th>CHIRPS mm</th></tr></thead><tbody>'+D.rows.map(r=>'<tr><td>'+r.year+'</td><td>'+(r.coverage[i]>0?r.gsod[i]??'—':'—')+'</td><td>'+r.coverage[i]+'</td><td>'+(r.chirps[i]??'—')+'</td></tr>').join('')+'</tbody></table></div><small>CHIRPS 2026: Jan–Oct; GSOD partial records, no 2026 observations. Point estimates, not basin averages.</small>'}const host=document.getElementById('modernTable');const sel=document.createElement('select'),out=document.createElement('div');names.forEach((n,i)=>sel.add(new Option(n,i)));host.append(sel,out);sel.onchange=()=>out.innerHTML=table(+sel.value);sel.onchange();const group=L.layerGroup(coords.map((p,i)=>L.circleMarker(p,{radius:6,color:'#5eead4',fillColor:'#0d807c',fillOpacity:.85,weight:2}).bindPopup(()=>table(i),{maxWidth:340})));const btn=document.createElement('button');btn.textContent='محطات حديثة / GSOD';btn.type='button';btn.setAttribute('aria-pressed','false');btn.onclick=()=>{const on=!map.hasLayer(group);if(on)group.addTo(map);else map.removeLayer(group);btn.setAttribute('aria-pressed',String(on))};document.getElementById('chips').append(btn);})();</script></body>
 </html>
