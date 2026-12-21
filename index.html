@@ -1136,8 +1136,8 @@ body.ovon #p-ov.on{height:auto!important;min-height:0!important;overflow:visible
   <div class="introKau" id="introKau"></div>
   <h1 id="welcomeTitle"></h1>
   <p id="introDesc"></p>
-  <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button><a id="enterWeather" href="live-weather.html">الطقس المباشر</a></div>
-  <div id="introStats"></div>
+  <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button><a id="enterWeather" href="https://nawaf-almarwaee.github.io/RASD/live-weather.html" style="position:relative;z-index:20;pointer-events:auto;touch-action:manipulation">الطقس المباشر</a></div>
+  <div id="introStats"></div><p id="modernRecordNote" style="font-size:13px;color:#b8ced6;margin:0 0 12px"></p>
   <small id="introNote"></small>
  </div>
  <button id="introReset"></button>
@@ -3397,7 +3397,7 @@ const actions={
  qrBtn:['رمز QR','QR code','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4h-3 M14 20v1 M21 14v.1'],
  printBtn:['طباعة تقرير PDF','Print PDF report','M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z']
 };
-function homeLabels(){
+function homeLabels(){ $('modernRecordNote').textContent=t('بيانات حديثة 2014–2026: قيد الدمج والتحقق؛ ليست امتدادًا متصلًا للسجلات التاريخية.','2014–2026 modern data: integration and validation pending; not a continuous extension of historical records.');
  homeBrand.setAttribute('aria-label',t('العودة إلى الرئيسية','Back to home'));
  homeBrand.title=homeBrand.getAttribute('aria-label');
  for(const [id,[ar,en,d]] of Object.entries(actions)){
@@ -3408,11 +3408,11 @@ function homeLabels(){
  $('introKau').textContent=t('جامعة الملك عبدالعزيز  /  قسم جيولوجيا المياه','King Abdulaziz University  /  Hydrogeology');
  $('welcomeTitle').innerHTML=t('رَصْد الأمطار<span>ودراسة السيول</span>','Rainfall atlas<span>and flood research</span>');
  $('introDesc').textContent=t('استكشف أحواض مكة المكرمة والباحة، وقارن سجلات الأمطار التاريخية على خريطة تفاعلية.','Explore the watersheds of Makkah and Al-Bahah and compare historical rainfall records on an interactive map.');
- $('enterMap').textContent=t('استكشف المنصة  ←','Explore the map  →'); $('enterWeather').textContent=t('الطقس المباشر','Live weather');
+ $('enterMap').textContent=t('استكشف المنصة  ←','Explore the map  →'); $('enterWeather').textContent=t('الطقس المباشر','Live weather'); $('enterWeather').onclick=e=>{e.preventDefault();e.stopPropagation();window.location.assign('https://nawaf-almarwaee.github.io/RASD/live-weather.html');};
  $('enterTeam').textContent=t('الفريق العلمي','Research team');
  $('introReset').textContent=t('نطاق الدراسة','Study extent');
  const years=R.flatMap(s=>s.years.map(v=>v[0]));
- $('introStats').innerHTML=[[BAS.features.length,t('حوضًا مائيًا','Watersheds')],[R.length,t('محطة أمطار','Rain gauges')],[Math.min(...years)+'–'+Math.max(...years),t('فترة السجلات','Record period')]].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
+ $('introStats').innerHTML=[[BAS.features.length,t('حوضًا مائيًا','Watersheds')],[R.length,t('محطة أمطار','Rain gauges')],[Math.min(...years)+'–'+Math.max(...years),t('السجلات التاريخية','Historical records')]].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
  $('introNote').textContent=t('مشروع تخرج بحثي. للتنبيهات الرسمية راجع المركز الوطني للأرصاد والدفاع المدني.','A graduation research project. Refer to NCM and Civil Defense for official warnings.');
  $('introMap').setAttribute('aria-label',t('خريطة الأحواض التقريبية، اختر حوضًا لعرض مساحته','Approximate watersheds. Select a basin to see its area.'));
  $('layerToggle').innerHTML=lineIcon('M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5')+t('الطبقات','Layers');
