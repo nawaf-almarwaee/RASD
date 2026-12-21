@@ -2,5 +2,6 @@ __pycache__/
 *.pyc
 research-toolkit/outputs/
 *.xlsx
-research-toolkit/data/geology/
+research-toolkit/data/geology/*
+!research-toolkit/data/geology/Geological_Map.zip
 research-toolkit/data/lithology_SGS.*

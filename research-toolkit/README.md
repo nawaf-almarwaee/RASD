@@ -71,5 +71,5 @@ All outputs go to `outputs/` (tables named after the paper: Table2 AHP matrix, T
 
 ## 2.1 — soil and lithology classified (21 Dec 2026)
 - `00c_soil_dsmw.py` on the supervisor's clipped FAO DSMW (`data/soil/DSMW.shp`, 12 units): hydrologic soil groups A 21,732 · B 54,866 · C 73,288 · D 943 km² → `data/soil_DSMW.shp`.
-- `00d_lithology_sgs.py` on SGS KSA_0250K (10,670 polygons after clipping to the boundary): classes 1 56,038 · 2 7,474 · 3 31,582 · 4 26,975 · 5 28,822 km² → `data/lithology_SGS.shp` (field `litho_cls`; not committed – SGS data, 54 MB). 29 units fell to class 4 by default: review `results_now/lithology_classes.csv`.
+- `00d_lithology_sgs.py` on SGS KSA_0250K (10,670 polygons after clipping to the boundary): classes 1 56,038 · 2 7,474 · 3 31,582 · 4 26,975 · 5 28,822 km² → `data/lithology_SGS.shp` (field `litho_cls`; regenerated locally, 54 MB). The supervisor's original SGS archive is in `data/geology/Geological_Map.zip` (60 MB) and 00d unpacks it automatically. 29 units fell to class 4 by default: review `results_now/lithology_classes.csv`.
 - Simplified web layers for the platform: `data/web/geology_classes.json`, `data/web/soil_dsmw.json`.

@@ -35,6 +35,14 @@ def classify(text):
     return 4, 'unmatched'
 
 def main():
+    ZIP = SRC.with_suffix('.zip')
+    if not SRC.exists() and ZIP.exists():   # the repo ships the supervisor's original archive; unpack it on first run
+        import zipfile
+        with zipfile.ZipFile(ZIP) as z:
+            for m in z.namelist():
+                if m.endswith('/'): continue
+                name = m.split('/')[-1]
+                if name.startswith('Geological_Map.'): (SRC.parent / name).write_bytes(z.read(m))
     if not SRC.exists(): raise SystemExit(f'Missing {SRC} – copy Geological_Map.shp/.shx/.dbf/.prj into data/geology/.')
     g = gpd.read_file(SRC)
     if C.BOUNDARY.exists():   # the supplied map is clipped to a rectangle; keep only the study area
