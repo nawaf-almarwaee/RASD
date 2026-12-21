@@ -1170,6 +1170,8 @@ header .upd{margin-inline-start:auto!important}
  #welcome .introBar .introLinks{gap:5px}
  #welcome .introBar .introLinks button{padding:6px 8px}
 }
+</style><style id="side-tools-readable-kpi">
+#mapTools{position:absolute;inset-inline-end:8px;top:48px;z-index:850;display:flex;flex-direction:column;align-items:stretch;gap:4px;max-width:116px;padding:5px;background:#091a25e8;border:1px solid #38616d;border-radius:10px}#mapTools button{font-size:11px;white-space:normal;min-height:30px;padding:5px 7px}#mapOpacityLabel{display:none!important}#stage{position:relative}#mapTools #sideLayers{color:#5eead4}#p-ov>.g4 .kpi .hd,#p-ov>.g4 .kpi .s{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}#p-ov>.g4 .kpi .hd>span:first-child{min-width:0}#p-ov>.g4 .kpi{min-width:0!important;height:auto!important}#p-ov>.g4 .kpi .s{line-height:1.5!important} @media(max-width:760px){#p-ov>.g4 .kpi{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"hd v" "s s"!important;padding:9px 10px!important;gap:4px!important}#p-ov>.g4 .kpi .hd{font-size:12px!important;flex-wrap:wrap!important}#p-ov>.g4 .kpi .s{font-size:11px!important}#mapTools{max-width:96px;top:40px}#mapTools button{font-size:10px;min-height:29px}}
 </style></head>
 <body>
 <section id="welcome" hidden aria-labelledby="welcomeTitle">
@@ -1200,11 +1202,13 @@ header .upd{margin-inline-start:auto!important}
     <div class="navdd" id="navDD">
     <button data-p="rain" data-i="navRain">الأمطار</button>
     <button data-p="atlas" data-i="navAtlas">أطلس الأمطار</button>
+    <button data-p="gis" data-i="navGIS">البيانات الجيومكانية</button>
     <button data-p="lab" data-i="navLab">مختبر السيناريوهات</button>
     <button data-p="method" data-i="navMethod">المنهجية</button>
-    <button data-p="src" data-i="navSrc">المصادر والمراجع</button>
-    <button data-p="gis" data-i="navGIS">البيانات الجيومكانية</button>
+
+
     <button data-p="research" data-i="navResearch">البحث والتحقق</button>
+    <button data-p="src" data-i="navSrc">المصادر والمراجع</button>
     <button data-p="team" data-i="navTeam">الفريق العلمي</button>
     </div>
   </nav>
@@ -1285,7 +1289,7 @@ header .upd{margin-inline-start:auto!important}
         <button class="chip" data-l="geo" title="الصخور — هيئة المساحة الجيولوجية 1:250,000">🪨 <span data-i="lGeo">الصخور</span></button><button class="chip" data-l="elev" title="الارتفاعات عن سطح البحر — اضغط أي نقطة لمعرفة ارتفاعها">🏔️ <span data-i="lElev">الارتفاعات</span></button><button class="chip" data-l="soil" title="التربة — خريطة FAO العالمية DSMW">🟫 <span data-i="lSoil">التربة</span></button><button class="chip" data-l="fsi" title="قابلية السيول FSI" id="fsiChip">▦ <span data-i="lFsi">القابلية FSI</span></button>
       </div>
       </div>
-      <div id="mapTools"><button id="mapExpand" aria-pressed="false">⛶</button><button id="mapSaudi">المملكة</button><button id="mapStudy">نطاق الدراسة</button><button id="mapMeasure" aria-pressed="false">قياس المسافة</button><button id="mapArea" aria-pressed="false">قياس المساحة</button><button id="mapClear">مسح</button><label id="mapOpacityLabel">الشفافية <input id="mapOpacity" type="range" min="15" max="95" value="65"></label></div><div id="mapReadout" aria-live="polite"></div><div class="stage" id="stage"><div class="shadow"></div><div id="map"></div><div class="radarT" id="radarT"></div><div class="modelT" id="modelT"></div>
+      <div id="mapTools"><button id="sideLayers" type="button">الطبقات</button><button id="mapExpand" aria-pressed="false">⛶</button><button id="mapSaudi">المملكة</button><button id="mapStudy">نطاق الدراسة</button><button id="mapMeasure" aria-pressed="false">قياس المسافة</button><button id="mapArea" aria-pressed="false">قياس المساحة</button><button id="mapClear">مسح</button><label id="mapOpacityLabel">الشفافية <input id="mapOpacity" type="range" min="15" max="95" value="65"></label></div><div id="mapReadout" aria-live="polite"></div><div class="stage" id="stage"><div class="shadow"></div><div id="map"></div><div class="radarT" id="radarT"></div><div class="modelT" id="modelT"></div>
         <div class="player" id="player"><button class="plb" id="plPlay" title="Play">▶</button>
           <span class="plsrc" id="plSrc">📡 <span data-i="plRd">رصد الرادار</span> ← 🔮 <span data-i="plFc">توقع 48 ساعة</span></span>
           <div class="pltrack"><input type="range" id="plSlider" min="0" max="47" value="0"><div class="plticks" id="plTicks"></div></div>
@@ -1915,7 +1919,7 @@ function reportShell(title,body){ const dir=LANG==='en'?'ltr':'rtl';
   .disc{margin-top:22px;font-size:11.5px;color:#56707a;border-top:1px solid #cfdde2;padding-top:8px} @media print{body{margin:14mm}}
   </style></head><body><div class="hd"><div><h1>${title}</h1><small>${t('رَصْد — منصة رصد قابلية السيول والإنذار المبكر · مكة المكرمة والباحة','RASD — flood susceptibility & early-warning platform · Makkah & Al-Bahah')}</small></div><small>${VERSION_STR()}</small></div>${body}
   <div class="disc">${t('أداة دعم قرار بحثية — مشروع تخرج، قسم جيولوجيا المياه، كلية التعدين، جامعة الملك عبدالعزيز. ليست قناة إنذار رسمية؛ يُرجع للمركز الوطني للأرصاد والدفاع المدني.','Research decision-support tool — graduation project, Hydrogeology Dept., School of Mines, King Abdulaziz University. Not an official warning channel; refer to NCM and Civil Defense.')}</div>
-  <script>setTimeout(()=>print(),600)<\/script></body></html>`; }
+  <script>setTimeout(()=>print(),600)<\/script><script>(function(){const tools=document.getElementById('mapTools'),stage=document.getElementById('stage'),chips=document.getElementById('chips'),side=document.getElementById('sideLayers');if(!tools||!stage||!chips||!side)return;stage.appendChild(tools);if(window.L)L.DomEvent.disableClickPropagation(tools);side.onclick=()=>{chips.hidden=!chips.hidden;side.setAttribute('aria-expanded',String(!chips.hidden));};function localize(){side.textContent=document.documentElement.lang==='en'?'Layers':'الطبقات'}document.getElementById('langBtn')?.addEventListener('click',()=>setTimeout(localize,0));localize();})();</script></body></html>`; }
 function openReport(title,body){ const w=window.open('','_blank'); if(!w){ alert(t('اسمح بالنوافذ المنبثقة لفتح التقرير','Allow pop-ups to open the report')); return; } w.document.open(); w.document.write(reportShell(title,body)); w.document.close(); }
 function stationReport(){ const s=R.find(r=>r.code===stCode), q=stQual(s), g=GUM.find(x=>x.code===stCode);
   const svgOf=id=>{ const e=document.querySelector('#'+id+' svg'); return e?e.outerHTML:''; };
