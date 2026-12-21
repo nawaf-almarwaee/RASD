@@ -510,7 +510,7 @@ header .proj{flex:1 1 0}
 @media screen and (max-width:899.98px), screen and (hover:none) and (max-width:1100px), screen and (pointer:coarse) and (max-width:1100px){header .proj{display:none}}
 @media print{header .proj .p1{color:#b3261e}}
 /* ---- overview fits one laptop screen (no page scrolling) ---- */
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  #p-ov.on{display:flex!important;flex-direction:column;gap:10px;height:var(--ovH,calc(100vh - 150px));min-height:360px;overflow:hidden}
  body.ovon main{padding-top:10px!important;padding-bottom:10px!important}
  #p-ov .maphd{margin-bottom:6px} #p-ov .maphd h3{font-size:15px}
@@ -554,7 +554,7 @@ header .proj{flex:1 1 0}
 #p-ov .arrive::-webkit-scrollbar,#p-ov .chips::-webkit-scrollbar{display:none}
 #p-ov .arrive>*{flex:0 0 auto}
 #p-ov .arrive .ac{padding:2px 8px;font-size:11px}
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  #p-ov>.g3>.gauge,#p-ov>.g3>.compact{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
 }
 @media screen and (min-width:1100px) and (min-height:600px) and (max-height:900px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px) and (max-height:900px){
@@ -566,7 +566,7 @@ header .proj{flex:1 1 0}
 }
 
 /* ---- laptop/desktop overview: big map, slim sides, compact KPIs (v2.1) ---- */
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  header nav button{font-size:11.5px!important;padding:4px 8px!important}
  header nav{gap:2px!important}
  #p-ov>.g3{grid-template-columns:minmax(175px,.5fr) minmax(0,3.3fr) minmax(185px,.55fr)!important;gap:10px!important}
@@ -625,7 +625,7 @@ header .proj a:hover{color:#5fe0cf;border-bottom-color:#5fe0cf}
  header .upd{margin-inline-start:auto!important}
  header .proj{position:absolute!important;left:57%;top:50%;transform:translate(-50%,-50%);width:400px;max-width:400px;margin:0!important}
 }
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  #p-ov>.g4 .kpi{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hd v" "s v";column-gap:10px;row-gap:1px;align-items:center;padding:6px 12px 6px!important}
  #p-ov>.g4 .kpi .hd{grid-area:hd;font-size:12.5px!important}
  #p-ov>.g4 .kpi .v{grid-area:v;margin:0!important}
@@ -650,7 +650,7 @@ header .proj .pstu,header .proj .pstu a{color:#62e3a4!important}
 .badge.in .t{font-size:10px;padding:1px 7px;border-radius:6px}
 .gtabs{display:none}
 #p-ov .stage .arrive:empty{display:none}
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  header{height:50px!important;padding-top:0!important;padding-bottom:0!important}
  header .brand svg{width:28px;height:28px} header .brand b{font-size:20px} header .brand small{font-size:9px;letter-spacing:2px}
  header .hbtn{height:28px;min-width:30px;font-size:12px}
@@ -692,7 +692,7 @@ header .proj .pstu,header .proj .pstu a{color:#62e3a4!important}
 #gCard[data-gt="r"] #wRisk .tabl{font-size:11px}
 
 /* ---- v2.4: wider side panels at 75%, centred thin control rows, events tab ---- */
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  #p-ov>.g3{grid-template-columns:minmax(200px,.55fr) minmax(0,3.3fr) minmax(205px,.58fr)!important}
  #p-ov>.g3>.gauge,#p-ov>.g3>.compact{font-size:12px!important;text-align:start}
  #p-ov>.g3>.gauge h3,#p-ov>.g3>.compact h3{font-size:14px!important}
@@ -718,7 +718,7 @@ header .proj .pstu,header .proj .pstu a{color:#62e3a4!important}
 /* ---- v2.5: KPIs in the right rail, bigger readable text, rain+model on one row, legend strip ---- */
 .locb{margin-inline-start:auto;border:1px solid #2f5566;background:#0f2a37;color:#cfe6ee;border-radius:7px;font:inherit;font-size:11px;padding:1px 7px;cursor:pointer;white-space:nowrap}
 .locb:hover{border-color:#31c5b2;color:#fff}
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  header{height:62px!important}
  header .brand svg{width:34px;height:34px} header .brand b{font-size:24px} header .brand small{font-size:10px}
  header .hbtn{height:32px;min-width:34px;font-size:13px}
@@ -752,7 +752,7 @@ header .proj .pstu,header .proj .pstu a{color:#62e3a4!important}
 
 /* panel-only scale (map stays at native resolution) */
 body.uiz>header,body.uiz #p-ov>.g4,body.uiz #p-ov>.g3>.gauge>*,body.uiz #p-ov>.g3>.compact>*,body.uiz #p-ov .maptop,body.uiz #p-ov .player,body.uiz #p-ov .stage .arrive,body.uiz #p-ov .stage .legbar{zoom:var(--uiz,1)}
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  body.uiz #p-ov.on{grid-template-columns:minmax(200px,.46fr) minmax(0,3.5fr) minmax(195px,.46fr)}
 }
 
@@ -821,7 +821,7 @@ body.uiz>header,body.uiz #p-ov>.g4,body.uiz #p-ov>.g3>.gauge>*,body.uiz #p-ov>.g
 .radarInfo small{color:#9fb6c2} .radarInfo .rx{float:left;background:none;border:0;color:#9fb6c2;cursor:pointer;font-size:14px}
 .peak span{display:inline-block;white-space:nowrap;background:rgba(40,20,8,.88);color:#ffd9a0;border:1px solid #c98a3a;border-radius:7px;padding:1px 6px;font-size:12px;font-weight:700;transform:translate(-50%,-50%)}
 .stage.elevcur .leaflet-container{cursor:crosshair}
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  header{height:84px!important}
  header .proj{width:660px!important;max-width:660px!important;line-height:1.35!important}
  header .proj .p1{font-size:18px!important;font-weight:800} header .proj .p2{font-size:16px!important} header .proj .p3{font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -831,7 +831,7 @@ body.uiz>header,body.uiz #p-ov>.g4,body.uiz #p-ov>.g3>.gauge>*,body.uiz #p-ov>.g
 /* ---- v3.6: compact KPI rows, tidy tabs, location control ---- */
 .locctl{display:grid!important;place-items:center;width:30px;height:30px;font-size:16px;background:#0d2433!important;color:#fff!important;text-decoration:none;cursor:pointer;margin-top:6px!important}
 .me span{display:block;width:18px;height:18px;border-radius:50%;background:#2f8cff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,140,255,.3)}
-@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+@media screen and (min-width:1100px) and (min-height:600px){
  #p-ov>.g4{gap:6px!important}
  #p-ov>.g4 .kpi{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"hd v" "s s"!important;align-items:center!important;column-gap:8px!important;row-gap:0!important;padding:6px 10px!important}
  #p-ov>.g4 .kpi .hd{grid-area:hd;font-size:12.5px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -1170,40 +1170,129 @@ header .upd{margin-inline-start:auto!important}
  #welcome .introBar .introLinks{gap:5px}
  #welcome .introBar .introLinks button{padding:6px 8px}
 }
-</style><style id="side-tools-readable-kpi">
-#mapTools{position:absolute;inset-inline-end:8px;top:48px;z-index:850;display:flex;flex-direction:column;align-items:stretch;gap:4px;max-width:116px;padding:5px;background:#091a25e8;border:1px solid #38616d;border-radius:10px}#mapTools button{font-size:11px;white-space:normal;min-height:30px;padding:5px 7px}#mapOpacityLabel{display:none!important}#stage{position:relative}#mapTools #sideLayers{color:#5eead4}#p-ov>.g4 .kpi .hd,#p-ov>.g4 .kpi .s{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}#p-ov>.g4 .kpi .hd>span:first-child{min-width:0}#p-ov>.g4 .kpi{min-width:0!important;height:auto!important}#p-ov>.g4 .kpi .s{line-height:1.5!important} @media(max-width:760px){#p-ov>.g4 .kpi{grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"hd v" "s s"!important;padding:9px 10px!important;gap:4px!important}#p-ov>.g4 .kpi .hd{font-size:12px!important;flex-wrap:wrap!important}#p-ov>.g4 .kpi .s{font-size:11px!important}#mapTools{max-width:96px;top:40px}#mapTools button{font-size:10px;min-height:29px}}
-</style><style id="rasd-layout-final">
-#p-ov .maptop .rainbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px!important;width:100%;white-space:normal!important;overflow:visible!important}
-#p-ov .maptop .rainbar>b{display:inline-block!important;order:0!important;font-size:11px!important;white-space:nowrap!important;margin:0!important}
-#p-ov .maptop #rainSeg,#p-ov .maptop #modelSeg{order:0!important;flex:0 1 auto!important;min-width:0}
-#p-ov .maptop .rainbar>b:nth-of-type(2){margin-inline-start:8px!important}
-#p-ov .maptop #chips,#p-ov .maptop #chips[hidden]{position:static!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;width:100%!important;max-height:none!important;overflow:visible!important;padding:3px!important;gap:4px!important;background:transparent!important;border:0!important;box-shadow:none!important;order:3!important}
-#p-ov .maptop #chips>*{width:auto!important;flex:0 0 auto!important;font-size:11px!important;padding:4px 7px!important;white-space:nowrap!important}
-#p-ov .maptop #chips .layer-group,#p-ov .maptop #chips #layersClose{display:none!important}
-#p-ov>.g4 .kpi{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"hd" "v" "s"!important;gap:2px!important;padding:7px 10px!important;min-height:0!important;height:auto!important}
-#p-ov>.g4 .kpi .hd{grid-area:hd!important;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:5px!important;font-size:12px!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
-#p-ov>.g4 .kpi .hd [data-i]{min-width:0!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
-#p-ov>.g4 .kpi .hd .ic{flex:0 0 auto!important;width:22px!important;height:22px!important;margin:0!important;transform:none!important}
-#p-ov>.g4 .kpi .v{grid-area:v!important;justify-content:flex-start!important;margin:0!important;font-size:24px!important;line-height:1.15!important;white-space:normal!important}
-#p-ov>.g4 .kpi .v.status{font-size:16px!important;overflow-wrap:normal!important;word-break:normal!important}
-#p-ov>.g4 .kpi .s,#p-ov>.g4 .kpi:first-child .s{grid-area:s!important;display:block!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important;font-size:11px!important;line-height:1.35!important;text-align:start!important}
-#p-ov #gCard h3{text-align:center!important;font-size:13px!important}#p-ov #gauge{max-width:220px!important;width:100%!important;margin-inline:auto!important}
-@media(min-width:1101px){body #p-ov.on,body.uiz #p-ov.on{grid-template-columns:minmax(255px,1fr) minmax(0,3.1fr) minmax(205px,.85fr)!important}#p-ov>.g4{gap:5px!important}#p-ov #gCard{min-height:0!important}}
-@media(max-width:760px){#p-ov>.g4 .kpi .v{font-size:20px!important}#p-ov>.g4 .kpi .hd{font-size:11px!important}#p-ov .maptop #chips>*{min-height:30px}}
-</style><style id="layout-verified-v3">
-#welcome #introStats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:20px 0!important}#welcome #introStats div{border:1px solid #31505a!important;border-radius:10px;padding:9px!important}#welcome #introStats b{font-size:clamp(18px,2vw,28px)!important}#welcome #modernRainLink{display:inline-flex!important;border:1px solid #38616d;border-radius:10px;padding:10px;text-decoration:none}
-html body #p-ov .maptop{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important}
-html body #p-ov .maptop .maphd,html body #p-ov .maptop .rainbar{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:center!important}
-html body #p-ov .maptop .rainbar>b{display:inline-flex!important;order:0!important}
-html body #p-ov .maptop #chips,html body #p-ov .maptop #chips[hidden]{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important;max-height:none!important;overflow:visible!important}
-html body #p-ov>.g4>.kpi{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:3px!important;padding:7px 10px!important}
-html body #p-ov>.g4>.kpi>.hd{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;width:100%!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}
-html body #p-ov>.g4>.kpi>.hd>span[data-i]{flex:1 1 110px!important;min-width:0!important;word-break:normal!important;overflow-wrap:normal!important}
-html body #p-ov>.g4>.kpi>.v{display:flex!important;flex-wrap:wrap!important;width:100%!important;justify-content:flex-start!important;font-size:22px!important}
-html body #p-ov>.g4>.kpi>.v.status{font-size:15px!important}
-html body #p-ov>.g4>.kpi>.s{display:block!important;width:100%!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
-@media(min-width:1101px){html body #p-ov.on,html body.uiz #p-ov.on{grid-template-columns:minmax(260px,24%) minmax(0,1fr) minmax(180px,17%)!important}}
-</style></head>
+</style><style id="rasd-overview-repair">
+/* A single overview-specific layout. The same styles are not included in reportShell(). */
+#welcome #introStats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:12px 0!important}
+#welcome #introStats div{border:1px solid #31505a;border-radius:10px;padding:8px}
+#welcome #introStats b{font-size:clamp(18px,2vw,28px)}
+#welcome #modernRainLink{display:inline-flex;border:1px solid #38616d;border-radius:10px;padding:8px;text-decoration:none}
+#p-team .phead{text-align:center}#p-team .phead .sub{text-align:center;margin-inline:auto}
+#p-ov .mapcard{min-width:0!important;display:flex;flex-direction:column}
+#p-ov .maptop{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:0 0 6px!important;min-width:0}
+#p-ov .maptop .maphd,#p-ov .maptop .rainbar{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;margin:0!important;min-width:0;width:100%}
+#p-ov .maptop .maphd h3{display:block!important;flex:1 1 170px!important;font-size:14px!important;white-space:normal!important;margin:0!important}
+#p-ov .maptop .brk,#p-ov .maptop .sp{display:none!important}
+#p-ov .maptop #baseSeg{width:auto!important;flex:0 1 auto;order:0!important}
+#p-ov .maptop #gsWrap{display:block!important;min-width:120px;flex:1 1 150px!important;order:0!important}
+#p-ov .maptop #gsQ{width:100%;min-width:0}
+#p-ov .maptop .opac{display:flex!important;align-items:center;gap:4px;font-size:11px}
+#p-ov .maptop .opac input{width:68px}
+#p-ov .maptop .rainbar>b{display:inline-flex!important;font-size:11px!important;order:0!important;white-space:nowrap;margin:0!important}
+#p-ov .maptop #rainSeg,#p-ov .maptop #modelSeg{order:0!important;flex:0 1 auto!important;min-width:0;max-width:100%}
+#p-ov .maptop .seg button{padding:5px 8px!important;font-size:11.5px!important;white-space:nowrap;min-height:28px}
+#p-ov #layerToggle{padding:4px 9px!important;font-size:12px!important;min-height:29px}
+#p-ov .maptop #chips[hidden]{display:none!important}
+#p-ov .maptop #chips:not([hidden]){position:static!important;inset:auto!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important;width:100%!important;max-width:100%!important;min-width:0;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important;scrollbar-width:thin!important;padding:3px 1px 5px!important;margin:0!important;background:transparent!important;border:none!important;border-radius:0!important;box-shadow:none!important}
+#p-ov .maptop #chips::-webkit-scrollbar{display:block!important;height:5px}
+#p-ov #chips .layer-group,#p-ov .maptop #chips>#layersClose{display:none!important}
+#p-ov .maptop #chips>button:not(#layersClose){flex:0 0 auto!important;display:inline-flex!important;align-items:center;justify-content:center;min-height:28px;width:auto!important;max-width:none!important;white-space:nowrap!important;font-size:11.5px!important;padding:4px 8px!important;margin:0;border-radius:8px!important}
+#p-ov #chips .modern-chip{background:#123340;color:#bceae3;border:1px solid #38616d;cursor:pointer}
+#p-ov #chips .modern-chip[aria-pressed=true]{background:#0d887d;color:white;border-color:#5eead4}
+#p-ov #stage{position:relative;isolation:isolate;box-sizing:border-box}
+#p-ov #stage #mapTools{position:absolute!important;top:122px!important;right:8px!important;left:auto!important;display:flex;flex-direction:column;gap:3px;align-items:stretch;z-index:850;width:106px;padding:4px;background:#091a25ee;border:1px solid #38616d;border-radius:9px}
+#p-ov #stage #mapTools button{min-height:26px!important;font-size:11px!important;padding:3px 4px!important;line-height:1.25;white-space:normal;color:#e3f2f3}
+#p-ov #stage #mapTools #sideLayers,#p-ov #stage #mapOpacityLabel{display:none!important}
+#p-ov #map .leaflet-top.leaflet-right{right:0!important;left:auto!important}
+#p-ov #map .leaflet-control-zoom{margin-top:8px;margin-right:10px}
+#p-ov #map .locctl{margin-right:10px}
+#p-ov #stage .arrive{left:8px!important;right:50px!important;max-width:none!important;overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:thin!important;justify-content:flex-start!important;gap:4px!important;padding:4px 6px!important}
+#p-ov #stage .arrive>b,#p-ov #stage .arrive .ac{font-size:11px!important}
+#p-ov #stage .arrive .ac{padding:2px 5px!important}
+#p-ov #stage .radarT,#p-ov #stage .modelT{right:126px!important;left:auto!important;max-width:calc(100% - 138px)!important}
+#p-ov .mapcard>.legbar{display:flex!important;position:static!important;flex-wrap:wrap!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;width:100%;max-width:none!important;gap:4px 14px!important;background:#0b202a;border:1px solid #244453;border-radius:8px;padding:5px 8px!important;margin:5px 0 0!important;max-height:100px;overflow:auto;scrollbar-width:thin}
+#p-ov .mapcard>.legbar .legrow{font-size:10.5px!important;line-height:1.35;white-space:normal!important;display:flex;align-items:center;justify-content:center;flex:0 1 auto;flex-wrap:wrap!important;gap:4px!important;margin:0!important}
+#p-ov .mapcard>.legbar .legrow.off{display:none!important}
+#p-ov .mapcard>.legbar .rlegend i{width:clamp(15px,1.35vw,27px);height:7px}
+#p-ov .mapcard>.legbar .legend .bar{width:100px;height:6px}
+#p-ov #mapReadout:empty{display:none}
+#p-ov #gCard,#p-ov #wCard{min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin}
+#p-ov #gCard h3,#p-ov #wCard h3{font-size:13px!important;text-align:start;margin:3px 0}
+#p-ov #gauge{flex:0 0 auto!important;width:136px!important;max-width:100%!important;height:100px!important;margin:0 auto!important}
+#p-ov #gCard .fc7{margin-top:4px;padding-top:4px}
+#p-ov #gCard .fc7 .d{margin:3px 0;gap:4px;line-height:1.05;font-size:11px}#p-ov #gCard .fc7 .d small{line-height:1.05;font-size:9.5px}#p-ov #gCard .fc7 .h{margin-bottom:4px;line-height:1.2}
+#p-ov #gCard .citysel{margin-top:3px;display:flex!important;flex-direction:row!important;align-items:center!important;gap:4px;min-width:0;font-size:11px;line-height:1.2}#p-ov #gCard .citysel select{min-width:0;flex:1;width:auto!important;padding:4px 6px!important;min-height:28px}
+@media (min-width:1100px) and (min-height:600px){
+ html body #p-ov.on,html body.uiz #p-ov.on{display:grid!important;grid-template-columns:minmax(220px,14%) minmax(0,1fr) minmax(215px,14%)!important;grid-template-rows:auto minmax(0,1fr)!important;grid-template-areas:"k m w" "g m w";height:var(--ovH,calc(100dvh - 110px))!important;min-height:620px!important;gap:10px!important;overflow:visible!important}
+ #p-ov>.g3{display:contents!important}
+ #p-ov>.g4{display:flex!important;flex-direction:column!important;grid-area:k;margin:0!important;gap:5px!important}
+ #p-ov>.g3>.mapcard{display:flex!important;grid-area:m;min-height:0!important;height:auto!important}
+ #p-ov>.g3>#gCard{display:flex!important;grid-area:g;height:auto!important;padding:9px!important}
+ #p-ov>.g3>#wCard{display:flex!important;grid-area:w;height:auto!important;padding:10px!important}
+ #p-ov>.g4>.kpi{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"hd v" "s s"!important;align-items:center!important;column-gap:6px!important;row-gap:2px!important;padding:7px 9px!important;min-height:0!important;height:auto!important;text-align:start}
+ #p-ov>.g4>.kpi>.hd{grid-area:hd;display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;font-size:11.5px!important;line-height:1.3;white-space:normal!important;min-width:0;overflow:visible!important}
+ #p-ov>.g4>.kpi>.hd>span[data-i]{min-width:0;white-space:normal!important;overflow:visible!important}
+ #p-ov>.g4>.kpi>.hd .ic{display:none!important}
+ #p-ov>.g4>.kpi>.v{grid-area:v;display:flex!important;flex-wrap:nowrap!important;justify-content:flex-end!important;align-items:baseline!important;font-size:22px!important;line-height:1.1;margin:0!important;white-space:nowrap!important;gap:3px}
+ #p-ov>.g4>.kpi>.v u{font-size:11px!important}
+ #p-ov>.g4>.kpi>.v.status{font-size:14px!important;white-space:normal!important}
+ #p-ov>.g4>.kpi>.s,#p-ov>.g4>.kpi:first-child>.s{grid-area:s;display:block!important;text-align:start!important;font-size:11px!important;line-height:1.25!important;white-space:normal!important;overflow:visible!important}
+ #p-ov>.g4>.kpi>.s:empty{display:none!important}
+ #p-ov .mapcard #stage{flex:1 1 0!important;min-height:330px!important;height:auto!important}
+ #p-ov #ovTabs{display:none!important}
+ #p-ov #wCard .ditem{padding:8px 0!important}
+ #p-ov #wCard .stbox{padding:8px!important}
+ #p-ov #wCard .tipbox{padding:9px!important}
+ #p-ov #gCard .gtabs,#p-ov #wCard .gtabs{flex:0 0 auto;margin:0!important}
+ #p-ov #gCard,#p-ov #wCard{gap:4px!important}
+ #p-ov #gCard .gtabs button,#p-ov #wCard .gtabs button{padding:4px 7px!important;line-height:1.2!important;font-size:12px!important}
+ #p-ov #gCard h3{font-size:12.5px!important;line-height:1.25!important;margin:2px 0!important}
+ #p-ov #gCard #gPill{padding:4px 6px!important;line-height:1.3;font-size:11px!important;min-height:0!important}
+ #p-ov #gCard .foot{font-size:10px!important;line-height:1.25!important;margin:0!important}
+ #p-ov #wCard .ditem{padding:5px 0!important}
+ #p-ov #wCard .ditem .x,#p-ov #wCard .ditem .k{line-height:1.2!important}
+ #p-ov #wCard .ditem .vv{line-height:1.2!important;margin:3px 0!important}
+ #p-ov #wCard .stbox .dd,#p-ov #wCard .tipbox{line-height:1.4!important}
+
+}
+@media (min-width:1100px) and (max-height:820px){
+ #p-ov #gauge{height:66px!important;width:104px!important}
+ #p-ov #gCard{gap:2px!important}
+ #p-ov #gCard .fc7 .d{margin:2px 0;font-size:10.5px}
+ #p-ov #gCard .fc7 .d small{font-size:9px}
+ #p-ov #gCard .fc7 .h{font-size:11px}
+ #p-ov #gCard .gtabs button{padding:3px 6px!important}
+ #p-ov>.g4>.kpi{padding:5px 8px!important}
+}
+@media (max-width:1099px),(max-height:599px){
+ body.ovon #p-ov.on{height:auto!important;min-height:0!important;overflow:visible!important;display:flex!important;flex-direction:column!important}
+ #p-ov>.g3{display:block!important;flex:0 0 auto!important}
+ #p-ov>.g3>.card{display:none!important;height:auto!important}
+ #p-ov[data-ovt="map"]>.g3>.mapcard,#p-ov:not([data-ovt])>.g3>.mapcard,#p-ov[data-ovt="risk"]>.g3>#gCard,#p-ov[data-ovt="wx"]>.g3>#wCard{display:flex!important}
+ #p-ov #ovTabs{display:flex!important}
+ #p-ov>.g4{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+ #p-ov>.g4>.kpi{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"hd v" "s s"!important;min-height:0!important;padding:8px!important;gap:3px!important;text-align:start}
+ #p-ov>.g4>.kpi>.hd{grid-area:hd;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;font-size:11px!important;line-height:1.3!important;min-width:0!important;white-space:normal!important}
+ #p-ov>.g4>.kpi>.hd span[data-i]{display:block!important;white-space:normal!important;overflow:visible!important}
+ #p-ov>.g4>.kpi>.hd .ic{display:none!important}
+ #p-ov>.g4>.kpi>.v{grid-area:v;justify-content:flex-end!important;font-size:17px!important;max-width:none!important;white-space:nowrap!important}
+ #p-ov>.g4>.kpi>.v.status{font-size:12px!important;white-space:normal!important}
+ #p-ov>.g4>.kpi>.s{display:none!important}
+ #p-ov #stage{height:clamp(400px,55svh,580px)!important;min-height:400px!important;flex:0 0 auto!important;padding-bottom:46px!important}
+ #p-ov #stage #map{bottom:46px!important}
+ #p-ov #player{bottom:0!important;left:0!important;right:0!important;transform:none!important;width:auto!important;max-width:none!important}
+ #p-ov #stage #mapTools{width:92px;top:130px!important}
+ #p-ov #stage #mapTools button{min-height:30px!important;font-size:10.5px!important}
+ #p-ov .maptop #rainSeg,#p-ov .maptop #modelSeg{flex:1 1 auto!important;overflow-x:auto}
+ #p-ov .maptop .opac{display:flex!important;flex:1 0 100%}
+ #p-ov .maptop .maphd h3{flex:1 0 100%!important}
+ #p-ov .mapcard>.legbar{max-height:130px}
+ #p-ov .maptop #gsWrap{flex:1 0 100%!important}
+}
+body.mapExpanded #p-ov .mapcard{min-height:100dvh!important}
+body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px!important;height:auto!important}
+@media(min-width:1000px){#welcome #introStats{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+</style>
+</head>
 <body>
 <section id="welcome" hidden aria-labelledby="welcomeTitle">
  <div id="introMap"></div>
@@ -1639,7 +1728,7 @@ document.querySelectorAll('#baseSeg button,#rainSeg button,#modelSeg button,#chi
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('navMore').setAttribute('aria-expanded','false');$('navMore').focus();}});
 function navMoreLbl(){ const b=document.querySelector('#navDD button.on'); $('navMoreT').textContent=b?b.textContent:t('الصفحات','Pages'); $('navMore').classList.toggle('on',!!b); }
 function showPage(p){
-  leaveHome();setDrawer(false);
+  leaveHome();setDrawer(p==='ov'&&!isCompactUI());
   curPage=p;
   document.querySelectorAll('#nav button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); try{navMoreLbl();}catch(e){}
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
@@ -1677,7 +1766,7 @@ function drawGauge(v){
   g.append('text').attr('text-anchor','middle').attr('y',4).attr('font-size',38).attr('font-weight',700).attr('fill','#10262a').text(v==null?'—':f(v,1));
   g.append('text').attr('text-anchor','middle').attr('y',30).attr('font-size',15).attr('fill','#4b6366').text(t('ملم','mm'));
   g.append('text').attr('x',-82).attr('y',62).attr('font-size',11).attr('fill','#7d9194').attr('text-anchor','middle').text('0');
-  g.append('text').attr('x',82).attr('y',62).attr('font-size',11).attr('fill','#7d9194').attr('text-anchor','middle').text('50');
+  g.append('text').attr('x',82).attr('y',62).attr('font-size',11).attr('fill','#7d9194').attr('text-anchor','middle').text(max);
   const pill=$('gPill'); pill.className='pill '+(lv==='ok'?'':lv); pill.textContent = v==null?t('لا توجد قراءة','No reading'):LVTXT()[lv];
 }
 
@@ -1948,30 +2037,7 @@ function reportShell(title,body){ const dir=LANG==='en'?'ltr':'rtl';
   svg{width:100%;height:auto;max-height:260px} svg text{fill:#334!important;font-size:11px} .grid line{stroke:#e3ecef} .axis path,.axis line{stroke:#9fb3ba}
   .rs-chart{display:grid;gap:6px}.rs-chart>div{display:grid;grid-template-columns:120px 1fr 60px;align-items:center;gap:8px}.rs-chart i{display:block;height:12px;background:#0c8a82}.rs-chart>div:nth-child(2) i{background:#c78b42} tr{break-inside:avoid}
   .disc{margin-top:22px;font-size:11.5px;color:#56707a;border-top:1px solid #cfdde2;padding-top:8px} @media print{body{margin:14mm}}
-  </style><style>@media(min-width:1100px){html body #p-ov.on{grid-template-columns:minmax(180px,19%) minmax(0,1fr) minmax(180px,19%)!important;gap:10px!important}}#chips button:not(.chip):not(#layersClose){background:#163b48;color:#e2f5f4;border:1px solid #46717c;border-radius:7px;padding:5px 9px}#chips button[aria-pressed="true"]{background:#0d9488!important}</style><style id="compact-desktop-final">
-#p-team .phead{text-align:center!important}#p-team .phead .sub{text-align:center!important;margin-inline:auto}
-#p-ov #mapTools{left:auto!important;right:8px!important;inset-inline-start:auto!important;inset-inline-end:auto!important;top:8px!important;max-width:95px!important;padding:3px!important;gap:3px!important}#p-ov #mapTools button{min-height:23px!important;padding:3px 5px!important;font-size:10px!important}#p-ov #map .leaflet-top.leaflet-right{right:110px!important}
-@media(min-width:1000px){
-html body #welcome:not([hidden]) .introCopy{padding:8px 0!important;margin-block:auto!important}#welcome .introCopy h1{font-size:clamp(30px,3.2vw,54px)!important;margin:8px 0!important;line-height:1.15!important}#welcome .introCopy p{font-size:14px!important;line-height:1.5!important;margin:0 0 8px!important}html body #welcome #introStats{grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:8px 0!important;gap:5px!important}#welcome #introStats div{padding:5px!important}#welcome #introStats b{font-size:18px!important}#welcome #introStats span{font-size:11px!important}#welcome #introNote{display:none!important}#welcome #officialNotice{margin-top:5px!important;padding:5px 8px!important;font-size:11px!important}#welcome .introActions button,#welcome #enterWeather{padding:7px 10px!important;font-size:13px!important}
-html body #p-ov.on,html body.uiz #p-ov.on{grid-template-columns:minmax(175px,19%) minmax(0,1fr) minmax(175px,19%)!important}
-html body #p-ov .maptop #chips,html body #p-ov .maptop #chips[hidden]{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:2px!important;white-space:nowrap!important;min-height:25px!important}#p-ov #chips .layer-group,#p-ov #layersClose{display:none!important}#p-ov #chips button{flex:0 0 auto!important;font-size:10px!important;padding:3px 4px!important;min-height:23px!important;white-space:nowrap!important}#p-ov .rainbar,#p-ov .maphd{gap:3px!important;font-size:11px!important}#p-ov .rainbar button,#p-ov .maphd button,#p-ov .maphd select{font-size:10px!important;padding:3px 5px!important;min-height:24px!important}#p-ov .legrow,#p-ov .legend{font-size:10px!important;gap:3px!important;margin:2px 0!important}#p-ov .rlegend{max-width:110px!important}
-#p-gis.on{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);gap:7px!important;height:calc(100dvh - 95px)!important;max-width:none!important;overflow:hidden!important}#p-gis .phead,#gisStats,#gisTabs{grid-column:1/-1;margin:0!important}#gisMapFrame{grid-column:1;grid-row:4;margin:0!important;min-height:0;display:flex;flex-direction:column}#gisMapFrame[hidden]{display:none!important}#gisLocalMap{height:auto!important;flex:1;min-height:150px}#gisContent{grid-column:2;grid-row:4;min-height:0;overflow:auto}#gisMapFrame[hidden]+#gisContent{grid-column:1/-1}#gisContent .gis-panel{padding:8px!important}#gisContent .gis-scroll{max-height:32vh;overflow:auto}
-#p-atlas.on{height:calc(100dvh - 95px)!important;overflow:hidden!important}#p-atlas .fit{height:100%!important;min-height:0!important}#p-atlas .mapcard,#p-atlas .side{min-height:0!important;overflow:hidden!important}#p-atlas .stage{min-height:120px!important;flex:1 1 0!important}#p-atlas .gauge svg{max-height:110px!important}#p-atlas .side .card{padding:8px!important}#p-atlas #modernTable{max-height:130px;overflow:auto}#p-atlas .legrow,#p-atlas .note{font-size:10px!important}
-}
-</style><style id="overview-repair-61">
-html body #p-ov #stage #mapTools{position:absolute!important;inset:40px 8px auto auto!important;left:auto!important;right:8px!important;width:88px!important;max-width:88px!important;z-index:850!important}
-html body #p-ov #map .leaflet-top.leaflet-right{right:8px!important;left:auto!important}
-html body #p-ov #stage #mapTools button{font-size:10px!important;min-height:22px!important;padding:3px!important}
-html body #p-ov .maptop #chips,html body #p-ov .maptop #chips[hidden]{display:flex!important;flex-flow:row nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:3px!important;min-height:27px!important;max-height:29px!important}
-html body #p-ov #chips button{flex:0 0 auto!important;min-width:0!important;width:auto!important;white-space:nowrap!important;font-size:10px!important;padding:3px 5px!important;min-height:24px!important}
-html body #p-ov #chips .layer-group,html body #p-ov #layersClose{display:none!important}
-html body #p-ov #chips button[aria-pressed]{background:#163b48!important;color:#e2f5f4!important;border:1px solid #46717c!important;border-radius:6px!important}
-html body #p-ov #chips button[aria-pressed=true]{background:#0d9488!important}
-html body #p-ov .mapcard .legrow{font-size:10px!important;line-height:1.2!important;gap:4px!important;padding:2px 5px!important;margin:0!important}
-html body #p-ov .mapcard .legend .bar{width:90px!important;height:5px!important}
-html body #p-ov .mapcard .rlegend{max-width:230px!important}
-@media(min-width:900px){html body #p-ov.on,html body.uiz #p-ov.on{grid-template-columns:minmax(165px,19%) minmax(0,1fr) minmax(165px,19%)!important;grid-template-rows:auto minmax(0,1fr)!important}html body #p-ov>.g4>.kpi{padding:5px 8px!important;gap:2px!important;min-height:0!important}html body #p-ov>.g4>.kpi>.v{font-size:20px!important;line-height:1.1!important}html body #p-ov>.g4>.kpi>.v.status{font-size:13px!important;max-width:none!important}html body #p-ov>.g4>.kpi>.s{font-size:10px!important}html body #p-ov .gauge svg{max-height:105px!important}html body #p-ov .gauge{padding:6px!important;min-height:0!important}html body #p-ov .maptop .rainbar{gap:3px!important}html body #p-ov .maptop .rainbar button{font-size:10px!important;padding:3px 5px!important}}
-</style></head><body><div class="hd"><div><h1>${title}</h1><small>${t('رَصْد — منصة رصد قابلية السيول والإنذار المبكر · مكة المكرمة والباحة','RASD — flood susceptibility & early-warning platform · Makkah & Al-Bahah')}</small></div><small>${VERSION_STR()}</small></div>${body}
+  </style></head><body><div class="hd"><div><h1>${title}</h1><small>${t('رَصْد — منصة رصد قابلية السيول والإنذار المبكر · مكة المكرمة والباحة','RASD — flood susceptibility & early-warning platform · Makkah & Al-Bahah')}</small></div><small>${VERSION_STR()}</small></div>${body}
   <div class="disc">${t('أداة دعم قرار بحثية — مشروع تخرج، قسم جيولوجيا المياه، كلية التعدين، جامعة الملك عبدالعزيز. ليست قناة إنذار رسمية؛ يُرجع للمركز الوطني للأرصاد والدفاع المدني.','Research decision-support tool — graduation project, Hydrogeology Dept., School of Mines, King Abdulaziz University. Not an official warning channel; refer to NCM and Civil Defense.')}</div>
   <script>setTimeout(()=>print(),600)<\/script></body></html>`; }
 function openReport(title,body){ const w=window.open('','_blank'); if(!w){ alert(t('اسمح بالنوافذ المنبثقة لفتح التقرير','Allow pop-ups to open the report')); return; } w.document.open(); w.document.write(reportShell(title,body)); w.document.close(); }
@@ -2706,10 +2772,7 @@ function renderArrive(){
   el.querySelectorAll('.ac').forEach(a=>a.onclick=()=>{ const i=+a.dataset.c; selectCity(i); map.flyTo([CITIES[i].lat,CITIES[i].lon],9,{duration:1}); });
   fitArrive();
 }
-function fitArrive(){ const el=$('arrive'); if(!el) return; el.querySelectorAll('.ac').forEach(x=>x.style.display=''); const m=el.querySelector('.acmore'); if(m) m.remove();
-  if(el.scrollWidth<=el.clientWidth+1) return; const acs=[...el.querySelectorAll('.ac')]; const more=document.createElement('span'); more.className='ac acmore'; el.appendChild(more); let hid=[];
-  for(let k=acs.length-1;k>0&&el.scrollWidth>el.clientWidth+1;k--){ acs[k].style.display='none'; hid.unshift(acs[k].textContent); more.textContent='+'+hid.length; more.title=hid.join(' · '); }
-}
+function fitArrive(){ const el=$('arrive'); if(!el) return; el.querySelectorAll('.ac').forEach(x=>x.style.display=''); const m=el.querySelector('.acmore'); if(m)m.remove(); }
 
 document.querySelectorAll('#rainSeg button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#rainSeg button').forEach(x=>x.classList.toggle('on',x===b)); rainMode=b.dataset.r; drawRainField(); try{ renderCity(); }catch(e){}
@@ -2776,7 +2839,7 @@ async function loadWX(){ wxStale='';
 function renderLive(){
   if(wxErr||!WX){
     $('updT').textContent=t('تعذّر الاتصال','Offline');
-    $('stT').textContent=t('تعذّر قراءة الطقس','Weather unavailable'); $('stD').textContent=t('تحقق من الاتصال بالإنترنت ثم اضغط زر التحديث. باقي الداشبورد يعمل.','Check your connection and press refresh. The rest of the dashboard works.');
+    $('stBox').className='stbox'; $('stCk').textContent='—'; $('stT').textContent=t('تعذّر قراءة الطقس','Weather unavailable'); $('stD').textContent=t('تحقق من الاتصال بالإنترنت ثم اضغط زر التحديث. باقي الداشبورد يعمل.','Check your connection and press refresh. The rest of the dashboard works.');
     $('k4').textContent='—'; $('k1s').textContent=''; drawGauge(null); renderRisk(); return;
   }
   $('updT').innerHTML='<span class="num">'+wxTime.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+wxTime.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span>';
@@ -3203,14 +3266,14 @@ document.querySelectorAll('#gTabs button').forEach(b=>b.onclick=()=>{ document.q
 /* browser zoom (Ctrl +/-) on a desktop: keep the same picture by scaling the panels back */
 function pageZoom(){ try{ const r=outerWidth/innerWidth; if(!isFinite(r)||r<=0) return 1; const Z=[.5,.67,.75,.8,.9,1,1.1,1.25,1.5,1.75,2]; let b=1,d=9; Z.forEach(v=>{ const e=Math.abs(v-r); if(e<d){ d=e; b=v; } }); return d<.035?b:1; }catch(e){ return 1; } }
 function uiZoom(){ let z=1; try{ const q=new URLSearchParams(location.search).get('zoom'); const fine=matchMedia('(pointer:fine)').matches||!('ontouchstart' in window);
-  if(q) z=Math.min(1.5,Math.max(.5,parseFloat(q)/100))||1; else if(fine&&matchMedia('(hover:hover)').matches&&screen.width>=1000){ z=.85/pageZoom(); } }catch(e){}
+  if(q) z=Math.min(1.5,Math.max(.5,parseFloat(q)/100))||1;  }catch(e){}
   /* zoom the panels only, never the map itself (zooming the map leaves hairline gaps between tiles) */
   if(document.body&&document.documentElement.style.getPropertyValue('--uiz')!==String(z)){ document.body.style.zoom=''; document.documentElement.style.setProperty('--uiz',z); document.body.classList.toggle('uiz',z!==1); try{ map.invalidateSize(); }catch(e){} } return z; }
-const DESK_Q='screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px)';
+const DESK_Q='screen and (min-width:1100px) and (min-height:600px)';
 function isCompactUI(){ return !matchMedia(DESK_Q).matches; }
 function fitOv(){ uiZoom(); try{ requestAnimationFrame(fitArrive); }catch(e){} const pg=document.getElementById('p-ov'); if(!pg) return;
   const mc=pg.querySelector('.mapcard'); if(mc && !mc.querySelector('.legbar')){ const lb=document.createElement('div'); lb.className='legbar'; const rows=[...mc.children].filter(e=>e.classList.contains('legrow')||e.id==='fsiLegend'); if(rows.length){ rows[0].before(lb); rows.forEach(r=>lb.appendChild(r)); } }
-  try{ const st=$('stage'), ar=$('arrive'); if(st&&ar&&ar.parentNode!==st) st.appendChild(ar); const lb=document.querySelector('#p-ov .legbar'); if(st&&lb&&lb.parentNode!==st) st.appendChild(lb); }catch(e){} 
+  try{ const st=$('stage'), ar=$('arrive'); if(st&&ar&&ar.parentNode!==st) st.appendChild(ar);  }catch(e){} 
   const h=document.querySelector('header'), m=document.querySelector('main');
   const pad=m?parseFloat(getComputedStyle(m).paddingTop)+parseFloat(getComputedStyle(m).paddingBottom):30;
   const vh=(window.visualViewport?visualViewport.height:innerHeight), z=1; const H=vh-(h?h.getBoundingClientRect().height:0)-pad;
@@ -3566,9 +3629,9 @@ $('introReset').onclick=resetIntro;
 $('enterMap').onclick=()=>{showPage('ov');$('ovTabs').querySelector('[data-t=map]').click();window.scrollTo(0,0);homeBrand.focus({preventScroll:true});};
 $('enterTeam').onclick=()=>{showPage('team');homeBrand.focus({preventScroll:true});};
 $('introGuide').onclick=()=>{$('enterMap').click();setTimeout(()=>$('tourBtn').click(),120);};
-$('layerToggle').onclick=()=>{setDrawer($('chips').hidden);if(!$('chips').hidden)$('layersClose').focus({preventScroll:true});};
+$('layerToggle').onclick=()=>{setDrawer($('chips').hidden);if(!$('chips').hidden&&isCompactUI())$('chips').querySelector('button:not(#layersClose)').focus({preventScroll:true});};
 $('layersClose').onclick=()=>{setDrawer(false);$('layerToggle').focus();};
-document.addEventListener('click',e=>{if(!e.target.closest('#chips,#layerToggle,#tourBox'))setDrawer(false);});
+
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('tourBox')){tourI=-1;tourShow();}if(!$('chips').hidden)$('layersClose').click();}});
 document.querySelectorAll('#chips .chip,#goAtlas').forEach(btn=>{if(btn.firstChild.nodeType===3)btn.firstChild.remove();});
 window.addEventListener('resize',resetIntro);
@@ -3580,7 +3643,7 @@ map.on('zoomend',declutterStations);declutterStations();
 
 /* ---------- init ---------- */
 drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); drawGauge(null); setMode('hist'); renderRisk(); loadWX();
-setInterval(loadWX, 15*60*1000); setTimeout(()=>{if(welcome.hidden)geoLocate(false);},1500); const LocCtl=L.Control.extend({options:{position:'topleft'},onAdd(){ const b=L.DomUtil.create('a','leaflet-bar locctl'); b.href='#'; b.title=t('موقعي: انتقل لموقعي واعرض حرارته','My location'); b.innerHTML='📍'; L.DomEvent.on(b,'click',e=>{ L.DomEvent.stop(e); geoLocate(true); }); return b; }});
+setInterval(loadWX, 15*60*1000); setTimeout(()=>{if(welcome.hidden)geoLocate(false);},1500); const LocCtl=L.Control.extend({options:{position:'topright'},onAdd(){ const b=L.DomUtil.create('a','leaflet-bar locctl'); b.href='#'; b.title=t('موقعي: انتقل لموقعي واعرض حرارته','My location'); b.innerHTML='📍'; L.DomEvent.on(b,'click',e=>{ L.DomEvent.stop(e); geoLocate(true); }); return b; }});
 map.addControl(new LocCtl());
 let hidAt=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden){ hidAt=Date.now(); return; } if(hidAt&&Date.now()-hidAt>10*60e3){ try{loadWX();}catch(e){} try{loadRainGrid();}catch(e){} } });
 loadRainGrid(); setInterval(loadRainGrid, 3*60*60*1000);
@@ -3594,5 +3657,5 @@ E('mapExpand').onclick=()=>expand(!document.body.classList.contains('mapExpanded
 })();
 </script>
 <script>(function(){const tools=document.getElementById('mapTools'),stage=document.getElementById('stage'),side=document.getElementById('sideLayers'),toggle=document.getElementById('layerToggle');if(!tools||!stage||!side||!toggle)return;stage.appendChild(tools);if(window.L){L.DomEvent.disableClickPropagation(tools);L.DomEvent.disableScrollPropagation(tools)}side.onclick=()=>toggle.click();function localize(){side.textContent=document.documentElement.lang==='en'?'Layers':'الطبقات'}document.getElementById('langBtn')?.addEventListener('click',()=>setTimeout(localize,0));localize();})();</script>
-<script>(function(){const D={"source":"Pluie_province_Makkah_2014_2026.xlsx / Annuel","stations":["Jeddah KAIA","Makkah","Mina","Arafat","Taif"],"rows":[{"year":2014,"gsod":[48.5,87.3,1,16,156.8],"coverage":[99,98,7,7,95],"chirps":[46.3,74.7,93.5,113.9,160.1]},{"year":2015,"gsod":[23.1,92.7,65.8,120.3,193.6],"coverage":[98,95,7,76,96],"chirps":[39.9,65.9,76.5,96.6,127.5]},{"year":2016,"gsod":[6.1,46.8,12.2,100.7,188.7],"coverage":[99,96,6,99,96],"chirps":[30.3,59.5,74.3,103.2,124.4]},{"year":2017,"gsod":[7.4,28.9,null,81.3,120.9],"coverage":[99,97,0,99,97],"chirps":[29.3,56.4,76.1,99.2,146.4]},{"year":2018,"gsod":[92.7,7,0,262.7,340.5],"coverage":[98,58,5,98,96],"chirps":[79.7,112.5,125.9,140,201]},{"year":2019,"gsod":[7.5,0,null,203.6,147],"coverage":[99,0,0,99,96],"chirps":[42.5,61.6,77.9,90.4,120.2]},{"year":2020,"gsod":[74.5,null,null,90.8,107.3],"coverage":[98,0,0,96,96],"chirps":[42.1,64.9,82.5,101.1,137.4]},{"year":2021,"gsod":[131.2,null,0,104.8,217.6],"coverage":[99,0,7,97,95],"chirps":[42.3,66.9,82.9,111.7,122.2]},{"year":2022,"gsod":[161.2,null,28.9,45.2,128],"coverage":[98,0,47,58,96],"chirps":[95.5,109.4,119.8,143,140]},{"year":2023,"gsod":[103.7,null,72.1,0,291.9],"coverage":[98,0,97,7,95],"chirps":[79.9,111.6,128.9,159.1,195.6]},{"year":2024,"gsod":[15.9,null,125.4,0,220.7],"coverage":[95,0,93,7,93],"chirps":[37.7,115.1,136,170.7,163.6]},{"year":2025,"gsod":[66,null,54.1,0,23],"coverage":[64,0,64,8,60],"chirps":[95.7,138,153.1,171.2,133.8]},{"year":2026,"gsod":[null,null,null,null,null],"coverage":[0,0,0,0,0],"chirps":[16.3,27.7,42.5,60.6,109]}]}, coords=[[21.679564,39.156536],[21.4333333,39.7666666],[21.4166666,39.8666666],[21.3333333,39.9666666],[21.483418,40.544334]], names=['جدة – المطار','مكة','منى','عرفات','الطائف'];function table(i){return '<b>'+names[i]+' / '+D.stations[i]+'</b><div style="max-height:230px;overflow:auto"><table><thead><tr><th>Year</th><th>GSOD mm</th><th>Coverage %</th><th>CHIRPS mm</th></tr></thead><tbody>'+D.rows.map(r=>'<tr><td>'+r.year+'</td><td>'+(r.coverage[i]>0?r.gsod[i]??'—':'—')+'</td><td>'+r.coverage[i]+'</td><td>'+(r.chirps[i]??'—')+'</td></tr>').join('')+'</tbody></table></div><small>CHIRPS 2026: Jan–Oct; GSOD partial records, no 2026 observations. Point estimates, not basin averages.</small>'}const host=document.getElementById('modernTable');const sel=document.createElement('select'),out=document.createElement('div');names.forEach((n,i)=>sel.add(new Option(n,i)));host.append(sel,out);sel.onchange=()=>out.innerHTML=table(+sel.value);sel.onchange();const group=L.layerGroup(coords.map((p,i)=>L.circleMarker(p,{radius:6,color:'#5eead4',fillColor:'#0d807c',fillOpacity:.85,weight:2}).bindPopup(()=>table(i),{maxWidth:340})));const btn=document.createElement('button');btn.textContent='GSOD';btn.type='button';btn.setAttribute('aria-pressed','false');btn.onclick=()=>{const on=!map.hasLayer(group);if(on)group.addTo(map);else map.removeLayer(group);btn.setAttribute('aria-pressed',String(on))};document.getElementById('chips').append(btn);})();</script><script>(function(){let seq=0;const cache=new Map();map.on('popupclose',()=>{seq++});map.on('popupopen',async e=>{const host=e.popup.getElement()?.querySelector('[data-basin-live]');if(!host)return;const token=++seq;const p=e.popup.getLatLng();host.textContent=t('جاري جلب توقعات نقطة الحوض…','Loading basin point forecast…');const key=p.lat.toFixed(3)+','+p.lng.toFixed(3);try{let j=cache.get(key);if(!j||Date.now()-j.at>600000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lng+'&hourly=precipitation&forecast_days=4&timezone=GMT',{signal:c.signal});if(!res.ok)throw Error('HTTP '+res.status);j={at:Date.now(),data:await res.json()};cache.set(key,j)}finally{clearTimeout(timer)}}if(token!==seq)return;const h=j.data.hourly,start=Math.ceil(Date.now()/3600000)*3600000;const vals=[24,48,72].map(n=>{const v=h.time.map((x,i)=>[Date.parse(x+'Z'),h.precipitation[i]]).filter(x=>x[0]>=start&&x[0]<start+n*3600000);return v.length===n&&v.every(x=>Number.isFinite(x[1]))?v.reduce((a,x)=>a+x[1],0).toFixed(1):'—'});const advisory=vals.map((v,i)=>v==='—'?'':Number(v)>=30?(i+1)*24+'h ≥ 30 mm':Number(v)>=15?(i+1)*24+'h ≥ 15 mm':'').filter(Boolean);host.innerHTML='<hr><b>'+t('تنبيه بحثي تجريبي للهطول','Experimental rainfall advisory')+'</b><br>'+(advisory.length?advisory.join(' · '):vals.includes('—')?t('بيانات غير كافية','Insufficient data'):t('لا تجاوز للعتبات التجريبية في البيانات المتاحة','No experimental threshold exceedance in available data'))+'<br><small>'+t('عتبات افتراضية غير معايرة (15 و30 مم)، وليست تصنيف خطر سيول.','Uncalibrated illustrative thresholds (15 and 30 mm), not flood risk classification.')+'</small><hr><b>'+t('توقع الهطول عند نقطة الاختيار','Rain forecast at selected point')+'</b><br>'+vals.map((v,i)=>(i+1)*24+' h: '+v+' mm').join(' · ')+'<br><small>'+t('توقع نموذجي نقطي، وليس متوسط الحوض أو إنذار سيول.','Model point forecast, not a basin average or flood warning.')+'</small>'}catch(err){if(token===seq)host.textContent=t('التوقع غير متاح حاليًا','Forecast unavailable')}})})();</script><script>map.zoomControl.setPosition('topright'); document.getElementById('mapTools').style.setProperty('right','8px','important'); document.getElementById('mapTools').style.setProperty('left','auto','important');</script></body>
+<script>(function(){const D={"source":"Pluie_province_Makkah_2014_2026.xlsx / Annuel","stations":["Jeddah KAIA","Makkah","Mina","Arafat","Taif"],"rows":[{"year":2014,"gsod":[48.5,87.3,1,16,156.8],"coverage":[99,98,7,7,95],"chirps":[46.3,74.7,93.5,113.9,160.1]},{"year":2015,"gsod":[23.1,92.7,65.8,120.3,193.6],"coverage":[98,95,7,76,96],"chirps":[39.9,65.9,76.5,96.6,127.5]},{"year":2016,"gsod":[6.1,46.8,12.2,100.7,188.7],"coverage":[99,96,6,99,96],"chirps":[30.3,59.5,74.3,103.2,124.4]},{"year":2017,"gsod":[7.4,28.9,null,81.3,120.9],"coverage":[99,97,0,99,97],"chirps":[29.3,56.4,76.1,99.2,146.4]},{"year":2018,"gsod":[92.7,7,0,262.7,340.5],"coverage":[98,58,5,98,96],"chirps":[79.7,112.5,125.9,140,201]},{"year":2019,"gsod":[7.5,0,null,203.6,147],"coverage":[99,0,0,99,96],"chirps":[42.5,61.6,77.9,90.4,120.2]},{"year":2020,"gsod":[74.5,null,null,90.8,107.3],"coverage":[98,0,0,96,96],"chirps":[42.1,64.9,82.5,101.1,137.4]},{"year":2021,"gsod":[131.2,null,0,104.8,217.6],"coverage":[99,0,7,97,95],"chirps":[42.3,66.9,82.9,111.7,122.2]},{"year":2022,"gsod":[161.2,null,28.9,45.2,128],"coverage":[98,0,47,58,96],"chirps":[95.5,109.4,119.8,143,140]},{"year":2023,"gsod":[103.7,null,72.1,0,291.9],"coverage":[98,0,97,7,95],"chirps":[79.9,111.6,128.9,159.1,195.6]},{"year":2024,"gsod":[15.9,null,125.4,0,220.7],"coverage":[95,0,93,7,93],"chirps":[37.7,115.1,136,170.7,163.6]},{"year":2025,"gsod":[66,null,54.1,0,23],"coverage":[64,0,64,8,60],"chirps":[95.7,138,153.1,171.2,133.8]},{"year":2026,"gsod":[null,null,null,null,null],"coverage":[0,0,0,0,0],"chirps":[16.3,27.7,42.5,60.6,109]}]}, coords=[[21.679564,39.156536],[21.4333333,39.7666666],[21.4166666,39.8666666],[21.3333333,39.9666666],[21.483418,40.544334]], names=['جدة – المطار','مكة','منى','عرفات','الطائف'];function table(i){return '<b>'+names[i]+' / '+D.stations[i]+'</b><div style="max-height:230px;overflow:auto"><table><thead><tr><th>Year</th><th>GSOD mm</th><th>Coverage %</th><th>CHIRPS mm</th></tr></thead><tbody>'+D.rows.map(r=>'<tr><td>'+r.year+'</td><td>'+(r.coverage[i]>0?r.gsod[i]??'—':'—')+'</td><td>'+r.coverage[i]+'</td><td>'+(r.chirps[i]??'—')+'</td></tr>').join('')+'</tbody></table></div><small>CHIRPS 2026: Jan–Oct; GSOD partial records, no 2026 observations. Point estimates, not basin averages.</small>'}const host=document.getElementById('modernTable');const sel=document.createElement('select'),out=document.createElement('div');names.forEach((n,i)=>sel.add(new Option(n,i)));host.append(sel,out);sel.onchange=()=>out.innerHTML=table(+sel.value);sel.onchange();const group=L.layerGroup(coords.map((p,i)=>L.circleMarker(p,{radius:6,color:'#5eead4',fillColor:'#0d807c',fillOpacity:.85,weight:2}).bindPopup(()=>table(i),{maxWidth:340})));const btn=document.createElement('button');btn.className='modern-chip';btn.textContent='GSOD · CHIRPS';btn.type='button';btn.setAttribute('aria-pressed','false');btn.onclick=()=>{const on=!map.hasLayer(group);if(on)group.addTo(map);else map.removeLayer(group);btn.setAttribute('aria-pressed',String(on))};document.getElementById('chips').append(btn);})();</script><script>(function(){let seq=0;const cache=new Map();map.on('popupclose',()=>{seq++});map.on('popupopen',async e=>{const host=e.popup.getElement()?.querySelector('[data-basin-live]');if(!host)return;const token=++seq;const p=e.popup.getLatLng();host.textContent=t('جاري جلب توقعات نقطة الحوض…','Loading basin point forecast…');const key=p.lat.toFixed(3)+','+p.lng.toFixed(3);try{let j=cache.get(key);if(!j||Date.now()-j.at>600000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lng+'&hourly=precipitation&forecast_days=4&timezone=GMT',{signal:c.signal});if(!res.ok)throw Error('HTTP '+res.status);j={at:Date.now(),data:await res.json()};cache.set(key,j)}finally{clearTimeout(timer)}}if(token!==seq)return;const h=j.data.hourly,start=Math.ceil(Date.now()/3600000)*3600000;const vals=[24,48,72].map(n=>{const v=h.time.map((x,i)=>[Date.parse(x+'Z'),h.precipitation[i]]).filter(x=>x[0]>=start&&x[0]<start+n*3600000);return v.length===n&&v.every(x=>Number.isFinite(x[1]))?v.reduce((a,x)=>a+x[1],0).toFixed(1):'—'});const advisory=vals.map((v,i)=>v==='—'?'':Number(v)>=30?(i+1)*24+'h ≥ 30 mm':Number(v)>=15?(i+1)*24+'h ≥ 15 mm':'').filter(Boolean);host.innerHTML='<hr><b>'+t('تنبيه بحثي تجريبي للهطول','Experimental rainfall advisory')+'</b><br>'+(advisory.length?advisory.join(' · '):vals.includes('—')?t('بيانات غير كافية','Insufficient data'):t('لا تجاوز للعتبات التجريبية في البيانات المتاحة','No experimental threshold exceedance in available data'))+'<br><small>'+t('عتبات افتراضية غير معايرة (15 و30 مم)، وليست تصنيف خطر سيول.','Uncalibrated illustrative thresholds (15 and 30 mm), not flood risk classification.')+'</small><hr><b>'+t('توقع الهطول عند نقطة الاختيار','Rain forecast at selected point')+'</b><br>'+vals.map((v,i)=>(i+1)*24+' h: '+v+' mm').join(' · ')+'<br><small>'+t('توقع نموذجي نقطي، وليس متوسط الحوض أو إنذار سيول.','Model point forecast, not a basin average or flood warning.')+'</small>'}catch(err){if(token===seq)host.textContent=t('التوقع غير متاح حاليًا','Forecast unavailable')}})})();</script><script>map.zoomControl.setPosition('topright'); const zoomBox=map.zoomControl.getContainer(); zoomBox.parentNode.prepend(zoomBox);</script></body>
 </html>
