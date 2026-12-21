@@ -899,6 +899,59 @@ main{max-width:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 @media screen and (max-width:340px){ #p-ov>.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important} .ovtabs button{font-size:11px} header .upd .hbtn{padding:5px 7px;font-size:11px} }
+
+/* RASD 2.0 — phase 1: accessible Geospatial UI refinement (screen only). */
+@media screen {
+  :root { --bg:#08131f; --card:#101f30; --line:#2a4051; --ink:#eef5f8; --ink2:#b9cbd5; --muted:#9bb0bd; --teal:#32cbbb; --teal2:#53d9c8; --tealSoft:#153b42; }
+  .page .card { background:linear-gradient(150deg,#142637,#0d1b29); border-color:#2a4051; }
+  header { background:#091522; border-bottom-color:#2a4051; }
+  #nav button.on { background:#183b46; color:#a3f0e3; }
+  :where(button,a,input,select,summary):focus-visible { outline:2px solid #76e6d9; outline-offset:3px; }
+  .chip.on { box-shadow:inset 0 0 0 1px #4bcec1; }
+  .chip[disabled] { opacity:.68; border-style:dashed; }
+  #map .leaflet-tile-pane { filter:none; }
+  .leaflet-layer.rasd-imagery { filter:brightness(.84) saturate(.87); }
+  .leaflet-layer.rasd-terrain { filter:brightness(.75) saturate(.82) contrast(1.08); }
+  #map.lowz[data-basemap="sat"] .leaflet-tooltip.clab.dup { display:block; }
+  #map.lowz[data-basemap="terrain"] .leaflet-tooltip.clab.dup,
+  #map.lowz[data-basemap="hybrid"] .leaflet-tooltip.clab.dup { display:none; }
+  #map .leaflet-control-attribution, #atMap .leaflet-control-attribution, #labMap .leaflet-control-attribution { background:#0b1c2a; color:#b9cbd5; }
+  #map .leaflet-control-attribution a, #atMap .leaflet-control-attribution a, #labMap .leaflet-control-attribution a { color:#71e0d1; }
+  .rk .nm { flex-wrap:wrap; overflow-wrap:anywhere; }
+  .tabw .mi .n, .ev .t { overflow-wrap:anywhere; white-space:normal; }
+  .srow.on { background:#173b46; border-color:#46a99f; }
+  #atGauge text { fill:var(--ink); }
+  #atChart text[fill="#4b6366"], #atChart text[fill="#7d9194"] { fill:var(--ink2); }
+  #p-team .phead { margin:12px 0 20px; }
+  #p-team .phead h2 { font-size:clamp(26px,3vw,38px); line-height:1.3; }
+  #p-team .tgrid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+  #p-team .tcard { align-items:flex-start; text-align:start; padding:24px; gap:9px; min-width:0; background:linear-gradient(145deg,#142b3b,#0d1c2a); border:1px solid #304c5d; border-radius:16px; }
+  #p-team .tcard.sup { grid-column:1/-1; display:grid; grid-template-columns:96px minmax(0,1fr); column-gap:24px; align-items:center; background:linear-gradient(105deg,#183d43,#122334 75%); border-color:#468980; }
+  #p-team .tcard .av { width:64px; height:64px; border-radius:16px; margin:0 0 6px; background:#174852; color:#b1f5e8; box-shadow:none; border:1px solid #4a8d89; font-size:24px; }
+  #p-team .tcard.sup .av { width:88px; height:88px; grid-row:1/4; border-radius:20px; margin:0; background:#205758; color:#d1fff5; font-size:30px; }
+  #p-team .tcard .tr, #p-team .tcard.sup .tr { color:#8fe9da; font-size:13px; font-weight:700; }
+  #p-team .tcard .tn { font-size:19px; line-height:1.55; overflow-wrap:anywhere; }
+  #p-team .tcard.sup .tn { font-size:24px; }
+  #p-team .tcard .tn-alt { justify-self:start; max-width:100%; color:#b9cbd5; font-size:13px; line-height:1.6; unicode-bidi:isolate; overflow-wrap:anywhere; }
+  #p-team .tcard .ta { border-color:#345060; color:#b9cbd5; text-align:start; }
+  #p-team .tcard .tl { justify-content:flex-start; padding:0; overflow:visible; }
+  #p-team .tcard .cite-name { font-size:12px; color:#a8c1ce; }
+  #p-team .tcard .cite-name bdi { color:#e1f0f4; }
+  #p-team .tcard.sup .ta, #p-team .tcard.sup .cite-name, #p-team .tcard.sup .tl { grid-column:2; }
+  @media (max-width:760px) { #p-team .tgrid { grid-template-columns:1fr; } #p-team .tcard { padding:18px; display:grid; grid-template-columns:64px minmax(0,1fr); column-gap:14px; } #p-team .tcard .av { width:58px; height:58px; grid-row:1/4; margin:0; align-self:center; } #p-team .tcard .ta, #p-team .tcard .cite-name, #p-team .tcard .tl { grid-column:1/-1; } #p-team .tcard.sup { grid-template-columns:64px minmax(0,1fr); column-gap:14px; } #p-team .tcard.sup .av { width:58px; height:58px; font-size:22px; } #p-team .tcard.sup .tn { font-size:19px; } #p-team .tcard.sup .ta, #p-team .tcard.sup .cite-name, #p-team .tcard.sup .tl { grid-column:1/-1; } }
+  @media (max-width:760px) { #p-atlas .fit>.mapcard .stage, #p-lab .fit>.mapcard .stage { min-height:360px!important; flex:0 0 360px; } #p-atlas #atChart { min-height:260px!important; } #p-atlas .fit .side>.card, #p-lab .fit .side>.card { flex:0 0 auto!important; } #p-lab .fit .side .ctl, #p-lab .fit .side .scroll { max-height:none; overflow:visible; } }
+  @media (prefers-reduced-motion:reduce) { .page.on { animation:none; } .tcard, #map, .card { transition:none; } .tcard:hover { transform:none; } }
+}
+@media print {
+  html,body { background:#fff!important; color:#10262a!important; }
+  #printReport { background:#fff!important; color:#10262a!important; font-size:11px; line-height:1.4; }
+  #printReport h2 { margin:10px 0 4px; }
+  #printReport td,#printReport th { padding:3px 5px; color:#10262a; }
+  #printReport .kp div { padding:5px; background:#fff; }
+  #printReport .kp b { font-size:17px; }
+  #printReport tr { break-inside:avoid; }
+  #printReport thead { display:table-header-group; }
+}
 </style>
 </head>
 <body>
@@ -980,7 +1033,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
       <div class="maphd">
         <h3 data-i="mapH">منطقة الدراسة / خريطة تفاعلية</h3>
         <span class="sp"></span>
-        <div class="seg" id="baseSeg" aria-label="نمط الخريطة"><button data-b="sat" class="on" data-i="bSat">قمر صناعي</button><button data-b="terrain" data-i="bTopo">تضاريس</button><button data-b="hybrid" data-i="bHybrid">هجين</button></div>
+        <div class="seg" id="baseSeg" role="group" aria-label="نمط الخريطة"><button data-b="sat" class="on" data-i="bSat">قمر صناعي</button><button data-b="terrain" data-i="bTopo">تضاريس</button><button data-b="hybrid" data-i="bHybrid">هجين</button></div>
         <button class="compass" id="tiltBtn" title="3D"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 18-5-4-5 4z"/></svg></button><div class="gsearch" id="gsWrap"><input type="search" id="gsQ" placeholder="🔎 ابحث: مدينة، محطة، حوض" autocomplete="off" aria-label="بحث"><div class="gsres" id="gsRes"></div></div><label class="opac" title="يتحكم بوضوح طبقات الصخور والتربة والقابلية فوق صورة الخريطة: يمين = ألوان أوضح، يسار = تظهر الخريطة من تحتها"><span data-i="opacL">الشفافية</span><input type="range" id="opR" min="15" max="95" value="65"></label><i class="brk" style="--o:0"></i>
       </div>
       <div class="rainbar"><b data-i="rainFc">🌧️ الأمطار المتوقعة:</b>
@@ -988,7 +1041,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
         <b data-i="mdlH" style="margin-inline-start:6px">🌐 النموذج:</b>
         <div class="seg" id="modelSeg"><button data-m="best" class="on" data-i="mBest">أفضل تطابق</button><button data-m="ecmwf">ECMWF</button><button data-m="gfs">GFS</button><button data-m="icon">ICON</button><button data-m="cons" data-i="mCons">اتفاق النماذج</button></div>
         <span class="st" id="rainSt"></span></div>
-      <i class="brk" style="--o:2"></i><div class="chips" id="chips">
+      <i class="brk" style="--o:2"></i><div class="chips" id="chips" role="group" aria-label="طبقات الخريطة">
         <button class="chip on" data-l="st">● <span data-i="lSt">المحطات</span></button>
         <button class="chip" data-l="basin" title="الأحواض المائية">⬡ <span data-i="lBasin">الأحواض</span></button>
         <button class="chip on" data-l="wadi">〰 <span data-i="lWadi">الأودية</span></button>
@@ -1287,6 +1340,14 @@ function applyStatic(){
   document.documentElement.lang = LANG; document.documentElement.dir = LANG==='en'?'ltr':'rtl';
   document.querySelectorAll('[data-i]').forEach(e=>{ const v=I18N[e.dataset.i]; if(v) e.textContent=v[LANG==='en'?1:0]; });
   $('langBtn').textContent = LANG==='en' ? 'ع' : 'EN';
+  $('langBtn').setAttribute('aria-label',t('Switch to English','التبديل إلى العربية'));
+  $('baseSeg').setAttribute('aria-label',t('نمط الخريطة','Basemap'));
+  $('chips').setAttribute('aria-label',t('طبقات الخريطة','Map layers'));
+  $('gsQ').setAttribute('aria-label',t('ابحث عن مدينة أو محطة أو حوض','Search cities, stations or basins'));
+  $('opR').setAttribute('aria-label',t('شفافية الطبقات','Layer opacity'));
+  $('plSlider').setAttribute('aria-label',t('زمن الهطول','Rainfall timeline'));
+  $('tiltBtn').setAttribute('aria-label',t('إمالة الخريطة','Tilt map'));
+  updateBaseLabels(); syncControlStates();
   $('gInfo').title = t('مجموع الأمطار المتوقعة خلال 24 ساعة القادمة للمدينة المختارة. العتبات: أقل من 10 ملم آمن، 10–25 مراقبة، 25 فأكثر تنبيه سيول (عتبات إرشادية).','Total forecast rain for the next 24 h in the selected city. Thresholds: <10 mm safe, 10–25 watch, ≥25 flood alert (indicative).');
   document.title = t('رَصْد | RASD — قابلية السيول في مكة المكرمة والباحة','RASD — Flood susceptibility, Makkah & Al-Bahah');
 }
@@ -1296,6 +1357,13 @@ let curPage='ov';
 document.querySelectorAll('#nav button[data-p]').forEach(b=>b.onclick=()=>{ $('nav').classList.remove('open'); $('navMore').setAttribute('aria-expanded','false'); showPage(b.dataset.p); });
 $('navMore').onclick=e=>{ e.stopPropagation(); const o=$('nav').classList.toggle('open'); $('navMore').setAttribute('aria-expanded',o?'true':'false'); };
 document.addEventListener('click',e=>{ if(!e.target.closest('#nav')){ $('nav').classList.remove('open'); $('navMore').setAttribute('aria-expanded','false'); } });
+function syncControlStates(){
+  document.querySelectorAll('#baseSeg button,#rainSeg button,#modelSeg button,#chips .chip,#tiltBtn').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));
+  document.querySelectorAll('#nav button[data-p]').forEach(b=>{if(b.classList.contains('on')) b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+}
+const controlStateObserver=new MutationObserver(syncControlStates);
+document.querySelectorAll('#baseSeg button,#rainSeg button,#modelSeg button,#chips .chip,#tiltBtn,#nav button[data-p]').forEach(b=>controlStateObserver.observe(b,{attributes:true,attributeFilter:['class']}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('navMore').setAttribute('aria-expanded','false');$('navMore').focus();}});
 function navMoreLbl(){ const b=document.querySelector('#navDD button.on'); $('navMoreT').textContent=b?b.textContent:t('الصفحات','Pages'); $('navMore').classList.toggle('on',!!b); }
 function showPage(p){
   curPage=p;
@@ -1339,21 +1407,25 @@ function drawGauge(v){
 
 /* ---------- map ---------- */
 const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
-const imagery=()=>L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri, Maxar, Earthstar Geographics',maxZoom:19,detectRetina:true});
+const imagery=()=>L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri, Maxar, Earthstar Geographics',maxZoom:19,detectRetina:true,className:'rasd-imagery'});
 const labels=()=>L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{attribution:'Labels © Esri',maxZoom:19,detectRetina:true});
 const transport=()=>L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{attribution:'Transportation © Esri',maxZoom:19,opacity:.9,detectRetina:true});
-const terrain=()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenTopoMap © OpenStreetMap',maxZoom:15,maxNativeZoom:17,detectRetina:true});
+const terrain=()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenTopoMap © OpenStreetMap',maxZoom:15,maxNativeZoom:17,detectRetina:true,className:'rasd-terrain'});
 const mkBases=()=>({sat:L.featureGroup([imagery()]), terrain:L.featureGroup([terrain()]), hybrid:L.featureGroup([imagery(),labels(),transport()])});
 // each map gets its own layer objects (a Leaflet layer can only live on one map)
-const baseSwitch=m=>{ const B=mkBases(); B.sat.addTo(m); L.control.layers({[t('قمر صناعي','Satellite')]:B.sat,[t('تضاريس','Terrain')]:B.terrain,[t('هجين','Hybrid')]:B.hybrid},null,{position:'topleft'}).addTo(m); };
+const secondaryBases=[];
+const baseNames=()=>({sat:t('قمر صناعي','Satellite'),terrain:t('تضاريس','Terrain'),hybrid:t('هجين','Hybrid')});
+const baseSwitch=m=>{ const B=mkBases(), names=baseNames(); B.sat.addTo(m);
+  const control=L.control.layers(Object.fromEntries(Object.keys(B).map(k=>[names[k],B[k]])),null,{position:'topleft'}).addTo(m);
+  secondaryBases.push({B,control}); };
+function updateBaseLabels(){const names=baseNames();secondaryBases.forEach(({B,control})=>{Object.keys(B).forEach(k=>control.removeLayer(B[k]));Object.keys(B).forEach(k=>control.addBaseLayer(B[k],names[k]));});}
 const map = L.map('map',{zoomSnap:.25,preferCanvas:true}).setView([21.2,40.6],7);
 const BASES = mkBases();
 let base = BASES.sat.addTo(map);
-const lowzUpd=()=>map.getContainer().classList.toggle('lowz', map.getZoom()<9);
-map.on('zoomend',lowzUpd); setTimeout(lowzUpd,0);
+map.getContainer().dataset.basemap='sat';
 document.querySelectorAll('#baseSeg button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('#baseSeg button').forEach(x=>x.classList.toggle('on',x===b));
-  map.removeLayer(base); base=BASES[b.dataset.b].addTo(map); if(base.bringToBack) base.bringToBack();
+  const key=b.dataset.b; if(base!==BASES[key]){map.removeLayer(base); base=BASES[key].addTo(map); if(base.bringToBack) base.bringToBack();} map.getContainer().dataset.basemap=key;
 });
 const bnd = L.geoJSON(D.boundary,{style:()=>({color:'#0c4449',weight:2,fillColor:'#12a39a',fillOpacity:.05,dashArray:'5 4'}),
   onEachFeature:(ft,l)=>l.bindTooltip(()=>(LANG==='en'?ft.properties.region:ft.properties.region_ar)+' · '+f(ft.properties.area_km2)+' km²',{sticky:true,direction:'top'})}).addTo(map);
@@ -1362,7 +1434,7 @@ const HOME = bnd.getBounds();
 /* dim everything outside the study area so the eye stays on it */
 try{ const holes=[]; bnd.eachLayer(l=>{ let ll=l.getLatLngs(); const walk=a=>{ if(!a.length) return; if(a[0] instanceof L.LatLng){ holes.push(a); return; } if(Array.isArray(a[0])&&a[0].length&&a[0][0] instanceof L.LatLng){ holes.push(a[0]); return; } a.forEach(walk); }; walk(ll); });
   window.outMask=L.polygon([[[-85,-180],[-85,180],[85,180],[85,-180]],...holes],{stroke:false,fillColor:'#04121a',fillOpacity:.5,interactive:false}).addTo(map); outMask.bringToBack(); }catch(e){}
-const zoomCls=()=>$('map').classList.toggle('lowz',map.getZoom()<8); map.on('zoomend',zoomCls); zoomCls();
+const zoomCls=()=>$('map').classList.toggle('lowz',map.getZoom()<9); map.on('zoomend',zoomCls); zoomCls();
 
 // stations
 const stLayer = L.layerGroup().addTo(map);
@@ -2849,13 +2921,15 @@ function drawCredit(){ const pb=$('projBox'); if(pb){ const sup=TEAM.find(m=>m.r
     pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
   $('credit').innerHTML=t('مشروع تخرج — ','Graduation project — ')+tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
 function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
-  const ini=n=>{ const w=n.replace(/^د\.\s*|^Dr\.\s*/,'').split(/\s+/); return (w[0]||'')[0]+((w[1]||'')[0]||''); };
+  const ini=n=>{const words=n.replace(/^د\.\s*|^Dr\.\s*/,'').split(/\s+/);const last=(words[words.length-1]||'').replace(/^(ال|Al-?)/i,'');return ((words[0]||'').replace(/^ال/,'').charAt(0)+last.charAt(0)).toUpperCase();};
   const li='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>';
-  el.innerHTML=TEAM.map(m=>{ const sup=m.role[1]==='Supervisor', nm=LANG==='en'?m.name[1]:m.name[0];
-    return `<div class="tcard${sup?' sup':''}"><div class="av${sup?' sup':''}">${m.photo?`<img src="${m.photo}" alt="">`:ini(nm)}</div>
-      <div class="tn">${nm}</div><div class="tr">${sup?t('المشرف العلمي','Scientific supervisor'):t('عضو الفريق — طالب','Team member — student')}</div>
+  el.innerHTML=TEAM.map(m=>{const sup=m.role[1]==='Supervisor', nm=LANG==='en'?m.name[1]:m.name[0], alt=LANG==='en'?m.name[0]:m.name[1];
+    return `<article class="tcard${sup?' sup':''}"><div class="av${sup?' sup':''}" aria-hidden="true">${m.photo?`<img src="${m.photo}" alt="">`:ini(nm)}</div>
+      <div class="tr">${sup?t('المشرف العلمي','Scientific supervisor'):t('عضو الفريق — طالب','Team member — student')}</div>
+      <h3 class="tn">${nm}</h3><div class="tn-alt" lang="${LANG==='en'?'ar':'en'}" dir="${LANG==='en'?'rtl':'ltr'}">${alt}</div>
       <div class="ta">${t('قسم جيولوجيا المياه، كلية التعدين','Hydrogeology Dept., School of Mines')}<br>${t('جامعة الملك عبدالعزيز','King Abdulaziz University')}</div>
-      <div class="tl">${m.link?`<a href="${m.link}" target="_blank" rel="noopener">${li} LinkedIn</a>`:`<span class="muted">${t('رابط لينكدإن لاحقاً','LinkedIn to be added')}</span>`}${m.email?`<a href="mailto:${m.email}">✉️ ${t('إيميل','Email')}</a>`:''}</div></div>`; }).join(''); }
+      <div class="cite-name">${t('الاستشهاد:','Citation:')} <bdi dir="ltr">${m.cite}</bdi></div>
+      ${m.link||m.email?`<div class="tl">${m.link?`<a href="${m.link}" target="_blank" rel="noopener noreferrer">${li} LinkedIn</a>`:''}${m.email?`<a href="mailto:${m.email}">${t('إيميل','Email')}</a>`:''}</div>`:''}</article>`;}).join(''); }
 function rerenderAll(){ try{ const q=$('stQ'); if(q) q.placeholder=LANG==='en'?'Search stations…':'ابحث عن محطة…'; }catch(e){}
   map.closePopup(); drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); renderLive(); rainStatus(); drawChart(); renderArrive(); if(plOn) plBuild(); else drawRainField();
   cityMk.forEach((m,i)=>m.setTooltipContent(CN(CITIES[i])));
