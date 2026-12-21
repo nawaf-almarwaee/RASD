@@ -1190,6 +1190,19 @@ header .upd{margin-inline-start:auto!important}
 #p-ov #gCard h3{text-align:center!important;font-size:13px!important}#p-ov #gauge{max-width:220px!important;width:100%!important;margin-inline:auto!important}
 @media(min-width:1101px){body #p-ov.on,body.uiz #p-ov.on{grid-template-columns:minmax(255px,1fr) minmax(0,3.1fr) minmax(205px,.85fr)!important}#p-ov>.g4{gap:5px!important}#p-ov #gCard{min-height:0!important}}
 @media(max-width:760px){#p-ov>.g4 .kpi .v{font-size:20px!important}#p-ov>.g4 .kpi .hd{font-size:11px!important}#p-ov .maptop #chips>*{min-height:30px}}
+</style><style id="layout-verified-v3">
+#welcome #introStats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:20px 0!important}#welcome #introStats div{border:1px solid #31505a!important;border-radius:10px;padding:9px!important}#welcome #introStats b{font-size:clamp(18px,2vw,28px)!important}#welcome #modernRainLink{display:inline-flex!important;border:1px solid #38616d;border-radius:10px;padding:10px;text-decoration:none}
+html body #p-ov .maptop{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important}
+html body #p-ov .maptop .maphd,html body #p-ov .maptop .rainbar{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;align-items:center!important}
+html body #p-ov .maptop .rainbar>b{display:inline-flex!important;order:0!important}
+html body #p-ov .maptop #chips,html body #p-ov .maptop #chips[hidden]{display:flex!important;position:static!important;flex-direction:row!important;flex-wrap:wrap!important;width:100%!important;max-height:none!important;overflow:visible!important}
+html body #p-ov>.g4>.kpi{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:3px!important;padding:7px 10px!important}
+html body #p-ov>.g4>.kpi>.hd{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;width:100%!important;white-space:normal!important;word-break:normal!important;overflow-wrap:normal!important}
+html body #p-ov>.g4>.kpi>.hd>span[data-i]{flex:1 1 110px!important;min-width:0!important;word-break:normal!important;overflow-wrap:normal!important}
+html body #p-ov>.g4>.kpi>.v{display:flex!important;flex-wrap:wrap!important;width:100%!important;justify-content:flex-start!important;font-size:22px!important}
+html body #p-ov>.g4>.kpi>.v.status{font-size:15px!important}
+html body #p-ov>.g4>.kpi>.s{display:block!important;width:100%!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+@media(min-width:1101px){html body #p-ov.on,html body.uiz #p-ov.on{grid-template-columns:minmax(260px,24%) minmax(0,1fr) minmax(180px,17%)!important}}
 </style></head>
 <body>
 <section id="welcome" hidden aria-labelledby="welcomeTitle">
@@ -3477,7 +3490,7 @@ function homeLabels(){ $('modernRainLink').textContent=t('أطلس الأمطا�
  $('enterTeam').textContent=t('الفريق العلمي','Research team');
  $('introReset').textContent=t('نطاق الدراسة','Study extent');
  const years=R.flatMap(s=>s.years.map(v=>v[0]));
- $('introStats').innerHTML=[[BAS.features.length,t('حوضًا مائيًا','Watersheds')],[R.length,t('محطة أمطار','Rain gauges')],[Math.min(...years)+'–'+Math.max(...years),t('السجلات التاريخية','Historical records')]].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
+ $('introStats').innerHTML=[[BAS.features.length,t('حوضًا مائيًا','Watersheds')],[R.length,t('محطة أمطار','Rain gauges')],[Math.min(...years)+'–'+Math.max(...years),t('السجلات التاريخية','Historical records')],['2014–2026',t('بيانات الأمطار الحديثة','Modern rainfall data')]].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
  $('introNote').textContent=t('مشروع تخرج بحثي. للتنبيهات الرسمية راجع المركز الوطني للأرصاد والدفاع المدني.','A graduation research project. Refer to NCM and Civil Defense for official warnings.');
  $('introMap').setAttribute('aria-label',t('خريطة الأحواض التقريبية، اختر حوضًا لعرض مساحته','Approximate watersheds. Select a basin to see its area.'));
  $('layerToggle').innerHTML=lineIcon('M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5')+t('الطبقات','Layers');
