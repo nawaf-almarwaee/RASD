@@ -930,13 +930,13 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
   #p-team .tcard .tr, #p-team .tcard.sup .tr { color:#8fe9da; font-size:13px; font-weight:700; }
   #p-team .tcard .tn { font-size:19px; line-height:1.55; overflow-wrap:anywhere; }
   #p-team .tcard.sup .tn { font-size:24px; }
-  #p-team .tcard .tn-alt { color:#b9cbd5; font-size:13px; line-height:1.6; unicode-bidi:isolate; overflow-wrap:anywhere; }
+  #p-team .tcard .tn-alt { justify-self:start; max-width:100%; color:#b9cbd5; font-size:13px; line-height:1.6; unicode-bidi:isolate; overflow-wrap:anywhere; }
   #p-team .tcard .ta { border-color:#345060; color:#b9cbd5; text-align:start; }
-  #p-team .tcard .tl { justify-content:flex-start; }
+  #p-team .tcard .tl { justify-content:flex-start; padding:0; overflow:visible; }
   #p-team .tcard .cite-name { font-size:12px; color:#a8c1ce; }
   #p-team .tcard .cite-name bdi { color:#e1f0f4; }
   #p-team .tcard.sup .ta, #p-team .tcard.sup .cite-name, #p-team .tcard.sup .tl { grid-column:2; }
-  @media (max-width:760px) { #p-team .tgrid { grid-template-columns:1fr; } #p-team .tcard { padding:18px; } #p-team .tcard.sup { grid-template-columns:64px minmax(0,1fr); column-gap:14px; } #p-team .tcard.sup .av { width:58px; height:58px; font-size:22px; } #p-team .tcard.sup .tn { font-size:19px; } #p-team .tcard.sup .ta, #p-team .tcard.sup .cite-name, #p-team .tcard.sup .tl { grid-column:1/-1; } }
+  @media (max-width:760px) { #p-team .tgrid { grid-template-columns:1fr; } #p-team .tcard { padding:18px; display:grid; grid-template-columns:64px minmax(0,1fr); column-gap:14px; } #p-team .tcard .av { width:58px; height:58px; grid-row:1/4; margin:0; align-self:center; } #p-team .tcard .ta, #p-team .tcard .cite-name, #p-team .tcard .tl { grid-column:1/-1; } #p-team .tcard.sup { grid-template-columns:64px minmax(0,1fr); column-gap:14px; } #p-team .tcard.sup .av { width:58px; height:58px; font-size:22px; } #p-team .tcard.sup .tn { font-size:19px; } #p-team .tcard.sup .ta, #p-team .tcard.sup .cite-name, #p-team .tcard.sup .tl { grid-column:1/-1; } }
   @media (prefers-reduced-motion:reduce) { .page.on { animation:none; } .tcard, #map, .card { transition:none; } .tcard:hover { transform:none; } }
 }
 </style>
@@ -2908,7 +2908,7 @@ function drawCredit(){ const pb=$('projBox'); if(pb){ const sup=TEAM.find(m=>m.r
     pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
   $('credit').innerHTML=t('مشروع تخرج — ','Graduation project — ')+tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
 function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
-  const ini=n=>{const words=n.replace(/^د\.\s*|^Dr\.\s*/,'').split(/\s+/);return (words[0]||'').charAt(0)+(words[words.length-1]||'').charAt(0);};
+  const ini=n=>{const words=n.replace(/^د\.\s*|^Dr\.\s*/,'').split(/\s+/);const last=(words[words.length-1]||'').replace(/^(ال|Al-?)/i,'');return ((words[0]||'').replace(/^ال/,'').charAt(0)+last.charAt(0)).toUpperCase();};
   const li='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>';
   el.innerHTML=TEAM.map(m=>{const sup=m.role[1]==='Supervisor', nm=LANG==='en'?m.name[1]:m.name[0], alt=LANG==='en'?m.name[0]:m.name[1];
     return `<article class="tcard${sup?' sup':''}"><div class="av${sup?' sup':''}" aria-hidden="true">${m.photo?`<img src="${m.photo}" alt="">`:ini(nm)}</div>
