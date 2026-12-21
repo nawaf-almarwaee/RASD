@@ -952,6 +952,31 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
   #printReport tr { break-inside:avoid; }
   #printReport thead { display:table-header-group; }
 }
+@media screen {
+ #p-gis{max-width:1500px;margin:auto}
+ #gisStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+ .gis-stat{display:flex;flex-direction:column;gap:4px;padding:16px;background:#112b38;border:1px solid #304c5d;border-radius:12px}
+ .gis-stat b{font-size:26px;color:#86e7d7}.gis-stat span{font-size:13px;color:var(--ink2)}
+ #gisTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+ #gisTabs button.on{color:#b2fff0;background:#194c51;border-color:#60cbbc}
+ .gis-panel{padding:18px;min-width:0}.gis-panel h3{margin-bottom:14px}
+ .gis-selects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+ .gis-selects label{display:grid;gap:6px;font-weight:600;color:var(--ink2)}
+ .gis-selects select,.gis-selects input{width:100%;min-width:0;background:#0b1c2a;border:1px solid #365465;color:var(--ink);border-radius:8px;padding:10px;font:inherit}
+ .gis-scroll{overflow:auto;margin:12px 0}.gis-table{width:100%;min-width:480px}.gis-table th{text-align:start}.gis-table td,.gis-table th{padding:10px}
+ .gis-table th small{display:block;color:var(--muted);font-weight:400}
+ .gis-panel .note{color:var(--ink2);font-size:13px;line-height:1.7;margin-top:12px}
+ .gis-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gis-actions>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ .gis-layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+ .gis-layer{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border:1px solid #304c5d;border-radius:12px;background:#102432;min-width:0}
+ .gis-layer-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;width:100%}
+ .gis-layer h4{margin:0;color:var(--ink);font-size:16px}.gis-tag{font-size:11px;color:#9cf0df;background:#19474b;padding:4px 7px;border-radius:7px}
+ .gis-tag.pending{background:#473b28;color:#ffda91}.gis-layer dl{display:grid;gap:3px;margin:0;overflow-wrap:anywhere;font-size:13px;flex:1}
+ .gis-layer dt{font-size:11px;color:var(--muted)}.gis-layer dd{margin:0 0 6px;color:var(--ink2)}.gis-layer .btn{margin-top:auto}
+ @media(max-width:900px){.gis-layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+ .gis-basin-table{table-layout:fixed;min-width:0}.gis-basin-table th,.gis-basin-table td{overflow-wrap:anywhere}
+ @media(max-width:560px){.gis-basin-table th,.gis-basin-table td{padding:7px 4px;font-size:11px}.gis-layers,.gis-selects,.gis-actions{grid-template-columns:1fr}.gis-stat{padding:10px}.gis-stat b{font-size:22px}.gis-stat span{font-size:11px}.gis-panel{padding:12px}}
+}
 </style>
 </head>
 <body>
@@ -972,6 +997,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     <button data-p="lab" data-i="navLab">مختبر السيناريوهات</button>
     <button data-p="method" data-i="navMethod">المنهجية</button>
     <button data-p="src" data-i="navSrc">المصادر والمراجع</button>
+    <button data-p="gis" data-i="navGIS">البيانات الجيومكانية</button>
     <button data-p="team" data-i="navTeam">الفريق العلمي</button>
     </div>
   </nav>
@@ -1246,6 +1272,10 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     <table class="tbl" id="refTable" style="margin-top:10px"></table>
     <h3 style="font-size:15px;margin-top:16px" data-i="refList">المراجع</h3><ol class="refs" id="refOl"></ol></div>
 </section>
+<section class="page" id="p-gis">
+ <div class="phead"><h2 id="gisHead">مستكشف البيانات الجيومكانية</h2><div class="sub" id="gisSub"></div></div>
+ <div id="gisStats"></div><div id="gisTabs" role="group" aria-label="GIS explorer"></div><div id="gisContent"></div>
+</section>
 </main>
 
 <div class="modal" id="qrModal"><div class="box">
@@ -1330,7 +1360,7 @@ const I18N = {
  reset:['إعادة الأوزان الأصلية','Reset weights'], consH:['اختبار الاتساق (Saaty)','Consistency test (Saaty)'], crAcc:['مقبول لأن القيمة أقل من 0.10','Acceptable (below 0.10)'],
  lam:['القيمة الذاتية العظمى','Maximum eigenvalue'], ci:['مؤشر الاتساق = (λ − n) / (n − 1)','Consistency index = (λ − n) / (n − 1)'], ri:['المؤشر العشوائي لـ n = 10','Random index for n = 10'],
  progH:['تقدّم العمل في المشروع','Project progress'],
- navAtlas:['أطلس الأمطار','Rainfall atlas'], navSrc:['المصادر والمراجع','Data & references'], navTeam:['الفريق العلمي','Research team'], teamPgH:['الفريق العلمي','Research team'], teamPgSub:['مشروع تخرج — قسم جيولوجيا المياه، كلية التعدين، جامعة الملك عبدالعزيز (2026–2027)','Graduation project — Hydrogeology Department, School of Mines, King Abdulaziz University (2026–2027)'], srcPgH:['مصادر البيانات والمراجع','Data sources & references'], srcPgSub:['كل البيانات المستخدمة في رَصْد، فترتها ودقتها وحالتها، مع المراجع العلمية لاختيار العوامل.','Every dataset used in RASD with its period, resolution and status, plus the references behind each factor.'], stSearch:['ابحث عن محطة…','Search stations…'], sortBy:['ترتيب:','Sort:'], sMean:['الأمطر','Wettest'], sName:['الاسم','Name'], sElev:['الارتفاع','Elevation'], navLab:['مختبر السيناريوهات','Scenario lab'], rankH:['أكثر المدن أمطاراً متوقعة (24 ساعة)','Wettest cities, next 24 h'], lBasin:['الأحواض','Basins'], tStorm:['محاكي العاصفة','Storm simulator'], tStormS:['ماذا لو؟','What if?'], tClim:['التغير المناخي','Climate change'], tClimS:['سيناريوهات المستقبل','Future scenarios'], tAI:['استيفاء الأمطار بالتعلم الآلي','ML rainfall interpolation'], tAIs:['تجريبي · Random Forest','experimental · Random Forest'], lIdw:['المعدل السنوي','Annual mean'], goAtlas:['الأطلس','Atlas'],
+ navGIS:['البيانات الجيومكانية','Geospatial data'], navAtlas:['أطلس الأمطار','Rainfall atlas'], navSrc:['المصادر والمراجع','Data & references'], navTeam:['الفريق العلمي','Research team'], teamPgH:['الفريق العلمي','Research team'], teamPgSub:['مشروع تخرج — قسم جيولوجيا المياه، كلية التعدين، جامعة الملك عبدالعزيز (2026–2027)','Graduation project — Hydrogeology Department, School of Mines, King Abdulaziz University (2026–2027)'], srcPgH:['مصادر البيانات والمراجع','Data sources & references'], srcPgSub:['كل البيانات المستخدمة في رَصْد، فترتها ودقتها وحالتها، مع المراجع العلمية لاختيار العوامل.','Every dataset used in RASD with its period, resolution and status, plus the references behind each factor.'], stSearch:['ابحث عن محطة…','Search stations…'], sortBy:['ترتيب:','Sort:'], sMean:['الأمطر','Wettest'], sName:['الاسم','Name'], sElev:['الارتفاع','Elevation'], navLab:['مختبر السيناريوهات','Scenario lab'], rankH:['أكثر المدن أمطاراً متوقعة (24 ساعة)','Wettest cities, next 24 h'], lBasin:['الأحواض','Basins'], tStorm:['محاكي العاصفة','Storm simulator'], tStormS:['ماذا لو؟','What if?'], tClim:['التغير المناخي','Climate change'], tClimS:['سيناريوهات المستقبل','Future scenarios'], tAI:['استيفاء الأمطار بالتعلم الآلي','ML rainfall interpolation'], tAIs:['تجريبي · Random Forest','experimental · Random Forest'], lIdw:['المعدل السنوي','Annual mean'], goAtlas:['الأطلس','Atlas'],
  legIdw:['المعدل السنوي للأمطار – IDW (ملم/سنة):','Mean annual rainfall – IDW (mm/yr):'], atMean:['المعدل العام','Long-term mean'], atMonthB:['شهري','Monthly'], atYearB:['سنة بسنة (مرصود)','Year by year (observed)'],
  atFar:['أبعد من 50 كم عن أقرب محطة (ثقة منخفضة)','> 50 km from nearest gauge (low confidence)'], atGaugeH:['متوسط الأمطار على منطقة الدراسة','Area-average rainfall'], atMethH:['كيف تُحسب الخرائط؟','How are the maps made?'],
  atSerH:['متوسط الأمطار السنوي المرصود على منطقة الدراسة','Observed area-average annual rainfall'],
@@ -1347,7 +1377,7 @@ function applyStatic(){
   $('opR').setAttribute('aria-label',t('شفافية الطبقات','Layer opacity'));
   $('plSlider').setAttribute('aria-label',t('زمن الهطول','Rainfall timeline'));
   $('tiltBtn').setAttribute('aria-label',t('إمالة الخريطة','Tilt map'));
-  updateBaseLabels(); syncControlStates();
+  updateBaseLabels(); syncControlStates(); navMoreLbl();
   $('gInfo').title = t('مجموع الأمطار المتوقعة خلال 24 ساعة القادمة للمدينة المختارة. العتبات: أقل من 10 ملم آمن، 10–25 مراقبة، 25 فأكثر تنبيه سيول (عتبات إرشادية).','Total forecast rain for the next 24 h in the selected city. Thresholds: <10 mm safe, 10–25 watch, ≥25 flood alert (indicative).');
   document.title = t('رَصْد | RASD — قابلية السيول في مكة المكرمة والباحة','RASD — Flood susceptibility, Makkah & Al-Bahah');
 }
@@ -1374,6 +1404,7 @@ function showPage(p){
   if(p==='rain') drawRain();
   if(p==='method'||p==='src'||p==='team') drawMethod();
   if(p==='team') drawTeamPage();
+  if(p==='gis'){ drawGIS(); window.scrollTo(0,0); }
   if(p==='team'||p==='src') window.scrollTo(0,0);
   if(p==='atlas'||p==='lab') window.scrollTo(0,0);
   if(p==='atlas') showAtlas();
@@ -2935,9 +2966,94 @@ function rerenderAll(){ try{ const q=$('stQ'); if(q) q.placeholder=LANG==='en'?'
   cityMk.forEach((m,i)=>m.setTooltipContent(CN(CITIES[i])));
   wadiLayer.eachLayer(l=>{ const w=WADIS[wadiLayer.getLayers().indexOf(l)]; l.setTooltipContent(LANG==='en'?w.en:w.ar); });
   ['geo','soil'].forEach(k=>{ const c=document.querySelector(`#chips .chip[data-l="${k}"]`); if(c&&c.classList.contains('on')) toggleLayer(k,true); });
-  if(curPage==='rain') drawRain(); if(curPage==='method'||curPage==='src'||curPage==='team') drawMethod(); if(curPage==='team') drawTeamPage(); if(curPage==='atlas'){ fillAtMonth(); drawAtlas(); } if(curPage==='lab'){ $('labPanel').dataset.tab=''; drawLab(); }
+  if(curPage==='rain') drawRain(); if(curPage==='method'||curPage==='src'||curPage==='team') drawMethod(); if(curPage==='team') drawTeamPage(); if(curPage==='gis') drawGIS(); if(curPage==='atlas'){ fillAtMonth(); drawAtlas(); } if(curPage==='lab'){ $('labPanel').dataset.tab=''; drawLab(); }
   setTimeout(()=>map.invalidateSize(),50);
 }
+
+/* ---------- GIS catalogue and research data explorer (Phase 2) ---------- */
+const GIS_STATE={view:'basins',a:0,b:1,q:'',filter:'all'};
+const GIS_LAYERS=[
+ ['basin','الأحواض المائية','Watersheds',9,'derived','km²','basin'],
+ ['st','محطات الأمطار','Rain gauges',0,'observed','mm / yr','st'],
+ ['idw','متوسط الأمطار السنوي','Annual rainfall IDW',0,'derived','mm / yr','idw'],
+ ['geo','الجيولوجيا','Lithology',4,'reference','1–5','geo'],
+ ['soil','التربة','Soil groups',2,'reference','A–D','soil'],
+ ['elev','الارتفاعات','Elevation',7,'reference','m','elev'],
+ ['wadi','الأودية','Wadis',null,'reference','—','wadi'],
+ ['fl','السيول التاريخية','Historical floods',14,'observed','—','fl'],
+ ['forecast','توقعات الأمطار','Rainfall forecast',10,'forecast','mm','forecast'],
+ ['radar','الرادار','Radar',12,'live','—','radar'],
+ ['fsi','قابلية التأثر FSI','Flood susceptibility FSI',null,'pending','—',null],
+ ['dem30','نموذج ارتفاعات 30 م','30 m DEM',8,'pending','m',null],
+ ['land','الغطاء الأرضي','Land cover',1,'pending','—',null],
+ ['drain','كثافة التصريف والانحدار','Drainage density and slope',null,'pending','—',null]
+];
+const gisEsc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gisType=k=>({derived:t('مشتقة من البيانات','Derived data'),observed:t('سجلات تاريخية','Historical records'),reference:t('طبقة مرجعية','Reference layer'),forecast:t('توقع نموذجي','Model forecast'),live:t('مصدر حي','Live source'),pending:t('غير متاحة كطبقة مستقلة','Not available as standalone layer')})[k];
+function gisBasinInfo(i){
+ const p=BAS.features[i]?.properties;if(!p)return null;
+ return {i,code:p.gridcode,rank:p.rank,area:p.area_km2,ar:p.ar,en:p.en};
+}
+function gisStationInfo(s){
+ const q=stQual(s);return {code:s.code,period:q.y0+'–'+q.y1,n:q.n,gaps:q.miss.length,comp:q.comp,flags:q.out.length};
+}
+function gisMapLayer(k){
+ if(k==='forecast'){showPage('ov');$('rainSeg').querySelector('[data-r="d0"]').click();return;}
+ const chip=$('chips').querySelector('[data-l="'+k+'"]');if(!chip||chip.disabled)return;
+ showPage('ov');if(!chip.classList.contains('on'))toggleLayer(k,true);
+}
+function gisBasinMap(i){
+ const ft=BAS.features[i];if(!ft)return;
+ gisMapLayer('basin');setTimeout(()=>{map.invalidateSize();map.fitBounds(L.geoJSON(ft).getBounds(),{padding:[24,24],maxZoom:11});},130);
+}
+function gisExport(i){
+ const ft=BAS.features[i];if(!ft)return;
+ const fc={type:'FeatureCollection',attribution:'RASD project team — DEM-derived approximate watershed; CC BY 4.0',license:'https://creativecommons.org/licenses/by/4.0/',features:[ft]};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(fc,null,2)],{type:'application/geo+json'}));
+ const a=document.createElement('a');a.href=url;a.download='RASD_basin_'+ft.properties.gridcode+'.geojson';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function drawGIS(){
+ const host=$('gisContent');if(!host)return;
+ $('gisHead').textContent=t('مستكشف البيانات الجيومكانية','Geospatial data explorer');
+ $('gisTabs').setAttribute('aria-label',t('أقسام المستكشف','Explorer sections'));
+ $('gisSub').textContent=t('استكشف الطبقات والأحواض وسجلات المحطات ومصادرها. لا تمثل هذه البيانات اعتمادًا نهائيًا للمنهجية.','Explore layers, watersheds and station records with their provenance. This does not imply final scientific approval.');
+ $('gisStats').innerHTML=[[BAS.features.length,t('حوض مشتق','Derived basins')],[R.length,t('محطة تاريخية','Historical gauges')],[GIS_LAYERS.filter(x=>x[4]!=='pending').length,t('طبقة قابلة للعرض','Displayable layers')]].map(([v,l])=>`<div class="gis-stat"><b class="num">${v}</b><span>${l}</span></div>`).join('');
+ const views=[['basins',t('الأحواض','Watersheds')],['stations',t('جودة المحطات','Station quality')],['layers',t('الطبقات والمصادر','Layers & sources')]];
+ $('gisTabs').innerHTML=views.map(([k,l])=>`<button type="button" class="btn ${k===GIS_STATE.view?'on':''}" data-gv="${k}" aria-pressed="${k===GIS_STATE.view}">${l}</button>`).join('');
+ if(GIS_STATE.view==='basins'){
+   const opts=(sel)=>BAS.features.map((ft,i)=>`<option value="${i}" ${i===sel?'selected':''}>${gisEsc(BN(ft))} · #${ft.properties.gridcode}</option>`).join('');
+   const a=gisBasinInfo(GIS_STATE.a),b=gisBasinInfo(GIS_STATE.b);
+   if(!BSTAT)BSTAT=basinStats(meanField().grid);
+   const val=(x,k)=>k==='mean'||k==='vol'?BSTAT[x.i]?.[k]:x[k];
+   const fmt=(v,d=0)=>v==null?'—':f(v,d);
+   const rows=[[t('معرف الحوض','Basin ID'),'code',''],[t('الترتيب في البيانات','Dataset rank'),'rank',''],[t('المساحة المسجلة','Recorded area'),'area','km²'],[t('متوسط المطر السنوي (IDW)','Mean annual rain (IDW)'),'mean','mm'],[t('حجم المطر السنوي التقديري','Estimated annual rainfall volume'),'vol',t('مليون م³','million m³')]];
+   host.innerHTML=`<div class="card gis-panel"><h3>${t('مقارنة الأحواض','Watershed comparison')}</h3><div class="gis-selects"><label>${t('الحوض الأول','First basin')}<select id="gisA">${opts(a.i)}</select></label><label>${t('الحوض الثاني','Second basin')}<select id="gisB">${opts(b.i)}</select></label></div>
+   <div class="gis-scroll"><table class="tbl gis-table gis-basin-table"><thead><tr><th>${t('الخاصية','Property')}</th><th>${gisEsc(BN(BAS.features[a.i]))}</th><th>${gisEsc(BN(BAS.features[b.i]))}</th></tr></thead><tbody>${rows.map(([l,k,u])=>`<tr><th>${l}</th>${[a,b].map(x=>`<td class="num">${fmt(val(x,k))} ${val(x,k)==null?'':u}</td>`).join('')}</tr>`).join('')}<tr><th>${t('المحيط، الانحدار، اتجاه الجريان','Perimeter, slope, flow direction')}</th><td colspan="2">${t('غير موثقة للحوض؛ لا تعرض قيمًا افتراضية','Not documented per basin; no assumed values shown')}</td></tr></tbody></table></div>
+   <div class="gis-actions">${[a,b].map((x,i)=>`<div><b>${t('الحوض','Basin')} ${i+1}</b><button class="btn" data-gmap="${x.i}">${t('عرض على الخريطة','View on map')}</button><button class="btn" data-gexport="${x.i}">GeoJSON</button></div>`).join('')}</div><p class="note">${t('المصدر: مضلعات فريق رصد المشتقة من DEM؛ الحدود تقريبية. المطر هو استيفاء IDW (القوة 2) للسنوات المكتملة من المحطات؛ حجم المطر ليس حجم الجريان السطحي. تنزيل الحوض متاح بترخيص CC BY 4.0 مع الإسناد.','Source: RASD team DEM-derived polygons; approximate boundaries. Rainfall is IDW (power 2) interpolation of complete gauge years; rainfall volume is not runoff volume. Basin download: CC BY 4.0 with attribution.')}</p></div>`;
+ }else if(GIS_STATE.view==='stations'){
+   const q=GIS_STATE.q.trim().toLocaleLowerCase(),all=R.map(s=>({s,...gisStationInfo(s)})),rows=all.filter(r=>[r.code,SN(r.code),r.s.name,AR[r.code]].some(x=>String(x).toLocaleLowerCase().includes(q))&&(GIS_STATE.filter==='all'||(GIS_STATE.filter==='short'?r.n<GUM_MIN_N:r.gaps>0)));
+   host.innerHTML=`<div class="card gis-panel"><h3>${t('جودة السجلات التاريخية','Historical record quality')}</h3><div class="gis-selects"><label>${t('بحث بالاسم أو الرمز','Search name or code')}<input id="gisQ" type="search" value="${gisEsc(GIS_STATE.q)}"></label><label>${t('تصفية السجل','Filter records')}<select id="gisFilter"><option value="all">${t('جميع المحطات','All gauges')}</option><option value="gaps">${t('سجلات بها فجوات','Records with gaps')}</option><option value="short">${t('أقل من 15 سنة مكتملة','Fewer than 15 complete years')}</option></select></label></div><p class="note" id="gisCount">${rows.length} / ${all.length} ${t('محطة · مرّر الجدول أفقيًا عند الحاجة','gauges · scroll the table horizontally if needed')}</p><div class="gis-scroll"><table class="tbl gis-table"><thead><tr>${[t('المحطة','Gauge'),t('الفترة','Period'),t('سنوات مكتملة','Complete years'),t('الاكتمال','Completeness'),t('فجوات (سنوات)','Gaps (years)'),t('قيم معلّمة','Flagged values'),t('التفاصيل','Details')].map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr><th>${gisEsc(SN(r.code))}<small>${r.code}</small></th><td class="num">${r.period}</td><td class="num">${r.n}</td><td class="num">${f(r.comp*100,0)}%</td><td class="num">${r.gaps}</td><td class="num">${r.flags}</td><td><button class="btn" data-gstation="${r.code}">${t('فتح','Open')}</button></td></tr>`).join('')||`<tr><td colspan="7">${t('لا توجد نتائج','No results')}</td></tr>`}</tbody></table></div><p class="note">${t('المصدر: سجلات وزارة البيئة والمياه والزراعة، 1964–2013. الاكتمال = السنوات المكتملة ÷ الفترة بين أول وآخر سنة مكتملة. القيم المعلّمة حسب قاعدة Q3 + 3×IQR الحالية وليست أخطاء مثبتة. لا يعاد نشر السجلات الأصلية دون إذن الوزارة.','Source: MEWA records, 1964–2013. Completeness = complete years / span between first and last complete years. Flags use the existing Q3 + 3×IQR rule and are not proven errors. Raw records may not be redistributed without MEWA permission.')}</p></div>`;
+   $('gisFilter').value=GIS_STATE.filter;
+ }else{
+   host.innerHTML=`<div class="card gis-panel"><h3>${t('دليل الطبقات ومصادرها','Layer and provenance catalogue')}</h3><p class="note">${t('الإتاحة تعني وجود وظيفة عرض، وليست تحققًا من استمرارية المصدر أو تحديثه. التواريخ غير المسجلة تظل غير معروفة.','Displayability indicates a rendering function, not ongoing provider availability or freshness. Unrecorded dates remain unknown.')}</p><div class="gis-layers">${GIS_LAYERS.map(([id,ar,en,idx,kind,unit,key])=>{const src=idx==null?null:SRC[idx];
+ const provider=id==='radar'?'RainViewer':id==='idw'?t('فريق رصد؛ سجلات الوزارة','RASD team; MEWA records'):src?tt(src[1]):t('غير موثق هنا','Not documented here');
+ const resolution=id==='idw'?'0.04° (IDW p=2)':src?tt(src[2]):'—';
+ const licence=id==='idw'?'CC BY 4.0 (derived data)':src?tt(src[5]):t('يتطلب مراجعة','Requires review');
+ const period=id==='radar'?t('إطارات المصدر المتاحة؛ التغطية غير مؤكدة','Available source frames; coverage unverified'):src?tt(src[3]):'—';
+ return `<article class="gis-layer"><div class="gis-layer-top"><h4>${t(ar,en)}</h4><span class="gis-tag ${kind==='pending'?'pending':''}">${gisType(kind)}</span></div><dl><dt>${t('المصدر','Provider')}</dt><dd>${provider}</dd><dt>${t('الفترة','Period')}</dt><dd>${period}</dd><dt>${t('الدقة / الوحدات','Resolution / units')}</dt><dd>${resolution} · ${unit}</dd><dt>${t('الترخيص','Licence')}</dt><dd>${licence}</dd><dt>${t('آخر تحديث للبيانات','Last dataset update')}</dt><dd>${t('غير موثق في الفهرس','Not documented in catalogue')}</dd></dl>${key?`<button class="btn" data-glayer="${key}">${t('فتح الطبقة على الخريطة','Open layer on map')}</button>`:`<span class="note">${t('بانتظار بيانات أو اعتماد','Awaiting data or approval')}</span>`}</article>`;}).join('')}</div><p class="note"><a href="${REPO}/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">${t('سياسة تراخيص البيانات','Data licence policy')}</a> · <button class="btn" data-gsource>${t('المصادر والمراجع الكاملة','Full data & references')}</button></p></div>`;
+ }
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('#p-gis button');if(!b)return;
+ if(b.dataset.gv){GIS_STATE.view=b.dataset.gv;drawGIS();$('gisTabs').querySelector('[data-gv="'+GIS_STATE.view+'"]').focus();}
+ else if(b.dataset.gmap!=null)gisBasinMap(+b.dataset.gmap);
+ else if(b.dataset.gexport!=null)gisExport(+b.dataset.gexport);
+ else if(b.dataset.gstation){stCode=b.dataset.gstation;$('stSel').value=stCode;showPage('rain');}
+ else if(b.dataset.glayer)gisMapLayer(b.dataset.glayer);
+ else if(b.hasAttribute('data-gsource'))showPage('src');
+});
+document.addEventListener('change',e=>{const k=e.target.id;if(k==='gisA'||k==='gisB'){GIS_STATE[k==='gisA'?'a':'b']=+e.target.value;drawGIS();$(k).focus();}else if(k==='gisFilter'){GIS_STATE.filter=e.target.value;drawGIS();$(k).focus();}});
+document.addEventListener('input',e=>{if(e.target.id==='gisQ'){GIS_STATE.q=e.target.value;const p=e.target.selectionStart;drawGIS();$('gisQ').focus();try{$('gisQ').setSelectionRange(p,p);}catch(_){}}});
 
 /* ---------- init ---------- */
 drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); drawGauge(null); setMode('hist'); renderRisk(); loadWX();
