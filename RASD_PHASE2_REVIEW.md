@@ -26,3 +26,6 @@ Baseline main index blob: `9cd555147488b63825d2984243675bef3169661c`.
 - Independent layer order, per-layer opacity, station clustering and GeoTIFF export are not implemented by this increment. Existing map controls are reused.
 - FSI and 30 m DEM / land cover / drainage factors stay marked unavailable as standalone layers pending verified inputs. No FSI or operational alert approval is implied.
 - Keep this branch separate from main until owner approves this new increment.
+
+## Concurrent main update
+Main changed during this work to index blob `586762717c06e284abf90340db34d44528f5fc11`, containing only one additional `.gtabs button` CSS rule versus the baseline. The branch preserves this verified rule; syntax/data regression and both browser GIS runs passed again. No main write was made.
