@@ -827,6 +827,21 @@ body.uiz>header,body.uiz #p-ov>.g4,body.uiz #p-ov>.g3>.gauge>*,body.uiz #p-ov>.g
  header .proj .p1{font-size:18px!important;font-weight:800} header .proj .p2{font-size:16px!important} header .proj .p3{font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
 #p-ov .stage .legbar #geoLegend,#p-ov .stage .legbar #soilLegend,#p-ov .stage .legbar #elevLegend{white-space:normal!important;flex-wrap:wrap!important;flex:1 1 100%!important;justify-content:center;gap:3px 12px!important}
+
+/* ---- v3.6: compact KPI rows, tidy tabs, location control ---- */
+.locctl{display:grid!important;place-items:center;width:30px;height:30px;font-size:16px;background:#0d2433!important;color:#fff!important;text-decoration:none;cursor:pointer;margin-top:6px!important}
+.me span{display:block;width:18px;height:18px;border-radius:50%;background:#2f8cff;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,140,255,.3)}
+@media screen and (min-width:1100px) and (min-height:600px), screen and (hover:hover) and (pointer:fine) and (min-width:900px) and (min-height:440px){
+ #p-ov>.g4{gap:6px!important}
+ #p-ov>.g4 .kpi{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"hd v" "s s"!important;align-items:center!important;column-gap:8px!important;row-gap:0!important;padding:6px 10px!important}
+ #p-ov>.g4 .kpi .hd{grid-area:hd;font-size:12.5px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ #p-ov>.g4 .kpi .hd .badge{display:none!important}
+ #p-ov>.g4 .kpi .v{grid-area:v;font-size:22px!important;white-space:nowrap;line-height:1.15} #p-ov>.g4 .kpi .v.status{font-size:16px!important}
+ #p-ov>.g4 .kpi .s,#p-ov>.g4 .kpi:first-child .s{grid-area:s;font-size:11px!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+ .gtabs button{font-size:12px!important;overflow:hidden;text-overflow:ellipsis;min-width:0}
+}
+#p-ov #gauge{flex:0 0 auto!important;width:150px!important;max-width:150px!important;height:112px!important;align-self:center}
+#gauge text{fill:#e9f2f5} #gauge path:first-child{fill:#1d3a48}
 /* ===== full-screen on every device ===== */
 main{max-width:none!important}
 .ovtabs{display:none}
@@ -926,12 +941,12 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
 <section class="page on" id="p-ov">
   <div class="grid g4">
     <div class="card kpi">
-      <div class="hd"><span data-i="k1h">أعلى أمطار متوقعة (24 ساعة)</span><span class="badge in"><span class="n">1</span><span class="t" data-i="liveFc">توقع مباشر</span></span><span class="ic end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 19l-1 2M12 18l-1 3M16 19l-1 2"/></svg></span></div>
+      <div class="hd"><span data-i="k1h">أعلى أمطار خلال 24 ساعة</span><span class="badge in"><span class="n">1</span><span class="t" data-i="liveFc">توقع مباشر</span></span><span class="ic end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 19l-1 2M12 18l-1 3M16 19l-1 2"/></svg></span></div>
       <div class="v"><span class="num" id="k1">—</span><u data-i="mm">ملم</u></div>
       <div class="s" id="k1s"></div>
     </div>
     <div class="card kpi">
-      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></span><span data-i="k2h">درجة الحرارة الآن</span><button class="locb" id="locBtn" type="button" title="حرارة موقعي">📍 <span data-i="myLoc">موقعي</span></button></div>
+      <div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></span><span data-i="k2h">درجة الحرارة الآن</span></div>
       <div class="v"><span class="num" id="k2">—</span><u>°C</u></div>
       <div class="s" id="k2s"></div>
     </div>
@@ -950,7 +965,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
   <div class="ovtabs" id="ovTabs"><button data-t="map" class="on" data-i="ovtMap">🗺️ الخريطة</button><button data-t="risk" data-i="ovtRisk">⚠️ مؤشر الخطر</button><button data-t="wx" data-i="ovtWx">🌦️ الطقس والأحداث</button></div>
   <div class="grid g3">
     <div class="card gauge" id="gCard" data-gt="g">
-      <div class="gtabs" id="gTabs"><button data-g="g" class="on" data-i="gtFc">🌧️ التوقعات</button><button data-g="r" data-i="gtRisk">⚠️ مؤشر الخطر</button></div>
+      <div class="gtabs" id="gTabs"><button data-g="g" class="on" data-i="gtFc">🌧️ الأمطار</button><button data-g="r" data-i="gtRisk">⚠️ الخطر</button></div>
       <h3 style="align-self:stretch"><span data-i="gH">مؤشر الأمطار المتوقعة</span> <span class="i" id="gInfo">i</span></h3>
       <svg id="gauge" viewBox="0 0 240 180"></svg>
       <div class="pill" id="gPill">—</div>
@@ -966,7 +981,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
         <h3 data-i="mapH">منطقة الدراسة / خريطة تفاعلية</h3>
         <span class="sp"></span>
         <div class="seg" id="baseSeg" aria-label="نمط الخريطة"><button data-b="sat" class="on" data-i="bSat">قمر صناعي</button><button data-b="terrain" data-i="bTopo">تضاريس</button><button data-b="hybrid" data-i="bHybrid">هجين</button></div>
-        <button class="compass" id="tiltBtn" title="3D"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 18-5-4-5 4z"/></svg></button><div class="gsearch" id="gsWrap"><input type="search" id="gsQ" placeholder="🔎 ابحث: مدينة، محطة، حوض" autocomplete="off" aria-label="بحث"><div class="gsres" id="gsRes"></div></div><label class="opac" title="شفافية طبقات الصخور والتربة والقابلية"><span data-i="opacL">الشفافية</span><input type="range" id="opR" min="15" max="95" value="65"></label><i class="brk" style="--o:0"></i>
+        <button class="compass" id="tiltBtn" title="3D"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 18-5-4-5 4z"/></svg></button><div class="gsearch" id="gsWrap"><input type="search" id="gsQ" placeholder="🔎 ابحث: مدينة، محطة، حوض" autocomplete="off" aria-label="بحث"><div class="gsres" id="gsRes"></div></div><label class="opac" title="يتحكم بوضوح طبقات الصخور والتربة والقابلية فوق صورة الخريطة: يمين = ألوان أوضح، يسار = تظهر الخريطة من تحتها"><span data-i="opacL">الشفافية</span><input type="range" id="opR" min="15" max="95" value="65"></label><i class="brk" style="--o:0"></i>
       </div>
       <div class="rainbar"><b data-i="rainFc">🌧️ الأمطار المتوقعة:</b>
         <div class="seg" id="rainSeg"><button data-r="off" data-i="off">إيقاف</button><button data-r="d0" class="on" data-i="today">اليوم</button><button data-r="d1" data-i="tmrw">غداً</button><button data-r="d2" data-i="aftr">بعد غد</button><button data-r="w" data-i="week">7 أيام</button></div>
@@ -1001,7 +1016,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     </div>
 
     <div class="card dark compact" id="wCard" data-wt="w">
-      <div class="gtabs" id="wTabs"><button data-w="w" class="on" data-i="wtWx">🌦️ رصد الأحوال</button><button data-w="e" data-i="wtEv">📜 سجل الأحداث</button></div>
+      <div class="gtabs" id="wTabs"><button data-w="w" class="on" data-i="wtWx">🌦️ الأحوال</button><button data-w="e" data-i="wtEv">📜 الأحداث</button></div>
       <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 4 4-7 5 5"/><path d="M17 8h4v4"/></svg><span data-i="wxMon">رصد الأحوال الجوية</span><span class="badge in"><span class="n">2</span><span class="t" data-i="liveMon">رصد مباشر</span></span></h3>
       <div class="stbox" id="stBox"><div class="ck" id="stCk">✓</div><div><div class="tt" id="stT">…</div><div class="dd" id="stD"></div></div></div>
       <div class="ditem"><div class="di">🌧️</div><div><div class="k" data-i="rainNow">يمطر الآن في</div><div class="vv" id="d1">—</div><div class="x" id="d1x"></div></div></div>
@@ -1234,7 +1249,7 @@ let WX=null, sel=CITIES.findIndex(c=>c.en==='Makkah'), mode='hist', stCode='TA10
 /* ---------- static i18n ---------- */
 const I18N = {
  brand:['رَصْد','RASD'], navOv:['نظرة عامة','Overview'], navRain:['الأمطار','Rainfall'], navMethod:['المنهجية','Methodology'],
- lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], gtFc:['🌧️ التوقعات','🌧️ Forecast'], myLoc:['موقعي','My location'], cmpWith:['قارن مع:','Compare with:'], repSt:['تقرير المحطة','Station report'], guide:['دليل الاستخدام','User guide'], opacL:['الشفافية','Opacity'], lGeo:['الصخور','Lithology'], lSoil:['التربة','Soils'], lElev:['الارتفاعات','Elevation'], wtWx:['🌦️ رصد الأحوال','🌦️ Weather'], wtEv:['📜 سجل الأحداث','📜 Events'], gtRisk:['⚠️ مؤشر الخطر','⚠️ Risk index'], k1h:['أعلى أمطار متوقعة (24 ساعة)','Max forecast rain (24 h)'],
+ lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], gtFc:['🌧️ الأمطار','🌧️ Rain'], myLoc:['موقعي','My location'], cmpWith:['قارن مع:','Compare with:'], repSt:['تقرير المحطة','Station report'], guide:['دليل الاستخدام','User guide'], opacL:['شفافية الطبقات','Layer opacity'], lGeo:['الصخور','Lithology'], lSoil:['التربة','Soils'], lElev:['الارتفاعات','Elevation'], wtWx:['🌦️ الأحوال','🌦️ Weather'], wtEv:['📜 الأحداث','📜 Events'], gtRisk:['⚠️ الخطر','⚠️ Risk'], k1h:['أعلى أمطار خلال 24 ساعة','Max rain, next 24 h'],
  mm:['ملم','mm'], k2h:['درجة الحرارة الآن','Temperature now'], k3h:['الرطوبة النسبية','Relative humidity'], k4h:['حالة التنبيه','Alert status'],
  k4s:['بناءً على التوقع وعتبات إرشادية','Forecast vs. indicative thresholds'], gH:['مؤشر الأمطار المتوقعة','Forecast rain gauge'], city:['المدينة:','City:'],
  gFoot:['مجموع 24 ساعة القادمة · مقياس 0–50 ملم','Next 24 h total · 0–50 mm scale'], mapH:['منطقة الدراسة / خريطة تفاعلية','Study area / interactive map'],
@@ -1299,11 +1314,15 @@ function showPage(p){
 
 /* ---------- gauge ---------- */
 let gaugeVal=null;
+function gaugeForMode(w){ const ps=(w.daily&&w.daily.precipitation_sum)||[];
+  if(rainMode==='d1') return ps[1]??null; if(rainMode==='d2') return ps[2]??null; if(rainMode==='w') return d3.sum(ps.slice(0,7)); return next24(w); }
+function gaugeFoot(){ const m={d1:t('مجموع الغد','Tomorrow total'),d2:t('مجموع بعد غد','Day-after-tomorrow total'),w:t('مجموع 7 أيام','7-day total')}[rainMode]||t('مجموع 24 ساعة القادمة','Next 24 h total');
+  const el=document.querySelector('[data-i="gFoot"]'); if(el) el.textContent=m+' · '+t('مقياس','scale')+' 0–'+(rainMode==='w'?100:50)+' '+t('ملم','mm'); }
 function drawGauge(v){
   gaugeVal=v;
   const svg=d3.select('#gauge'); svg.selectAll('*').remove();
   const g=svg.append('g').attr('transform','translate(120,112)');
-  const a0=-0.72*Math.PI, a1=0.72*Math.PI, max=50;
+  const a0=-0.72*Math.PI, a1=0.72*Math.PI, max=rainMode==='w'?100:50;
   const arc=d3.arc().innerRadius(76).outerRadius(94).cornerRadius(9);
   g.append('path').attr('d',arc({startAngle:a0,endAngle:a1})).attr('fill','#e4ecea');
   const frac = v==null?0:Math.min(v/max,1), lv=v==null?'ok':LV(v);
@@ -2316,7 +2335,7 @@ function fitArrive(){ const el=$('arrive'); if(!el) return; el.querySelectorAll(
 }
 
 document.querySelectorAll('#rainSeg button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#rainSeg button').forEach(x=>x.classList.toggle('on',x===b)); rainMode=b.dataset.r; drawRainField();
+  document.querySelectorAll('#rainSeg button').forEach(x=>x.classList.toggle('on',x===b)); rainMode=b.dataset.r; drawRainField(); try{ renderCity(); }catch(e){}
 });
 
 /* ---------- weather ---------- */
@@ -2329,14 +2348,23 @@ function fillCitySel(){ const s=$('citySel'); s.innerHTML=''; CITIES.forEach((c,
 $('citySel').onchange=e=>selectCity(+e.target.value);
 let geoCity=-1, userPicked=false;
 let GEO=null;
-function geoLocate(manual){ const say=m=>{ if(manual) $('k2s').textContent=m; };
-  try{ if(!navigator.geolocation){ say(t('المتصفح لا يدعم تحديد الموقع','Location not supported')); return; } say(t('جارٍ تحديد موقعك…','Finding your location…'));
-  navigator.geolocation.getCurrentPosition(async pos=>{ const la=pos.coords.latitude, lo=pos.coords.longitude; let bi=-1, bd=1e9;
+function toast(m,ms){ const tst=document.createElement('div'); tst.className='toast'; tst.textContent=m; document.body.appendChild(tst); setTimeout(()=>tst.remove(),ms||4500); }
+let meMarker=null;
+function showMe(la,lo,approx){ if(meMarker) map.removeLayer(meMarker); meMarker=L.marker([la,lo],{icon:L.divIcon({className:'me',html:'<span></span>',iconSize:[18,18]})}).bindTooltip(approx?t('موقعك التقريبي','Your approximate location'):t('موقعك','You are here')).addTo(map); map.flyTo([la,lo],Math.max(map.getZoom(),9),{duration:1}); }
+async function ipLocate(){ try{ const r=await fetch('https://ipapi.co/json/'); const j=await r.json(); if(j&&isFinite(j.latitude)) return [j.latitude,j.longitude]; }catch(e){} return null; }
+function geoLocate(manual){ const say=m=>{ if(manual) toast(m); };
+  const ok=async pos=>{ const la=pos.coords.latitude, lo=pos.coords.longitude; let bi=-1, bd=1e9;
     CITIES.forEach((c,i)=>{ const d=Math.hypot((c.lat-la)*111,(c.lon-lo)*111*Math.cos(la*Math.PI/180)); if(d<bd){ bd=d; bi=i; } });
+    if(manual) showMe(la,lo,pos.approx);
     if(bd>=150){ say(t('موقعك خارج منطقة الدراسة','You are outside the study area')); return; }
     let cur=null; try{ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+la.toFixed(3)+'&longitude='+lo.toFixed(3)+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m&timezone=Asia%2FRiyadh'); if(r.ok) cur=(await r.json()).current; }catch(e){}
     GEO={la,lo,cur,near:bi}; geoCity=bi; if(manual||!userPicked) selectCity(bi,true); else renderCity();
-  },err=>{ say(err&&err.code===1?t('اسمح للموقع من أيقونة القفل بجانب الرابط ثم اضغط 📍','Allow location from the lock icon next to the address, then press 📍'):t('تعذّر تحديد موقعك','Could not get your location')); }, {maximumAge:10*60e3,timeout:12000}); }catch(e){} }
+    if(manual) toast(t('📍 تم تحديد موقعك قرب ','📍 Located near ')+CN(CITIES[bi])+(pos.approx?t(' (تقريبي)',' (approximate)'):''));
+  };
+  const fail=async err=>{ if(manual){ const ip=await ipLocate(); if(ip){ ok({coords:{latitude:ip[0],longitude:ip[1]},approx:true}); return; } }
+    say(err&&err.code===1?t('المتصفح منع الموقع: اضغط أيقونة القفل 🔒 بجانب الرابط واسمح بالموقع، وتأكد أن خدمات الموقع مفعّلة في Windows','Location blocked: allow it from the 🔒 icon and enable Windows location services'):t('تعذّر تحديد موقعك — تأكد أن خدمات الموقع مفعّلة في Windows','Could not get your location — check Windows location services')); };
+  try{ if(!navigator.geolocation){ fail(null); return; } if(manual) toast(t('جارٍ تحديد موقعك…','Finding your location…'),2500);
+    navigator.geolocation.getCurrentPosition(ok,fail,{maximumAge:10*60e3,timeout:12000}); }catch(e){ fail(null); } }
 function selectCity(i,auto){ if(!auto) userPicked=true; sel=i; $('citySel').value=i; renderCity(); updateCityMarkers(); if(mode==='fc') drawChart(); }
 function renderCity(){
   const c=CITIES[sel];
@@ -2344,7 +2372,7 @@ function renderCity(){
   const w=WX[sel], mine=GEO&&GEO.cur&&sel===geoCity, cu=mine?GEO.cur:w.current, where=mine?t('📍 موقعك (قرب ','📍 You (near ')+CN(c)+')':CN(c);
   $('k2').textContent=f(cu.temperature_2m,1); $('k2s').textContent=(cu.apparent_temperature!=null?t('تحس بها ','Feels like ')+f(cu.apparent_temperature,0)+'° · ':'')+t('الرياح ','Wind ')+f(cu.wind_speed_10m)+t(' كم/س',' km/h')+' · '+where;
   $('k3').textContent=f(cu.relative_humidity_2m); $('k3s').textContent=t('نسبة بخار الماء في الهواء · ','Moisture in the air · ')+where;
-  drawGauge(next24(w));
+  drawGauge(gaugeForMode(w)); gaugeFoot();
   const dd=w.daily, mx=Math.max(10,d3.max(dd.precipitation_sum)||0);
   $('fc7').innerHTML=`<div class="h">${t('توقعات 7 أيام — ','7-day outlook — ')}${CN(c)}</div>`+dd.time.map((d,j)=>{ const v=dd.precipitation_sum.at(j)||0, pr=dd.precipitation_probability_max.at(j);
     return `<div class="d"><span>${new Date(d+'T12:00:00').toLocaleDateString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{weekday:'short'})}<small class="num">${d.slice(8)}/${d.slice(5,7)}</small></span><span class="b"><i style="width:${Math.max(v/mx*100,v>0?4:0)}%"></i></span><b>${f(v,1)}<small>${pr==null?'':pr+'%'}</small></b></div>`; }).join('');
@@ -2839,7 +2867,8 @@ function rerenderAll(){ try{ const q=$('stQ'); if(q) q.placeholder=LANG==='en'?'
 
 /* ---------- init ---------- */
 drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); drawGauge(null); setMode('hist'); renderRisk(); loadWX();
-setInterval(loadWX, 15*60*1000); setTimeout(()=>geoLocate(false),1500); $('locBtn').onclick=e=>{ e.stopPropagation(); geoLocate(true); };
+setInterval(loadWX, 15*60*1000); setTimeout(()=>geoLocate(false),1500); const LocCtl=L.Control.extend({options:{position:'topleft'},onAdd(){ const b=L.DomUtil.create('a','leaflet-bar locctl'); b.href='#'; b.title=t('موقعي: انتقل لموقعي واعرض حرارته','My location'); b.innerHTML='📍'; L.DomEvent.on(b,'click',e=>{ L.DomEvent.stop(e); geoLocate(true); }); return b; }});
+map.addControl(new LocCtl());
 let hidAt=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden){ hidAt=Date.now(); return; } if(hidAt&&Date.now()-hidAt>10*60e3){ try{loadWX();}catch(e){} try{loadRainGrid();}catch(e){} } });
 loadRainGrid(); setInterval(loadRainGrid, 3*60*60*1000);
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawChart(); if(curPage==='rain')drawRain(); if(curPage==='atlas'){ atMap&&atMap.invalidateSize(); drawAtChart(); } if(curPage==='lab'&&labMap) labMap.invalidateSize();},200);});
