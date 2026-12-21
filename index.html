@@ -795,6 +795,25 @@ body.uiz>header,body.uiz #p-ov>.g4,body.uiz #p-ov>.g3>.gauge>*,body.uiz #p-ov>.g
 .opac{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#b3c7d1;white-space:nowrap} .opac input{width:90px;accent-color:#2ec4b0}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0d2433;border:1px solid #31c5b2;color:#e9f2f5;padding:10px 16px;border-radius:12px;z-index:9999;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);max-width:90vw;word-break:break-all}
 @media screen and (max-width:1099.98px){ .gsearch{flex:1 1 100%;order:9} .opac{display:none} }
+
+/* ---- v3.3: station quality, comparison, reports, tour ---- */
+.rhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap} .rhead h3{margin:0} .rhead .sp{flex:1}
+.cmpl{font-size:12.5px;color:var(--c-ink2,#b3c7d1);display:inline-flex;gap:6px;align-items:center}
+.cmpl select{background:#0b2231;border:1px solid #2a4a5a;border-radius:8px;color:#fff;padding:4px 6px;font:inherit;font-size:12.5px;max-width:220px}
+.pbtn{background:#0f2a37;border:1px solid #2f5566;color:#e3f1f5;border-radius:9px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+.pbtn:hover{border-color:#31c5b2;color:#fff}
+.qual,.cmpT{margin:12px 0 4px;border:1px solid #25465a;border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)} .cmpT:empty{display:none}
+.qual h4,.cmpT h4{margin:0 0 8px;font-size:14px;color:#e9f2f5}
+.qg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px} .qg div{display:flex;flex-direction:column} .qg b{font-size:18px;color:#5fe0cf} .qg small{font-size:11.5px;color:#9fb6c2}
+.qbar{width:100%;height:22px;display:block} .qleg{display:flex;gap:14px;font-size:11.5px;color:#9fb6c2;margin:4px 0} .qleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:4px;vertical-align:middle}
+.cmpT i.cA,.cmpT i.cB{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;background:#12a39a} .cmpT i.cB{background:#f2aa3e}
+.tourDim{position:fixed;inset:0;background:rgba(2,10,15,.45);z-index:8000}
+.tourHi{position:relative;z-index:8001!important;box-shadow:0 0 0 3px #31c5b2,0 0 0 9999px rgba(2,10,15,.0)!important;border-radius:12px}
+.tourBox{position:fixed;width:330px;z-index:8002;background:#0d2433;border:1px solid #31c5b2;border-radius:14px;padding:14px 16px;color:#e9f2f5;box-shadow:0 18px 40px rgba(0,0,0,.55);font-size:14px;line-height:1.7}
+.tourBox .tc{font-size:12px;color:#5fe0cf;font-weight:700} .tourBox p{margin:6px 0 10px}
+.tourBox .tb{display:flex;gap:6px;align-items:center} .tourBox .sp{flex:1}
+.tourBox button{background:#0f2a37;border:1px solid #2f5566;color:#e3f1f5;border-radius:8px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer} .tourBox button.on{background:#1b6b63;border-color:#31c5b2;color:#fff}
+@media (max-width:760px){ .qg{grid-template-columns:repeat(3,minmax(0,1fr))} }
 /* ===== full-screen on every device ===== */
 main{max-width:none!important}
 .ovtabs{display:none}
@@ -881,6 +900,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     <div class="txt"><div class="l1" data-i="lastUpd">آخر تحديث للطقس</div><div class="l2" id="updT">…</div></div>
     <span class="sep"></span>
     <button class="hbtn" id="refresh" title="تحديث">⟳</button>
+    <button class="hbtn" id="tourBtn" title="دليل الاستخدام">❓</button>
     <button class="hbtn" id="shareBtn" title="انسخ رابطاً يحفظ الصفحة والطبقات والموقع">🔗</button>
     <button class="hbtn" id="qrBtn" title="QR">▦ QR</button>
     <button class="hbtn" id="printBtn" title="PDF">🖨 PDF</button>
@@ -1020,9 +1040,13 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
     <div class="card slist"><h3 style="margin:4px 6px 10px" data-i="stList">محطات الأمطار (26)</h3><div class="stools"><input type="search" id="stQ" data-ph="stSearch" placeholder="ابحث عن محطة…"><span data-i="sortBy">ترتيب:</span><select id="stSort"><option value="mean" data-i="sMean">الأمطر</option><option value="name" data-i="sName">الاسم</option><option value="elev" data-i="sElev">الارتفاع</option></select></div><div id="slist"></div></div>
     <div>
       <div class="card">
-        <h3 id="rName">—</h3>
+        <div class="rhead"><h3 id="rName">—</h3><span class="sp"></span>
+          <label class="cmpl"><span data-i="cmpWith">قارن مع:</span> <select id="cmpSel"></select></label>
+          <button class="pbtn" id="stRep" type="button">📄 <span data-i="repSt">تقرير المحطة</span></button></div>
         <div class="note" id="rMeta"></div>
         <div class="mini" id="rMini"></div>
+        <div class="qual" id="rQual"></div>
+        <div class="cmpT" id="cmpT"></div>
         <h3 style="font-size:15px" data-i="monthlyH">المعدل الشهري (ملم)</h3>
         <div class="chart" id="mChart"><div class="tip"></div></div>
       </div>
@@ -1196,7 +1220,7 @@ let WX=null, sel=CITIES.findIndex(c=>c.en==='Makkah'), mode='hist', stCode='TA10
 /* ---------- static i18n ---------- */
 const I18N = {
  brand:['رَصْد','RASD'], navOv:['نظرة عامة','Overview'], navRain:['الأمطار','Rainfall'], navMethod:['المنهجية','Methodology'],
- lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], gtFc:['🌧️ التوقعات','🌧️ Forecast'], myLoc:['موقعي','My location'], opacL:['الشفافية','Opacity'], lGeo:['الصخور','Lithology'], lSoil:['التربة','Soils'], wtWx:['🌦️ رصد الأحوال','🌦️ Weather'], wtEv:['📜 سجل الأحداث','📜 Events'], gtRisk:['⚠️ مؤشر الخطر','⚠️ Risk index'], k1h:['أعلى أمطار متوقعة (24 ساعة)','Max forecast rain (24 h)'],
+ lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], gtFc:['🌧️ التوقعات','🌧️ Forecast'], myLoc:['موقعي','My location'], cmpWith:['قارن مع:','Compare with:'], repSt:['تقرير المحطة','Station report'], guide:['دليل الاستخدام','User guide'], opacL:['الشفافية','Opacity'], lGeo:['الصخور','Lithology'], lSoil:['التربة','Soils'], wtWx:['🌦️ رصد الأحوال','🌦️ Weather'], wtEv:['📜 سجل الأحداث','📜 Events'], gtRisk:['⚠️ مؤشر الخطر','⚠️ Risk index'], k1h:['أعلى أمطار متوقعة (24 ساعة)','Max forecast rain (24 h)'],
  mm:['ملم','mm'], k2h:['درجة الحرارة الآن','Temperature now'], k3h:['الرطوبة النسبية','Relative humidity'], k4h:['حالة التنبيه','Alert status'],
  k4s:['بناءً على التوقع وعتبات إرشادية','Forecast vs. indicative thresholds'], gH:['مؤشر الأمطار المتوقعة','Forecast rain gauge'], city:['المدينة:','City:'],
  gFoot:['مجموع 24 ساعة القادمة · مقياس 0–50 ملم','Next 24 h total · 0–50 mm scale'], mapH:['منطقة الدراسة / خريطة تفاعلية','Study area / interactive map'],
@@ -1481,6 +1505,108 @@ function applyHash(){ try{ const h=new URLSearchParams(location.hash.slice(1)); 
   const v=(h.get('v')||'').split(',').map(Number); if(v.length===3&&v.every(isFinite)) setTimeout(()=>{ fitOv.done=true; map.setView([v[0],v[1]],v[2]); },400);
 }catch(e){} }
 setTimeout(applyHash,900);
+
+/* ---------- station record quality, comparison and reports ---------- */
+const GOV_AR={'Al-Harrah Center':'مركز الحرة','Al-Lith Governorate':'محافظة الليث','Ghumayqah Center (Al-Lith)':'مركز غميقة (الليث)','Jeddah Governorate':'محافظة جدة','Jeddah Governorate (as listed)':'محافظة جدة','Makkah Region':'منطقة مكة المكرمة','Taif Governorate':'محافظة الطائف','Turabah Governorate':'محافظة تربة'};
+const GOV=g=>LANG==='en'?g.replace(' (as listed)',''):(GOV_AR[g]||g);
+function stQual(s){ const ys=s.years.map(d=>d[0]), y0=d3.min(ys), y1=d3.max(ys), span=y1-y0+1, have=new Set(ys);
+  const miss=d3.range(y0,y1+1).filter(y=>!have.has(y)); const gaps=[]; miss.forEach(y=>{ const g=gaps[gaps.length-1]; if(g&&g[1]===y-1) g[1]=y; else gaps.push([y,y]); });
+  const v=s.years.map(d=>d[1]).sort(d3.ascending), q1=d3.quantile(v,.25), q3=d3.quantile(v,.75), hi=q3+3*(q3-q1);
+  const out=s.years.filter(d=>d[1]>hi), zero=s.years.filter(d=>d[1]===0);
+  return {y0,y1,span,n:ys.length,miss,gaps,comp:ys.length/span,out,zero,hi}; }
+function drawQuality(s){ const q=stQual(s), el=$('rQual'); if(!el) return;
+  const W=600,H=22, x=d3.scaleLinear().domain([q.y0,q.y1+1]).range([0,W]); const have=new Set(s.years.map(d=>d[0]));
+  const bars=d3.range(q.y0,q.y1+1).map(y=>`<rect x="${x(y).toFixed(1)}" y="2" width="${Math.max(1,x(y+1)-x(y)-1).toFixed(1)}" height="18" rx="2" fill="${have.has(y)?'#2ec4b0':'#5b2523'}"><title>${y}: ${have.has(y)?t('مكتملة','complete'):t('مفقودة','missing')}</title></rect>`).join('');
+  const gp=q.gaps.map(g=>g[0]===g[1]?g[0]:g[0]+'–'+g[1]).join('، ');
+  el.innerHTML=`<h4>${t('جودة السجل','Record quality')}</h4>
+   <div class="qg"><div><b class="num">${q.y0}–${q.y1}</b><small>${t('فترة السجل','Record period')}</small></div>
+   <div><b class="num">${q.n}</b><small>${t('سنة مكتملة (n)','complete years (n)')}</small></div>
+   <div><b class="num">${f(q.comp*100,0)}%</b><small>${t('نسبة الاكتمال','completeness')}</small></div>
+   <div><b class="num">${q.miss.length}</b><small>${t('سنة مفقودة','missing years')}</small></div>
+   <div><b class="num">${q.out.length}</b><small>${t('قيمة شاذة','outliers')}</small></div></div>
+   <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="qbar" role="img" aria-label="${t('السنوات المكتملة والمفقودة','complete and missing years')}">${bars}</svg>
+   <div class="qleg"><span><i style="background:#2ec4b0"></i>${t('سنة مكتملة','complete year')}</span><span><i style="background:#5b2523"></i>${t('سنة مفقودة','missing year')}</span></div>
+   <div class="note">${q.miss.length?t('الفجوات: ','Gaps: ')+gp+'. ':t('لا توجد فجوات. ','No gaps. ')}${q.out.length?t('قيم شاذة (أعلى من الربيع الثالث + 3×المدى الربيعي = ','Outliers (above Q3 + 3×IQR = ')+f(q.hi,0)+' mm): '+q.out.map(d=>d[0]+' ('+f(d[1],0)+')').join('، ')+'. ':''}${q.n<GUM_MIN_N?t('⚠️ السجل أقصر من 15 سنة: فترات الرجوع غير موثوقة.','⚠️ Fewer than 15 years: return periods unreliable.'):''}</div>`; }
+function fillCmp(){ const c=$('cmpSel'); if(!c) return; const v=c.value; c.innerHTML=`<option value="">${t('— بدون مقارنة —','— none —')}</option>`+R.filter(r=>r.code!==stCode).map(r=>`<option value="${r.code}">${SN(r.code)} · ${r.code}</option>`).join(''); if(v&&v!==stCode) c.value=v; }
+function drawCompare(s){ fillCmp(); const c2=R.find(r=>r.code===($('cmpSel')||{}).value), el=$('cmpT'); if(!el) return;
+  if(!c2){ el.innerHTML=''; return; }
+  const q1=stQual(s), q2=stQual(c2), row=(k,a,b,u='')=>`<tr><td>${k}</td><td class="num">${a}${a==='—'?'':u}</td><td class="num">${b}${b==='—'?'':u}</td></tr>`;
+  el.innerHTML=`<h4>${t('مقارنة المحطتين','Station comparison')}</h4><table class="tbl"><tr><th></th><th><i class="cA"></i>${SN(s.code)}</th><th><i class="cB"></i>${SN(c2.code)}</th></tr>
+   ${row(t('المعدل السنوي','Annual mean'),f(s.mean,1),f(c2.mean,1),' mm')}${row(t('أقصى هطول يومي','Max daily'),f(s.maxDaily,1),f(c2.maxDaily,1),' mm')}
+   ${row(t('أيام ممطرة/سنة','Rainy days/yr'),f(s.rainyPerYr,1),f(c2.rainyPerYr,1))}${row(t('معامل الاختلاف CV','CV'),f(s.cv,2),f(c2.cv,2))}
+   ${row(t('الارتفاع','Elevation'),s.elev?f(s.elev):'—',c2.elev?f(c2.elev):'—',' m')}${row(t('فترة السجل','Record'),q1.y0+'–'+q1.y1,q2.y0+'–'+q2.y1)}${row(t('اكتمال السجل','Completeness'),f(q1.comp*100,0),f(q2.comp*100,0),'%')}</table>`;
+  // grouped monthly bars
+  const host=$('mChart'); d3.select(host).select('svg').remove(); const W=host.clientWidth||700,H=220,m={t:14,r:12,b:28,l:40};
+  const svg=d3.select(host).insert('svg','.tip').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H);
+  const x=d3.scaleBand().domain(d3.range(12)).range([m.l,W-m.r]).padding(.22), x1=d3.scaleBand().domain([0,1]).range([0,x.bandwidth()]).padding(.08);
+  const y=d3.scaleLinear().domain([0,d3.max([...s.mmean,...c2.mmean])*1.15||1]).nice().range([H-m.b,m.t]);
+  svg.append('g').attr('class','grid').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W-m.l-m.r)).tickFormat('')).select('.domain').remove();
+  svg.append('g').attr('class','axis').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4)).select('.domain').remove();
+  svg.append('g').attr('class','axis').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickFormat(i=>MON(i)));
+  const tip=host.querySelector('.tip');
+  [s,c2].forEach((st,k)=>svg.selectAll('rect.c'+k).data(st.mmean).join('rect').attr('class','c'+k).attr('x',(d,i)=>x(i)+x1(k)).attr('width',x1.bandwidth()).attr('rx',3)
+    .attr('fill',k?'#f2aa3e':'#12a39a').attr('y',d=>y(d)).attr('height',d=>y(0)-y(d))
+    .on('mousemove',(ev,d)=>{ const i=st.mmean.indexOf(d); tip.innerHTML=`${SN(st.code)} · ${MON(i)}<br><b class="num">${f(d,1)}</b> mm`; tip.style.opacity=1; const sc=host.clientWidth/W; tip.style.left=(x(i)*sc+20)+'px'; tip.style.top=(y(d)*sc-10)+'px'; })
+    .on('mouseleave',()=>tip.style.opacity=0));
+}
+document.addEventListener('change',e=>{ if(e.target&&e.target.id==='cmpSel') drawRain(); });
+const VERSION_STR=()=>'RASD v'+(typeof VERSION!=='undefined'?VERSION:'')+' · '+new Date().toLocaleString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{dateStyle:'medium',timeStyle:'short'});
+function reportShell(title,body){ const dir=LANG==='en'?'ltr':'rtl';
+  return `<!DOCTYPE html><html lang="${LANG}" dir="${dir}"><head><meta charset="utf-8"><title>${title}</title><style>
+  body{font-family:Tahoma,'Segoe UI',Arial,sans-serif;color:#0f2430;margin:28px;line-height:1.6;font-size:13px}
+  h1{font-size:22px;margin:0 0 4px;color:#0c4449} h2{font-size:15px;margin:22px 0 8px;border-bottom:2px solid #12a39a;padding-bottom:4px;color:#0c4449}
+  .hd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0c4449;padding-bottom:10px;margin-bottom:14px}
+  .hd small{color:#56707a} table{border-collapse:collapse;width:100%;margin:6px 0} td,th{border:1px solid #cfdde2;padding:5px 8px;text-align:start} th{background:#e8f4f3}
+  .k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} .k div{border:1px solid #cfdde2;border-radius:8px;padding:8px} .k b{display:block;font-size:18px;color:#0c4449}
+  svg{width:100%;height:auto;max-height:260px} svg text{fill:#334!important;font-size:11px} .grid line{stroke:#e3ecef} .axis path,.axis line{stroke:#9fb3ba}
+  .disc{margin-top:22px;font-size:11.5px;color:#56707a;border-top:1px solid #cfdde2;padding-top:8px} @media print{body{margin:14mm}}
+  </style></head><body><div class="hd"><div><h1>${title}</h1><small>${t('رَصْد — منصة رصد قابلية السيول والإنذار المبكر · مكة المكرمة والباحة','RASD — flood susceptibility & early-warning platform · Makkah & Al-Bahah')}</small></div><small>${VERSION_STR()}</small></div>${body}
+  <div class="disc">${t('أداة دعم قرار بحثية — مشروع تخرج، قسم جيولوجيا المياه، كلية التعدين، جامعة الملك عبدالعزيز. ليست قناة إنذار رسمية؛ يُرجع للمركز الوطني للأرصاد والدفاع المدني.','Research decision-support tool — graduation project, Hydrogeology Dept., School of Mines, King Abdulaziz University. Not an official warning channel; refer to NCM and Civil Defense.')}</div>
+  <script>setTimeout(()=>print(),600)<\/script></body></html>`; }
+function openReport(title,body){ const w=window.open('','_blank'); if(!w){ alert(t('اسمح بالنوافذ المنبثقة لفتح التقرير','Allow pop-ups to open the report')); return; } w.document.open(); w.document.write(reportShell(title,body)); w.document.close(); }
+function stationReport(){ const s=R.find(r=>r.code===stCode), q=stQual(s), g=GUM.find(x=>x.code===stCode);
+  const svgOf=id=>{ const e=document.querySelector('#'+id+' svg'); return e?e.outerHTML:''; };
+  const body=`<h2>${t('بيانات المحطة','Station details')}</h2><table><tr><th>${t('الرمز','Code')}</th><td>${s.code}</td><th>${t('الموقع','Location')}</th><td>${GOV(s.gov)}</td></tr>
+   <tr><th>${t('الإحداثيات','Coordinates')}</th><td>${f(s.lat,3)}°N, ${f(s.lon,3)}°E</td><th>${t('الارتفاع','Elevation')}</th><td>${s.elev?f(s.elev)+' m':'—'}</td></tr>
+   <tr><th>${t('فترة السجل','Record')}</th><td>${q.y0}–${q.y1} (n = ${q.n})</td><th>${t('الاكتمال','Completeness')}</th><td>${f(q.comp*100,0)}% · ${q.miss.length} ${t('سنة مفقودة','missing years')}</td></tr></table>
+   <h2>${t('المؤشرات الرئيسية','Key figures')}</h2><div class="k"><div>${t('المعدل السنوي','Annual mean')}<b>${f(s.mean,1)} mm</b></div><div>${t('أقصى هطول يومي','Max daily')}<b>${f(s.maxDaily,1)} mm</b>${s.maxDailyDate}</div><div>${t('أيام ممطرة/سنة','Rainy days/yr')}<b>${f(s.rainyPerYr,1)}</b></div><div>CV<b>${f(s.cv,2)}</b></div></div>
+   <h2>${t('المعدل الشهري (ملم)','Monthly mean (mm)')}</h2>${svgOf('mChart')}<h2>${t('المجموع السنوي (ملم)','Annual totals (mm)')}</h2>${svgOf('aChart')}
+   ${g?`<h2>${t('فترات الرجوع (Gumbel) — أقصى هطول يومي','Return periods (Gumbel) — max daily rainfall')}</h2><table><tr>${[2,10,25,50,100].map(T=>`<th>${t('كل ','1 in ')+T+t(' سنة',' yr')}</th>`).join('')}</tr><tr>${[2,10,25,50,100].map(T=>`<td>${f(g['T'+T],1)} mm</td>`).join('')}</tr></table>${q.n<GUM_MIN_N?`<p>⚠️ ${t('السجل أقصر من 15 سنة: القيم إرشادية فقط.','Record shorter than 15 years: indicative only.')}</p>`:''}`:''}
+   <h2>${t('المصدر والمنهجية','Source & method')}</h2><p>${t('بيانات محطات وزارة البيئة والمياه والزراعة (1964–2013)، السنوات المكتملة فقط. القيم الشاذة: أعلى من الربيع الثالث + 3×المدى الربيعي.','MEWA gauge records (1964–2013), complete years only. Outliers: above Q3 + 3×IQR.')}</p>`;
+  openReport(t('تقرير محطة ','Station report — ')+SN(s.code),body); }
+function basinReport(k){ const ft=BAS.features[k]; if(!BSTAT) BSTAT=basinStats(meanField().grid); const b=BSTAT.at(k);
+  const inside=R.filter(r=>d3.geoContains(ft,[r.lon,r.lat]));
+  const body=`<h2>${t('خصائص الحوض','Basin properties')}</h2><table><tr><th>${t('المساحة','Area')}</th><td>${f(ft.properties.area_km2)} km²</td><th>${t('معدل الأمطار السنوي','Mean annual rainfall')}</th><td>${b.mean==null?'—':f(b.mean,0)+' mm'}</td></tr></table>
+   <p>${t('الحدود تقريبية ومشتقة من نموذج ارتفاع منخفض الدقة؛ تُحدَّث بعد وصول نموذج 30 م.','Boundaries are approximate (coarse DEM); to be updated with the 30 m DEM.')}</p>
+   <h2>${t('محطات الأمطار داخل الحوض','Rain gauges inside the basin')}</h2>${inside.length?`<table><tr><th>${t('المحطة','Station')}</th><th>${t('الرمز','Code')}</th><th>${t('المعدل السنوي','Annual mean')}</th><th>${t('أقصى يومي','Max daily')}</th></tr>${inside.map(r=>`<tr><td>${SN(r.code)}</td><td>${r.code}</td><td>${f(r.mean,1)} mm</td><td>${f(r.maxDaily,1)} mm</td></tr>`).join('')}</table>`:`<p>${t('لا توجد محطات داخل الحوض.','No gauges inside this basin.')}</p>`}`;
+  openReport(t('تقرير ','Report — ')+BN(ft),body); }
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('#stRep')) stationReport(); const br=e.target.closest&&e.target.closest('[data-brep]'); if(br) basinReport(+br.dataset.brep); });
+/* ---------- guided tour ---------- */
+const TOUR=[
+ ['#nav',['القائمة: «نظرة عامة» للخريطة، و«☰ الصفحات» للأمطار والأطلس والمختبر والمنهجية والمصادر والفريق.','Menu: Overview for the map; ☰ Pages for rainfall, atlas, lab, methodology, sources and team.']],
+ ['#p-ov>.g4',['المؤشرات الآنية: أعلى أمطار متوقعة، والحرارة (📍 لموقعك)، والرطوبة، وحالة التنبيه وسببها.','Live indicators: highest expected rain, temperature (📍 for your location), humidity, alert level and why.']],
+ ['#gsWrap',['ابحث عن مدينة أو محطة أو حوض، وتنتقل الخريطة إليه.','Search a city, gauge or basin and the map flies there.']],
+ ['#rainSeg',['اختر فترة التوقع (اليوم، غداً، 7 أيام) والنموذج العددي بجانبها.','Pick the forecast period and the weather model beside it.']],
+ ['#chips',['الطبقات: المحطات والأحواض والأودية والسيول والرادار والصخور والتربة. اضغط أي معلم على الخريطة لتفاصيله.','Layers: gauges, basins, wadis, floods, radar, lithology, soils. Click any feature for details.']],
+ ['#stage',['الخريطة: «يبدأ المطر بعد» فوق، ومفاتيح الألوان تحت، والمنطقة خارج الدراسة معتمة.','The map: rain-start strip on top, legends at the bottom, outside the study area dimmed.']],
+ ['.player',['شريط الزمن: شغّل ▶ لرؤية الرادار الماضي ثم توقع 48 ساعة، أو أعد عرض عاصفة 7 ديسمبر 2025.','Timeline: ▶ plays past radar then the 48-h forecast, or replay the 7 Dec 2025 storm.']],
+ ['#gCard',['اليمين: مؤشر الأمطار لمدينتك، وتبويب «مؤشر الخطر» لترتيب المدن.','Right: rain index for your city, and the Risk-index tab ranking cities.']],
+ ['#wCard',['اليسار: رصد الأحوال الجوية، وتبويب سجل الأحداث.','Left: weather watch and the events tab.']],
+ ['#shareBtn',['🔗 انسخ رابطاً يفتح نفس الصفحة والطبقات والموقع، و⛶ لملء الشاشة عند العرض.','🔗 copies a link to this exact view; ⛶ for full-screen presenting.']]];
+let tourI=0;
+function tourShow(){ document.querySelectorAll('.tourHi').forEach(e=>e.classList.remove('tourHi')); let box=$('tourBox');
+  if(!box){ box=document.createElement('div'); box.id='tourBox'; box.className='tourBox'; document.body.appendChild(box); }
+  if(tourI<0||tourI>=TOUR.length){ box.remove(); $('tourDim')&&$('tourDim').remove(); try{localStorage.setItem('rasd_tour','1')}catch(e){} return; }
+  if(curPage!=='ov') showPage('ov');
+  let dim=$('tourDim'); if(!dim){ dim=document.createElement('div'); dim.id='tourDim'; dim.className='tourDim'; dim.onclick=()=>{tourI=-1;tourShow();}; document.body.appendChild(dim); }
+  const [sel,txt]=TOUR[tourI], el=document.querySelector(sel); if(el){ el.classList.add('tourHi'); el.scrollIntoView({block:'nearest'}); }
+  box.innerHTML=`<div class="tc">${tourI+1} / ${TOUR.length}</div><p>${LANG==='en'?txt[1]:txt[0]}</p><div class="tb"><button data-t="skip">${t('إنهاء','Close')}</button><span class="sp"></span>${tourI?`<button data-t="prev">${t('السابق','Back')}</button>`:''}<button data-t="next" class="on">${tourI===TOUR.length-1?t('تم','Done'):t('التالي','Next')}</button></div>`;
+  const r=el?el.getBoundingClientRect():{left:innerWidth/2-160,bottom:innerHeight/2,top:innerHeight/2,width:320}; const bw=330;
+  let left=Math.min(innerWidth-bw-12,Math.max(12,r.left+r.width/2-bw/2)), top=r.bottom+12; if(top+170>innerHeight) top=Math.max(12,r.top-182);
+  box.style.left=left+'px'; box.style.top=top+'px';
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ tourI+= b.dataset.t==='next'?1:b.dataset.t==='prev'?-1:(TOUR.length+5); if(b.dataset.t==='skip') tourI=-1; tourShow(); }); }
+$('tourBtn').onclick=()=>{ tourI=0; tourShow(); };
+setTimeout(()=>{ try{ if(!localStorage.getItem('rasd_tour')&&!location.hash&&innerWidth>=1100){ tourI=0; tourShow(); } }catch(e){} },2500);
 /* ---------- FSI (final susceptibility map) ---------- */
 const FSI_COL=['#1a9850','#91cf60','#fee08b','#fc8d59','#d73027'];
 const FSI_NM=()=>[t('منخفضة جداً','Very low'),t('منخفضة','Low'),t('متوسطة','Moderate'),t('عالية','High'),t('عالية جداً','Very high')];
@@ -1727,7 +1853,7 @@ let basinLayer=null, BSTAT=null;
 function basinTip(ft,k){ if(!BSTAT) BSTAT=basinStats(meanField().grid); const b=BSTAT.at(k);
   return `<b>${BN(ft)}</b><br>${t('المساحة','Area')}: <b class="num">${f(ft.properties.area_km2)}</b> km²<br>${t('معدل الأمطار السنوي','Mean annual rainfall')}: <b class="num">${b.mean==null?'—':f(b.mean,0)}</b> mm<br>${t('حجم الأمطار السنوي','Annual rainfall volume')}: <b class="num">${b.vol==null?'—':f(b.vol,0)}</b> ${t('مليون م³','million m³')}<br><span class="m">${t('المصدر: أحواض مستخرجة من DEM بواسطة فريق المشروع','Source: DEM-derived basins by the project team')}</span>`; }
 function makeBasinLayer(opts){ return L.geoJSON(BAS,Object.assign({style:()=>({color:'#1559a8',weight:1,opacity:.8,fillColor:'#3a8ade',fillOpacity:.07}),
-  onEachFeature:(ft,l)=>{ const k=BAS.features.indexOf(ft); l.bindTooltip(()=>basinTip(ft,k),{className:'callout',sticky:true}); l.on('mouseover',()=>l.setStyle({weight:2.2,fillOpacity:.2})); l.on('mouseout',()=>l.setStyle({weight:1,fillOpacity:.07})); }},opts||{})); }
+  onEachFeature:(ft,l)=>{ const k=BAS.features.indexOf(ft); l.bindTooltip(()=>basinTip(ft,k),{className:'callout',sticky:true}); l.on('click',e=>{ L.popup().setLatLng(e.latlng).setContent(basinTip(ft,k)+`<br><button class="pbtn" data-brep="${k}">📄 ${t('تقرير الحوض','Basin report')}</button>`).openOn(map); }); l.on('mouseover',()=>l.setStyle({weight:2.2,fillOpacity:.2})); l.on('mouseout',()=>l.setStyle({weight:1,fillOpacity:.07})); }},opts||{})); }
 
 /* ---------- scenario lab ---------- */
 const RF=window.FD_RF;
@@ -2375,7 +2501,8 @@ function drawRain(){
   });
   const s=R.find(r=>r.code===stCode);
   $('rName').textContent=SN(s.code)+' — '+s.code;
-  $('rMeta').textContent=`${s.gov} · ${f(s.lat,3)}°N, ${f(s.lon,3)}°E · ${s.yearsUsed} ${t('سنة مستخدمة','years used')}`;
+  $('rMeta').textContent=`${GOV(s.gov)} · ${f(s.lat,3)}°N, ${f(s.lon,3)}°E · ${t('الارتفاع','Elevation')} ${s.elev?f(s.elev)+' m':t('غير متوفر','n/a')} · ${s.yearsUsed} ${t('سنة مستخدمة','years used')}`;
+  drawQuality(s);
   const wm=MON(['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(s.wettest));
   $('rMini').innerHTML=`<div><div class="k">${t('المعدل السنوي','Annual mean')}</div><div class="v num">${f(s.mean,1)} <u>mm</u></div><div class="x">${t('أعلى سنة','Wettest year')} ${s.maxY}: ${f(s.max,1)} mm</div></div>
    <div><div class="k">${t('أقصى هطول يومي','Max daily rainfall')}</div><div class="v num">${f(s.maxDaily,1)} <u>mm</u></div><div class="x num">${s.maxDailyDate}</div></div>
@@ -2398,6 +2525,7 @@ function drawRain(){
   areaChart($('aChart'),s.years.map(([yr,v])=>({x:yr,y:v})),{h:230,ylab:t('الأمطار (ملم)','Rainfall (mm)'),ref:s.mean,refLab:t('المعدل: ','Mean: ')+f(s.mean,1)+' mm',
     tip:d=>`${t('سنة','Year')} <b class="num">${d.x}</b><br><b class="num">${f(d.y,1)}</b> mm`});
   drawGumbel();
+  drawCompare(s);
 }
 const GUM_MIN_N=15;
 const gumK=T=>-(Math.sqrt(6)/Math.PI)*(0.5772+Math.log(Math.log(T/(T-1))));
