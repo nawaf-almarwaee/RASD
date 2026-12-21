@@ -1215,7 +1215,7 @@ html body #p-ov>.g4>.kpi>.s{display:block!important;width:100%!important;white-s
   <p id="introDesc"></p>
   <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button><a id="enterWeather" href="#p=ov" style="position:relative;z-index:20;pointer-events:auto;touch-action:manipulation">الطقس المباشر</a></div>
   <div id="introStats"></div><p id="modernRecordNote" style="font-size:13px;color:#b8ced6;margin:0 0 12px"></p>
-  <small id="introNote"></small>
+  <small id="introNote"></small><aside id="officialNotice" role="note" style="margin-top:12px;background:#facc15;color:#241900;border:1px solid #eab308;border-radius:8px;padding:9px 12px;font-size:12px;line-height:1.6;font-weight:600">⚠ رَصْد منصة بحثية لدعم القرار ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والمديرية العامة للدفاع المدني.</aside>
  </div>
  <button id="introReset"></button>
 </section>
@@ -3476,7 +3476,7 @@ const actions={
  qrBtn:['رمز QR','QR code','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4h-3 M14 20v1 M21 14v.1'],
  printBtn:['طباعة تقرير PDF','Print PDF report','M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z']
 };
-function homeLabels(){  $('modernRecordNote').textContent=t('الأمطار الحديثة: GSOD 2014–2025 وCHIRPS 2014–2026 (حتى أكتوبر)، خمس محطات في مكة؛ السجلات غير متصلة.','Modern rainfall: GSOD 2014–2025 and CHIRPS 2014–October 2026, five Makkah stations; discontinuous records.');
+function homeLabels(){ $('officialNotice').textContent=t('⚠ رَصْد منصة بحثية لدعم القرار ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والمديرية العامة للدفاع المدني.','⚠ RASD is a research decision-support platform and does not replace official NCM and Civil Defense warnings.');  $('modernRecordNote').textContent=t('الأمطار الحديثة: GSOD 2014–2025 وCHIRPS 2014–2026 (حتى أكتوبر)، خمس محطات في مكة؛ السجلات غير متصلة.','Modern rainfall: GSOD 2014–2025 and CHIRPS 2014–October 2026, five Makkah stations; discontinuous records.');
  homeBrand.setAttribute('aria-label',t('العودة إلى الرئيسية','Back to home'));
  homeBrand.title=homeBrand.getAttribute('aria-label');
  for(const [id,[ar,en,d]] of Object.entries(actions)){
