@@ -995,9 +995,134 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
  .rs-panel button[disabled]{opacity:.45;cursor:not-allowed}
  @media(max-width:560px){.rs-panel{padding:12px}.rs-saved>div{display:grid;grid-template-columns:1fr 1fr}.rs-saved b,.rs-saved small{grid-column:1/-1}.rs-saved small{overflow-wrap:normal}.rs-output .gis-table{min-width:0;table-layout:fixed}.rs-output .gis-table th,.rs-output .gis-table td{padding:6px 4px;font-size:11px;overflow-wrap:anywhere}.rs-chart>div{grid-template-columns:86px minmax(0,1fr) 48px;font-size:12px}}
 }
+@media screen{
+ body.atHome{overflow:hidden}
+ #welcome:not([hidden]){display:flex;position:fixed;inset:0;z-index:20000;isolation:isolate;background:#061520;color:#f2fcfc;flex-direction:column;overflow:auto}
+ #introMap{position:absolute;inset-block:0;left:0;width:61%;z-index:-2;background:radial-gradient(ellipse,#124252,#061520 80%)}
+ html[dir=ltr] #introMap{left:auto;right:0}
+ #introMap .leaflet-tile-pane{filter:grayscale(.67) brightness(.58) contrast(1.12)}
+ #introMap .leaflet-control-attribution{background:#071622d9;color:#b1c9d1;font-size:10px}
+ #introMap .leaflet-control-attribution a{color:#88e2d8}
+ #introMap .leaflet-control-zoom{margin:0 24px 125px;box-shadow:none}
+ #introMap .leaflet-control-zoom a{background:#0c2636;color:white;border-color:#406170}
+ #introMap .leaflet-tooltip{background:#071b29ed;border:1px solid #456671;color:#fff;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600}
+ #introMap .leaflet-tooltip:before{display:none}
+ #introMap:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:850;background:linear-gradient(to left,#061520,#061520eb 5%,transparent 41%),linear-gradient(#061520dc,transparent 20%,transparent 82%,#06152088)}
+ [dir=ltr] #introMap:after{transform:scaleX(-1)}
+ .introBar,.introLinks,.introActions,.introIdentity,#introStats{display:flex;align-items:center}
+ .introBar{justify-content:space-between;padding:24px 5.5vw;gap:14px;pointer-events:none}
+ .introBar button{pointer-events:auto}
+ .introIdentity{gap:10px;font-size:28px}
+ #introLogo svg{display:block;width:43px;height:43px}
+ #welcome button{font:600 15px/1.5 inherit;font-family:inherit;font-weight:600;font-size:15px;background:#0c2432dd;color:#e4f7fa;border:1px solid #426170;border-radius:10px;cursor:pointer;padding:10px 18px}
+ #welcome button:hover{border-color:#61edda;color:#fff}
+ .introLinks,.introActions{gap:12px;flex-wrap:wrap}
+ .introCopy{margin-block:auto;padding:30px 0 9vh;margin-inline-start:6vw;width:40%;pointer-events:none}
+ .introCopy button{pointer-events:auto}
+ .introKau{color:#7ae0ce;font-size:16px;font-weight:600}
+ .introCopy h1{font-size:clamp(40px,4.1vw,74px);font-weight:750;line-height:1.34;margin:20px 0 14px;letter-spacing:0}
+ .introCopy h1 span{display:block;color:#61decd}
+ .introCopy p{font-size:clamp(16px,1.4vw,21px);line-height:1.9;color:#bed1dc;max-width:32em;margin:0 0 28px}
+ #welcome .introActions button{padding:13px 24px;font-size:16px}
+ #welcome #enterMap{background:#56e1cb;color:#06252d;border-color:#56e1cb}
+ #welcome #enterMap:hover{background:#8bf7e5}
+ #introStats{margin:38px 0 24px;gap:0}
+ #introStats div{display:grid;gap:2px;padding-inline:clamp(14px,2vw,38px);border-inline-start:1px solid #31505a}
+ #introStats div:first-child{padding-inline-start:0;border:0}
+ #introStats b{font-size:clamp(22px,2.2vw,36px);line-height:1.4;direction:ltr;unicode-bidi:isolate;text-align:center}
+ #introStats span{font-size:14px;color:#b8ced6;text-align:center}
+ #introNote{color:#9fb9c4;font-size:13px;line-height:1.8}
+ #welcome #introReset{position:absolute;inset-inline-end:24px;bottom:57px;font-size:13px}
+ [dir=ltr] #introMap .leaflet-control-zoom{margin-bottom:115px}
+ header #projBox{display:none!important}
+ header .brand{cursor:pointer}
+ header .upd{margin-inline-start:auto!important}
+ header .hbtn svg{display:block;width:17px;height:17px}
+ #p-ov .mapcard{position:relative;isolation:isolate}
+ #p-ov #layerToggle{display:flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:600;font-size:13px;line-height:1.5;padding:6px 12px;background:#143e4a;color:#b4fff4;border:1px solid #338e8b;border-radius:9px;cursor:pointer;order:0}
+ #layerToggle svg{height:18px;width:18px}
+ #p-ov .maptop #chips{position:absolute;inset-inline-end:12px;top:54px;z-index:1200;display:flex!important;flex-direction:column;align-items:stretch;justify-content:start;flex-wrap:nowrap!important;background:#0a202ffb;border:1px solid #355863;border-radius:15px;width:min(285px,92%);max-height:calc(100% - 68px);box-shadow:0 12px 40px #0008;overflow-y:auto!important;padding:12px;gap:6px}
+ #p-ov .maptop #chips[hidden]{display:none!important}
+ #p-ov .maptop #chips>*{display:flex;justify-content:space-between;align-items:center;width:100%;border-radius:8px;font-size:14px!important;line-height:1.4!important;padding:9px 12px!important;gap:5px}
+ #p-ov #chips .chip:after{content:"";width:13px;height:13px;border:1px solid #7b9caa;border-radius:4px}
+ #p-ov #chips .chip.on:after{content:"✓";color:#062726;background:#61e1cd;text-align:center;line-height:13px}
+ #p-ov .maptop #chips #layersClose{border:0;background:none;color:#c2e8ee;cursor:pointer}
+ #p-ov .maptop .brk{display:none!important}
+ #p-ov .maptop #baseSeg button,#p-ov .maptop #rainSeg button,#p-ov .maptop #modelSeg button{font-size:13px!important}
+ #p-ov .maptop .rainbar>b{font-size:13px!important}
+ #p-ov #map.lowz .clab.dup{display:none!important}
+ #p-ov .maptop h3{display:none!important}
+ #p-ov .maptop .maphd{flex-wrap:wrap}
+ #p-ov .maptop #gsWrap{min-width:130px;flex:1 1 180px}
+ @media(min-width:1100px) and (min-height:750px){
+ #p-ov>.g4 .kpi .hd{font-size:14px!important}
+ #p-ov>.g4 .kpi .v:not(.status){font-size:28px!important}
+ #p-ov>.g4 .kpi .v.status{font-size:18px!important;white-space:normal;line-height:1.3}
+ #p-ov .maptop{justify-content:flex-start}
+ }
+ @media(max-width:900px){
+ #introMap{width:100%;height:44svh;inset-block-start:auto;bottom:auto;top:0}
+ #introMap:after{height:44svh;background:linear-gradient(#061520bb,transparent 25%,transparent 68%,#061520)}
+ .introBar{padding:12px 5%;height:68px;flex:none}
+ .introCopy{padding:0 6% 26px;margin:calc(41svh - 68px) 0 0;width:100%}
+ .introCopy h1{font-size:clamp(32px,6vw,44px);margin:8px 0}
+ .introCopy p{font-size:16px;line-height:1.7;margin:0 0 16px}
+ .introKau{font-size:14px}
+ #introStats{margin:20px 0 14px;justify-content:space-between}
+ #introStats div{flex:1;padding-inline:6px}
+ #introStats span{font-size:12px}
+ #introStats b{font-size:clamp(17px,5vw,21px);white-space:nowrap}
+ #introNote{font-size:12px}
+ #welcome .introActions button{padding:11px 12px;font-size:14px;flex:auto}
+ #welcome .introLinks button{font-size:13px;padding:7px 10px}
+ #welcome #introReset{top:calc(44svh - 73px);bottom:auto;inset-inline-end:16px;padding:6px 10px}
+ #introMap .leaflet-control-zoom,[dir=ltr] #introMap .leaflet-control-zoom{margin:0 10px 94px}
+ #introMap .leaflet-control-attribution{font-size:9px;margin-bottom:29px}
+ #p-ov .maptop #baseSeg{width:auto!important;order:0;flex:1;display:flex}
+ #p-ov .maptop #baseSeg button{padding:5px!important;font-size:12px!important;white-space:nowrap}
+ #p-ov .maptop #gsWrap{flex:1 0 100%;width:100%;order:3}
+ #p-ov .maptop #gsQ{width:100%}
+ #p-ov .maptop .maphd{display:flex!important;gap:6px}
+ #p-ov .maptop #layerToggle{padding:5px 8px}
+ #p-ov .maptop #chips{top:42px;max-height:calc(100% - 50px)}
+ #p-ov>.g4 .kpi .hd>span[data-i]{white-space:normal!important;overflow:visible!important;font-size:11px!important;line-height:1.4}
+ #p-ov>.g4 .kpi .v.status{white-space:normal!important;line-height:1.3;font-size:12px!important}
+ #p-ov>.g4 .kpi .hd{white-space:normal!important;min-width:0;max-width:100%}
+ #p-ov .maptop .rainbar>b:first-child{display:none}
+ #p-ov .ovtabs button{font-size:12px!important}
+ header .hbtn{padding:5px 7px!important;min-width:28px!important}
+ header .brand small{display:none}
+ }
+ @media(max-width:550px){
+ #p-ov .maptop .rainbar{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:4px!important}
+ #p-ov .maptop #rainSeg,#p-ov .maptop #modelSeg{flex:1 0 100%;justify-content:space-around}
+ #p-ov .maptop .rainbar>b{display:none!important}
+ #p-ov .maptop #modelSeg button,#p-ov .maptop #rainSeg button{font-size:12px!important;padding:4px!important}
+ #p-ov>.g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #p-ov>.g4 .kpi{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:center;gap:4px!important;padding:7px!important}
+ #p-ov>.g4 .kpi .v{font-size:16px!important;flex-shrink:0}
+ #p-ov>.g4 .kpi .v.status{font-size:11px!important;flex-shrink:1}
+ }
+ @media(max-height:500px){#p-ov .maptop #gsWrap{display:none!important}#p-ov .maptop .maphd{display:flex!important}}
+}
+@media print{#welcome{display:none!important}}
 </style>
 </head>
 <body>
+<section id="welcome" hidden aria-labelledby="welcomeTitle">
+ <div id="introMap"></div>
+ <div class="introBar"><div class="introIdentity"><div id="introLogo"></div><strong data-i="brand">رَصْد</strong></div>
+ <div class="introLinks"><button id="introGuide"></button><button id="introLang"></button></div></div>
+ <div class="introCopy">
+  <div class="introKau" id="introKau"></div>
+  <h1 id="welcomeTitle"></h1>
+  <p id="introDesc"></p>
+  <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button></div>
+  <div id="introStats"></div>
+  <small id="introNote"></small>
+ </div>
+ <button id="introReset"></button>
+</section>
 <header>
   <div class="brand">
     <svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe0cf"/><stop offset="1" stop-color="#12a39a"/></linearGradient></defs>
@@ -1078,7 +1203,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
       <div class="maphd">
         <h3 data-i="mapH">منطقة الدراسة / خريطة تفاعلية</h3>
         <span class="sp"></span>
-        <div class="seg" id="baseSeg" role="group" aria-label="نمط الخريطة"><button data-b="sat" class="on" data-i="bSat">قمر صناعي</button><button data-b="terrain" data-i="bTopo">تضاريس</button><button data-b="hybrid" data-i="bHybrid">هجين</button></div>
+        <button id="layerToggle" aria-controls="chips" aria-expanded="false">الطبقات</button><div class="seg" id="baseSeg" role="group" aria-label="نمط الخريطة"><button data-b="sat" class="on" data-i="bSat">قمر صناعي</button><button data-b="terrain" data-i="bTopo">تضاريس</button><button data-b="hybrid" data-i="bHybrid">هجين</button></div>
         <button class="compass" id="tiltBtn" title="3D"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l5 18-5-4-5 4z"/></svg></button><div class="gsearch" id="gsWrap"><input type="search" id="gsQ" placeholder="🔎 ابحث: مدينة، محطة، حوض" autocomplete="off" aria-label="بحث"><div class="gsres" id="gsRes"></div></div><label class="opac" title="يتحكم بوضوح طبقات الصخور والتربة والقابلية فوق صورة الخريطة: يمين = ألوان أوضح، يسار = تظهر الخريطة من تحتها"><span data-i="opacL">الشفافية</span><input type="range" id="opR" min="15" max="95" value="65"></label><i class="brk" style="--o:0"></i>
       </div>
       <div class="rainbar"><b data-i="rainFc">🌧️ الأمطار المتوقعة:</b>
@@ -1086,7 +1211,7 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
         <b data-i="mdlH" style="margin-inline-start:6px">🌐 النموذج:</b>
         <div class="seg" id="modelSeg"><button data-m="best" class="on" data-i="mBest">أفضل تطابق</button><button data-m="ecmwf">ECMWF</button><button data-m="gfs">GFS</button><button data-m="icon">ICON</button><button data-m="cons" data-i="mCons">اتفاق النماذج</button></div>
         <span class="st" id="rainSt"></span></div>
-      <i class="brk" style="--o:2"></i><div class="chips" id="chips" role="group" aria-label="طبقات الخريطة">
+      <i class="brk" style="--o:2"></i><div class="chips" id="chips" hidden role="group" aria-label="طبقات الخريطة"><button id="layersClose">×</button>
         <button class="chip on" data-l="st">● <span data-i="lSt">المحطات</span></button>
         <button class="chip" data-l="basin" title="الأحواض المائية">⬡ <span data-i="lBasin">الأحواض</span></button>
         <button class="chip on" data-l="wadi">〰 <span data-i="lWadi">الأودية</span></button>
@@ -1397,7 +1522,7 @@ function applyStatic(){
   $('opR').setAttribute('aria-label',t('شفافية الطبقات','Layer opacity'));
   $('plSlider').setAttribute('aria-label',t('زمن الهطول','Rainfall timeline'));
   $('tiltBtn').setAttribute('aria-label',t('إمالة الخريطة','Tilt map'));
-  updateBaseLabels(); syncControlStates(); navMoreLbl();
+  updateBaseLabels(); syncControlStates(); navMoreLbl();homeLabels();
   $('gInfo').title = t('مجموع الأمطار المتوقعة خلال 24 ساعة القادمة للمدينة المختارة. العتبات البحثية: أقل من 10 ملم منخفض، 10 إلى أقل من 25 مراقبة، 25 فأكثر مرتفع. ليست إنذاراً رسمياً.','Total forecast rain for the next 24 h in the selected city. Research thresholds: <10 mm low, 10 to <25 watch, ≥25 high. Not an official warning.');
   document.title = t('رَصْد | RASD — قابلية السيول في مكة المكرمة والباحة','RASD — Flood susceptibility, Makkah & Al-Bahah');
 }
@@ -1416,6 +1541,7 @@ document.querySelectorAll('#baseSeg button,#rainSeg button,#modelSeg button,#chi
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('navMore').setAttribute('aria-expanded','false');$('navMore').focus();}});
 function navMoreLbl(){ const b=document.querySelector('#navDD button.on'); $('navMoreT').textContent=b?b.textContent:t('الصفحات','Pages'); $('navMore').classList.toggle('on',!!b); }
 function showPage(p){
+  leaveHome();setDrawer(false);
   curPage=p;
   document.querySelectorAll('#nav button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); try{navMoreLbl();}catch(e){}
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
@@ -1664,10 +1790,10 @@ function applyHash(){ try{ const h=new URLSearchParams(location.hash.slice(1)); 
   const b=h.get('b'); if(b){ const bb=document.querySelector(`#baseSeg button[data-b="${b}"]`); if(bb) bb.click(); }
   const ls=(h.get('l')||'').split(',').filter(Boolean); document.querySelectorAll('#chips .chip[data-l]').forEach(x=>{ const want=ls.includes(x.dataset.l); if(want!==x.classList.contains('on')&&!x.hasAttribute('disabled')) toggleLayer(x.dataset.l,want); });
   const c=h.get('c'); if(c!=null&&CITIES[+c]) selectCity(+c);
-  if(h.get('p')!=='ov') showPage(h.get('p'));
+  if(h.get('p')!=='ov'&&document.getElementById('p-'+h.get('p')))showPage(h.get('p'));
   const v=(h.get('v')||'').split(',').map(Number); if(v.length===3&&v.every(isFinite)) setTimeout(()=>{ fitOv.done=true; map.setView([v[0],v[1]],v[2]); },400);
 }catch(e){} }
-setTimeout(applyHash,900);
+setTimeout(()=>{if(new URLSearchParams(location.hash.slice(1)).get('p'))applyHash();},900);
 
 /* ---------- station record quality, comparison and reports ---------- */
 const GOV_AR={'Al-Harrah Center':'مركز الحرة','Al-Lith Governorate':'محافظة الليث','Ghumayqah Center (Al-Lith)':'مركز غميقة (الليث)','Jeddah Governorate':'محافظة جدة','Jeddah Governorate (as listed)':'محافظة جدة','Makkah Region':'منطقة مكة المكرمة','Taif Governorate':'محافظة الطائف','Turabah Governorate':'محافظة تربة'};
@@ -1760,8 +1886,10 @@ const TOUR=[
 let tourI=0;
 function tourShow(){ document.querySelectorAll('.tourHi').forEach(e=>e.classList.remove('tourHi')); let box=$('tourBox');
   if(!box){ box=document.createElement('div'); box.id='tourBox'; box.className='tourBox'; document.body.appendChild(box); }
-  if(tourI<0||tourI>=TOUR.length){ box.remove(); $('tourDim')&&$('tourDim').remove(); try{localStorage.setItem('rasd_tour','1')}catch(e){} return; }
+  if(tourI<0||tourI>=TOUR.length){ setDrawer(false);box.remove(); $('tourDim')&&$('tourDim').remove(); try{localStorage.setItem('rasd_tour','1')}catch(e){} return; }
   if(curPage!=='ov') showPage('ov');
+  setDrawer(TOUR[tourI][0]==='#chips');
+  if(isCompactUI())$('ovTabs').querySelector('[data-t="'+(tourI===7?'risk':tourI===8?'wx':'map')+'"]').click();
   let dim=$('tourDim'); if(!dim){ dim=document.createElement('div'); dim.id='tourDim'; dim.className='tourDim'; dim.onclick=()=>{tourI=-1;tourShow();}; document.body.appendChild(dim); }
   const [sel,txt]=TOUR[tourI], el=document.querySelector(sel); if(el){ el.classList.add('tourHi'); el.scrollIntoView({block:'nearest'}); }
   box.innerHTML=`<div class="tc">${tourI+1} / ${TOUR.length}</div><p>${LANG==='en'?txt[1]:txt[0]}</p><div class="tb"><button data-t="skip">${t('إنهاء','Close')}</button><span class="sp"></span>${tourI?`<button data-t="prev">${t('السابق','Back')}</button>`:''}<button data-t="next" class="on">${tourI===TOUR.length-1?t('تم','Done'):t('التالي','Next')}</button></div>`;
@@ -1770,7 +1898,7 @@ function tourShow(){ document.querySelectorAll('.tourHi').forEach(e=>e.classList
   box.style.left=left+'px'; box.style.top=top+'px';
   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{ tourI+= b.dataset.t==='next'?1:b.dataset.t==='prev'?-1:(TOUR.length+5); if(b.dataset.t==='skip') tourI=-1; tourShow(); }); }
 $('tourBtn').onclick=()=>{ tourI=0; tourShow(); };
-setTimeout(()=>{ try{ if(!localStorage.getItem('rasd_tour')&&!location.hash&&!isCompactUI()){ tourI=0; tourShow(); } }catch(e){} },2500);
+
 
 /* ---------- elevation: click anywhere + highest points (Copernicus DEM via Open-Meteo) ---------- */
 let elevOn=false, peakLayer=null, PEAKS=null;
@@ -3239,13 +3367,104 @@ document.addEventListener('click',e=>{const b=e.target.closest('#p-research [dat
  if(b.dataset.ract==='audit-export'&&RS_EXTRA.audit)rsDownload('RASD_alert_reconciliation.json',JSON.stringify({...RS_EXTRA.audit,disclaimer:'User-supplied records, not independently validated; not operational alert certification.'},null,2),'application/json');
 });
 
+/* RASD entrance and overview controls */
+let introZoom=null,introMap=null, introBounds=null;
+const welcome=$('welcome'),homeBrand=document.querySelector('header .brand');
+const lineIcon=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+const actions={
+ refresh:['تحديث الطقس','Refresh weather','M20 10a8 8 0 1 0-1 7 M20 4v6h-6'],
+ tourBtn:['دليل الاستخدام','Guide','M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4 3q-1 .4-1 2 M12 17h.01'],
+ shareBtn:['نسخ رابط المشهد','Copy view link','M9 15l6-6 M10 6l2-2a5.65 5.65 0 0 1 8 8l-2 2 M14 18l-2 2a5.65 5.65 0 0 1-8-8l2-2'],
+ qrBtn:['رمز QR','QR code','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4h-3 M14 20v1 M21 14v.1'],
+ printBtn:['طباعة تقرير PDF','Print PDF report','M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z']
+};
+function homeLabels(){
+ homeBrand.setAttribute('aria-label',t('العودة إلى الرئيسية','Back to home'));
+ homeBrand.title=homeBrand.getAttribute('aria-label');
+ for(const [id,[ar,en,d]] of Object.entries(actions)){
+   const btn=$(id);btn.innerHTML=lineIcon(d);btn.title=t(ar,en);btn.setAttribute('aria-label',btn.title);
+ }
+ $('introLang').textContent=LANG==='ar'?'EN':'عربي';
+ $('introGuide').textContent=t('دليل الاستخدام','Guide');
+ $('introKau').textContent=t('جامعة الملك عبدالعزيز  /  قسم جيولوجيا المياه','King Abdulaziz University  /  Hydrogeology');
+ $('welcomeTitle').innerHTML=t('رَصْد الأمطار<span>ودراسة السيول</span>','Rainfall atlas<span>and flood research</span>');
+ $('introDesc').textContent=t('استكشف أحواض مكة المكرمة والباحة، وقارن سجلات الأمطار التاريخية على خريطة تفاعلية.','Explore the watersheds of Makkah and Al-Bahah and compare historical rainfall records on an interactive map.');
+ $('enterMap').textContent=t('استكشف المنصة  ←','Explore the map  →');
+ $('enterTeam').textContent=t('الفريق العلمي','Research team');
+ $('introReset').textContent=t('نطاق الدراسة','Study extent');
+ const years=R.flatMap(s=>s.years.map(v=>v[0]));
+ $('introStats').innerHTML=[[BAS.features.length,t('حوضًا مائيًا','Watersheds')],[R.length,t('محطة أمطار','Rain gauges')],[Math.min(...years)+'–'+Math.max(...years),t('فترة السجلات','Record period')]].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
+ $('introNote').textContent=t('مشروع تخرج بحثي. للتنبيهات الرسمية راجع المركز الوطني للأرصاد والدفاع المدني.','A graduation research project. Refer to NCM and Civil Defense for official warnings.');
+ $('introMap').setAttribute('aria-label',t('خريطة الأحواض التقريبية، اختر حوضًا لعرض مساحته','Approximate watersheds. Select a basin to see its area.'));
+ $('layerToggle').innerHTML=lineIcon('M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5')+t('الطبقات','Layers');
+ $('layersClose').textContent=t('طبقات الخريطة  ×','Map layers  ×');
+ $('gsQ').placeholder=t('ابحث عن مدينة أو محطة أو حوض','Search cities, gauges or basins');
+ document.querySelectorAll('#ovTabs button,#gTabs button,#p-ov .rainbar>b,#wCard [data-i],#goAtlas span').forEach(el=>{if(!el.children.length)el.textContent=el.textContent.replace(/^[^a-zA-Z\u0600-\u06ff0-9]+/u,'');});
+ introMap?.closePopup();
+ introZoom?.setPosition(LANG==='ar'?'bottomleft':'bottomright');
+}
+function resetIntro(){
+ if(!introMap||welcome.hidden)return;
+ introMap.invalidateSize();
+ introMap.fitBounds(introBounds,{paddingTopLeft:[32,innerWidth<=900?68:85],paddingBottomRight:[32,innerWidth<=900?52:68],animate:false});
+}
+function openHome(){
+ setDrawer(false);welcome.hidden=false;
+ document.body.classList.add('atHome');
+ document.querySelector('main').inert=true;document.querySelector('header').inert=true;
+ homeLabels();
+ if(!introMap){
+  introMap=L.map('introMap',{scrollWheelZoom:false,zoomSnap:.25,zoomControl:false,minZoom:4,maxZoom:12,dragging:!L.Browser.mobile,tapHold:false});
+  introZoom=L.control.zoom({position:LANG==='ar'?'bottomleft':'bottomright'}).addTo(introMap);
+  introBounds=L.geoJSON(D.boundary).getBounds();resetIntro();
+  imagery().addTo(introMap);
+  L.geoJSON(BAS,{style:{color:'#72dacb',weight:.85,fillColor:'#15b6a1',fillOpacity:.16},onEachFeature:(ft,l)=>{
+   l.bindTooltip(()=>BN(ft),{sticky:true});
+   l.bindPopup(()=>'<b>'+BN(ft)+'</b><br>'+f(ft.properties.area_km2)+' km²');
+   l.on('mouseover',()=>l.setStyle({fillOpacity:.48,weight:2}));l.on('mouseout',()=>l.setStyle({fillOpacity:.16,weight:.85}));
+  }}).addTo(introMap);
+  L.geoJSON(D.boundary,{style:{color:'#b5fff1',weight:1.7,fill:false},interactive:false}).addTo(introMap);
+  R.forEach(s=>L.circleMarker([s.lat,s.lon],{radius:3,weight:1.3,color:'#fff',fillColor:'#00c2af',fillOpacity:1}).bindTooltip(()=>SN(s.code)).bindPopup(()=>SN(s.code)+' · '+s.code).addTo(introMap));
+ }
+ resetIntro();welcome.scrollTop=0;
+}
+function leaveHome(){
+ if(welcome.hidden)return;
+ welcome.hidden=true;document.body.classList.remove('atHome');
+ document.querySelector('header').inert=false;document.querySelector('main').inert=false;
+}
+function setDrawer(on){
+ $('chips').hidden=!on;$('layerToggle').setAttribute('aria-expanded',String(on));
+}
+$('introLogo').innerHTML=homeBrand.querySelector('svg').outerHTML.replaceAll('lg','introGradient');
+homeBrand.tabIndex=0;homeBrand.setAttribute('role','button');
+homeBrand.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);openHome();$('enterMap').focus({preventScroll:true});};
+homeBrand.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();homeBrand.click();}};
+$('introLang').onclick=()=>$('langBtn').click();
+$('introReset').onclick=resetIntro;
+$('enterMap').onclick=()=>{showPage('ov');$('ovTabs').querySelector('[data-t=map]').click();window.scrollTo(0,0);homeBrand.focus({preventScroll:true});};
+$('enterTeam').onclick=()=>{showPage('team');homeBrand.focus({preventScroll:true});};
+$('introGuide').onclick=()=>{$('enterMap').click();setTimeout(()=>$('tourBtn').click(),120);};
+$('layerToggle').onclick=()=>{setDrawer($('chips').hidden);if(!$('chips').hidden)$('layersClose').focus({preventScroll:true});};
+$('layersClose').onclick=()=>{setDrawer(false);$('layerToggle').focus();};
+document.addEventListener('click',e=>{if(!e.target.closest('#chips,#layerToggle,#tourBox'))setDrawer(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('tourBox')){tourI=-1;tourShow();}if(!$('chips').hidden)$('layersClose').click();}});
+document.querySelectorAll('#chips .chip,#goAtlas').forEach(btn=>{if(btn.firstChild.nodeType===3)btn.firstChild.remove();});
+window.addEventListener('resize',resetIntro);
+function declutterStations(){
+ const zoom=map.getZoom();
+ stLayer.eachLayer(layer=>{const station=R.find(s=>s.lat===layer.getLatLng().lat&&s.lon===layer.getLatLng().lng);if(station)layer.setRadius((4+Math.sqrt(station.mean)/2.2)*(zoom<8?.49:zoom<9?.74:1));});
+}
+map.on('zoomend',declutterStations);declutterStations();
+
 /* ---------- init ---------- */
 drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); drawGauge(null); setMode('hist'); renderRisk(); loadWX();
-setInterval(loadWX, 15*60*1000); setTimeout(()=>geoLocate(false),1500); const LocCtl=L.Control.extend({options:{position:'topleft'},onAdd(){ const b=L.DomUtil.create('a','leaflet-bar locctl'); b.href='#'; b.title=t('موقعي: انتقل لموقعي واعرض حرارته','My location'); b.innerHTML='📍'; L.DomEvent.on(b,'click',e=>{ L.DomEvent.stop(e); geoLocate(true); }); return b; }});
+setInterval(loadWX, 15*60*1000); setTimeout(()=>{if(welcome.hidden)geoLocate(false);},1500); const LocCtl=L.Control.extend({options:{position:'topleft'},onAdd(){ const b=L.DomUtil.create('a','leaflet-bar locctl'); b.href='#'; b.title=t('موقعي: انتقل لموقعي واعرض حرارته','My location'); b.innerHTML='📍'; L.DomEvent.on(b,'click',e=>{ L.DomEvent.stop(e); geoLocate(true); }); return b; }});
 map.addControl(new LocCtl());
 let hidAt=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden){ hidAt=Date.now(); return; } if(hidAt&&Date.now()-hidAt>10*60e3){ try{loadWX();}catch(e){} try{loadRainGrid();}catch(e){} } });
 loadRainGrid(); setInterval(loadRainGrid, 3*60*60*1000);
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawChart(); if(curPage==='rain')drawRain(); if(curPage==='atlas'){ atMap&&atMap.invalidateSize(); drawAtChart(); } if(curPage==='lab'&&labMap) labMap.invalidateSize();},200);});
+if(!document.querySelectorAll('#nav [data-p]').length||![...document.querySelectorAll('#nav [data-p]')].some(b=>b.dataset.p===new URLSearchParams(location.hash.slice(1)).get('p')))openHome();
 </script>
 </body>
 </html>
