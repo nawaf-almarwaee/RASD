@@ -1,7 +1,7 @@
 # RASD | رَصْد — Flood-susceptibility & early-warning platform for the Makkah and Al-Bahah basins
 
 **Live site:** https://nawaf-almarwaee.github.io/RASD/
-**Version:** 2.0 · Graduation project, Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University (Jeddah)
+**Version:** 2.0 · Department of Geology and Geophysics, Faculty of Mining, King Abdulaziz University (Jeddah)
 
 > ⚠️ Alerts and indices on this platform are for **research and awareness only** and do not replace official warnings from the National Center for Meteorology (NCM) or Civil Defense.
 
@@ -22,6 +22,7 @@ RASD combines a GIS/AHP flood-susceptibility framework with live multi-model rai
 ## Pages
 - **Overview** — live forecasts (Open-Meteo: best match, ECMWF, GFS, ICON, consensus), RainViewer radar + 48-h forecast player, city "risk now" index, event log, safety advice.
 - **Rainfall** — 26 MEWA gauges (1964–2013): monthly means, annual totals; return periods by GEV (L-moments) with 90 % bootstrap CIs, compared with Gumbel (moments, L-moments, MLE), GEV-MLE and LP3 using KS/AD tests; modified Mann–Kendall (TFPW) trends; CSV downloads.
+- **Historical floods** — source-report archive, 36 records, 30 photographs in original PDF, 48 references; named locations only, separate from model inputs.
 - **Rainfall atlas** — IDW (power 2, 0.04°) and climatologically aided interpolation of observed years only; Mann–Kendall trend test.
 - **Scenario lab** — storm simulator, Clausius–Clapeyron sensitivity test (not a climate projection), experimental ML rainfall interpolation (Random Forest vs IDW).
 - **Methodology** — AHP weights (CR = 0.011), sensitivity sliders, references, Q1 roadmap status, interpolation comparison (IDW vs kriging), architecture, data-sources table, citation, disclaimer, team.
@@ -40,7 +41,7 @@ Optional Streamlit wrapper: `pip install -r requirements.txt` then `streamlit ru
 | Geology | Saudi Geological Survey | 1:250 000 | — | SGS terms (pending) |
 | DEM (current / planned) | ETOPO5 (NOAA) / Copernicus GLO-30 or FABDEM | ~9 km / 30 m | — | Public domain / per provider |
 | Forecasts & historical forecasts | Open-Meteo (ECMWF, GFS, ICON) | 0.5° sampled grid | live, 7 days | CC BY 4.0 |
-| Rain radar | RainViewer (NCM radars) | tiles to zoom 7 | last 2 h | Free for personal/educational use, attribution required |
+| Rain radar | RainViewer (local radar coverage not independently verified) | tiles to zoom 7 | last 2 h | Free for personal/educational use, attribution required |
 | Base maps | Esri, OpenTopoMap | — | — | Esri terms; CC BY-SA |
 
 ## How to cite
@@ -62,7 +63,7 @@ Please open an issue: https://github.com/nawaf-almarwaee/RASD/issues
 - Tariq Salah Alabbsi
 - Mohammed Thafer Al-Zubaidi
 
-Department of Earth Sciences & Geophysics, School of Mines, King Abdulaziz University, Jeddah, Saudi Arabia.
+Department of Geology and Geophysics, Faculty of Mining, King Abdulaziz University, Jeddah, Saudi Arabia.
 
 ## GIS and research workspace
 - **Geospatial data**: compare the 70 existing approximate basins, export a licensed basin GeoJSON, browse layer provenance and the quality of 26 gauge records.

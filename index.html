@@ -1293,7 +1293,9 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
 @media(min-width:1000px){#welcome #introStats{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 </style>
 <style id="source-layer-ui">#p-ov .maptop #chips:not([hidden]){scrollbar-color:#38616d #0a202b}#p-ov .maptop #chips::-webkit-scrollbar-track{background:#0a202b}#p-ov .maptop #chips::-webkit-scrollbar-thumb{background:#38616d;border-radius:5px}#p-ov .mapcard>.legbar #geoRefLegend,#p-ov .mapcard>.legbar #soilRefLegend{width:100%;flex:1 0 100%!important}#p-ov .mapcard>.legbar #geoRefLegend span,#p-ov .mapcard>.legbar #soilRefLegend span{font-size:10.5px;white-space:normal}</style>
-</head>
+<style id="supervisor-update">
+#dashboardBar{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:11px;color:var(--mut,#a8bdc9);padding:3px 6px;flex-wrap:wrap} #dashboardBar>div,.floodLinks,#pageActions{display:flex;gap:8px;flex-wrap:wrap} #pageActions[hidden]{display:none!important} #pageActions{justify-content:flex-end;margin-bottom:6px} #pageActions button,#dashboardBar button,.floodLinks a,.floodLinks button,#basinInventory a{border:1px solid #38616d;background:#102b38;color:#d7f5f1;border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;font:inherit} #pageClose,#pageBack,#layersClose,.radarInfo .rx,#qrClose,body.mapExpanded #mapExpand{background:#7f2630!important;color:#fff!important;border-color:#fd7777!important} #projBox .p3{line-height:1.3} #floodRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0} .floodArchive{padding:16px;display:block!important} .floodRow{border:1px solid #38616d;border-radius:10px;padding:12px;overflow-wrap:anywhere} .floodRow h3{font-size:15px} .floodRow p{line-height:1.6} .floodRow a,.floodArchive a{color:#5eead4} #floodQuery{background:#102b38;color:white;border:1px solid #38616d;padding:9px;border-radius:8px;width:min(100%,420px);display:block;margin:8px 0} #floodSummary,#floodStatus,#basinPending{margin:8px 0;font-size:12px} #floodRefs li{overflow-wrap:anywhere;margin-bottom:7px} #basinInventory{padding:12px} #p-floods{overflow:auto} #welcome[hidden]{display:none!important} @media screen and (min-width:1100px){html body #p-ov.on,html body.uiz #p-ov.on{grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"notice notice notice" "k m w" "g m w"!important} #dashboardBar{grid-area:notice}}
+</style></head>
 <body>
 <section id="welcome" hidden aria-labelledby="welcomeTitle">
  <div id="introMap"></div>
@@ -1315,13 +1317,14 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
       <path d="M20 3C14 11 8 17 8 25a12 12 0 0 0 24 0C32 17 26 11 20 3z" fill="url(#lg)"/>
       <path d="M12.5 26c3-2.6 5.2-2.6 7.5 0s4.5 2.6 7.5 0" stroke="#0c4449" stroke-width="2.4" fill="none" stroke-linecap="round"/>
       <path d="M13.5 31c2.6-2 4.3-2 6.5 0s3.9 2 6.5 0" stroke="#0c4449" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></svg>
-    <div><b data-i="brand">رَصْد</b><small>RASD</small></div>
+    <div><b>رصد | RASD</b></div>
   </div>
   <nav id="nav">
     <button data-p="ov" class="on" data-i="navOv">نظرة عامة</button>
     <button class="navmore" id="navMore" type="button" aria-haspopup="true" aria-expanded="false">☰ <span id="navMoreT">الصفحات</span> ▾</button>
     <div class="navdd" id="navDD">
     <button data-p="rain" data-i="navRain">الأمطار</button>
+    <button data-p="floods" id="floodNav">السيول التاريخية</button>
     <button data-p="atlas" data-i="navAtlas">أطلس الأمطار</button>
     <button data-p="gis" data-i="navGIS">البيانات الجيومكانية</button>
     <button data-p="lab" data-i="navLab">مختبر السيناريوهات</button>
@@ -1349,7 +1352,9 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
 </header>
 
 <main>
+<div id="pageActions" hidden><button id="pageBack" type="button">← رجوع</button><button id="pageClose" type="button">إغلاق ×</button></div>
 <section class="page on" id="p-ov">
+  <div id="dashboardBar"><span id="dashboardNotice"></span><div><button id="quickRain" type="button">الأمطار</button><button id="quickFlood" type="button">السيول التاريخية</button></div></div>
   <div class="grid g4">
     <div class="card kpi">
       <div class="hd"><span data-i="k1h">أعلى أمطار خلال 24 ساعة</span><span class="badge in"><span class="n">1</span><span class="t" data-i="liveFc">توقع مباشر</span></span><span class="ic end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 19l-1 2M12 18l-1 3M16 19l-1 2"/></svg></span></div>
@@ -1412,7 +1417,7 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
       </div>
       <div id="mapTools"><button id="sideLayers" type="button">الطبقات</button><button id="mapExpand" aria-pressed="false">⛶</button><button id="mapSaudi">المملكة</button><button id="mapStudy">نطاق الدراسة</button><button id="mapMeasure" aria-pressed="false">قياس المسافة</button><button id="mapArea" aria-pressed="false">قياس المساحة</button><button id="mapClear">مسح</button><label id="mapOpacityLabel">الشفافية <input id="mapOpacity" type="range" min="15" max="95" value="65"></label></div><div id="mapReadout" aria-live="polite"></div><div class="stage" id="stage"><div class="shadow"></div><div id="map"></div><div class="radarT" id="radarT"></div><div class="modelT" id="modelT"></div>
         <div class="player" id="player"><button class="plb" id="plPlay" title="Play">▶</button>
-          <span class="plsrc" id="plSrc">📡 <span data-i="plRd">رصد الرادار</span> ← 🔮 <span data-i="plFc">توقع 48 ساعة</span></span>
+          <span class="plsrc" id="plSrc">📡 <span data-i="plRd">رصد الرادار</span> ← <span data-i="plFc">توقع 48 ساعة</span> <span aria-hidden="true">◷</span></span>
           <div class="pltrack"><input type="range" id="plSlider" min="0" max="47" value="0"><div class="plticks" id="plTicks"></div></div>
           <span class="pltime num" id="plTime">—</span><button class="plev" id="plEvB" title="">⏪ <span data-i="plEv">عاصفة 7 ديسمبر 2025</span></button><button class="plb x" id="plX" style="display:none">✕</button></div></div>
       <div class="arrive" id="arrive"></div>
@@ -1604,9 +1609,15 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
     <table class="tbl" id="refTable" style="margin-top:10px"></table>
     <h3 style="font-size:15px;margin-top:16px" data-i="refList">المراجع</h3><ol class="refs" id="refOl"></ol></div>
 </section>
+<section class="page" id="p-floods">
+  <div class="phead"><h2 id="floodHead"></h2><div class="sub" id="floodNote"></div></div>
+  <div class="card floodArchive"><div class="floodLinks"><a id="floodPDF" href="data/historical-floods/Study_Area_Floods_7.pdf" target="_blank" rel="noopener"></a><button id="floodDOCX" type="button"></button><span id="floodDownloadStatus" role="status"></span></div>
+  <div id="floodSummary"></div><label for="floodQuery" id="floodSearchLabel"></label><input id="floodQuery" type="search"><div id="floodStatus" role="status"></div><div id="floodRows"></div>
+  <details><summary id="floodRefsLabel"></summary><ol id="floodRefs" dir="ltr" lang="en"></ol></details></div>
+</section>
 <section class="page" id="p-gis">
  <div class="phead"><h2 id="gisHead">مستكشف البيانات الجيومكانية</h2><div class="sub" id="gisSub"></div></div>
- <div id="gisStats"></div><div id="gisTabs" role="group" aria-label="GIS explorer"></div><div id="gisMapFrame" class="card" style="margin:10px 0"><h3 id="gisMapTitle"></h3><div id="gisLocalMap" style="height:clamp(280px,45vh,520px);border-radius:10px;overflow:hidden"></div></div><div id="gisContent"></div>
+ <div class="card" id="basinInventory"><a id="basinCSV" href="data/historical-floods/basin-naming-inventory.csv" download></a> · <a id="basinGeo" href="data/historical-floods/basin-naming-inventory.geojson" download></a><p id="basinPending"></p></div><div id="gisStats"></div><div id="gisTabs" role="group" aria-label="GIS explorer"></div><div id="gisMapFrame" class="card" style="margin:10px 0"><h3 id="gisMapTitle"></h3><div id="gisLocalMap" style="height:clamp(280px,45vh,520px);border-radius:10px;overflow:hidden"></div></div><div id="gisContent"></div>
 </section>
 <section class="page" id="p-research"><div class="phead"><h2 id="rsHead">مركز البحث والتحقق</h2><div id="rsSub" class="sub"></div></div><div id="rsTabs" role="group" aria-label="Research sections"></div><div id="rsContent"></div></section>
 </main>
@@ -1717,7 +1728,7 @@ function applyStatic(){
 }
 
 /* ---------- navigation ---------- */
-let curPage='ov';
+let curPage='ov'; const pageTrail=[]; let returningPage=false;
 document.querySelectorAll('#nav button[data-p]').forEach(b=>b.onclick=()=>{ $('nav').classList.remove('open'); $('navMore').setAttribute('aria-expanded','false'); showPage(b.dataset.p); });
 $('navMore').onclick=e=>{ e.stopPropagation(); const o=$('nav').classList.toggle('open'); $('navMore').setAttribute('aria-expanded',o?'true':'false'); };
 document.addEventListener('click',e=>{ if(!e.target.closest('#nav')){ $('nav').classList.remove('open'); $('navMore').setAttribute('aria-expanded','false'); } });
@@ -1730,13 +1741,16 @@ document.querySelectorAll('#baseSeg button,#rainSeg button,#modelSeg button,#chi
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){$('nav').classList.remove('open');$('navMore').setAttribute('aria-expanded','false');$('navMore').focus();}});
 function navMoreLbl(){ const b=document.querySelector('#navDD button.on'); $('navMoreT').textContent=b?b.textContent:t('الصفحات','Pages'); $('navMore').classList.toggle('on',!!b); }
 function showPage(p){
+  if(!$('p-'+p)) return; if(p!==curPage&&!returningPage) pageTrail.push(curPage);
   leaveHome();setDrawer(p==='ov'&&!isCompactUI());
+  $('pageActions').hidden=p==='ov'; document.body.classList.remove('mapExpanded');
   curPage=p;
   document.querySelectorAll('#nav button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); try{navMoreLbl();}catch(e){}
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
   document.body.classList.toggle('ovon',p==='ov'); if(p==='ov') setTimeout(fitOv,30);
   if(p==='ov'){ setTimeout(()=>{map.invalidateSize(); drawChart();},50); }
   if(p==='rain') drawRain();
+  if(p==='floods'){renderFloodArchive();window.scrollTo(0,0);}
   if(p==='method'||p==='src'||p==='team') drawMethod();
   if(p==='team') drawTeamPage();
   if(p==='gis'){ drawGIS(); window.scrollTo(0,0); }
@@ -1745,7 +1759,11 @@ function showPage(p){
   if(p==='atlas'||p==='lab') window.scrollTo(0,0);
   if(p==='atlas') showAtlas();
   if(p==='lab') showLab();
+  syncControlStates();
 }
+$('pageBack').onclick=()=>{returningPage=true;try{showPage(pageTrail.pop()||'ov')}finally{returningPage=false}};
+$('pageClose').onclick=()=>{pageTrail.length=0;returningPage=true;try{showPage('ov')}finally{returningPage=false}};
+$('quickRain').onclick=()=>showPage('rain'); $('quickFlood').onclick=()=>showPage('floods');
 
 /* ---------- gauge ---------- */
 let gaugeVal=null;
@@ -2039,12 +2057,12 @@ $('shareBtn').onclick=async()=>{ const u=location.origin+location.pathname+locat
 function applyHash(){ try{ const h=new URLSearchParams(location.hash.slice(1)); if(!h.get('p')) return;
   if(h.get('lang')&&h.get('lang')!==LANG) $('langBtn').click();
   const b=h.get('b'); if(b){ const bb=document.querySelector(`#baseSeg button[data-b="${b}"]`); if(bb) bb.click(); }
-  const ls=(h.get('l')||'').split(',').filter(Boolean); document.querySelectorAll('#chips .chip[data-l]').forEach(x=>{ const want=ls.includes(x.dataset.l); if(want!==x.classList.contains('on')&&!x.hasAttribute('disabled')) toggleLayer(x.dataset.l,want); });
+  const ls=(h.get('l')||'').split(',').filter(Boolean); if(h.has('l')) document.querySelectorAll('#chips .chip[data-l]').forEach(x=>{ const want=ls.includes(x.dataset.l); if(want!==x.classList.contains('on')&&!x.hasAttribute('disabled')) toggleLayer(x.dataset.l,want); });
   const c=h.get('c'); if(c!=null&&CITIES[+c]) selectCity(+c);
-  if(h.get('p')!=='ov'&&document.getElementById('p-'+h.get('p')))showPage(h.get('p'));
+  if(document.getElementById('p-'+h.get('p')))showPage(h.get('p'));
   const v=(h.get('v')||'').split(',').map(Number); if(v.length===3&&v.every(isFinite)) setTimeout(()=>{ fitOv.done=true; map.setView([v[0],v[1]],v[2]); },400);
 }catch(e){} }
-setTimeout(()=>{if(new URLSearchParams(location.hash.slice(1)).get('p'))applyHash();},900);
+
 
 /* ---------- station record quality, comparison and reports ---------- */
 const GOV_AR={'Al-Harrah Center':'مركز الحرة','Al-Lith Governorate':'محافظة الليث','Ghumayqah Center (Al-Lith)':'مركز غميقة (الليث)','Jeddah Governorate':'محافظة جدة','Jeddah Governorate (as listed)':'محافظة جدة','Makkah Region':'منطقة مكة المكرمة','Taif Governorate':'محافظة الطائف','Turabah Governorate':'محافظة تربة'};
@@ -2176,7 +2194,7 @@ async function toggleElev(on){ elevOn=on; if(peakLayer){ map.removeLayer(peakLay
 /* ---------- radar info ---------- */
 function radarInfo(on){ let el=$('radarInfo'); if(!on){ if(el) el.remove(); return; }
   if(!el){ el=document.createElement('div'); el.id='radarInfo'; el.className='radarInfo'; $('stage').appendChild(el); }
-  el.innerHTML=`<button class="rx" onclick="this.parentNode.remove()">✕</button><b>📡 ${t('عن طبقة الرادار','About the radar layer')}</b><br>${t('صورة مركّبة من شبكة RainViewer تجمع رادارات الطقس المتاحة وتُحدَّث كل 10 دقائق تقريباً. تشغّل المملكة شبكة رادارات طقس يديرها المركز الوطني للأرصاد، منها رادار جدة الذي يغطي ساحل منطقة مكة المكرمة.','A composite from RainViewer, which merges available weather radars and refreshes about every 10 minutes. Saudi Arabia runs a weather-radar network operated by the National Center for Meteorology, including the Jeddah radar covering the Makkah coast.')}<br><small>${t('مواقع الرادارات الرسمية غير منشورة كبيانات مفتوحة؛ تُضاف عند توفيرها من المركز.','Official radar sites are not published as open data; they will be added when provided by NCM.')}</small>`; }
+  el.innerHTML=`<button class="rx" aria-label="${t('إغلاق','Close')}" onclick="this.parentNode.remove()">✕</button><b>📡 ${t('عن طبقة الرادار','About the radar layer')}</b><br>${t('صورة مركّبة من رادارات الطقس المتاحة عبر RainViewer. الاستعلام كل 10 دقائق تقريبًا خارج تشغيل التسلسل الزمني؛ ليس توقعًا للأمطار. التغطية المحلية غير متحققة مستقلًا.','Composite of available weather radars via RainViewer. Requests approximately every 10 minutes outside timeline playback; not a rainfall forecast. Local coverage is not independently verified.')}<br><a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a><br><small>${t('آخر جلب ناجح لبيانات الإطارات:','Last successful frame metadata fetch:')} ${radarFetchedAt?new Date(radarFetchedAt).toLocaleString('en-GB',{timeZone:'Asia/Riyadh'}):t('غير متاح','Unavailable')}</small>`; }
 /* ---------- FSI (final susceptibility map) ---------- */
 const FSI_COL=['#1a9850','#91cf60','#fee08b','#fc8d59','#d73027'];
 const FSI_NM=()=>[t('منخفضة جداً','Very low'),t('منخفضة','Low'),t('متوسطة','Moderate'),t('عالية','High'),t('عالية جداً','Very high')];
@@ -2192,18 +2210,19 @@ function toggleFSI(on){
 }
 
 /* ---------- radar (RainViewer) ---------- */
-let radarFrames=[], radarLayers=[], radarTimer=null, radarIdx=0;
+let radarFrames=[], radarLayers=[], radarTimer=null, radarIdx=0, radarFetchedAt=null, radarGeneration=0;
 async function startRadar(){
+  const generation=++radarGeneration; clearInterval(radarTimer); radarLayers.forEach(l=>map.removeLayer(l)); radarLayers=[]; radarFrames=[];
   $('radarT').classList.add('on'); $('radarT').textContent=t('جارٍ تحميل الرادار…','Loading radar…');
   try{
-    const r=await fetch('https://api.rainviewer.com/public/weather-maps.json'); const j=await r.json();
+    const r=await fetch('https://api.rainviewer.com/public/weather-maps.json'); const j=await r.json(); if(generation!==radarGeneration)return; if(!r.ok)throw new Error('HTTP '+r.status);
     radarFrames=(j.radar&&j.radar.past||[]).slice(-12);
     radarLayers=radarFrames.map(fr=>L.tileLayer(j.host+fr.path+(devicePixelRatio>1?'/512/':'/256/')+'{z}/{x}/{y}/2/1_1.png',{opacity:0,maxNativeZoom:7,maxZoom:18,zIndex:300,attribution:'Radar © RainViewer'}).addTo(map));
-    if(!radarFrames.length) throw new Error('empty');
+    if(!radarFrames.length) throw new Error('empty'); radarFetchedAt=Date.now(); if($('radarInfo'))radarInfo(true);
     radarIdx=radarFrames.length-1; showRadar(radarIdx);
     if(plOn){ plBuild(true); return; }
     radarTimer=setInterval(()=>{ radarIdx=(radarIdx+1)%radarFrames.length; showRadar(radarIdx); },700);
-  }catch(e){ $('radarT').textContent=t('تعذّر تحميل الرادار','Radar unavailable'); }
+  }catch(e){ if(generation===radarGeneration)$('radarT').textContent=t('تعذّر تحميل الرادار','Radar unavailable'); }
 }
 function showRadar(i){
   if(!radarFrames[i]) return; radarIdx=i; $('radarT').classList.add('on');
@@ -2211,7 +2230,7 @@ function showRadar(i){
   const d=new Date(radarFrames[i].time*1000);
   $('radarT').innerHTML=`📡 ${t('رصد رادار الأمطار — RainViewer (التغطية غير متحققة)','Rain radar observation — RainViewer (coverage not independently verified)')} · <span class="num">${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</span>`;
 }
-function stopRadar(){ clearInterval(radarTimer); radarTimer=null; radarFrames=[]; radarLayers.forEach(l=>map.removeLayer(l)); radarLayers=[]; $('radarT').classList.remove('on'); }
+function stopRadar(){ ++radarGeneration; clearInterval(radarTimer); radarTimer=null; radarFrames=[]; radarLayers.forEach(l=>map.removeLayer(l)); radarLayers=[]; $('radarT').classList.remove('on'); }
 
 /* ---------- IDW rainfall atlas engine ---------- */
 const IDW_BRK=[0,50,75,100,150,200,250,300], IDW_COL=['#deebf7','#c6dbef','#9ecae1','#6baed6','#4292c6','#2171b5','#08519c','#08306b'];
@@ -3349,7 +3368,7 @@ addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(f
 function drawCredit(){ for(const pb of [$('projBox'),$('introProjBox')].filter(Boolean)){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
     const nm=m=>LANG==='en'?m.name[1]:m.name[0];
     const A=(u,x)=>u?`<a href="${u}" target="_blank" rel="noopener">${x}</a>`:x, nml=m=>`<span class="${m.role[1]==='Supervisor'?'psup':'pstu'}">${A(m.link,nm(m))}</span>`;
-    pb.innerHTML=`<div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم الجيولوجيا والجيوفيزياء','Faculty of Mining — Department of Geology and Geophysics')}</div><div class="p3">${(sup?t('إشراف: ','Supervisor: ')+nml(sup)+' · ':'')+st.map(nml).join(' · ')}</div>`;
+    pb.innerHTML=`<div class="p1">${t('منصة علمية لرصد الأمطار ودراسة السيول','Scientific platform for rainfall monitoring and flood research')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم الجيولوجيا والجيوفيزياء','Faculty of Mining — Department of Geology and Geophysics')}</div><div class="p3">${sup?t('بإشراف: ','Supervised by: ')+nml(sup):''}</div><div class="p3">${t('الطلاب: ','Students: ')+st.map(nml).join(' · ')}</div>`;
     pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
   $('credit').innerHTML=tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
 function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
@@ -3368,7 +3387,7 @@ function rerenderAll(){ try{ const q=$('stQ'); if(q) q.placeholder=LANG==='en'?'
   wadiLayer.eachLayer(l=>{ const w=WADIS[wadiLayer.getLayers().indexOf(l)]; l.setTooltipContent(LANG==='en'?w.en:w.ar); });
   ['geo','soil'].forEach(k=>{ const c=document.querySelector(`#chips .chip[data-l="${k}"]`); if(c&&c.classList.contains('on')) toggleLayer(k,true); });
   refreshSourceLegends();
-  if(curPage==='rain') drawRain(); if(curPage==='method'||curPage==='src'||curPage==='team') drawMethod(); if(curPage==='team') drawTeamPage(); if(curPage==='gis') drawGIS(); if(curPage==='research') drawResearch(); if(curPage==='atlas'){ fillAtMonth(); drawAtlas(); } if(curPage==='lab'){ $('labPanel').dataset.tab=''; drawLab(); }
+  if(curPage==='floods') renderFloodArchive(); if(curPage==='rain') drawRain(); if(curPage==='method'||curPage==='src'||curPage==='team') drawMethod(); if(curPage==='team') drawTeamPage(); if(curPage==='gis') drawGIS(); if(curPage==='research') drawResearch(); if(curPage==='atlas'){ fillAtMonth(); drawAtlas(); } if(curPage==='lab'){ $('labPanel').dataset.tab=''; drawLab(); }
   setTimeout(()=>map.invalidateSize(),50);
 }
 
@@ -3646,7 +3665,7 @@ const actions={
  printBtn:['طباعة تقرير PDF','Print PDF report','M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z']
 };
 function homeLabels(){ $('officialNotice').textContent=t('تنبيه: رَصْد منصة بحثية لدعم القرار ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والمديرية العامة للدفاع المدني.','Notice: RASD is a research decision-support platform and does not replace official NCM and Civil Defense warnings.');  $('modernRecordNote').textContent=t('الأمطار الحديثة: GSOD 2014–2025 وCHIRPS 2014–2026 (حتى أكتوبر)، خمس محطات في مكة؛ السجلات غير متصلة.','Modern rainfall: GSOD 2014–2025 and CHIRPS 2014–October 2026, five Makkah stations; discontinuous records.');
- homeBrand.setAttribute('aria-label',t('العودة إلى الرئيسية','Back to home'));
+ homeBrand.setAttribute('aria-label',t('العودة إلى النظرة العامة','Back to overview')); supervisorLabels();
  homeBrand.title=homeBrand.getAttribute('aria-label');
  for(const [id,[ar,en,d]] of Object.entries(actions)){
    const btn=$(id);btn.innerHTML=lineIcon(d);btn.title=t(ar,en);btn.setAttribute('aria-label',btn.title);
@@ -3698,7 +3717,7 @@ function setDrawer(on){
 }
 $('introLogo').innerHTML=homeBrand.querySelector('svg').outerHTML.replaceAll('lg','introGradient');
 homeBrand.tabIndex=0;homeBrand.setAttribute('role','button');
-homeBrand.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);openHome();$('enterMap').focus({preventScroll:true});};
+homeBrand.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('pageClose').click();homeBrand.focus({preventScroll:true});};
 homeBrand.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();homeBrand.click();}};
 $('introLang').onclick=()=>$('langBtn').click();
 $('introReset').onclick=resetIntro;
@@ -3717,6 +3736,47 @@ function declutterStations(){
 }
 map.on('zoomend',declutterStations);declutterStations();
 
+
+let floodArchive=null, floodLoad=null;
+function supervisorLabels(){
+ const labels={dashboardNotice:['تنبيه: رصد منصة بحثية ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والدفاع المدني.','Research platform; does not replace official NCM and Civil Defense warnings.'],quickRain:['الأمطار','Rainfall'],quickFlood:['السيول التاريخية','Historical floods'],floodNav:['السيول التاريخية','Historical floods'],pageBack:['رجوع','Back'],pageClose:['إغلاق ×','Close ×'],basinCSV:['جدول معرفات الأحواض (CSV)','Basin naming inventory (CSV)'],basinGeo:['هندسة الأحواض الأصلية (GeoJSON)','Original basin geometry (GeoJSON)'],basinPending:['63 حوضًا بلا اسم، و7 أسماء تقريبية تحتاج اعتمادًا.','63 unnamed basins; 7 provisional names require approval.']};
+ for(const [id,words] of Object.entries(labels)) $(id).textContent=t(...words);
+}
+const floodEsc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function renderFloodArchive(){
+ $('floodHead').textContent=t('أرشيف السيول التاريخية','Historical flood archive');
+ $('floodNote').textContent=t('جرد مكاني وزماني من التقرير الأصلي 1997–2025. المواقع كما وردت في المصدر؛ لا إحداثيات مختلقة ولا إدخال في النموذج العلمي.','Spatial and temporal inventory from the original 1997–2025 report. Locations are source descriptions, not fabricated coordinates or model inputs.');
+ $('floodPDF').textContent=t('التقرير الأصلي والصور (PDF)','Original report and photographs (PDF)');
+ $('floodDOCX').textContent=t('التقرير الأصلي (Word)','Original report (Word)');
+ $('floodSearchLabel').textContent=t('البحث في الموقع أو التاريخ أو الوصف الأصلي','Search original location, date or description');
+ $('floodQuery').placeholder=t('مثال: Jeddah أو 2009','Example: Jeddah or 2009');
+ if(!floodArchive){$('floodStatus').textContent=t('جارٍ تحميل الأرشيف…','Loading archive…');
+  try{floodLoad??=fetch('data/historical-floods/inventory.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}); floodArchive=await floodLoad;}
+  catch(e){floodLoad=null;$('floodStatus').textContent=t('تعذّر تحميل السجل؛ التقرير الأصلي متاح من الرابط أعلاه.','Archive unavailable; use the original report link above.');return;}
+ }
+ const a=floodArchive;
+ $('floodSummary').textContent=t(`${a.events.length} سجلًا · ${a.figures.length} صورة في التقرير · ${a.references.length} مرجعًا`,`${a.events.length} records · ${a.figures.length} photographs in the report · ${a.references.length} references`);
+ $('floodRefsLabel').textContent=t('المراجع الأصلية','Original references');
+ $('floodRefs').innerHTML=a.references.map(x=>'<li>'+floodEsc(x)+'</li>').join('');
+ const q=$('floodQuery').value.trim().toLowerCase(); const rows=a.events.filter(x=>Object.values(x).join(' ').toLowerCase().includes(q));
+ $('floodStatus').textContent=t(`عرض ${rows.length} من ${a.events.length}`,`Showing ${rows.length} of ${a.events.length}`);
+ $('floodRows').innerHTML=rows.map(x=>`<article class="floodRow"><h3 dir="ltr" lang="en">${floodEsc(x.location)}</h3><bdi>${floodEsc(x.date)}</bdi><p dir="ltr" lang="en">${floodEsc(x.description)}</p>${x.figure?'<a target="_blank" rel="noopener" href="data/historical-floods/Study_Area_Floods_7.pdf#page='+x.figure_page+'">'+t('عرض الصورة','View photograph')+' '+x.figure+'</a>':'<small>'+t('لا صورة في المصدر','No photograph in source')+'</small>'}</article>`).join('');
+}
+$('floodQuery').addEventListener('input',renderFloodArchive);
+$('floodDOCX').onclick=async()=>{
+ const btn=$('floodDOCX'), status=$('floodDownloadStatus'); btn.disabled=true;
+ status.textContent=t('جارٍ تجهيز Word الأصلي…','Preparing the original Word file…');
+ try{
+  const buffers=await Promise.all([1,2,3].map(async i=>{const r=await fetch('data/historical-floods/Study_Area_Floods_7.docx.part'+i); if(!r.ok)throw Error(r.status);return r.arrayBuffer()}));
+  const blob=new Blob(buffers,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(hash!=='89ca0deac8258a2d9a7978caae58189a5a9d7387539c3caa63af9aeb604c93e4')throw Error('SHA-256 mismatch');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Study_Area_Floods_7.docx';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},30000);
+  status.textContent=t('تم التحقق من بصمة الملف.','File checksum verified.');
+ }catch(e){status.textContent=t('تعذّر التحقق من الملف؛ حاول مجددًا عبر HTTPS.','File verification failed; retry over HTTPS.');}
+ finally{btn.disabled=false;}
+};
+
 /* ---------- init ---------- */
 drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); drawGauge(null); setMode('hist'); renderRisk(); loadWX();
 setInterval(loadWX, 15*60*1000); setTimeout(()=>{if(welcome.hidden)geoLocate(false);},1500); const LocCtl=L.Control.extend({options:{position:'topright'},onAdd(){ const b=L.DomUtil.create('a','leaflet-bar locctl'); b.href='#'; b.title=t('موقعي: انتقل لموقعي واعرض حرارته','My location'); b.innerHTML='📍'; L.DomEvent.on(b,'click',e=>{ L.DomEvent.stop(e); geoLocate(true); }); return b; }});
@@ -3724,7 +3784,8 @@ map.addControl(new LocCtl());
 let hidAt=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden){ hidAt=Date.now(); return; } if(hidAt&&Date.now()-hidAt>10*60e3){ try{loadWX();}catch(e){} try{loadRainGrid();}catch(e){} } });
 loadRainGrid(); setInterval(loadRainGrid, 3*60*60*1000);
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawChart(); if(curPage==='rain')drawRain(); if(curPage==='atlas'){ atMap&&atMap.invalidateSize(); drawAtChart(); } if(curPage==='lab'&&labMap) labMap.invalidateSize();},200);});
-if(!document.querySelectorAll('#nav [data-p]').length||![...document.querySelectorAll('#nav [data-p]')].some(b=>b.dataset.p===new URLSearchParams(location.hash.slice(1)).get('p')))openHome();
+showPage('ov'); if(new URLSearchParams(location.hash.slice(1)).get('p'))applyHash(); window.addEventListener('hashchange',applyHash);
+setInterval(()=>{if(document.querySelector('#chips [data-l=radar].on')&&!plOn)startRadar()},10*60*1000);
 </script><script>
 (function(){const E=id=>document.getElementById(id);let measuring=false,areaMode=false,pts=[],line=L.polyline([],{color:'#5eead4',weight:4}).addTo(map),polygon=L.polygon([],{color:"#5eead4",fillOpacity:.18,interactive:false}).addTo(map);L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
 function labels(){E('mapExpand').textContent=t(document.body.classList.contains('mapExpanded')?'إغلاق ملء الشاشة':'ملء الشاشة',document.body.classList.contains('mapExpanded')?'Exit full screen':'Full screen');E('mapSaudi').textContent=t('المملكة','Saudi Arabia');E('mapStudy').textContent=t('نطاق الدراسة','Study area');E('mapMeasure').textContent=t('قياس المسافة','Measure distance');E('mapArea').textContent=t('قياس المساحة','Measure area');E('mapClear').textContent=t('مسح القياس','Clear measurement');E('mapOpacityLabel').firstChild.textContent=t('الشفافية ','Opacity ')}
@@ -3735,3 +3796,4 @@ E('mapExpand').onclick=()=>expand(!document.body.classList.contains('mapExpanded
 <script>(function(){const tools=document.getElementById('mapTools'),stage=document.getElementById('stage'),side=document.getElementById('sideLayers'),toggle=document.getElementById('layerToggle');if(!tools||!stage||!side||!toggle)return;stage.appendChild(tools);if(window.L){L.DomEvent.disableClickPropagation(tools);L.DomEvent.disableScrollPropagation(tools)}side.onclick=()=>toggle.click();function localize(){side.textContent=document.documentElement.lang==='en'?'Layers':'الطبقات'}document.getElementById('langBtn')?.addEventListener('click',()=>setTimeout(localize,0));localize();})();</script>
 <script>(function(){const D={"source":"Pluie_province_Makkah_2014_2026.xlsx / Annuel","stations":["Jeddah KAIA","Makkah","Mina","Arafat","Taif"],"rows":[{"year":2014,"gsod":[48.5,87.3,1,16,156.8],"coverage":[99,98,7,7,95],"chirps":[46.3,74.7,93.5,113.9,160.1]},{"year":2015,"gsod":[23.1,92.7,65.8,120.3,193.6],"coverage":[98,95,7,76,96],"chirps":[39.9,65.9,76.5,96.6,127.5]},{"year":2016,"gsod":[6.1,46.8,12.2,100.7,188.7],"coverage":[99,96,6,99,96],"chirps":[30.3,59.5,74.3,103.2,124.4]},{"year":2017,"gsod":[7.4,28.9,null,81.3,120.9],"coverage":[99,97,0,99,97],"chirps":[29.3,56.4,76.1,99.2,146.4]},{"year":2018,"gsod":[92.7,7,0,262.7,340.5],"coverage":[98,58,5,98,96],"chirps":[79.7,112.5,125.9,140,201]},{"year":2019,"gsod":[7.5,0,null,203.6,147],"coverage":[99,0,0,99,96],"chirps":[42.5,61.6,77.9,90.4,120.2]},{"year":2020,"gsod":[74.5,null,null,90.8,107.3],"coverage":[98,0,0,96,96],"chirps":[42.1,64.9,82.5,101.1,137.4]},{"year":2021,"gsod":[131.2,null,0,104.8,217.6],"coverage":[99,0,7,97,95],"chirps":[42.3,66.9,82.9,111.7,122.2]},{"year":2022,"gsod":[161.2,null,28.9,45.2,128],"coverage":[98,0,47,58,96],"chirps":[95.5,109.4,119.8,143,140]},{"year":2023,"gsod":[103.7,null,72.1,0,291.9],"coverage":[98,0,97,7,95],"chirps":[79.9,111.6,128.9,159.1,195.6]},{"year":2024,"gsod":[15.9,null,125.4,0,220.7],"coverage":[95,0,93,7,93],"chirps":[37.7,115.1,136,170.7,163.6]},{"year":2025,"gsod":[66,null,54.1,0,23],"coverage":[64,0,64,8,60],"chirps":[95.7,138,153.1,171.2,133.8]},{"year":2026,"gsod":[null,null,null,null,null],"coverage":[0,0,0,0,0],"chirps":[16.3,27.7,42.5,60.6,109]}]}, coords=[[21.679564,39.156536],[21.4333333,39.7666666],[21.4166666,39.8666666],[21.3333333,39.9666666],[21.483418,40.544334]], names=['جدة – المطار','مكة','منى','عرفات','الطائف'];function table(i){return '<b>'+names[i]+' / '+D.stations[i]+'</b><div style="max-height:230px;overflow:auto"><table><thead><tr><th>Year</th><th>GSOD mm</th><th>Coverage %</th><th>CHIRPS mm</th></tr></thead><tbody>'+D.rows.map(r=>'<tr><td>'+r.year+'</td><td>'+(r.coverage[i]>0?r.gsod[i]??'—':'—')+'</td><td>'+r.coverage[i]+'</td><td>'+(r.chirps[i]??'—')+'</td></tr>').join('')+'</tbody></table></div><small>CHIRPS 2026: Jan–Oct; GSOD partial records, no 2026 observations. Point estimates, not basin averages.</small>'}const host=document.getElementById('modernTable');const sel=document.createElement('select'),out=document.createElement('div');names.forEach((n,i)=>sel.add(new Option(n,i)));host.append(sel,out);sel.onchange=()=>out.innerHTML=table(+sel.value);sel.onchange();const group=L.layerGroup(coords.map((p,i)=>L.circleMarker(p,{radius:6,color:'#5eead4',fillColor:'#0d807c',fillOpacity:.85,weight:2}).bindPopup(()=>table(i),{maxWidth:340})));const btn=document.createElement('button');btn.className='modern-chip';btn.textContent='GSOD · CHIRPS';btn.type='button';btn.setAttribute('aria-pressed','false');btn.onclick=()=>{const on=!map.hasLayer(group);if(on)group.addTo(map);else map.removeLayer(group);btn.setAttribute('aria-pressed',String(on))};document.getElementById('chips').append(btn);})();</script><script>(function(){let seq=0;const cache=new Map();map.on('popupclose',()=>{seq++});map.on('popupopen',async e=>{const host=e.popup.getElement()?.querySelector('[data-basin-live]');if(!host)return;const token=++seq;const p=e.popup.getLatLng();host.textContent=t('جاري جلب توقعات نقطة الحوض…','Loading basin point forecast…');const key=p.lat.toFixed(3)+','+p.lng.toFixed(3);try{let j=cache.get(key);if(!j||Date.now()-j.at>600000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lng+'&hourly=precipitation&forecast_days=4&timezone=GMT',{signal:c.signal});if(!res.ok)throw Error('HTTP '+res.status);j={at:Date.now(),data:await res.json()};cache.set(key,j)}finally{clearTimeout(timer)}}if(token!==seq)return;const h=j.data.hourly,start=Math.ceil(Date.now()/3600000)*3600000;const vals=[24,48,72].map(n=>{const v=h.time.map((x,i)=>[Date.parse(x+'Z'),h.precipitation[i]]).filter(x=>x[0]>=start&&x[0]<start+n*3600000);return v.length===n&&v.every(x=>Number.isFinite(x[1]))?v.reduce((a,x)=>a+x[1],0).toFixed(1):'—'});const advisory=vals.map((v,i)=>v==='—'?'':Number(v)>=30?(i+1)*24+'h ≥ 30 mm':Number(v)>=15?(i+1)*24+'h ≥ 15 mm':'').filter(Boolean);host.innerHTML='<hr><b>'+t('تنبيه بحثي تجريبي للهطول','Experimental rainfall advisory')+'</b><br>'+(advisory.length?advisory.join(' · '):vals.includes('—')?t('بيانات غير كافية','Insufficient data'):t('لا تجاوز للعتبات التجريبية في البيانات المتاحة','No experimental threshold exceedance in available data'))+'<br><small>'+t('عتبات افتراضية غير معايرة (15 و30 مم)، وليست تصنيف خطر سيول.','Uncalibrated illustrative thresholds (15 and 30 mm), not flood risk classification.')+'</small><hr><b>'+t('توقع الهطول عند نقطة الاختيار','Rain forecast at selected point')+'</b><br>'+vals.map((v,i)=>(i+1)*24+' h: '+v+' mm').join(' · ')+'<br><small>'+t('توقع نموذجي نقطي، وليس متوسط الحوض أو إنذار سيول.','Model point forecast, not a basin average or flood warning.')+'</small>'}catch(err){if(token===seq)host.textContent=t('التوقع غير متاح حاليًا','Forecast unavailable')}})})();</script><script>map.zoomControl.setPosition('topright'); const zoomBox=map.zoomControl.getContainer(); zoomBox.parentNode.prepend(zoomBox);</script></body>
 </html>
+

@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 const data=scripts.find(x=>x.includes('window.FD_BASINS='));
-const engine=scripts.at(-1),get=(a,b)=>engine.slice(engine.indexOf(a),engine.indexOf(b,engine.indexOf(a)));
+const engine=scripts.find(x=>x.includes('function rsClimate')),get=(a,b)=>engine.slice(engine.indexOf(a),engine.indexOf(b,engine.indexOf(a)));
 const ctx=vm.createContext({window:{},console});
 vm.runInContext(data,ctx);
 vm.runInContext(get('const KX=','function idwAt')+get('function rsMetrics','function rsConfig'),ctx);
@@ -22,3 +22,4 @@ assert(sens[0].scenario>sens[0].base);
 assert.throws(()=>vm.runInContext('rsSensitivity(window.FD_DATA.ahp.slice(0,9),0,20)',ctx));
 assert.throws(()=>vm.runInContext('rsSensitivity(window.FD_DATA.ahp,0,21)',ctx));
 console.log('PASS chronological holdout, leakage guards, baseline consistency, normalized sensitivity and factor rejection',JSON.stringify({n:calc.idw.n,gauges:calc.stations,idw:calc.idw,baseline:calc.baseline}));
+

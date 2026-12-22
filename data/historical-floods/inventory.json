@@ -1,0 +1,459 @@
+{
+  "events": [
+    {
+      "location": "Al-Qunfudhah – Al-Samrah Village and Wadi Yabah",
+      "date": "1418 AH (1997–1998)",
+      "description": "Floodwaters swept away part of the village and several houses, according to residents’ accounts published later. Deaths and injuries: not specified. [1]",
+      "figure": null,
+      "figure_page": null
+    },
+    {
+      "location": "Makkah – Wadi Al-Rayyan; Taif, Al-Lith and Al-Bahah",
+      "date": "9–11 April 2002",
+      "description": "Widespread flooding in western and southern Saudi Arabia; rescue and recovery operations near Makkah, with damage in the listed cities. The overall regional toll is not attributed entirely to the study area. [2]",
+      "figure": 1,
+      "figure_page": 4
+    },
+    {
+      "location": "Makkah City",
+      "date": "10 November 2003",
+      "description": "Urban flooding prompted mobilization of Red Crescent and Civil Defense teams. Deaths: at least 7; injuries: 48 in the city’s initial tally. [3]",
+      "figure": 2,
+      "figure_page": 4
+    },
+    {
+      "location": "Khulais",
+      "date": "11 November 2003",
+      "description": "Floodwaters stranded several residents; a Civil Defense helicopter was used to evacuate those trapped. Deaths and injuries: not specified. [4]",
+      "figure": null,
+      "figure_page": null
+    },
+    {
+      "location": "Jeddah – eastern and southeastern parts of the city",
+      "date": "25 November 2009",
+      "description": "A count recorded 11,849 properties and 10,913 vehicles damaged as of 21 December; deaths: 122 in the tally published at the time. Injuries: not specified in this statement. [5]",
+      "figure": 3,
+      "figure_page": 5
+    },
+    {
+      "location": "Khulais and Al-Kamil – Wadi Ghur’an and Wadi Sitarah",
+      "date": "3 June 2010",
+      "description": "Floodwaters swept away vehicles and isolated roads between Khulais and Al-Kamil. People were rescued, including two people in Sitarah by helicopter. Deaths and injuries: not specified. [6, 7]",
+      "figure": 4,
+      "figure_page": 5
+    },
+    {
+      "location": "Turabah – Kara Bridge, Hadn Road and Taif Road",
+      "date": "Early June 2010",
+      "description": "Floodwater rose above Kara Bridge, swept away asphalt layers and disrupted traffic; roads linking Turabah and Taif were damaged. Deaths and injuries: not specified. [8]",
+      "figure": 5,
+      "figure_page": 6
+    },
+    {
+      "location": "Al-Qunfudhah – Wadi Hali and Wadi Qanuna",
+      "date": "11–13 July 2010",
+      "description": "Flooding isolated nine villages in Hali; six people trapped in Qanuna floods were rescued. Deaths and injuries: not specified. [9, 10]",
+      "figure": 6,
+      "figure_page": 6
+    },
+    {
+      "location": "Jeddah and Makkah",
+      "date": "30 December 2010",
+      "description": "Floodwaters inundated roads and trapped vehicles; four deaths were reported near Makkah. Injuries: not specified. [11]",
+      "figure": 7,
+      "figure_page": 7
+    },
+    {
+      "location": "Jeddah",
+      "date": "26 January 2011",
+      "description": "Civil Defense counted 18,422 properties and 11,511 vehicles; 5,775 families were provided shelter. Deaths: 10; injuries: 114, according to the 21 February statement. [12]",
+      "figure": 8,
+      "figure_page": 7
+    },
+    {
+      "location": "Rabigh, Khulais and Al-Kamil – Al-Abwa and Sitarah",
+      "date": "10 November 2012",
+      "description": "Flooding isolated villages, cut roads and left sediment and rocks. Human casualties were reported during the wider weather event involving strong winds, without a clear separation of the flood impacts. [13]",
+      "figure": 9,
+      "figure_page": 8
+    },
+    {
+      "location": "Rabigh – Al-Abwa",
+      "date": "17–19 November 2012",
+      "description": "Floodwater entered homes and farms and damaged property. The report did not mention deaths; injuries: not specified. [14]",
+      "figure": 10,
+      "figure_page": 8
+    },
+    {
+      "location": "Al-Qunfudhah – Wadi Qanuna and Khamees Harb",
+      "date": "30 March 2013",
+      "description": "A vehicle was swept away and roads were cut as flood levels rose; the report recorded no drowning incidents. Injuries: not specified. [15]",
+      "figure": 11,
+      "figure_page": 9
+    },
+    {
+      "location": "Taif and Al-Bahah (local portion of the event)",
+      "date": "Late April–early May 2013",
+      "description": "People were stranded and property was damaged during a widespread rainfall event. Regional rescue and national death figures do not represent the study area alone. [16, 17]",
+      "figure": 12,
+      "figure_page": 9
+    },
+    {
+      "location": "Turabah – Wadis Al-Numaymah, Al-Muharraq and Al-Ayinah",
+      "date": "18 May 2014",
+      "description": "Flow occurred in several wadis after rainfall, as documented in an official statement. Damage, deaths and injuries: not reported. This was a recorded flood-flow event, not a confirmed disaster. [18]",
+      "figure": null,
+      "figure_page": null
+    },
+    {
+      "location": "Taif – Sisad",
+      "date": "7 June 2014",
+      "description": "A vehicle was swept away, some roads were closed and vehicles were stranded because of flooding. Deaths and injuries: not specified. [19]",
+      "figure": 13,
+      "figure_page": 10
+    },
+    {
+      "location": "Turabah – Wadis Al-Bahrah and Sidr, and the Hadn Mountains",
+      "date": "23–25 March 2015",
+      "description": "Traffic stopped on the Turabah–Al-Khurmah road; eight livestock were swept away and the water level at Kara Dam rose. No reports of stranded people or traffic accidents were received. [20]",
+      "figure": null,
+      "figure_page": null
+    },
+    {
+      "location": "Jeddah",
+      "date": "17 November 2015",
+      "description": "Roads were inundated and vehicles stranded; schools were suspended during an event that also affected other regions. Local death and injury ",
+      "figure": 14,
+      "figure_page": 10
+    },
+    {
+      "location": "Al-Bahah – Al-Mandaq, Baljurashi, Al-Makhwah and Al-Aqiq",
+      "date": "31 March–2 April 2016",
+      "description": "Homes were inundated, vehicles stranded and unpaved roads cut off. Civil Defense received 835 reports during the regional event. Local deaths and injuries: not specified. [22]",
+      "figure": 15,
+      "figure_page": 11
+    },
+    {
+      "location": "Al-Bahah – Al-Mandaq and Baljurashi",
+      "date": "8–10 April 2016",
+      "description": "Floods swept away vehicles, isolated villages and inundated homes; rescue and shelter operations were carried out for affected residents. Deaths: 3 by drowning in Al-Mandaq; injuries attributable to flooding alone: not specified. [23, 24]",
+      "figure": null,
+      "figure_page": null
+    },
+    {
+      "location": "Taif – Al-Sail Al-Kabir and Al-Buhaitah Road",
+      "date": "20 April 2016",
+      "description": "Three cars were swept away and eight cars were stranded at various locations; a woman and her son were rescued. Deaths and injuries for the entire event: not ",
+      "figure": 16,
+      "figure_page": 11
+    },
+    {
+      "location": "Turabah and Al-Khurmah – Wadi Ranyah; Hadn, Al-Ghافah and Al-Bahrah roads",
+      "date": "April 2016 (report dated 22 April)",
+      "description": "Flooding affected road safety; the Ministry of Transport instructed contractors to carry out maintenance and protection works and provide culverts. Deaths and injuries: not specified. [26]",
+      "figure": 17,
+      "figure_page": 12
+    },
+    {
+      "location": "Taif – Wadi Wajj and Al-Aqiq District",
+      "date": "2017 (press report)",
+      "description": "Floodwaters swept vehicles through neighborhoods, Wadi Wajj overflowed and Al-Hada Road was closed as a precaution. Deaths and injuries: not specified. [27]",
+      "figure": 18,
+      "figure_page": 12
+    },
+    {
+      "location": "Jeddah and Makkah",
+      "date": "21 November 2017",
+      "description": "Floodwaters inundated roads and homes and trapped vehicles; Civil Defense teams carried out rescue operations. Local death and injury figures were not detailed. [28]",
+      "figure": 19,
+      "figure_page": 13
+    },
+    {
+      "location": "Al-Lith – Wadi Mansi, east of Ghumayqah",
+      "date": "1 November 2018",
+      "description": "A flood swept away a vehicle carrying five people; four survived and Civil Defense teams recovered one person’s body. Injuries: not specified. [29]",
+      "figure": null,
+      "figure_page": null
+    },
+    {
+      "location": "Al-Lith – Coastal Road south of the governorate",
+      "date": "4 November 2018",
+      "description": "Water inundated parts of the road and caused a truck to overturn. Deaths and injuries: not specified. [30]",
+      "figure": 20,
+      "figure_page": 13
+    },
+    {
+      "location": "Al-Lith – Ghumayqah and southern neighborhoods",
+      "date": "23–24 November 2018",
+      "description": "Floodwaters swept away roads and cars and inundated neighborhoods and homes; evacuations and rescues of stranded people took place. Deaths and injuries: not specified. [",
+      "figure": 21,
+      "figure_page": 14
+    },
+    {
+      "location": "Al-Qunfudhah – the city and Wadi Qanuna",
+      "date": "31 July–2 August 2020",
+      "description": "Homes and streets were inundated, roads were damaged and electricity was cut. A vehicle was swept away in Qanuna, but its two occupants survived. Deaths and injuries for the full event: not specified. [33, 34]",
+      "figure": 22,
+      "figure_page": 14
+    },
+    {
+      "location": "Adham – Wadi Adham (Al-Jafrah)",
+      "date": "7 January 2021",
+      "description": "A family was trapped inside its vehicle by floodwater and rescued using municipal equipment. The report did not mention injuries or deaths among the family. [35]",
+      "figure": 23,
+      "figure_page": 15
+    },
+    {
+      "location": "Makkah City",
+      "date": "27 April 2021",
+      "description": "Floodwaters inundated streets and swept away vehicles; Civil Defense carried out rescue operations. Deaths and injuries: not specified. [36]",
+      "figure": 24,
+      "figure_page": 15
+    },
+    {
+      "location": "Jeddah",
+      "date": "24 November 2022",
+      "description": "Water inundated roads and tunnels, vehicles were damaged, and schools and flights were disrupted. Deaths: at least 2 in the event, according to the Makkah Region Emirate; injuries: not specified. [37, 38]",
+      "figure": 25,
+      "figure_page": 16
+    },
+    {
+      "location": "Makkah City",
+      "date": "23 December 2022",
+      "description": "Floodwater swept away vehicles and inundated city streets. Deaths and injuries: not specified. [39]",
+      "figure": 26,
+      "figure_page": 16
+    },
+    {
+      "location": "Jeddah and Makkah",
+      "date": "29 December 2022–3 January 2023",
+      "description": "Streets were inundated and major roads closed; vehicles were swept away and homes damaged. Deaths and injuries: not specified. [40, 41]",
+      "figure": 27,
+      "figure_page": 17
+    },
+    {
+      "location": "Al-Bahah – Al-Makhwah and Baljurashi",
+      "date": "March 2023 (report dated 15 March)",
+      "description": "Floodwaters inundated roads and bridges, stranded vehicles and closed mountain passes; the municipality addressed the effects of landslides. The report did not mention human casualties in the Al-Makhwah stranding incidents. [42]",
+      "figure": 28,
+      "figure_page": 17
+    },
+    {
+      "location": "Al-Bahah – Al-Aqiq and Al-Makhwah (Nawan)",
+      "date": "29–31 March 2024",
+      "description": "Water entered homes and rest houses, swept away vehicles and closed roads; stranded people were rescued. Deaths: one in Al-Aqiq, and one person was missing in Wadi Al-Lihyan at the time of the report. Injuries: not specified. [43, 44]",
+      "figure": 29,
+      "figure_page": 18
+    },
+    {
+      "location": "Jeddah and Makkah",
+      "date": "2–3 September 2024",
+      "description": "Water levels rose on roads, vehicles and traffic were disrupted, and schooling moved to remote lear",
+      "figure": 30,
+      "figure_page": 18
+    }
+  ],
+  "figures": [
+    {
+      "number": 1,
+      "page": 4,
+      "caption": "Figure 1. Makkah – Wadi Al-Rayyan; Taif, Al-Lith and Al-Bahah (9–11 April 2002)"
+    },
+    {
+      "number": 2,
+      "page": 4,
+      "caption": "Figure 2. Makkah City (10 November 2003)"
+    },
+    {
+      "number": 3,
+      "page": 5,
+      "caption": "Figure 3. Jeddah – eastern and southeastern parts of the city (25 November 2009)"
+    },
+    {
+      "number": 4,
+      "page": 5,
+      "caption": "Figure 4. Khulais and Al-Kamil – Wadi Ghur’an and Wadi Sitarah (3 June 2010)"
+    },
+    {
+      "number": 5,
+      "page": 6,
+      "caption": "Figure 5. Turabah – Kara Bridge, Hadn Road and Taif Road (Early June 2010)"
+    },
+    {
+      "number": 6,
+      "page": 6,
+      "caption": "Figure 6. Al-Qunfudhah – Wadi Hali and Wadi Qanuna (11–13 July 2010)"
+    },
+    {
+      "number": 7,
+      "page": 7,
+      "caption": "Figure 7. Jeddah and Makkah (30 December 2010)"
+    },
+    {
+      "number": 8,
+      "page": 7,
+      "caption": "Figure 8. Jeddah (26 January 2011)"
+    },
+    {
+      "number": 9,
+      "page": 8,
+      "caption": "Figure 9. Rabigh, Khulais and Al-Kamil – Al-Abwa and Sitarah (10 November 2012)"
+    },
+    {
+      "number": 10,
+      "page": 8,
+      "caption": "Figure 10. Rabigh – Al-Abwa (17–19 November 2012)"
+    },
+    {
+      "number": 11,
+      "page": 9,
+      "caption": "Figure 11. Al-Qunfudhah – Wadi Qanuna and Khamees Harb (30 March 2013)"
+    },
+    {
+      "number": 12,
+      "page": 9,
+      "caption": "Figure 12. Taif and Al-Bahah (local portion of the event) (Late April–early May 2013)"
+    },
+    {
+      "number": 13,
+      "page": 10,
+      "caption": "Figure 13. Taif – Sisad (7 June 2014)"
+    },
+    {
+      "number": 14,
+      "page": 10,
+      "caption": "Figure 14. Jeddah (17 November 2015)"
+    },
+    {
+      "number": 15,
+      "page": 11,
+      "caption": "Figure 15. Al-Bahah – Al-Mandaq, Baljurashi, Al-Makhwah and Al-Aqiq (31 March–2 April 2016)"
+    },
+    {
+      "number": 16,
+      "page": 11,
+      "caption": "Figure 16. Taif – Al-Sail Al-Kabir and Al-Buhaitah Road (20 April 2016)"
+    },
+    {
+      "number": 17,
+      "page": 12,
+      "caption": "Figure 17. Turabah and Al-Khurmah – Wadi Ranyah; Hadn, Al-Ghافah and Al-Bahrah roads (April 2016 (report dated 22 April))"
+    },
+    {
+      "number": 18,
+      "page": 12,
+      "caption": "Figure 18. Taif – Wadi Wajj and Al-Aqiq District (2017 (press report))"
+    },
+    {
+      "number": 19,
+      "page": 13,
+      "caption": "Figure 19. Jeddah and Makkah (21 November 2017)"
+    },
+    {
+      "number": 20,
+      "page": 13,
+      "caption": "Figure 20. Al-Lith – Coastal Road south of the governorate (4 November 2018)"
+    },
+    {
+      "number": 21,
+      "page": 14,
+      "caption": "Figure 21. Al-Lith – Ghumayqah and southern neighborhoods (23–24 November 2018)"
+    },
+    {
+      "number": 22,
+      "page": 14,
+      "caption": "Figure 22. Al-Qunfudhah – the city and Wadi Qanuna (31 July–2 August 2020)"
+    },
+    {
+      "number": 23,
+      "page": 15,
+      "caption": "Figure 23. Adham – Wadi Adham (Al-Jafrah) (7 January 2021)"
+    },
+    {
+      "number": 24,
+      "page": 15,
+      "caption": "Figure 24. Makkah City (27 April 2021)"
+    },
+    {
+      "number": 25,
+      "page": 16,
+      "caption": "Figure 25. Jeddah (24 November 2022)"
+    },
+    {
+      "number": 26,
+      "page": 16,
+      "caption": "Figure 26. Makkah City (23 December 2022)"
+    },
+    {
+      "number": 27,
+      "page": 17,
+      "caption": "Figure 27. Jeddah and Makkah (29 December 2022–3 January 2023)"
+    },
+    {
+      "number": 28,
+      "page": 17,
+      "caption": "Figure 28. Al-Bahah – Al-Makhwah and Baljurashi (March 2023 (report dated 15 March))"
+    },
+    {
+      "number": 29,
+      "page": 18,
+      "caption": "Figure 29. Al-Bahah – Al-Aqiq and Al-Makhwah (Nawan) (29–31 March 2024)"
+    },
+    {
+      "number": 30,
+      "page": 18,
+      "caption": "Figure 30. Jeddah and Makkah (2–3 September 2024)"
+    }
+  ],
+  "references": [
+    "[1] Okaz, “Qunfudhah villages complain of flood incursions” (archival report).",
+    "[2] Arab News, 12 April 2002, report on floods in western and southern Saudi Arabia.",
+    "[3] Arab News, 12 November 2003, “Torrential Rains Cause Havoc in Makkah.”",
+    "[4] Saudi Encyclopedia, King Abdulaziz Public Library, citing Al-Watan, 12 November 2003.",
+    "[5] Al-Riyadh, 21 December 2009, citing the Civil Defense.",
+    "[6] Al-Madinah, 4 June 2010, “Scenes from the Khulais floods.”",
+    "[7] Al-Madinah, 4 June 2010, “Rescue of two young men in Wadi Sitarah.”",
+    "[8] Al-Madinah, 4 June 2010, “Floods south of Taif.”",
+    "[9] Al-Watan, 14 July 2010, “Floods cut off the road to nine villages in Al-Qunfudhah.”",
+    "[10] Al-Riyadh, 12 July 2010, “Six people trapped in Wadi Qanuna.”",
+    "[11] Al-Jazirah, 31 December 2010, “Floods in Jeddah and a death near Makkah.”",
+    "[12] Saudi Press Agency (SPA), 21 February 2011, Jeddah Civil Defense statistics.",
+    "[13] Al-Madinah, 10 November 2012, rainfall in Rabigh, Al-Kamil and Sitarah.",
+    "[14] Al-Weam, 19 November 2012, “Floods sweep into Al-Abwa homes.”",
+    "[15] Okaz, 30 March 2013, vehicle swept away and roads cut off in Khamees Harb.",
+    "[16] Saudi Press Agency (SPA), 6 May 2013, Civil Defense statistics for the rainfall event.",
+    "[17] Asian Disaster Reduction Center (ADRC), flash-flood record, 25 April 2013.",
+    "[18] Saudi Press Agency (SPA), 18 May 2014, rainfall in Taif, Al-Muwaih, Turabah, Al-Khurmah and Ranyah governorates.",
+    "[19] Sabq, 7 June 2014, vehicle submerged in Sisad floods, Taif (with photos).",
+    "[20] Al-Madinah, 25 March 2015, “Turabah floods sweep away livestock.”",
+    "[21] Al Jazeera English, 18 November 2015, report on floods in Saudi Arabia.",
+    "[22] Sabq, “Al-Bahah rains: vehicles stranded, floods enter homes and roads are cut off.”",
+    "[23] Al-Watan, 9 April 2016, “Two people stranded, mountain passes closed and villages isolated.”",
+    "[24] Al-Wasat, 11 April 2016, citing Okaz and Civil Defense.",
+    "[25] Sabq, 21 April 2016, “Rescue of a woman and her son from Taif floodwaters.”",
+    "[26] Sabq, 22 April 2016, tour by the Deputy Minister of Transport.",
+    "[27] Al-Watan, “Floodwaters carrying vehicles sweep through Taif streets.”",
+    "[28] FloodList, 22 November 2017, floods in western Saudi Arabia.",
+    "[29] Sabq, 1 November 2018, citing the Civil Defense.",
+    "[30] Sabq, 4 November 2018, “Floods south of Al-Lith.”",
+    "[31] Sabq, 23 November 2018, “Al-Lith floods sweep away roads and cars.”",
+    "[32] Al-Madinah, 24 November 2018, “Southern neighborhoods inundated.”",
+    "[33] Al-Watan, 2 August 2020, floods and traffic disruption during rainfall in Al-Qunfudhah.",
+    "[34] Sabq, “Qanuna floods and a vehicle swept away.”",
+    "[35] Okaz, 8 January 2021, “Rescue of a family trapped by floodwater.”",
+    "[36] FloodList, Makkah floods, April 2021.",
+    "[37] Arab News, 24 November 2022, report on Jeddah floods.",
+    "[38] Meteorological Applications (2025), scientific study of the record Jeddah rainfall event.",
+    "[39] SNRT News, 23 December 2022, “Saudi Arabia: devastating floods in Makkah.”",
+    "[40] Al-Watan, 5 January 2023, “10 cities flooded by rain.”",
+    "[41] Ministry of Environment, Water and Agriculture, report on rainfall and floods in January 2023.",
+    "[42] Al-Watan, 15 March 2023, floods, stranded people and dam overflows in Al-Bahah.",
+    "[43] Al-Watan, 31 March 2024, roads closed and homes damaged in Al-Bahah.",
+    "[44] Sabq, directive of the Emir of Al-Bahah to document the damage.",
+    "[45] Al-Shorouq, 3 September 2024, report on floods in Makkah and Jeddah.",
+    "[46] Al Jazeera Mubasher, 11 October 2024, rain inundates streets in Makkah.",
+    "[47] Arab News, 6 January 2025, rainfall event in western Saudi Arabia.",
+    "[48] Gulf News, 9 January 2025, vehicle swept away near Makkah."
+  ],
+  "source_scope": "Scope: Study_Area_Corrected.shp, in the WGS 84 coordinate system, with an approximate area of 202,600 km². Spatial verification was conducted at the level of cities and named locations, using their centers and approximate locations. Coordinates for each individual incident are unavailable; therefore, this inventory does not establish the exact location of every damage occurrence. Events outside the boundary and undifferentiated regional totals were excluded. Some rows represent different locations affected by the same rainfall event; their casualty figures should not be added together. “Not specified” does not mean zero."
+}
