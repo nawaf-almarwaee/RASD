@@ -1645,7 +1645,7 @@ const D = window.FD_DATA, R = window.FD_RAIN, GUM = window.FD_GUMBEL;
 const SITE_URL = 'https://nawaf-almarwaee.github.io/RASD/';
 // ✏️ team — edit names here
 const TEAM = [
- {role:['المشرف','Supervisor'], name:['د. الحبيب صالح صميدة','Dr. Habib Saleh Smida'], cite:'Smida, H. S.', link:''},
+ {role:['المشرف','Supervisor'], name:['د. الحبيب صالح صميدة','Dr. Habib Saleh Smida'], cite:'Smida, H. S.', link:'https://www.researchgate.net/profile/Habib-Smida?ev=hdr_xprf', linkLabel:'ResearchGate'},
  {role:['عضو الفريق','Team member'], name:['نواف يحيى المروعي','Nawaf Yahya Almarwaee'], cite:'Almarwaee, N. Y.', link:'https://www.linkedin.com/in/nawaf-almarwaee-63880b232'},
  {role:['عضو الفريق','Team member'], name:['طارق صلاح العباسي','Tariq Salah Alabbsi'], cite:'Alabbsi, T. S.', link:''},
  {role:['عضو الفريق','Team member'], name:['محمد ظافر الزبيدي','Mohammed Thafer Al-Zubaidi'], cite:'Al-Zubaidi, M. T.', link:''}
@@ -3380,7 +3380,7 @@ function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
       <h3 class="tn">${nm}</h3><div class="tn-alt" lang="${LANG==='en'?'ar':'en'}" dir="${LANG==='en'?'rtl':'ltr'}">${alt}</div>
       <div class="ta">${t('كلية التعدين — قسم الجيولوجيا والجيوفيزياء','Faculty of Mining — Department of Geology and Geophysics')}<br>${t('جامعة الملك عبدالعزيز','King Abdulaziz University')}</div>
       <div class="cite-name">${t('الاستشهاد:','Citation:')} <bdi dir="ltr">${m.cite}</bdi></div>
-      ${m.link||m.email?`<div class="tl">${m.link?`<a href="${m.link}" target="_blank" rel="noopener noreferrer">${li} LinkedIn</a>`:''}${m.email?`<a href="mailto:${m.email}">${t('إيميل','Email')}</a>`:''}</div>`:''}</article>`;}).join(''); }
+      ${m.link||m.email?`<div class="tl">${m.link?`<a href="${m.link}" target="_blank" rel="noopener noreferrer">${m.linkLabel==='ResearchGate'?'ResearchGate':li+' LinkedIn'}</a>`:''}${m.email?`<a href="mailto:${m.email}">${t('إيميل','Email')}</a>`:''}</div>`:''}</article>`;}).join(''); }
 function rerenderAll(){ try{ const q=$('stQ'); if(q) q.placeholder=LANG==='en'?'Search stations…':'ابحث عن محطة…'; }catch(e){}
   map.closePopup(); drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); renderLive(); rainStatus(); drawChart(); renderArrive(); if(plOn) plBuild(); else drawRainField();
   cityMk.forEach((m,i)=>m.setTooltipContent(CN(CITIES[i])));
