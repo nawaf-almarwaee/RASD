@@ -6,3 +6,5 @@
 - The reference layers are separate from existing hydrologic groups and permeability classes. No FSI, AHP, thresholds, or study-area boundary is changed. Use the source files, not generalized browser geometry, for scientific GIS calculations.
 
 الطبقتان مرجعيتان للعرض فقط، وليستا تصنيف نفاذية أو مجموعات هيدرولوجية معتمدة. حدود ملفات المصدر لا تغير حدود الدراسة المعتمدة في المنصة. تخضع البيانات لشروط مزوديها.
+
+- **Soil code reference:** supplied workbook `Soil_complete_table_legend_123_codes (1).xlsx`, available unchanged as `Soil_complete_table_legend_123_codes.xlsx`. All 123 lookup codes, 106 FAO units and notes are preserved. Exact DOMSOI → Code join matches all 53 reference map features and all eight dominant codes, with names identical. Counts are number of source polygon records, not area. No changes to analytical soil classification.
