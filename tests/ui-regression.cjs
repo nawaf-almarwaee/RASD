@@ -6,7 +6,7 @@ const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]).filter(s=>s.trim());
 for (const script of scripts) new vm.Script(script);
-const app=scripts.at(-1);
+const app=scripts.find(x=>x.includes('const TEAM = ['));
 const slice=(a,b)=>{const start=app.indexOf(a),end=app.indexOf(b,start);assert(start>=0&&end>start,a);return app.slice(start,end);};
 if(process.argv[2]){
  const baseline=fs.readFileSync(process.argv[2],'utf8');
@@ -47,3 +47,4 @@ assert.equal(vm.runInContext('m.active',mapCtx),initial,'language switch retains
 assert.equal(vm.runInContext('secondaryBases[0].B.terrain.items[0].options.className',mapCtx),'rasd-terrain');
 assert.equal(vm.runInContext('secondaryBases[0].B.hybrid.items.length',mapCtx),3);
 console.log('PASS: inline JS syntax, team rendering in AR/EN, accessible states, 3 basemap groups, localized labels and preserved active basemap.');
+
