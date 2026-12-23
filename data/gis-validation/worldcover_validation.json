@@ -1,0 +1,151 @@
+{
+  "status": "provisional categorical factor; not final FSI",
+  "source": "ESA WorldCover 2021 v200",
+  "doi": "10.5281/zenodo.7254221",
+  "license": "CC BY 4.0",
+  "attribution": "ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+  "tiles": [
+    {
+      "tile": "N18E036",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E036_Map.tif",
+      "sha256": "e88734f924bd27f43df500f8f401b02d4d8300c23581784291c03aacc168e5be",
+      "bytes": 10684925
+    },
+    {
+      "tile": "N18E039",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E039_Map.tif",
+      "sha256": "dc94edc48f80d302d63fc0c0b06c5d0ef9f0414861970671c6dbfbcd26f34736",
+      "bytes": 41694004
+    },
+    {
+      "tile": "N18E042",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18E042_Map.tif",
+      "sha256": "c80a7d7b25cd83c4d69f04b640ab117289ab4f2bb6b6dbb06ada0445fb7664b0",
+      "bytes": 25304752
+    },
+    {
+      "tile": "N21E036",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E036_Map.tif",
+      "sha256": "2b2d7de111811e0c47f4632c4b5967e813691bc1775cf97225c6e609d915f95d",
+      "bytes": 4479438
+    },
+    {
+      "tile": "N21E039",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E039_Map.tif",
+      "sha256": "8ec4b27e3ad84373e963cb9f7e8e4c2410b969c41c2f00afce7c6ab6c7857168",
+      "bytes": 26357596
+    },
+    {
+      "tile": "N21E042",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21E042_Map.tif",
+      "sha256": "0f77c37d89e647fecd1dfd8d10fc2e779058aab50414723dab43247012fdb8f5",
+      "bytes": 3398643
+    }
+  ],
+  "output": {
+    "width": 7064,
+    "height": 7515,
+    "geotransform": [
+      394110.0,
+      90.0,
+      0.0,
+      2666520.0,
+      0.0,
+      -90.0
+    ],
+    "epsg": 32637,
+    "resolution_m": 90,
+    "source_resolution_nominal_m": 10,
+    "aggregation": "mode, native resolution, no overview",
+    "inside_cells": 18668852,
+    "valid_cells": 18668852,
+    "coverage_pct": 100.0,
+    "missing_cells": 0,
+    "sha256": "25041afd710f660c9d17698f2ee1cc45317b78691f90a48a439ec11c13dab16a"
+  },
+  "classes": [
+    {
+      "code": 10,
+      "label": "Tree cover",
+      "existing_rating": 1,
+      "cells": 16829,
+      "area_km2": 136.3149
+    },
+    {
+      "code": 20,
+      "label": "Shrubland",
+      "existing_rating": 2,
+      "cells": 562805,
+      "area_km2": 4558.720499999999
+    },
+    {
+      "code": 30,
+      "label": "Grassland",
+      "existing_rating": 2,
+      "cells": 312316,
+      "area_km2": 2529.7596
+    },
+    {
+      "code": 40,
+      "label": "Cropland",
+      "existing_rating": 3,
+      "cells": 90923,
+      "area_km2": 736.4762999999999
+    },
+    {
+      "code": 50,
+      "label": "Built-up",
+      "existing_rating": 5,
+      "cells": 166321,
+      "area_km2": 1347.2001
+    },
+    {
+      "code": 60,
+      "label": "Bare/sparse vegetation",
+      "existing_rating": 4,
+      "cells": 17481345,
+      "area_km2": 141598.8945
+    },
+    {
+      "code": 70,
+      "label": "Snow and ice",
+      "existing_rating": 1,
+      "cells": 0,
+      "area_km2": 0.0
+    },
+    {
+      "code": 80,
+      "label": "Permanent water",
+      "existing_rating": 5,
+      "cells": 37399,
+      "area_km2": 302.9319
+    },
+    {
+      "code": 90,
+      "label": "Herbaceous wetland",
+      "existing_rating": 5,
+      "cells": 601,
+      "area_km2": 4.8681
+    },
+    {
+      "code": 95,
+      "label": "Mangroves",
+      "existing_rating": 3,
+      "cells": 313,
+      "area_km2": 2.5353
+    },
+    {
+      "code": 100,
+      "label": "Moss and lichen",
+      "existing_rating": 2,
+      "cells": 0,
+      "area_km2": 0.0
+    }
+  ],
+  "limits": [
+    "Existing repository boundary, not corrected shapefile",
+    "2021 snapshot not an event-time map",
+    "Ratings inherited from 03_reclassify.py, not independently calibrated",
+    "No FSI recomputation or publication"
+  ]
+}
