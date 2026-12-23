@@ -1,0 +1,18 @@
+{
+  "inside_cells": 18668852,
+  "common_valid_cells": 16282826,
+  "coverage_pct": 87.21921412200386,
+  "factors": {
+    "elev": 18668852,
+    "dist_stream": 18668852,
+    "slope": 18668852,
+    "drain_dens": 18668852,
+    "rain": 18667620,
+    "twi": 18668852,
+    "soil": 18620767,
+    "litho": 16305574,
+    "curv": 18668852,
+    "lulc": 18668852
+  },
+  "status": "provisional 90m candidate stack; original boundary; no FSI"
+}
