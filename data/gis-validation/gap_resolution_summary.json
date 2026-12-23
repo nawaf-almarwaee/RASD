@@ -1,0 +1,23 @@
+{
+  "status": "provisional gap-only lithology susceptibility proxy; not measured permeability",
+  "inside_cells": 18668852,
+  "legacy_cells": 16305574,
+  "new_supported_cells": 1001361,
+  "coverage_pct": 92.70487012270492,
+  "unclassified_cells": 1361917,
+  "gap_classes": {
+    "unresolved": 1321573,
+    "5": 646002,
+    "3": 236051,
+    "4": 115731,
+    "2": 3577
+  },
+  "geometry_missing_cells": 40344,
+  "method": "unambiguous Main_Litho rule agrees with an explicit legacy table class and no contradiction with explicit Label rule. No default or changes to existing values.",
+  "limits": [
+    "legacy classifications may include historical defaults",
+    "no measured hydraulic conductivity",
+    "mixed units and unlabeled geometry remain NoData",
+    "existing boundary only"
+  ]
+}
