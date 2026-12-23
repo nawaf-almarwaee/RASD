@@ -3792,7 +3792,7 @@ function startIntroSplash(){
  const directPage=new URLSearchParams(location.hash.slice(1)).get('p');
  if(directPage){applyHash();return;}
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
- setTimeout(()=>{if(!welcome.hidden)showPage('ov');},1000);
+ setTimeout(()=>{if(!welcome.hidden)showPage('ov');},3000);
  try{openHome();}catch(e){leaveHome();showPage('ov');}
 }
 showPage('ov'); startIntroSplash(); window.addEventListener('hashchange',applyHash);
