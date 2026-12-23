@@ -1,0 +1,167 @@
+{
+  "status": "experimental 90 m weighted index only; not a validated FSI or hazard map",
+  "grid": [
+    394110.0,
+    90.0,
+    0.0,
+    2666520.0,
+    0.0,
+    -90.0
+  ],
+  "weights_recorded_sum": 99.99,
+  "inside_cells": 18668852,
+  "common_valid_cells": 17284185,
+  "coverage_pct": 92.58300938911509,
+  "score_min": 1.486648678779602,
+  "score_max": 4.5556559562683105,
+  "score_mean": 3.0222208499908447,
+  "factors": {
+    "elev": {
+      "recorded_weight_pct": 13.67,
+      "normalized_weight": 0.13671367136713672,
+      "class_rule": {
+        "jenks_breaks": [
+          286.40203857421875,
+          716.1085815429688,
+          1133.5872802734375,
+          1589.9417724609375
+        ],
+        "sample_n": 20000,
+        "seed": 0
+      },
+      "valid_inside_cells": 18668852
+    },
+    "slope": {
+      "recorded_weight_pct": 12.36,
+      "normalized_weight": 0.12361236123612361,
+      "class_rule": [
+        2,
+        5,
+        10,
+        20
+      ],
+      "valid_inside_cells": 18668852
+    },
+    "dist_stream": {
+      "recorded_weight_pct": 13.67,
+      "normalized_weight": 0.13671367136713672,
+      "class_rule": [
+        100,
+        250,
+        500,
+        1000
+      ],
+      "valid_inside_cells": 18668852
+    },
+    "drain_dens": {
+      "recorded_weight_pct": 11.86,
+      "normalized_weight": 0.1186118611861186,
+      "class_rule": {
+        "jenks_breaks": [
+          0.6427915692329407,
+          1.7197357416152954,
+          5.004359722137451,
+          11.557851791381836
+        ],
+        "sample_n": 20000,
+        "seed": 0
+      },
+      "valid_inside_cells": 18668852
+    },
+    "rain": {
+      "recorded_weight_pct": 11.86,
+      "normalized_weight": 0.1186118611861186,
+      "class_rule": {
+        "jenks_breaks": [
+          74.07730102539062,
+          98.72848510742188,
+          121.11225128173828,
+          152.71194458007812
+        ],
+        "sample_n": 20000,
+        "seed": 0
+      },
+      "valid_inside_cells": 18667620
+    },
+    "twi": {
+      "recorded_weight_pct": 10.77,
+      "normalized_weight": 0.1077107710771077,
+      "class_rule": {
+        "jenks_breaks": [
+          7.942347526550293,
+          10.331640243530273,
+          12.725065231323242,
+          16.101102828979492
+        ],
+        "sample_n": 20000,
+        "seed": 0
+      },
+      "valid_inside_cells": 18668852
+    },
+    "lulc": {
+      "recorded_weight_pct": 9.45,
+      "normalized_weight": 0.09450945094509451,
+      "class_rule": {
+        "10": 1,
+        "20": 2,
+        "30": 2,
+        "40": 3,
+        "50": 5,
+        "60": 4,
+        "70": 1,
+        "80": 5,
+        "90": 5,
+        "95": 3,
+        "100": 2
+      },
+      "valid_inside_cells": 18668852
+    },
+    "soil": {
+      "recorded_weight_pct": 7.14,
+      "normalized_weight": 0.07140714071407141,
+      "class_rule": {
+        "1": 1,
+        "2": 2,
+        "3": 4,
+        "4": 5
+      },
+      "valid_inside_cells": 18620767
+    },
+    "litho": {
+      "recorded_weight_pct": 5.09,
+      "normalized_weight": 0.050905090509050906,
+      "class_rule": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "valid_inside_cells": 17306935
+    },
+    "curv": {
+      "recorded_weight_pct": 4.12,
+      "normalized_weight": 0.04120412041204121,
+      "class_rule": [
+        -0.5,
+        -0.05,
+        0.05,
+        0.5
+      ],
+      "valid_inside_cells": 18668852
+    }
+  },
+  "limits": [
+    "Existing boundary, not corrected geometry",
+    "Rainfall derivation unverified",
+    "Lithology and soil classifications incomplete",
+    "2021 LULC not event time",
+    "No validated flood/no-flood samples or ROC",
+    "No final class boundaries or published science"
+  ],
+  "prior_valid_cells_unchanged": 16282826,
+  "added_cells": 1001359,
+  "sha256": "5e8f46c80c7eba334a8107ebda8da04df73b9babcd70ab0e54c23a5f77426c0f",
+  "scope_decision": "User accepted 202600 km\u00b2 descriptive target; revised pilot still uses existing 151076.96 km\u00b2 geometry",
+  "additional_tests": "All previously finite FSI pixels exactly identical; all new finite scores in [1,5]; valid count verified"
+}
