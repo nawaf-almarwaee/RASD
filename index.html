@@ -3585,13 +3585,208 @@ function glDraw(){
  <div class="rs-actions"><button class="btn" data-glreset="true">${t('استعادة أوزان المشروع الأصلية','Restore original project weights')}</button><span class="note">${t('المجموع بعد التطبيع','Normalized total')}: ${weights.reduce((a,b)=>a+b,0).toFixed(2)}%</span></div>
  <p class="note">${t('اختيار الأوزان مباشرة ليس فحص اتساق AHP؛ نسبة CR تتطلب مصفوفة مقارنات زوجية مستقلة.','Direct weight selection is not an AHP consistency test; CR requires an independent pairwise comparison matrix.')}</p></div>
  <div class="card rs-panel"><h3>${t('اختبار WLC لخلية واحدة','Single-cell WLC test')}</h3><p class="note">${t('اختر درجات التصنيف (1–5) لجميع العوامل لاختبار تأثير الأوزان. لا تُستنتج قيم مكانية ولا احتمالات سيول تلقائيًا.','Choose classified scores (1–5) for every factor to test the weights. No geographic values or flood probabilities are inferred.')}</p><div class="gis-selects">${D.ahp.map((x,i)=>`<label>${FN(x)}<select data-glscore="${i}"><option value="">—</option>${[1,2,3,4,5].map(v=>`<option value="${v}" ${String(v)===GL.scores[i]?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div><p role="status"><b>${score===null?t('اختر جميع درجات التصنيف','Select all ten scores'):`${t('متوسط موزون تجريبي','Experimental weighted mean')}: ${score.toFixed(3)} / 5`}</b></p></div>
- <div class="card rs-panel"><h3>${t('حالة التطوير العلمي','Scientific development status')}</h3><p class="note">${t('اختيار الأوزان وحساب WLC يعملان الآن. عرض الخرائط وإعادة الحساب المكاني والمقارنات الزوجية وRandom Forest والتحقق ROC أدوات لاحقة. لا تعرض المنصة نتائج ذكاء اصطناعي غير مدرّبة أو دقة غير محسوبة.','Weight selection and WLC are working. Raster mapping, spatial recomputation, pairwise AHP, Random Forest and ROC are next steps. No untrained AI results or fabricated accuracy are displayed.')}</p></div>`;
+ <div class="card rs-panel"><h3>${t('حالة التطوير العلمي','Scientific development status')}</h3><p class="note">${t('اختيار الأوزان وحساب WLC يعملان الآن. تتوفر الخرائط المكانية ومصفوفة المقارنات وRandom Forest وROC تجريبيًا؛ يتطلب التدريب عينات موثقة. لا تعرض المنصة نتائج ذكاء اصطناعي غير مدرّبة أو دقة غير محسوبة.','Weight selection and WLC are working. Raster mapping, spatial recomputation, pairwise AHP, Random Forest and ROC are experimental; training requires documented samples. No untrained AI results or fabricated accuracy are displayed.')}</p></div>`;
 }
 document.addEventListener('change',e=>{
  if(e.target.matches('[data-glweight]')){const i=Number(e.target.dataset.glweight),v=Number(e.target.value);if(Number.isInteger(i)&&i>=0&&i<10&&Number.isFinite(v)&&v>0&&v<=100){GL.raw[i]=v;drawResearch();}}
  if(e.target.matches('[data-glscore]')){const i=Number(e.target.dataset.glscore),v=e.target.value;if(Number.isInteger(i)&&i>=0&&i<10&&(v===''||['1','2','3','4','5'].includes(v))){GL.scores[i]=v;drawResearch();}}
 });
 document.addEventListener('click',e=>{if(e.target.closest('#p-research [data-glreset]')){glReset();drawResearch();}});
+
+/* GeoLab 250m research preview. Actual reclassified pilot data; no invented samples. */
+const GLS={manifest:null,packed:null,loading:null,error:'',rawFiles:new Map(),rawCache:new Map(),rawStatus:'',rainPct:100,rainRaw:null,layer:'fsi',alpha:100,zoom:1,cx:.5,cy:.5,selected:null,zoneMode:false,zone:[],buffer:250,matrix:Array.from({length:10},()=>Array(10).fill(1)),pairResult:null};
+const glPalette=['#192732','#356d9b','#4a9f91','#e8c65b','#e88946','#b73c46'];
+function glRating(bytes,n,i,p){const v=bytes[Math.floor(i/2)*n+p];return i%2?v>>4:v&15;}
+function glPixel(bytes,n,p,weights){let s=0;for(let i=0;i<10;i++){const r=glRating(bytes,n,i,p);if(r<1||r>5)return NaN;s+=r*weights[i]/100;}return s;}
+function glAHP(matrix){
+ const n=matrix.length;if(n!==10||matrix.some(row=>row.length!==n))throw Error('Expected 10x10');
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=matrix[i][j];if(!Number.isFinite(x)||x<=0||Math.abs(x*matrix[j][i]-1)>1e-8||(i===j&&x!==1))throw Error('Invalid reciprocal matrix');}
+ let v=Array(n).fill(1/n);
+ for(let k=0;k<200;k++){let next=matrix.map(row=>row.reduce((s,x,j)=>s+x*v[j],0));const sum=next.reduce((a,b)=>a+b,0);next=next.map(x=>x/sum);const d=Math.max(...next.map((x,i)=>Math.abs(x-v[i])));v=next;if(d<1e-12)break;}
+ const lambda=matrix.reduce((s,row,i)=>s+row.reduce((a,x,j)=>a+x*v[j],0)/v[i],0)/n;const cr=Math.max(0,(lambda-n)/(n-1)/1.49);
+ return {weights:v.map(x=>100*x),lambda,cr};
+}
+function glGeoTiff(width,height,gt,vals,epsg=32637){
+ if(vals.length!==width*height||epsg!==32637)throw Error('Invalid grid');
+ // Classic little-endian TIFF, one Float32 strip; ModelPixelScale/ModelTiepoint/GeoKeyDirectory.
+ const tags=15,ifd=8,extra=ifd+2+12*tags+4,scale=extra,tie=scale+24,keys=tie+48,nodata=keys+32,pixel=(nodata+6+3)&~3;
+ const b=new ArrayBuffer(pixel+vals.length*4),d=new DataView(b);d.setUint16(0,0x4949,true);d.setUint16(2,42,true);d.setUint32(4,ifd,true);d.setUint16(ifd,tags,true);
+ let k=ifd+2;const tag=(id,type,count,value)=>{d.setUint16(k,id,true);d.setUint16(k+2,type,true);d.setUint32(k+4,count,true);d.setUint32(k+8,value,true);k+=12;};
+ tag(256,4,1,width);tag(257,4,1,height);tag(258,3,1,32);tag(259,3,1,1);tag(262,3,1,1);tag(273,4,1,pixel);tag(277,3,1,1);tag(278,4,1,height);tag(279,4,1,vals.length*4);tag(284,3,1,1);tag(339,3,1,3);tag(33550,12,3,scale);tag(33922,12,6,tie);tag(34735,3,16,keys);tag(42113,2,6,nodata);
+ d.setUint32(k,0,true);[gt[1],-gt[5],0].forEach((v,i)=>d.setFloat64(scale+8*i,v,true));[0,0,0,gt[0],gt[3],0].forEach((v,i)=>d.setFloat64(tie+8*i,v,true));
+ [1,1,0,3,1024,0,1,1,1025,0,1,1,3072,0,1,epsg].forEach((v,i)=>d.setUint16(keys+2*i,v,true));new Uint8Array(b,nodata,6).set(new TextEncoder().encode('-9999\0'));
+ for(let i=0;i<vals.length;i++)d.setFloat32(pixel+4*i,Number.isFinite(vals[i])?vals[i]:-9999,true);return b;
+}
+async function glLoadSpatial(){
+ if(GLS.packed)return;if(GLS.loading)return GLS.loading;
+ GLS.loading=(async()=>{const r=await fetch('data/geolab/manifest.json');if(!r.ok)throw Error('Manifest unavailable');const m=await r.json();
+  if(m.epsg!==32637||m.resolution_m!==250||m.factor_order.length!==10||m.width*m.height>8000000)throw Error('Unexpected grid');
+  const blobs=await Promise.all(m.rating_parts.map(async p=>{const response=await fetch('data/geolab/'+p);if(!response.ok)throw Error('Missing raster block');const b64=await response.text();return Uint8Array.from(atob(b64.trim()),x=>x.charCodeAt(0));}));
+  const total=blobs.reduce((n,b)=>n+b.length,0),bytes=new Uint8Array(total);let off=0;for(const b of blobs){bytes.set(b,off);off+=b.length;}
+  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==m.ratings_sha256)throw Error('Raster integrity check failed');
+  const decompressed=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  if(decompressed.length!==m.width*m.height*5)throw Error('Raster size mismatch');
+  GLS.manifest=m;GLS.packed=decompressed;GLS.error='';
+ })().catch(e=>{GLS.error=e.message;}).finally(()=>{GLS.loading=null;});
+ return GLS.loading;
+}
+function glSpatialPanel(){
+ const label=t('مؤشر WLC التجريبي','Experimental WLC');
+ return `<div class="card rs-panel" id="glSpatialPanel"><h3>${t('خريطة المختبر — بيانات فعلية 250م','GeoLab map — actual 250 m data')}</h3><p class="note">${t('معاينة تجريبية من طبقات 90م داخل الحدود الحالية. لا تعني الخريطة احتمالًا مؤكدًا أو إنذارًا تشغيليًا. اللون يوضح درجة مصنفة من 1 إلى 5، والمناطق الفارغة بيانات ناقصة أو خارج الدراسة.','Experimental preview sampled from 90 m layers within the existing boundary. Not a probability or operational alert. Colours show ratings from 1–5; empty areas are missing or outside the study.')}</p>
+ <div class="gis-selects"><label>${t('الطبقة','Layer')}<select id="glMapLayer"><option value="fsi" ${GLS.layer==='fsi'?'selected':''}>${label}</option>${GLRF.model?'<option value="rf" '+(GLS.layer==='rf'?'selected':'')+'>'+t('درجة RF غير معايرة','Uncalibrated RF score')+'</option><option value="disagree" '+(GLS.layer==='disagree'?'selected':'')+'>'+t('فرق الدرجات التجريبي','Experimental score disagreement')+'</option>':''}<option value="buffer" ${GLS.layer==='buffer'?'selected':''}>${t('نطاق حول الأودية (مسافة)','Stream proximity buffer')}</option>${D.ahp.map((f,i)=>`<option value="${i}" ${String(GLS.layer)===String(i)?'selected':''}>${FN(f)}</option>`).join('')}</select></label>
+ <label>${t('الشفافية %','Opacity %')}<select id="glMapAlpha">${[20,40,60,80,100].map(v=>`<option ${v===GLS.alpha?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>${t('مسافة النطاق حول الأودية (م)','Stream buffer distance (m)')}<select id="glBuffer">${[100,250,500,1000].map(v=>`<option ${v===GLS.buffer?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>${t('سيناريو معدل الأمطار السنوي %','Annual rainfall scenario %')}<select id="glRainPct">${[50,75,90,100,110,125,150,200].map(v=>`<option ${v===GLS.rainPct?'selected':''}>${v}</option>`).join('')}</select><span class="note">${t('تجربة حساسية CHIRPS وليست توقعًا لعاصفة.','CHIRPS sensitivity only, not a storm forecast.')}</span></label>
+ <label>${t('التكبير','Zoom')}<select id="glMapZoom">${[1,2,4,8].map(v=>`<option value="${v}" ${v===GLS.zoom?'selected':''}>${v}×</option>`).join('')}</select></label></div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-glpan="left">←</button><button class="btn" data-glpan="right">→</button><button class="btn" data-glpan="up">↑</button><button class="btn" data-glpan="down">↓</button><button class="btn" data-glpan="reset">${t('كامل الدراسة','Full extent')}</button></div>
+ <div id="glMapStatus" class="note" role="status">${t('تحميل البيانات الجغرافية…','Loading geographic data…')}</div>
+ <canvas id="glMap" width="720" height="766" style="width:100%;max-width:720px;height:auto;display:block;margin:auto;background:#101f2e;border-radius:10px;cursor:crosshair" aria-label="${t('خريطة قابلة للاستعلام','Queryable map')}"></canvas>
+ <div style="display:flex;gap:8px;flex-wrap:wrap">${glPalette.slice(1).map((x,i)=>`<span style="display:inline-flex;gap:5px;align-items:center"><i style="width:14px;height:14px;background:${x};border-radius:3px"></i>${i+1}</span>`).join('')}</div>
+ <label class="rs-import btn">${t('استيراد ملفات القيم الخام الاختيارية (.raw.gz)','Import optional raw value files (.raw.gz)')}<input id="glRawImport" type="file" accept=".gz,application/gzip" multiple></label><div class="note" id="glRawStatus">${gisEsc(GLS.rawStatus)}</div><div id="glIdentify" class="note" role="status">${t('اضغط على الخريطة لعرض درجات العوامل وإحداثيات UTM.','Click the map for factor ratings and UTM coordinates.')}</div>
+ <div class="rs-actions"><button class="btn" data-glzone>${t('إحصاءات منطقة مستطيلة (اختر زاويتين)','Rectangle statistics (pick two corners)')}</button><button class="btn" data-glzoneclear>${t('مسح المنطقة','Clear zone')}</button></div><div id="glZoneStats" class="note" role="status"></div>
+ <div class="rs-actions"><button class="btn" data-glreclass>${t('إعادة حساب الخريطة','Recalculate map')}</button><button class="btn" data-glexport>${t('تصدير GeoTIFF تجريبي','Export experimental GeoTIFF')}</button></div></div>`;
+}
+function glRainRating(n,p){
+ const original=glRating(GLS.packed,n,4,p);if(!original||GLS.rainPct===100||!GLS.rainRaw)return original;
+ const v=GLS.rainRaw.getUint16(p*2,true);if(!v)return 0;
+ const f=GLS.manifest.factors[4],value=(f.raw_offset+(v-1)*f.raw_step)*GLS.rainPct/100;return 1+f.class_rule.jenks_breaks.filter(c=>value>=c).length;
+}
+function glScenarioPixel(n,p,weights){
+ const v=glPixel(GLS.packed,n,p,weights);if(!Number.isFinite(v)||GLS.rainPct===100)return v;
+ return v+(glRainRating(n,p)-glRating(GLS.packed,n,4,p))*weights[4]/100;
+}
+async function glLoadRain(){
+ if(GLS.rainRaw)return;await glLoadSpatial();if(!GLS.manifest)throw Error('Grid unavailable');
+ const r=await fetch('data/geolab/rain.raw.gz.b64');if(!r.ok)throw Error('Rain raster unavailable');
+ const a=Uint8Array.from(atob((await r.text()).trim()),x=>x.charCodeAt(0));
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==GLS.manifest.factors[4].raw_sha256)throw Error('Rain hash mismatch');
+ const b=await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();if(b.byteLength!==GLS.manifest.width*GLS.manifest.height*2)throw Error('Rain size mismatch');GLS.rainRaw=new DataView(b);
+}
+function glRenderScore(n,p,weights){
+ if(GLS.layer==='fsi')return glScenarioPixel(n,p,weights);
+ if(GLS.layer==='buffer'){const r=glRating(GLS.packed,n,2,p);return r?r>=({100:5,250:4,500:3,1000:2}[GLS.buffer])?5:1:NaN;}
+ if(GLS.layer==='rf'||GLS.layer==='disagree'){
+  if(!GLRF.model)return NaN;
+  const x=Array.from({length:10},(_,i)=>glRating(GLS.packed,n,i,p));if(x.some(v=>v<1||v>5))return NaN;
+  const rf=1+4*glPredict(GLRF.model,x);
+  if(GLS.layer==='rf')return rf;
+  const ahp=x.reduce((s,v,i)=>s+v*GLRF.report.baselineWeights[i]/100,0);
+  return 1+Math.abs(ahp-rf);
+ }
+ return glRating(GLS.packed,n,Number(GLS.layer),p);
+}
+function glView(w,h){const z=GLS.zoom,ww=w/z,hh=h/z;return {x:Math.max(0,Math.min(w-ww,GLS.cx*w-ww/2)),y:Math.max(0,Math.min(h-hh,GLS.cy*h-hh/2)),w:ww,h:hh};}
+async function glRender(){
+ const canvas=document.getElementById('glMap');if(!canvas)return;if(['rf','disagree'].includes(GLS.layer)){canvas.width=360;canvas.height=383;}else{canvas.width=720;canvas.height=766;}await glLoadSpatial();if(!canvas.isConnected)return;
+ const status=document.getElementById('glMapStatus');if(!GLS.packed){status.textContent=t('تعذر تحميل الطبقة: ','Could not load raster: ')+GLS.error;return;}
+ const m=GLS.manifest,w=m.width,h=m.height,n=w*h,view=glView(w,h),weights=glNormalize(GL.raw);
+ const ctx=canvas.getContext('2d'),cw=canvas.width,ch=canvas.height,im=ctx.createImageData(cw,ch),out=im.data;
+ const colors=glPalette.map(c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]);
+ const opacity=GLS.alpha/100,base=[16,31,46];
+ for(let row=0;row<ch;row++){const yy=Math.min(h-1,Math.floor(view.y+(row+.5)*view.h/ch));for(let col=0;col<cw;col++){const xx=Math.min(w-1,Math.floor(view.x+(col+.5)*view.w/cw)),p=yy*w+xx,score=glRenderScore(n,p,weights);const cls=Number.isFinite(score)&&score>0?Math.min(5,Math.max(1,Math.round(score))):0;const c=colors[cls],i=4*(row*cw+col);for(let j=0;j<3;j++)out[i+j]=Math.round(c[j]*opacity+base[j]*(1-opacity));out[i+3]=255;}}
+ ctx.putImageData(im,0,0);
+ if(GLS.zone.length===2){const [a,b]=GLS.zone;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect((Math.min(a.x,b.x)-view.x)/view.w*cw,(Math.min(a.y,b.y)-view.y)/view.h*ch,(Math.abs(a.x-b.x)+1)/view.w*cw,(Math.abs(a.y-b.y)+1)/view.h*ch);glZoneStats();}
+
+ if(GLS.selected){const {x,y}=GLS.selected;const px=(x+.5-view.x)/view.w*cw,py=(y+.5-view.y)/view.h*ch;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(px,py,7,0,2*Math.PI);ctx.stroke();glShowIdentify();}
+ status.textContent=(GLS.layer==='buffer'?t('النطاق المشتق من درجة المسافة (< الحد المختار)، 5 داخل النطاق و1 خارجه. ','Proximity mask from distance rating (< selected threshold); 5 inside and 1 outside. '):'')+(GLS.layer==='disagree'?t('فرق مطلق بين درجة RF ودرجة AHP المثبتة عند التشغيل بعد توحيدهما على 1–5؛ ليس تحققًا. ','Absolute score difference between RF and frozen AHP on 1–5 scale; not validation. '):'')+t('شبكة UTM 37N · 250م · خلايا مكتملة: ','UTM 37N · 250 m · complete cells: ')+m.common_valid_cells.toLocaleString()+' ('+m.coverage_pct.toFixed(2)+'%)';
+}
+function glZoneStats(){
+ const el=document.getElementById('glZoneStats');if(!el||GLS.zone.length!==2||!GLS.packed)return;const [a,b]=GLS.zone,m=GLS.manifest,n=m.width*m.height,w=glNormalize(GL.raw);let count=0,sum=0;const x0=Math.min(a.x,b.x),x1=Math.max(a.x,b.x),y0=Math.min(a.y,b.y),y1=Math.max(a.y,b.y);
+ for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const v=glScenarioPixel(n,y*m.width+x,w);if(Number.isFinite(v)){count++;sum+=v;}}
+ const total=(x1-x0+1)*(y1-y0+1);el.textContent=t('مساحة المستطيل كم²: ','Rectangle area km²: ')+(total*.0625).toFixed(2)+' · '+t('خلايا صالحة: ','Valid cells: ')+count+'/'+total+' · '+t('متوسط WLC: ','Mean WLC: ')+(count?(sum/count).toFixed(3):'—');
+}
+function glShowIdentify(){
+ if(!GLS.selected||!GLS.manifest)return;const box=document.getElementById('glIdentify');if(!box)return;const m=GLS.manifest,{x,y}=GLS.selected,p=y*m.width+x,n=m.width*m.height;const score=glScenarioPixel(n,p,glNormalize(GL.raw)),e=m.geotransform[0]+(x+.5)*250,north=m.geotransform[3]-(y+.5)*250;
+ box.innerHTML=`<b>UTM 37N: E ${e.toFixed(0)}, N ${north.toFixed(0)}</b><div>${t('WLC تجريبي','Experimental WLC')}: ${Number.isFinite(score)?score.toFixed(3):t('بيانات ناقصة أو خارج الدراسة','Missing or outside study area')}</div><div class="gis-scroll"><table class="tbl"><thead><tr><th>${t('العامل','Factor')}</th><th>${t('الدرجة المصنفة (ليست القيمة الخام)','Classified rating (not raw value)')}</th></tr></thead><tbody>${D.ahp.map((f,i)=>`<tr><th>${FN(f)}</th><td>${glRating(GLS.packed,n,i,p)||'—'}</td></tr>`).join('')}</tbody></table></div><div id="glRawValues" class="note"></div>`;glShowRaw(p);
+}
+async function glShowRaw(p){
+ const target=document.getElementById('glRawValues');if(!target||!GLS.rawFiles.size)return;
+ const m=GLS.manifest,items=[];
+ for(let i=0;i<10;i++){const f=m.factors[i],file=GLS.rawFiles.get(f.key);if(!file)continue;try{
+  // Cache one factor at a time on mobile; all files remain local. Verify bytes before decoding.
+  let raw=GLS.rawCache.get(f.key);if(!raw){const a=await file.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==f.raw_sha256)throw Error('hash');const b=await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();if(b.byteLength!==m.width*m.height*2)throw Error('size');raw=new DataView(b);GLS.rawCache.clear();GLS.rawCache.set(f.key,raw);}
+  const v=raw.getUint16(p*2,true);items.push(FN(D.ahp[i])+': '+(v?((v-1)*f.raw_step+f.raw_offset).toFixed(3)+' '+f.unit+' (±'+(f.raw_max_abs_quantization_error).toPrecision(2)+')':'—'));
+ }catch(_){items.push(FN(D.ahp[i])+': '+t('ملف غير مطابق','File mismatch'));}}
+ if(target.isConnected)target.textContent=t('القيم الخام التقريبية (مكممة للمعاينة): ','Approximate raw preview values (quantized): ')+items.join(' · ');
+}
+document.addEventListener('change',async e=>{if(e.target.id!=='glRawImport')return;await glLoadSpatial();if(!GLS.manifest)return;GLS.rawFiles.clear();GLS.rawCache.clear();for(const file of e.target.files){const f=GLS.manifest.factors.find(x=>file.name===x.key+'.raw.gz');if(f)GLS.rawFiles.set(f.key,file);}GLS.rawStatus=GLS.rawFiles.size+' / 10 '+t('ملفات محلية؛ يتحقق منها عند الاستعلام','local files; checked on Identify');const ui=document.getElementById('glRawStatus');if(ui)ui.textContent=GLS.rawStatus;if(GLS.selected)glShowIdentify();});
+function glAHPPanel(){
+ const options=[1/9,1/8,1/7,1/6,1/5,1/4,1/3,1/2,1,2,3,4,5,6,7,8,9];const label=v=>v<1?'1/'+Math.round(1/v):String(v);const r=GLS.pairResult;
+ return `<div class="card rs-panel"><h3>${t('مصفوفة المقارنات AHP','AHP pairwise matrix')}</h3><p class="note">${t('القيمة أكبر من 1 تعني تفضيل العامل الأول. البداية محايدة (1) وليست مصفوفة الدكتور. اختر قيم Saaty؛ تُحسب القيم المتبادلة والأوزان والاتساق. لا تطبق سيناريو CR ≥ 0.1.','Values greater than 1 prefer the first factor. Starts neutral (1), not the supervisor matrix. Select Saaty values; reciprocal entries, weights and consistency are calculated. Do not apply scenarios with CR ≥ 0.1.')}</p>
+ <details><summary>${t('فتح 45 مقارنة زوجية','Open 45 pairwise comparisons')}</summary><div class="gis-selects">${Array.from({length:10},(_,i)=>Array.from({length:9-i},(_,k)=>{const j=i+k+1;return `<label>${FN(D.ahp[i])} / ${FN(D.ahp[j])}<select data-glpair="${i},${j}">${options.map(v=>`<option value="${v}" ${Math.abs(v-GLS.matrix[i][j])<1e-10?'selected':''}>${label(v)}</option>`).join('')}</select></label>`;})).flat().join('')}</div></details>
+ <button class="btn" data-glahp>${t('احسب الاتساق والأوزان','Calculate weights and CR')}</button><div id="glAHPResult" class="note" role="status">${r?`CR = ${r.cr.toFixed(4)} · λmax = ${r.lambda.toFixed(4)}<br>${r.weights.map((v,i)=>FN(D.ahp[i])+': '+v.toFixed(2)+'%').join(' · ')}`:''}</div><button class="btn" data-glapply ${r&&r.cr<.1?'':'disabled'}>${t('تطبيق السيناريو على الخريطة','Apply scenario to map')}</button></div>`;
+}
+document.addEventListener('change',async e=>{const id=e.target.id,v=e.target.value;if(id==='glRainPct'){try{if(Number(v)!==100)await glLoadRain();GLS.rainPct=Number(v);GLS.layer='fsi';document.getElementById('glMapLayer').value='fsi';glRender();}catch(err){GLS.rainPct=100;e.target.value='100';alert(err.message);}return;}if(id==='glMapLayer'){GLS.layer=v;glRender();}if(id==='glMapAlpha'){GLS.alpha=Number(v);glRender();}if(id==='glMapZoom'){GLS.zoom=Number(v);glRender();}if(id==='glBuffer'){GLS.buffer=Number(v);GLS.layer='buffer';document.getElementById('glMapLayer').value='buffer';glRender();}
+ if(e.target.matches('[data-glpair]')){const [i,j]=e.target.dataset.glpair.split(',').map(Number),x=Number(v);if(i>=0&&j<10&&i<j&&x>0){GLS.matrix[i][j]=x;GLS.matrix[j][i]=1/x;GLS.pairResult=null;const b=document.querySelector('[data-glapply]');if(b)b.disabled=true;const r=document.getElementById('glAHPResult');if(r)r.textContent=t('أعد الحساب','Recalculate');}}
+});
+document.addEventListener('click',e=>{
+ if(e.target.id==='glMap'&&GLS.packed){const c=e.target,b=c.getBoundingClientRect(),m=GLS.manifest,view=glView(m.width,m.height);GLS.selected={x:Math.min(m.width-1,Math.max(0,Math.floor(view.x+(e.clientX-b.left)/b.width*view.w))),y:Math.min(m.height-1,Math.max(0,Math.floor(view.y+(e.clientY-b.top)/b.height*view.h)))};if(GLS.zoneMode){GLS.zone.push({...GLS.selected});if(GLS.zone.length===2)GLS.zoneMode=false;}glRender();}
+ if(e.target.closest('[data-glzone]')){GLS.zoneMode=true;GLS.zone=[];document.getElementById('glZoneStats').textContent=t('اختر زاويتين على الخريطة','Pick two corners on the map');}
+ if(e.target.closest('[data-glzoneclear]')){GLS.zoneMode=false;GLS.zone=[];document.getElementById('glZoneStats').textContent='';glRender();}
+ const pan=e.target.closest('[data-glpan]');if(pan){const d=.25/GLS.zoom;switch(pan.dataset.glpan){case 'left':GLS.cx-=d;break;case 'right':GLS.cx+=d;break;case 'up':GLS.cy-=d;break;case 'down':GLS.cy+=d;break;case 'reset':GLS.cx=.5;GLS.cy=.5;GLS.zoom=1;document.getElementById('glMapZoom').value='1';}GLS.cx=Math.max(0,Math.min(1,GLS.cx));GLS.cy=Math.max(0,Math.min(1,GLS.cy));glRender();}
+ if(e.target.closest('[data-glreclass]'))glRender();
+ if(e.target.closest('[data-glahp]')){GLS.pairResult=glAHP(GLS.matrix);const r=GLS.pairResult;document.getElementById('glAHPResult').textContent='CR = '+r.cr.toFixed(4)+' · λmax = '+r.lambda.toFixed(4)+' · '+r.weights.map((v,i)=>FN(D.ahp[i])+': '+v.toFixed(2)+'%').join(' · ');document.querySelector('[data-glapply]').disabled=r.cr>=.1;}
+ if(e.target.closest('[data-glapply]')&&GLS.pairResult&&GLS.pairResult.cr<.1){GL.raw=GLS.pairResult.weights.slice();drawResearch();}
+ if(e.target.closest('[data-glexport]')&&GLS.packed){if(['rf','disagree','buffer'].includes(GLS.layer)){alert(t('تصدير هذا السيناريو غير متاح بعد','Export for this scenario is not available yet'));return;}const m=GLS.manifest,n=m.width*m.height,values=new Float32Array(n),weights=glNormalize(GL.raw);for(let p=0;p<n;p++)values[p]=GLS.layer==='fsi'?glScenarioPixel(n,p,weights):glRating(GLS.packed,n,Number(GLS.layer),p)||NaN;const name='RASD_'+(GLS.layer==='fsi'?'WLC':m.factor_order[Number(GLS.layer)])+'_250m_EXPERIMENTAL';rsDownload(name+'.tif',glGeoTiff(m.width,m.height,m.geotransform,values),'image/tiff');rsDownload(name+'_metadata.json',JSON.stringify({status:'experimental; not scientific approval',epsg:m.epsg,grid:m.geotransform,source:m.source_report,layer:GLS.layer,weights,rainfall_climatology_multiplier:GLS.rainPct/100},null,2),'application/json');}
+});
+
+/* Experimental RF with explicit observed sample input. No synthetic event data are bundled. */
+const GLRF={samples:null,model:null,error:'',source:'',report:null};
+function glRng(seed){let a=seed>>>0;return ()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296;};}
+function glShuffle(a,rng){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function glSamples(data,manifest,bytes){
+ if(!data||typeof data.source!=='string'||!data.source.trim()||data.epsg!==32637||!Array.isArray(data.records)||data.records.length<20||data.records.length>10000)throw Error('Invalid samples: source, EPSG:32637 and 20–10000 records required');
+ const map=new Map(),ids=new Set(),n=manifest.width*manifest.height,rows=[];
+ for(const r of data.records){
+  if(typeof r.id!=='string'||!r.id.trim()||ids.has(r.id)||!Number.isFinite(r.easting)||!Number.isFinite(r.northing)||![0,1].includes(r.label)||typeof r.basin!=='string'||!r.basin.trim()||typeof r.event!=='string'||!r.event.trim()||typeof r.evidence!=='string'||!r.evidence.trim())throw Error('Missing sample ID, label, basin, event or evidence');
+  ids.add(r.id);const x=Math.floor((r.easting-manifest.geotransform[0])/250),y=Math.floor((manifest.geotransform[3]-r.northing)/250);
+  if(x<0||y<0||x>=manifest.width||y>=manifest.height)throw Error('Sample outside pilot bounds');
+  const p=y*manifest.width+x;if(map.has(p))throw Error('Duplicate 250 m cell: deduplicate before training');map.set(p,r.label);
+  const features=Array.from({length:10},(_,i)=>glRating(bytes,n,i,p));if(features.some(v=>v<1||v>5))throw Error('Sample intersects missing factors');
+  rows.push({id:r.id,features,label:r.label,basin:r.basin,event:r.event});
+ }
+ return rows;
+}
+function glHoldout(rows,seed=42){
+ // Connected basin/event groups prevent both basin and event being split across folds.
+ const parent=new Map();function find(x){if(!parent.has(x))parent.set(x,x);if(parent.get(x)!==x)parent.set(x,find(parent.get(x)));return parent.get(x);}
+ for(const r of rows){const a=find('b:'+r.basin),b=find('e:'+r.event);if(a!==b)parent.set(a,b);}
+ const grouped=new Map();for(const r of rows){const k=find('b:'+r.basin);if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(r);}
+ const groups=glShuffle([...grouped.values()],glRng(seed));if(groups.length<4)throw Error('At least four independent connected basin/event groups required');
+ const k=Math.max(1,Math.round(groups.length*.3)),test=groups.slice(0,k).flat(),train=groups.slice(k).flat();
+ const both=a=>a.some(r=>r.label===0)&&a.some(r=>r.label===1);
+ if(train.length<14||test.length<6||!both(train)||!both(test))throw Error('Fixed grouped holdout lacks sufficient positive/negative data');
+ return {train,test,groups:groups.length,testGroups:k};
+}
+function glTree(rows,depth,rng){
+ const positive=rows.reduce((s,r)=>s+r.label,0),p=positive/rows.length;
+ if(depth>=8||rows.length<6||p===0||p===1)return {p};
+ const gini=q=>2*q*(1-q),base=gini(p);let best=null;
+ for(const f of glShuffle(Array.from({length:10},(_,i)=>i),rng).slice(0,3))for(let cut=1;cut<=4;cut++){
+  const a=rows.filter(r=>r.features[f]<=cut),b=rows.filter(r=>r.features[f]>cut);if(a.length<2||b.length<2)continue;
+  const pa=a.reduce((s,r)=>s+r.label,0)/a.length,pb=b.reduce((s,r)=>s+r.label,0)/b.length,gain=base-(a.length*gini(pa)+b.length*gini(pb))/rows.length;
+  if(gain>1e-12&&(!best||gain>best.gain))best={f,cut,a,b,gain};
+ }
+ if(!best)return {p};return {f:best.f,cut:best.cut,a:glTree(best.a,depth+1,rng),b:glTree(best.b,depth+1,rng)};
+}
+function glForest(rows,seed=42,count=32){const rng=glRng(seed);return Array.from({length:count},()=>glTree(Array.from({length:rows.length},()=>rows[Math.floor(rng()*rows.length)]),0,rng));}
+function glPredictTree(node,x){while(node.p===undefined)node=x[node.f]<=node.cut?node.a:node.b;return node.p;}
+function glPredict(model,features){return model.reduce((s,tr)=>s+glPredictTree(tr,features),0)/model.length;}
+function glROC(labels,scores){
+ if(labels.length!==scores.length||!labels.length||labels.some(v=>v!==0&&v!==1)||scores.some(v=>!Number.isFinite(v)))throw Error('Invalid ROC inputs');const pos=labels.reduce((a,b)=>a+b,0),neg=labels.length-pos;if(!pos||!neg)throw Error('Both classes required');
+ const sorted=labels.map((v,i)=>[scores[i],v]).sort((a,b)=>b[0]-a[0]);let tp=0,fp=0,auc=0,prev=[0,0];const points=[prev];for(let i=0;i<sorted.length;){const score=sorted[i][0];do{if(sorted[i][1])tp++;else fp++;i++;}while(i<sorted.length&&sorted[i][0]===score);const next=[fp/neg,tp/pos];auc+=(next[0]-prev[0])*(next[1]+prev[1])/2;points.push(next);prev=next;}return {auc,points};
+}
+function glTrain(rows,weights){
+ const split=glHoldout(rows),model=glForest(split.train),y=split.test.map(r=>r.label),rf=split.test.map(r=>glPredict(model,r.features)),ahp=split.test.map(r=>r.features.reduce((s,v,i)=>s+v*weights[i]/100,0));
+ const rfRoc=glROC(y,rf),ahpRoc=glROC(y,ahp),importance=Array.from({length:10},(_,i)=>{const shuffled=glShuffle(split.test.map(r=>r.features[i]),glRng(100+i));const preds=split.test.map((r,k)=>glPredict(model,r.features.map((v,j)=>j===i?shuffled[k]:v)));return rfRoc.auc-glROC(y,preds).auc;});
+ return {model,report:{source_status:'user-supplied labels; not independently verified',train:split.train.length,test:split.test.length,groups:split.groups,testGroups:split.testGroups,rfRoc,ahpRoc,importance,baselineWeights:weights,seed:42,trees:32,depth:8}};
+}
+function glRFPanel(){
+ const r=GLRF.report;const curves=r?'<svg viewBox="0 0 310 200" style="width:100%;max-width:500px;background:#122331;border-radius:8px" role="img" aria-label="ROC"><path d="M30 170 L285 15" stroke="#888" stroke-dasharray="5 5" fill="none"/><path d="M30 15 V170 H285" stroke="#bbb" fill="none"/>'+[[r.rfRoc,'#56d6aa'],[r.ahpRoc,'#edbe62']].map(([x,c])=>'<polyline fill="none" stroke="'+c+'" stroke-width="2" points="'+x.points.map(p=>(30+255*p[0])+','+(170-155*p[1])).join(' ')+'"/>').join('')+'<text x="140" y="190" fill="#ddd" font-size="12">FPR</text><text x="5" y="18" fill="#ddd" font-size="12">TPR</text></svg>':'';
+ return `<div class="card rs-panel"><h3>GeoAI — Random Forest & ROC</h3><p class="note">${t('استورد عينات رصد حقيقية ومصرح بها. JSON: source, epsg:32637, records: id, easting, northing, label (0/1), basin, event, evidence. يُمنع تكرار الخلايا وتُفصل الأحواض والأحداث بين التدريب والاختبار. لا توجد عينات موثقة مرفقة حاليًا.','Import authorized observed samples. JSON: source, epsg:32637, records: id, easting, northing, label (0/1), basin, event, evidence. Duplicate cells are rejected; basins/events are separated between training and holdout. No verified samples are bundled.')}</p><label class="rs-import btn">${t('استيراد عينات JSON','Import sample JSON')}<input id="glRFImport" type="file" accept=".json,application/json"></label><button class="btn" data-gltrain ${GLRF.samples?'':'disabled'}>${t('درّب النموذج واختبره','Train and evaluate')}</button><div role="status" class="note">${GLRF.error?gisEsc(GLRF.error):GLRF.samples?GLRF.samples.length+' '+t('عينة مدخلة — غير متحققة مستقلاً','imported samples — not independently verified'):t('بانتظار العينات','Awaiting samples')}</div>${r?`<p class="note">${t('تدريب / اختبار','Train / test')}: ${r.train} / ${r.test} · ${t('مجموعات الاختبار','Test groups')}: ${r.testGroups}/${r.groups} · ${t('أوزان المقارنة مثبتة عند التشغيل','Comparison weights frozen at run')}</p><p>Random Forest AUC: ${r.rfRoc.auc.toFixed(3)} · AHP AUC: ${r.ahpRoc.auc.toFixed(3)}</p>${curves}<p class="note">RF: green · AHP: gold · ${t('أهمية العوامل = انخفاض AUC بعد الخلط على الاختبار، لا تستخدم لضبط النموذج على الاختبار.','Importance = holdout AUC decrease after permutation; do not tune the model on holdout.')}</p><div class="gis-scroll"><table class="tbl">${r.importance.map((v,i)=>`<tr><th>${FN(D.ahp[i])}</th><td>${v.toFixed(3)}</td></tr>`).join('')}</table></div>`:''}</div>`;
+}
+document.addEventListener('change',async e=>{if(e.target.id!=='glRFImport')return;GLRF.samples=null;GLRF.model=null;GLRF.report=null;GLRF.error='';try{await glLoadSpatial();if(!GLS.packed)throw Error('Raster unavailable');const file=e.target.files[0];if(!file||file.size>4000000)throw Error('Invalid file size');const obj=JSON.parse(await file.text());GLRF.samples=glSamples(obj,GLS.manifest,GLS.packed);GLRF.source=obj.source;}catch(err){GLRF.error=err.message;}drawResearch();});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-gltrain]')||!GLRF.samples)return;try{const a=glTrain(GLRF.samples,glNormalize(GL.raw));GLRF.model=a.model;GLRF.report=a.report;GLRF.report.source=GLRF.source;GLRF.error='';}catch(err){GLRF.error=err.message;GLRF.model=null;GLRF.report=null;}drawResearch();});
 
 function drawResearch(){
  const host=$('rsContent');if(!host)return;
@@ -3600,7 +3795,7 @@ function drawResearch(){
  $('rsTabs').innerHTML=[['validation',t('التحقق العلمي','Scientific validation')],['workspace',t('مساحة الباحث','Research workspace')],['geolab',t('مختبر رصد GIS','RASD GeoLab')]].map(([k,l])=>`<button class="btn ${RS.view===k?'on':''}" data-rview="${k}" aria-pressed="${RS.view===k}">${l}</button>`).join('');
  const opts=(values,sel)=>values.map(([k,v])=>`<option value="${gisEsc(k)}" ${String(k)===String(sel)?'selected':''}>${gisEsc(v)}</option>`).join('');
  const ctrl=`<div class="card rs-panel"><h3>${t('إعداد تجربة','Configure experiment')}</h3><div class="gis-selects"><label>${t('طريقة التحليل','Analysis method')}<select id="rsMethod">${opts([['climate',rsMethod('climate')],['sensitivity',rsMethod('sensitivity')]],RS.method)}</select></label>${RS.method==='climate'?`<label>${t('سنة نهاية التدريب','Training cutoff year')}<select id="rsCut">${opts(Array.from({length:24},(_,i)=>[1980+i,1980+i]),RS.cut)}</select></label><label>${t('محطة الاختبار','Test gauge')}<select id="rsTarget">${opts([['all',t('كل المحطات','All gauges')],...R.map(s=>[s.code,SN(s.code)+' · '+s.code])],RS.target)}</select></label>`:`<label>${t('العامل المختار','Factor')}<select id="rsFactor">${opts(D.ahp.map((x,i)=>[i,FN(x)]),RS.factor)}</select></label><label>${t('التغيير النسبي % (±20)','Relative perturbation % (±20)')}<select id="rsDelta">${opts(Array.from({length:41},(_,i)=>[i-20,i-20]),RS.delta)}</select></label>`}</div><div class="rs-actions"><button class="btn rs-primary" data-ract="run">${t('تشغيل التحليل التجريبي','Run experimental analysis')}</button></div>${RS.view==='validation'?'<p role="status">'+gisEsc(RS.notice)+'</p>':''}${RS.run?`<div class="rs-output">${rsResult(RS.run)}</div>`:''}</div>`;
- if(RS.view==='geolab'){host.innerHTML=glDraw();return;}
+ if(RS.view==='geolab'){host.innerHTML=glDraw()+glSpatialPanel()+glAHPPanel()+glRFPanel();glRender();return;}
  if(RS.view==='validation'){host.innerHTML=rsReadiness()+rsGisIntake()+rsHydroPilot()+ctrl+rsExtraPanel();return;}
  const all=rsRead();
  host.innerHTML=`<div class="card rs-panel"><h3>${t('مساحة عمل محلية','Local research workspace')}</h3><div class="gis-selects"><label>${t('اسم البحث','Research name')}<input id="rsName" maxlength="100" value="${gisEsc(RS.name)}"></label><label>${t('حوض مرجعي للتقرير (لا يغيّر التحليل)','Report reference basin (does not filter analysis)')}<select id="rsBasin">${opts([['',t('بدون حوض مرجعي','No reference basin')],...BAS.features.map(ft=>[ft.properties.gridcode,BN(ft)])],RS.basin)}</select></label></div><label class="rs-label">${t('ملاحظات الباحث','Research notes')}<textarea id="rsNotes" maxlength="2000" rows="3">${gisEsc(RS.notes)}</textarea></label><p class="note">${t('تُحفظ الإعدادات والنتائج محليًا في هذا المتصفح فقط. لا مشاركة سحابية ولا حساب مستخدم. لا تُصدّر سجلات الوزارة الأصلية.','Configurations and results are saved locally in this browser only; no cloud sharing or user account. Original MEWA records are not exported.')}</p><div class="rs-actions"><button class="btn" data-ract="save" ${RS.run?'':'disabled'}>${t('حفظ نسخة جديدة','Save new revision')}</button><button class="btn" data-ract="json" ${RS.run?'':'disabled'}>JSON</button><button class="btn" data-ract="csv" ${RS.run?'':'disabled'}>CSV</button><button class="btn" data-ract="xlsx" ${RS.run?'':'disabled'}>XLSX</button><button class="btn" data-ract="pdf" ${RS.run?'':'disabled'}>${t('تقرير PDF','PDF report')}</button><label class="rs-import btn">${t('استيراد إعدادات JSON','Import JSON settings')}<input type="file" id="rsImport" accept=".json,application/json"></label></div><p id="rsNotice" role="status">${gisEsc(RS.notice)}</p><h4>${t('النسخ المحفوظة','Saved revisions')} (${all.length}/20)</h4><div class="rs-saved">${all.map(x=>`<div><b>${gisEsc(x.name)}</b><small>${gisEsc(x.created)} · ${rsMethod(x.config.method)}</small><button class="btn" data-rload="${gisEsc(x.id)}">${t('إعادة التشغيل','Rerun')}</button><button class="btn" data-rdelete="${gisEsc(x.id)}">${t('حذف','Delete')}</button></div>`).join('')||`<p class="note">${t('لا توجد نسخ محفوظة','No saved revisions')}</p>`}</div></div>`+ctrl;
