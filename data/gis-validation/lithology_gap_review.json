@@ -1,0 +1,20 @@
+{
+  "status": "provisional; original legacy classes untouched; missing cells filled only with explicit existing rules, no default class",
+  "inside_cells": 18668852,
+  "original_classified": 16305574,
+  "additional_classified": 0,
+  "classified_cells": 16305574,
+  "coverage_pct": 87.34106414256216,
+  "unclassified_cells": 2363278,
+  "source_geometry_coverage_pct": 99.78389672809018,
+  "feature_rule_counts": {
+    "legacy_lookup": 11881,
+    "existing_explicit_rule": 1396,
+    "unknown_or_conflicting": 1907
+  },
+  "source_geometry": {
+    "rasterized_features": 15184,
+    "skipped_features": 0
+  },
+  "fsi_computed": false
+}
