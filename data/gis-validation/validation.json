@@ -1,0 +1,101 @@
+{
+  "boundary": {
+    "features": [
+      {
+        "region": "Al Bahah",
+        "attribute_km2": 10519,
+        "geometry_km2": 10489.75748205792
+      },
+      {
+        "region": "Makkah",
+        "attribute_km2": 140769,
+        "geometry_km2": 140609.84970736966
+      }
+    ],
+    "union_geometry_km2": 151076.95682028533,
+    "extent": [
+      38.666,
+      43.83,
+      18.565,
+      23.695
+    ]
+  },
+  "boundary_status": "existing repository boundary; Study_Area_Corrected.shp not verified",
+  "boundary_sha256": {
+    "RASD_boundary.cpg": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824",
+    "RASD_boundary.dbf": "58a71eef30b835d738bf7f58e6172f038cbcba994326f350b3da27154d0ecf15",
+    "RASD_boundary.prj": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4",
+    "RASD_boundary.shp": "ca151c9d52a934ee6ab127f0a499dfdcb9b23e16dede3b9f179e88194801c765",
+    "RASD_boundary.shx": "26ba52e0aad79bdee3f5221a153d3b2de4ecb82a49b332173df07a63158b07c9"
+  },
+  "input_sha256": {
+    "CHIRPS_Interannual_Rainfall_1981_2025.tif": "ffe1aea82cc3bd8457fd2fb904cecb14e7d959fe3fa116a751b0de92885b8c83",
+    "CHIRPS_Interannual_Rainfall_1981_2025.tif.aux.xml": "ae84571c473529792057eecdb43b2f95cf05db19371eba52035d5ca7ed50e858",
+    "CHIRPS_Mean_Annual_Rainfall_1981_2025.tif": "79f39933569dd1145c82541cb71172773d73c7181f26dc6e383793b59cf3c04f",
+    "FABDEM_30m.tif": "bf648d8789cdd1d0a64d9f11205856ae6b1ced4b29bee9427f8a2660c4b420fe",
+    "FABDEM_30m.tif.aux.xml": "e467403b21f5253e5b953d0178aced922378891d7a6c9ae431d72e5ce2ebd1a1",
+    "FABDEM_30m.tif.ovr": "829da8a3343729fb3c346d4abeec5ab8e28e8f3d92e62b7c30853e7a133cb034"
+  },
+  "rainfall": {
+    "identical_grid_values": true,
+    "independent_factor_count": 1,
+    "coverage": {
+      "extent_contains_boundary": true,
+      "inside_cells": 5269,
+      "finite_inside_cells": 5269,
+      "finite_pct": 100.0
+    },
+    "derivation_verified": false
+  },
+  "dem": {
+    "coverage": {
+      "extent_contains_boundary": true,
+      "inside_cells": 181362333,
+      "finite_inside_cells": 181362333,
+      "finite_pct": 100.0
+    },
+    "slope": {
+      "method": "Horn 3x3, WGS84 row-specific metric spacing; boundary cell-centre mask; NaN-neighbour exclusion",
+      "unit": "degrees",
+      "native_grid_size": [
+        19163,
+        19036
+      ],
+      "inside_cells": 181362333,
+      "valid_cells": 181362333,
+      "min": 0.0,
+      "max": 78.02507781982422,
+      "mean": 5.086319547956877,
+      "existing_slope_class_counts_low_to_high": [
+        121726503,
+        14863938,
+        11276543,
+        15780974,
+        17714375
+      ],
+      "thresholds_deg": [
+        2,
+        5,
+        10,
+        20
+      ],
+      "provisional": true,
+      "sha256": "152931c60509d539abce1135fd5b0070f8c73825b59aeb65b0bfbe4e4952b407"
+    }
+  },
+  "historical_inventory": {
+    "records": 36,
+    "records_with_explicit_lat_lon": 0,
+    "inventory_sha256": "77373997b1fa57793495d81338cfd6e7e64ade0a4c000460c2cdb552b09005fd",
+    "independent_spatial_validation": "blocked: no incident coordinates or negative samples"
+  },
+  "fsi": {
+    "spatial_release": false,
+    "reason": [
+      "corrected study boundary not verified",
+      "rainfall derivation not verified",
+      "all ten aligned approved factor scores not available",
+      "independent verified spatial positive and negative events not available"
+    ]
+  }
+}
