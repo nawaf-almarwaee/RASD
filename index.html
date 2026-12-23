@@ -1295,6 +1295,8 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
 <style id="source-layer-ui">#p-ov .maptop #chips:not([hidden]){scrollbar-color:#38616d #0a202b}#p-ov .maptop #chips::-webkit-scrollbar-track{background:#0a202b}#p-ov .maptop #chips::-webkit-scrollbar-thumb{background:#38616d;border-radius:5px}#p-ov .mapcard>.legbar #geoRefLegend,#p-ov .mapcard>.legbar #soilRefLegend{width:100%;flex:1 0 100%!important}#p-ov .mapcard>.legbar #geoRefLegend span,#p-ov .mapcard>.legbar #soilRefLegend span{font-size:10.5px;white-space:normal}</style>
 <style id="supervisor-update">
 #dashboardBar{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:11px;color:var(--mut,#a8bdc9);padding:3px 6px;flex-wrap:wrap} #dashboardBar>div,.floodLinks,#pageActions{display:flex;gap:8px;flex-wrap:wrap} #pageActions[hidden]{display:none!important} #pageActions{justify-content:flex-end;margin-bottom:6px} #pageActions button,#dashboardBar button,.floodLinks a,.floodLinks button,#basinInventory a{border:1px solid #38616d;background:#102b38;color:#d7f5f1;border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;font:inherit} #pageClose,#pageBack,#layersClose,.radarInfo .rx,#qrClose,body.mapExpanded #mapExpand{background:#7f2630!important;color:#fff!important;border-color:#fd7777!important} #projBox .p3{line-height:1.3} #floodRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0} .floodArchive{padding:16px;display:block!important} .floodRow{border:1px solid #38616d;border-radius:10px;padding:12px;overflow-wrap:anywhere} .floodRow h3{font-size:15px} .floodRow p{line-height:1.6} .floodRow a,.floodArchive a{color:#5eead4} #floodQuery{background:#102b38;color:white;border:1px solid #38616d;padding:9px;border-radius:8px;width:min(100%,420px);display:block;margin:8px 0} #floodSummary,#floodStatus,#basinPending{margin:8px 0;font-size:12px} #floodRefs li{overflow-wrap:anywhere;margin-bottom:7px} #basinInventory{padding:12px} #p-floods{overflow:auto} #welcome[hidden]{display:none!important} @media screen and (min-width:1100px){html body #p-ov.on,html body.uiz #p-ov.on{grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"notice notice notice" "k m w" "g m w"!important} #dashboardBar{grid-area:notice}}
+</style><style id="header-navigation-splash">
+#pageActions{justify-content:flex-start} #pageClose[hidden]{display:none!important} header .upd #pageClose{white-space:nowrap;min-width:max-content!important;border:1px solid #fd7777!important} #pageClose:focus-visible,#pageBack:focus-visible{outline:2px solid #5fe0cf;outline-offset:2px} .project-credit .pteam{display:block;white-space:normal!important;line-height:1.45!important;overflow-wrap:anywhere} .pteam .credit-supervisor{display:inline-block;max-width:100%} .pteam .credit-students{display:inline} .pteam .credit-divider{padding-inline:3px;opacity:.6} #welcome .introLinks,#welcome .introActions,#welcome #introReset,#welcome .leaflet-control-container{display:none!important} #welcome #introMap{pointer-events:none!important} @media screen and (max-width:760px){header .upd{max-width:100%;flex-wrap:wrap!important}#pageClose{min-height:36px}} @media print{#pageActions,#pageClose{display:none!important}}
 </style></head>
 <body>
 <section id="welcome" hidden aria-labelledby="welcomeTitle">
@@ -1346,13 +1348,14 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
     <button class="hbtn" id="shareBtn" title="انسخ رابطاً يحفظ الصفحة والطبقات والموقع">🔗</button>
     <button class="hbtn" id="qrBtn" title="QR">▦ QR</button>
     <button class="hbtn" id="printBtn" title="PDF">🖨 PDF</button>
+    <button class="hbtn" id="pageClose" type="button" title="إغلاق الصفحة والعودة إلى النظرة العامة" aria-label="إغلاق الصفحة والعودة إلى النظرة العامة" hidden>إغلاق ×</button>
     <button class="hbtn" id="fsBtn" title="ملء الشاشة / Full screen">⛶</button>
     <button class="hbtn" id="langBtn">EN</button>
   </div>
 </header>
 
 <main>
-<div id="pageActions" hidden><button id="pageBack" type="button">← رجوع</button><button id="pageClose" type="button">إغلاق ×</button></div>
+<div id="pageActions" hidden><button id="pageBack" type="button" title="الرجوع إلى الصفحة السابقة">رجوع →</button></div>
 <section class="page on" id="p-ov">
   <div id="dashboardBar"><span id="dashboardNotice"></span><div><button id="quickRain" type="button">الأمطار</button><button id="quickFlood" type="button">السيول التاريخية</button></div></div>
   <div class="grid g4">
@@ -1743,7 +1746,7 @@ function navMoreLbl(){ const b=document.querySelector('#navDD button.on'); $('na
 function showPage(p){
   if(!$('p-'+p)) return; if(p!==curPage&&!returningPage) pageTrail.push(curPage);
   leaveHome();setDrawer(p==='ov'&&!isCompactUI());
-  $('pageActions').hidden=p==='ov'; document.body.classList.remove('mapExpanded');
+  $('pageActions').hidden=p==='ov'; $('pageClose').hidden=p==='ov'; document.body.classList.remove('mapExpanded');
   curPage=p;
   document.querySelectorAll('#nav button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); try{navMoreLbl();}catch(e){}
   document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
@@ -1761,8 +1764,8 @@ function showPage(p){
   if(p==='lab') showLab();
   syncControlStates();
 }
-$('pageBack').onclick=()=>{returningPage=true;try{showPage(pageTrail.pop()||'ov')}finally{returningPage=false}};
-$('pageClose').onclick=()=>{pageTrail.length=0;returningPage=true;try{showPage('ov')}finally{returningPage=false}};
+$('pageBack').onclick=()=>{returningPage=true;try{showPage(pageTrail.pop()||'ov');if(curPage==='ov')document.querySelector('#nav button[data-p="ov"]')?.focus({preventScroll:true});}finally{returningPage=false}};
+$('pageClose').onclick=()=>{pageTrail.length=0;returningPage=true;try{showPage('ov');document.querySelector('#nav button[data-p="ov"]')?.focus({preventScroll:true});}finally{returningPage=false}};
 $('quickRain').onclick=()=>showPage('rain'); $('quickFlood').onclick=()=>showPage('floods');
 
 /* ---------- gauge ---------- */
@@ -3368,7 +3371,7 @@ addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(f
 function drawCredit(){ for(const pb of [$('projBox'),$('introProjBox')].filter(Boolean)){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
     const nm=m=>LANG==='en'?m.name[1]:m.name[0];
     const A=(u,x)=>u?`<a href="${u}" target="_blank" rel="noopener">${x}</a>`:x, nml=m=>`<span class="${m.role[1]==='Supervisor'?'psup':'pstu'}">${A(m.link,nm(m))}</span>`;
-    pb.innerHTML=`<div class="p1">${t('منصة علمية لرصد الأمطار ودراسة السيول','Scientific platform for rainfall monitoring and flood research')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم الجيولوجيا والجيوفيزياء','Faculty of Mining — Department of Geology and Geophysics')}</div><div class="p3">${sup?t('بإشراف: ','Supervised by: ')+nml(sup):''}</div><div class="p3">${t('الطلاب: ','Students: ')+st.map(nml).join(' · ')}</div>`;
+    pb.innerHTML=`<div class="p1">${t('منصة علمية لرصد الأمطار ودراسة السيول','Scientific platform for rainfall monitoring and flood research')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم الجيولوجيا والجيوفيزياء','Faculty of Mining — Department of Geology and Geophysics')}</div><div class="p3 pteam">${sup?`<span class="credit-supervisor">${t('بإشراف: ','Supervised by: ')+nml(sup)}</span><span class="credit-divider" aria-hidden="true"> | </span>`:''}<span class="credit-students">${t('الطلاب: ','Students: ')+st.map(nml).join(' · ')}</span></div>`;
     pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
   $('credit').innerHTML=tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
 function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
@@ -3701,8 +3704,8 @@ function openHome(){
  document.querySelector('main').inert=true;document.querySelector('header').inert=true;
  homeLabels();
  if(!introMap){
-  introMap=L.map('introMap',{scrollWheelZoom:false,zoomSnap:.25,zoomControl:false,minZoom:4,maxZoom:12,dragging:!L.Browser.mobile,tapHold:false});
-  introZoom=L.control.zoom({position:LANG==='ar'?'bottomleft':'bottomright'}).addTo(introMap);
+  introMap=L.map('introMap',{scrollWheelZoom:false,zoomSnap:.25,zoomControl:false,minZoom:4,maxZoom:12,dragging:false,tapHold:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});
+  // The one-second introduction has no interactive map controls.
   introBounds=L.geoJSON(D.boundary).getBounds();resetIntro();
   imagery().addTo(introMap);
   L.geoJSON(D.boundary,{style:{color:'#b5fff1',weight:2.2,fillColor:'#15b6a1',fillOpacity:.09},interactive:false}).addTo(introMap);
@@ -3741,8 +3744,9 @@ map.on('zoomend',declutterStations);declutterStations();
 
 let floodArchive=null, floodLoad=null;
 function supervisorLabels(){
- const labels={dashboardNotice:['تنبيه: رصد منصة بحثية ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والدفاع المدني.','Research platform; does not replace official NCM and Civil Defense warnings.'],quickRain:['الأمطار','Rainfall'],quickFlood:['السيول التاريخية','Historical floods'],floodNav:['السيول التاريخية','Historical floods'],pageBack:['رجوع','Back'],pageClose:['إغلاق ×','Close ×'],basinCSV:['جدول معرفات الأحواض (CSV)','Basin naming inventory (CSV)'],basinGeo:['هندسة الأحواض الأصلية (GeoJSON)','Original basin geometry (GeoJSON)'],basinPending:['63 حوضًا بلا اسم، و7 أسماء تقريبية تحتاج اعتمادًا.','63 unnamed basins; 7 provisional names require approval.']};
+ const labels={dashboardNotice:['تنبيه: رصد منصة بحثية ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والدفاع المدني.','Research platform; does not replace official NCM and Civil Defense warnings.'],quickRain:['الأمطار','Rainfall'],quickFlood:['السيول التاريخية','Historical floods'],floodNav:['السيول التاريخية','Historical floods'],pageBack:['رجوع →','← Back'],pageClose:['إغلاق ×','Close ×'],basinCSV:['جدول معرفات الأحواض (CSV)','Basin naming inventory (CSV)'],basinGeo:['هندسة الأحواض الأصلية (GeoJSON)','Original basin geometry (GeoJSON)'],basinPending:['63 حوضًا بلا اسم، و7 أسماء تقريبية تحتاج اعتمادًا.','63 unnamed basins; 7 provisional names require approval.']};
  for(const [id,words] of Object.entries(labels)) $(id).textContent=t(...words);
+ $('pageBack').title=t('الرجوع إلى الصفحة السابقة','Back to previous page');$('pageBack').setAttribute('aria-label',$('pageBack').title);$('pageClose').title=t('إغلاق الصفحة والعودة إلى النظرة العامة','Close page and return to overview');$('pageClose').setAttribute('aria-label',$('pageClose').title);
 }
 const floodEsc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function renderFloodArchive(){
@@ -3786,7 +3790,14 @@ map.addControl(new LocCtl());
 let hidAt=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden){ hidAt=Date.now(); return; } if(hidAt&&Date.now()-hidAt>10*60e3){ try{loadWX();}catch(e){} try{loadRainGrid();}catch(e){} } });
 loadRainGrid(); setInterval(loadRainGrid, 3*60*60*1000);
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawChart(); if(curPage==='rain')drawRain(); if(curPage==='atlas'){ atMap&&atMap.invalidateSize(); drawAtChart(); } if(curPage==='lab'&&labMap) labMap.invalidateSize();},200);});
-showPage('ov'); if(new URLSearchParams(location.hash.slice(1)).get('p'))applyHash(); window.addEventListener('hashchange',applyHash);
+function startIntroSplash(){
+ const directPage=new URLSearchParams(location.hash.slice(1)).get('p');
+ if(directPage){applyHash();return;}
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ setTimeout(()=>{if(!welcome.hidden)showPage('ov');},1000);
+ try{openHome();}catch(e){leaveHome();showPage('ov');}
+}
+showPage('ov'); startIntroSplash(); window.addEventListener('hashchange',applyHash);
 setInterval(()=>{if(document.querySelector('#chips [data-l=radar].on')&&!plOn)startRadar()},10*60*1000);
 </script><script>
 (function(){const E=id=>document.getElementById(id);let measuring=false,areaMode=false,pts=[],line=L.polyline([],{color:'#5eead4',weight:4}).addTo(map),polygon=L.polygon([],{color:"#5eead4",fillOpacity:.18,interactive:false}).addTo(map);L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
