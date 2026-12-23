@@ -1,0 +1,183 @@
+{
+  "status": "provisional pilot; no scientific FSI",
+  "grid": {
+    "epsg": 32637,
+    "resolution_m": 90,
+    "size": [
+      7064,
+      7515
+    ],
+    "geotransform": [
+      394110.0,
+      90.0,
+      0.0,
+      2666520.0,
+      0.0,
+      -90.0
+    ],
+    "inside_cells": 18668852
+  },
+  "routing": {
+    "valid_cells": 48400856,
+    "filled_cells": 2237821,
+    "max_fill_m": 161.151,
+    "outlets": 33922,
+    "outlet_accumulation_total": 48400856,
+    "max_accumulation_cells": 17361907
+  },
+  "outputs": {
+    "elev": {
+      "unit": "m",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": -6.2056403160095215,
+      "max": 2646.21630859375,
+      "mean": 854.8592091572519
+    },
+    "slope": {
+      "unit": "degrees",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": 0.0,
+      "max": 64.73812866210938,
+      "mean": 4.006392323345565
+    },
+    "aspect": {
+      "unit": "degrees compass downslope",
+      "finite_inside_cells": 18657995,
+      "coverage_pct": 99.9418443083699,
+      "min": 0.0,
+      "max": 359.9998779296875,
+      "mean": 176.8378187540945,
+      "flat_cells_undefined": true
+    },
+    "curv": {
+      "unit": "100/m",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": -3.827733278274536,
+      "max": 4.2078633308410645,
+      "mean": 1.3779810739054372e-06,
+      "method": "negative five-point Laplacian times 100, toolkit convention"
+    },
+    "flowdir": {
+      "unit": "D8 code",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": 1.0,
+      "max": 128.0,
+      "mean": 33.579703347586666,
+      "outlet_code": 0,
+      "codes": "E=1,SE=2,S=4,SW=8,W=16,NW=32,N=64,NE=128"
+    },
+    "flowacc_km2": {
+      "unit": "km²",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": 0.008100000210106373,
+      "max": 135935.828125,
+      "mean": 30.464026696739484,
+      "includes_source_cell": true
+    },
+    "streams": {
+      "unit": "binary",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.08291286470105393,
+      "threshold_km2": 1.0
+    },
+    "dist_stream": {
+      "unit": "m",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": 0.0,
+      "max": 4327.49365234375,
+      "mean": 408.7038772599309
+    },
+    "drain_dens": {
+      "unit": "km/km²",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": 0.0,
+      "max": 15.713483810424805,
+      "mean": 1.1428420113239184,
+      "window_cells": 11,
+      "window_m": 990.0
+    },
+    "twi": {
+      "unit": "dimensionless",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": 3.759561538696289,
+      "max": 28.043394088745117,
+      "mean": 10.35328313896722,
+      "tangent_floor": 0.001
+    },
+    "spi": {
+      "unit": "log index",
+      "finite_inside_cells": 18668852,
+      "coverage_pct": 100.0,
+      "min": 0.08617769926786423,
+      "max": 18.26095962524414,
+      "mean": 2.479440672973646,
+      "uses_toolkit_formula": true
+    },
+    "rain": {
+      "unit": "source value",
+      "finite_inside_cells": 18667620,
+      "coverage_pct": 99.99340077258098,
+      "min": 35.01831817626953,
+      "max": 243.24476623535156,
+      "mean": 99.98100195140866,
+      "native_resolution": "0.05 degree",
+      "resampling": "nearest; no added information",
+      "derivation_verified": false
+    },
+    "soil": {
+      "unit": "HSG code",
+      "finite_inside_cells": 18620767,
+      "coverage_pct": 99.74243193957507,
+      "min": 1.0,
+      "max": 4.0,
+      "mean": 2.3543240189837507,
+      "rasterized_features": 49,
+      "skipped_features": 0
+    },
+    "litho": {
+      "unit": "legacy lithology class",
+      "finite_inside_cells": 16305574,
+      "coverage_pct": 87.34106414256216,
+      "min": 1.0,
+      "max": 5.0,
+      "mean": 2.6183804384929963,
+      "rasterized_features": 11881,
+      "skipped_features": 3303
+    }
+  },
+  "fsi_candidate_factors_present": [
+    "elev",
+    "dist_stream",
+    "slope",
+    "drain_dens",
+    "rain",
+    "twi",
+    "soil",
+    "litho",
+    "curv"
+  ],
+  "missing_factors": [
+    "lulc"
+  ],
+  "fsi_computed": false,
+  "boundary": "existing repository RASD_boundary.shp; corrected geometry not supplied",
+  "known_limits": [
+    "90 m pilot, not final 30 m stack",
+    "NaN/outer edges are open outlets; routing needs review against hydrology reference",
+    "rainfall derivation and lithology classification remain provisional",
+    "land-cover raster missing; no invented substitute",
+    "historic incident coordinates and independent negatives missing",
+    "data redistribution terms not verified"
+  ]
+}
