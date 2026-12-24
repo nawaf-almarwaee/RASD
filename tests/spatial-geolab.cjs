@@ -14,3 +14,10 @@ assert.equal(vm.runInContext('glROC([0,1],[1,1]).auc',ctx),.5);
 assert.equal(vm.runInContext('glROC([0,1],[0,1]).auc',ctx),1);
 const report=vm.runInContext('(()=>{const rows=Array.from({length:60},(_,i)=>({id:String(i),basin:"b"+Math.floor(i/10),event:"e"+Math.floor(i/10),label:i%2,features:Array(10).fill(i%2?5:1)}));const split=glHoldout(rows);if(split.train.some(a=>split.test.some(b=>a.basin===b.basin||a.event===b.event)))throw Error("leakage");return glTrain(rows,Array(10).fill(10)).report;})()',ctx);assert(report.rfRoc.auc>.99&&report.ahpRoc.auc>.99);
 console.log('PASS actual raster hash, all 2.24M valid scores, AHP CR and reciprocal validation, GeoTIFF encoding, grouped holdout leakage guards and synthetic-only RF/ROC tests');
+
+const exportChecks=vm.runInContext(`(()=>{const m={width:4,height:1,factor_order:[],geotransform:[394110,250,0,2666520,0,-250]},n=4;
+GLS.packed=new Uint8Array(5*n);for(let i=0;i<5;i++){GLS.packed[i*n]=0x11;GLS.packed[i*n+1]=0x55;GLS.packed[i*n+2]=0x33;}
+GLS.manifest=m;GLS.buffer=500;GLRF.model=glForest(Array.from({length:40},(_,i)=>({label:i%2,features:Array(10).fill(i%2?5:1)})));GLRF.report={baselineWeights:Array(10).fill(10)};
+const weights=Array(10).fill(10);
+return ['rf','disagree','buffer','0'].every(layer=>{GLS.layer=layer;const values=glExportValues(m,layer,weights);return Array.from(values).every((v,p)=>{const expected=glRenderScore(n,p,weights);return Number.isNaN(v)?!Number.isFinite(expected)||expected===0:Math.abs(v-expected)<1e-6;})});})()`,ctx);
+assert(exportChecks);console.log('PASS RF, disagreement, buffer and factor exports match map score and preserve NoData');
