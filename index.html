@@ -1348,6 +1348,50 @@ html[dir=ltr] .gl-slide input[type=range],body.en .gl-slide input[type=range]{di
 .gl-slide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#e6fffb;border:3px solid #14b8a6;box-shadow:0 1px 4px #0008}
 .gl-slide input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#e6fffb;border:3px solid #14b8a6}
 </style>
+
+<style id="rasd-dashboard-unified">
+@media screen {
+#p-src.on,#p-research.on,#p-gis.on{gap:5px!important}
+#p-src .phead h2,#p-gis .phead h2,#p-research .phead h2{margin:0;font-size:clamp(16px,1.6vw,23px)}
+#p-src .phead .sub,#p-gis .phead .sub,#p-research .phead .sub{font-size:11px;margin:2px 0}
+.rasd-dash-kpis,#p-gis #gisStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0;flex:none}
+#p-gis #gisStats{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rasd-dash-kpi{padding:7px 11px!important;margin:0!important;display:flex;flex-direction:column;gap:2px;min-width:0;border-color:#294657}
+.rasd-dash-kpi span{font-size:11px;color:var(--muted);line-height:1.2}
+.rasd-dash-kpi b{font-size:clamp(15px,2vw,24px);line-height:1.1;color:#dff6fa}
+#p-research .gl-layout{display:grid!important;grid-template-areas:"weights map tools";grid-template-columns:minmax(205px,23%) minmax(0,1fr) minmax(205px,23%)!important;gap:8px;height:100%}
+#p-research .gl-layout .gl-weights{grid-area:weights;display:block}
+#p-research .gl-layout #glSpatialPanel{grid-area:map;display:flex;flex-direction:column;align-items:stretch;gap:3px;overflow:hidden}
+#p-research .gl-layout .gl-tools{grid-area:tools;display:block}
+#p-research .gl-layout .gl-map-canvas{width:auto;min-height:0;max-width:100%;max-height:var(--gl-fit-height,40dvh)!important;flex:0 1 auto;margin:0 auto!important;object-fit:contain}
+#p-research .gl-layout .gl-weights .gis-selects{gap:4px!important}
+.gl-number{display:grid!important;grid-template-columns:minmax(0,1fr) 67px 56px;align-items:center;gap:4px!important;min-height:27px}
+.gl-number select{width:100%;min-width:0;font-size:12px!important;padding:4px!important}
+.gl-number .gl-nw{font-size:11px;color:#6dd9c9;text-align:end;font-variant-numeric:tabular-nums}
+#p-research .gl-layout .rs-panel{padding:9px!important}
+.gl-tools .rs-actions{display:flex;flex-direction:column;align-items:stretch}
+.gl-tools .rs-actions .btn{width:100%}
+.gl-tools #glIdentify{padding:8px;background:#0c2433;border:1px solid #294657;border-radius:8px;margin:5px 0}
+#p-research .gl-tabs [data-glview="weights"],#p-research .gl-tabs [data-glview="tools"]{display:none}
+#p-gis #gisScreenBody{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#p-gis #gisScreenBody[data-map-available="false"]{grid-template-columns:minmax(0,1fr)}
+#p-src .rasd-source-pane,#gisContent,.gl-body{scrollbar-width:thin}
+.rasd-table-pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0;font-size:11px;color:var(--muted)}
+tr[data-rasd-paged-hidden="true"]{display:none!important}
+@media(max-width:1100px){
+#p-research .gl-layout{grid-template-areas:"map";grid-template-columns:minmax(0,1fr)!important}
+#p-research .gl-layout[data-glmode="map"] .gl-weights,#p-research .gl-layout[data-glmode="map"] .gl-tools,#p-research .gl-layout[data-glmode="weights"] #glSpatialPanel,#p-research .gl-layout[data-glmode="weights"] .gl-tools,#p-research .gl-layout[data-glmode="tools"] #glSpatialPanel,#p-research .gl-layout[data-glmode="tools"] .gl-weights{display:none!important}
+#p-research .gl-layout[data-glmode="weights"]{grid-template-areas:"weights"}
+#p-research .gl-layout[data-glmode="tools"]{grid-template-areas:"tools"}
+#p-research .gl-tabs [data-glview="weights"],#p-research .gl-tabs [data-glview="tools"]{display:inline-flex!important}
+#p-research .gl-layout .gl-weights .gis-selects{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){#p-gis #gisScreenBody{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:550px){.rasd-dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.rasd-dash-kpi{padding:4px 7px!important}.rasd-dash-kpi span{font-size:10px}.rasd-dash-kpi b{font-size:16px}#p-research .gl-layout .gl-weights .gis-selects{grid-template-columns:minmax(0,1fr)}}
+@media(max-height:600px){.rasd-dash-kpi{padding:3px 6px!important}.rasd-dash-kpi b{font-size:14px}.rasd-dash-kpi span{font-size:10px}#p-src .phead .sub,#p-gis .phead .sub,#p-research .phead .sub{display:none}}
+}
+@media print{.rasd-table-pagination{display:none!important}tr[data-rasd-paged-hidden="true"]{display:table-row!important}}
+</style>
 </head>
 <body>
 <header>
@@ -1659,7 +1703,7 @@ html[dir=ltr] .gl-slide input[type=range],body.en .gl-slide input[type=range]{di
  <div class="phead"><h2 id="gisHead">مستكشف البيانات الجيومكانية</h2><div class="sub" id="gisSub"></div></div>
  <details class="card" id="basinInventory"><summary id="basinInventoryTitle">حالة أسماء الأحواض وملفاتها</summary><a id="basinCSV" href="data/historical-floods/basin-naming-inventory.csv" download></a> · <a id="basinGeo" href="data/historical-floods/basin-naming-inventory.geojson" download></a><p id="basinPending"></p></details><div id="gisStats"></div><div id="gisTabs" role="group" aria-label="GIS explorer"></div><div id="gisPaneTabs" class="gl-tabs"></div><div id="gisScreenBody" data-gis-pane="map"><div id="gisMapFrame" class="card" style="margin:10px 0"><h3 id="gisMapTitle"></h3><div id="gisLocalMap" style="height:clamp(280px,45vh,520px);border-radius:10px;overflow:hidden"></div></div><div id="gisContent"></div></div>
 </section>
-<section class="page" id="p-research"><div class="phead"><h2 id="rsHead">مركز البحث والتحقق</h2><div id="rsSub" class="sub"></div></div><div id="rsTabs" role="group" aria-label="Research sections"></div><div id="rsContent"></div></section>
+<section class="page" id="p-research"><div class="phead"><h2 id="rsHead">مركز البحث والتحقق</h2><div id="rsSub" class="sub"></div></div><div id="rsDashStats" class="rasd-dash-kpis"></div><div id="rsTabs" role="group" aria-label="Research sections"></div><div id="rsContent"></div></section>
 </main>
 
 <div class="modal" id="qrModal"><div class="box">
@@ -3284,9 +3328,9 @@ const SRC=[
  [['التربة (المعتمدة)','Soil (adopted)'],['FAO — خريطة التربة العالمية DSMW (من المشرف) + جدول القوام','FAO Digital Soil Map of the World (DSMW, from the supervisor) + texture table'],'1:5 000 000','—','EPSG:4326',['FAO — استخدام بحثي مع ذكر المصدر','FAO — research use with attribution']],
  [['التربة (بديل)','Soil (alternative)'],['ISRIC SoilGrids','ISRIC SoilGrids'],'250 m','—','EPSG:4326 / Homolosine','CC BY 4.0'],
  [['الجيولوجيا (الصخور)','Geology (lithology)'],['هيئة المساحة الجيولوجية السعودية — KSA_0250K، مقصوصة على المنطقة (من المشرف)','Saudi Geological Survey — KSA_0250K, clipped to the study area (from the supervisor)'],'1:250 000','—',['WGS 84 (EPSG:4326)','WGS 84 (EPSG:4326)'],['حسب شروط الهيئة','SGS terms']],
- [['أمطار المحطات بعد 2018','Gauge rainfall after 2018'],['NOAA NCEI — GSOD: مطار جدة، مكة، منى، عرفات، الطائف (من المشرف)','NOAA NCEI — GSOD: Jeddah KAIA, Makkah, Mina, Arafat, Taif (from the supervisor)'],['نقاط · يومي','points · daily'],['2014 – أغسطس 2025','2014 – Aug 2025'],'WGS 84 (EPSG:4326)',['ملكية عامة (NOAA)','Public domain (NOAA)']],
+ [['أمطار المحطات GSOD','GSOD gauge rainfall'],['NOAA NCEI — GSOD: مطار جدة، مكة، منى، عرفات، الطائف (من المشرف)','NOAA NCEI — GSOD: Jeddah KAIA, Makkah, Mina, Arafat, Taif (from the supervisor)'],['نقاط · يومي','points · daily'],['2014 – أغسطس 2025','2014 – Aug 2025'],'WGS 84 (EPSG:4326)',['ملكية عامة (NOAA)','Public domain (NOAA)']],
  [['أمطار الأقمار الصناعية','Satellite rainfall'],['CHIRPS v2.0 — UCSB CHC','CHIRPS v2.0 — UCSB CHC'],'0.05° (~5 km)',['2014 – أكتوبر 2026','2014 – Oct 2026'],'EPSG:4326','CC BY 4.0'],
- [['نموذج الارتفاع الرقمي (الحالي)','DEM (current)'],['ETOPO5 — NOAA','ETOPO5 — NOAA'],['~9 كم (5′)','~9 km (5′)'],'—','EPSG:4326',['ملكية عامة','Public domain']],
+ [['نموذج الارتفاع الرقمي (خلفية العرض)','DEM (display background)'],['ETOPO5 — NOAA','ETOPO5 — NOAA'],['~9 كم (5′)','~9 km (5′)'],'—','EPSG:4326',['ملكية عامة','Public domain']],
  [['نموذج الارتفاع الرقمي (استلم تجريبيًا)','DEM (received for pilot)'],['FABDEM · University of Bristol','FABDEM · University of Bristol'],'30 m','—',['UTM 37N (EPSG:32637)','UTM 37N (EPSG:32637)'],['CC BY-NC-SA 4.0 · الإصدار غير موثق','CC BY-NC-SA 4.0 · version unconfirmed']],
  [['الأحواض المائية','Watersheds'],['مشتقة من فريق المشروع (DEM)','Derived by the project team (DEM)'],['مضلعات','Polygons'],'—','EPSG:4326','CC BY 4.0'],
  [['توقعات الأمطار (ECMWF، GFS، ICON)','Rain forecasts (ECMWF, GFS, ICON)'],['Open-Meteo','Open-Meteo'],['شبكة 0.5° (عيّنات)','0.5° grid (sampled)'],['مباشر، 7 أيام','Live, 7 days'],'EPSG:4326','CC BY 4.0'],
@@ -3354,9 +3398,12 @@ function drawGSOD(){ const el=$('gsTable'); if(!el) return;
   $('gsNote').innerHTML=t('<b>4 من 8</b> سيول أكّدتها المحطات بمطر 33–86 ملم، والأربعة الباقية عواصف محلية بعيدة عن المحطات الخمس (محطة مكة متوقفة منذ 2018). ⚠️ في GSOD يُسجَّل اليوم الذي لم تُرسل فيه المحطة تقريراً صفراً (العلم I، نحو 92% من الأيام)، فعولج هنا كقيمة مفقودة لا كيوم جاف. CHIRPS اليومي يفوّت معظم أيام المطر (POD 0.27، FAR 0.76) ويتفق شهرياً بدرجة متوسطة (r = 0.59).','<b>4 of 8</b> floods were confirmed by 33–86 mm at a gauge; the other four were localised storms away from the five gauges (the Makkah gauge stopped in 2018). ⚠️ GSOD records days without a report as zero (flag I, ~92 % of days); they are treated here as missing, not dry. Daily CHIRPS misses most rain days (POD 0.27, FAR 0.76); monthly agreement is fair (r = 0.59).');
 }
 let rasdSourceView=0;
+function rasdDashCards(items){return items.map(([v,l])=>`<div class="rasd-dash-kpi card"><span>${l}</span><b class="num">${v}</b></div>`).join('');}
 function rasdSourceTabs(){
  const page=$('p-src'),cards=Array.from(page.querySelectorAll(':scope > .card'));if(cards.length!==3)return;
  let bar=$('rasdSourceTabs');if(!bar){bar=document.createElement('div');bar.id='rasdSourceTabs';bar.className='gl-tabs';bar.setAttribute('role','group');bar.setAttribute('aria-label','Data sections');cards[0].before(bar);}
+ let stats=$('rasdSourceStats');if(!stats){stats=document.createElement('div');stats.id='rasdSourceStats';stats.className='rasd-dash-kpis';bar.before(stats);}
+ stats.innerHTML=rasdDashCards([[SRC.length,t('مصادر البيانات','Datasets')],[R.length,t('محطة تاريخية','Historical gauges')],[D.ahp.length,t('عوامل البحث','Research factors')],['30 m',t('FABDEM · المصدر','FABDEM · source')]]);
  bar.innerHTML=[t('مصادر البيانات','Data sources'),t('بيانات GSOD','GSOD data'),t('العوامل والمراجع','Factors and references')].map((l,i)=>`<button class="btn ${rasdSourceView===i?'on':''}" data-sourceview="${i}" aria-pressed="${rasdSourceView===i}">${l}</button>`).join('');
  cards.forEach((c,i)=>{c.hidden=i!==rasdSourceView;c.classList.add('rasd-source-pane');});
 }
@@ -3642,8 +3689,8 @@ function glDraw(part="weights"){
  if(!GL.raw)glReset();
  const weights=glNormalize(GL.raw);
  const score=GL.scores.every(x=>x!=='')?glWeighted(GL.raw,GL.scores.map(Number)):null;
- return part==="weights"?`<div class="card rs-panel gl-weights"><h3>${t('مختبر رصد — أوزان العوامل العشرة','RASD GeoLab — ten factor weights')}</h3><p class="note">${t('حرّك الشريط وشاهد الخريطة تتغير مباشرة؛ تُطبَّع الأوزان تلقائيًا إلى 100%. السيناريو مستقل ولا يغيّر أوزان المشروع المسجلة.','Drag a slider and watch the map update live; weights auto-normalize to 100%. Scenarios leave the original project weights unchanged.')}</p>
- <div class="gis-selects">${D.ahp.map((x,i)=>{const vals=[...new Set([x.weight_pct,GL.raw[i],...Array.from({length:40},(_,k)=>k+1)])].sort((a,b)=>a-b);return `<label class="gl-slide"><span class="gl-sn">${FN(x)} <span class="gl-stored">(${x.weight_pct}%)</span></span><input type="range" min="0.5" max="40" step="0.5" value="${GL.raw[i]}" data-glweight="${i}" aria-label="${FN(x)}" style="--p:${(GL.raw[i]/40*100).toFixed(1)}%"><b class="gl-nw" data-glnw="${i}">${weights[i].toFixed(1)}%</b></label>`;}).join('')}</div>
+ return part==="weights"?`<div class="card rs-panel gl-weights"><h3>${t('مختبر رصد — أوزان العوامل العشرة','RASD GeoLab — ten factor weights')}</h3><p class="note">${t('اختر رقمًا لكل عامل؛ تتحدث الخريطة ويُطبّع مجموع الأوزان إلى 100%. السيناريو لا يغيّر الأوزان المسجلة.','Select a number for each factor; the map updates and weights normalize to 100%. The scenario leaves stored weights unchanged.')}</p>
+ <div class="gis-selects">${D.ahp.map((x,i)=>{const vals=[...new Set([x.weight_pct,GL.raw[i],...Array.from({length:40},(_,k)=>k+1)])].sort((a,b)=>a-b);return `<label class="gl-number"><span class="gl-sn">${FN(x)}</span><select data-glweight="${i}" aria-label="${FN(x)}">${vals.map(v=>`<option value="${v}" ${v===GL.raw[i]?'selected':''}>${Number(v.toFixed(4))}</option>`).join('')}</select><b class="gl-nw" data-glnw="${i}">${weights[i].toFixed(2)}%</b></label>`;}).join('')}</div>
  <div class="rs-actions"><button class="btn" data-glreset="true">${t('استعادة أوزان المشروع الأصلية','Restore original project weights')}</button><span class="note">${t('المجموع بعد التطبيع','Normalized total')}: ${weights.reduce((a,b)=>a+b,0).toFixed(2)}%</span></div>
  <p class="note">${t('اختيار الأوزان مباشرة ليس فحص اتساق AHP؛ نسبة CR تتطلب مصفوفة مقارنات زوجية مستقلة.','Direct weight selection is not an AHP consistency test; CR requires an independent pairwise comparison matrix.')}</p></div>`:
  `<div class="card rs-panel"><h3>${t('اختبار WLC لخلية واحدة','Single-cell WLC test')}</h3><p class="note">${t('اختر درجات التصنيف (1–5) لجميع العوامل لاختبار تأثير الأوزان. لا تُستنتج قيم مكانية ولا احتمالات سيول تلقائيًا.','Choose classified scores (1–5) for every factor to test the weights. No geographic values or flood probabilities are inferred.')}</p><div class="gis-selects">${D.ahp.map((x,i)=>`<label>${FN(x)}<select data-glscore="${i}"><option value="">—</option>${[1,2,3,4,5].map(v=>`<option value="${v}" ${String(v)===GL.scores[i]?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div><p role="status"><b>${score===null?t('اختر جميع درجات التصنيف','Select all ten scores'):`${t('متوسط موزون تجريبي','Experimental weighted mean')}: ${score.toFixed(3)} / 5`}</b></p></div>
@@ -3698,7 +3745,7 @@ function glSpatialPanel(){
 <div class="gis-selects gl-layer-primary"><label>${t('الطبقة','Layer')}<select id="glMapLayer"><option value="fsi" ${GLS.layer==='fsi'?'selected':''}>${label}</option>${GLRF.model?'<option value="rf" '+(GLS.layer==='rf'?'selected':'')+'>'+t('درجة RF غير معايرة','Uncalibrated RF score')+'</option><option value="disagree" '+(GLS.layer==='disagree'?'selected':'')+'>'+t('فرق الدرجات التجريبي','Experimental score disagreement')+'</option>':''}<option value="buffer" ${GLS.layer==='buffer'?'selected':''}>${t('نطاق حول الأودية (مسافة)','Stream proximity buffer')}</option>${D.ahp.map((f,i)=>`<option value="${i}" ${String(GLS.layer)===String(i)?'selected':''}>${FN(f)}</option>`).join('')}</select></label></div> <div id="glMapStatus" class="note" role="status">${t('تحميل البيانات الجغرافية…','Loading geographic data…')}</div>
  <canvas id="glMap" width="720" height="766" class="gl-map-canvas" aria-label="${t('خريطة قابلة للاستعلام','Queryable map')}"></canvas>
  <div style="display:flex;gap:8px;flex-wrap:wrap">${glPalette.slice(1).map((x,i)=>`<span style="display:inline-flex;gap:5px;align-items:center"><i style="width:14px;height:14px;background:${x};border-radius:3px"></i>${i+1}</span>`).join('')}</div>
- <p class="note gl-attribution">FABDEM · Hawker et al. (2022) · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="https://github.com/nawaf-almarwaee/RASD/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">${t('المصادر والتعديلات','Sources and adaptations')}</a></p> <details class="gl-map-tools"><summary>${t('أدوات الخريطة والطبقات','Map tools and layers')}</summary> <div class="gis-selects">
+ <p class="note gl-attribution">FABDEM · Hawker et al. (2022) · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · <a href="https://github.com/nawaf-almarwaee/RASD/blob/main/LICENSE-DATA.md" target="_blank" rel="noopener">${t('المصادر والتعديلات','Sources and adaptations')}</a></p> </div><div class="card rs-panel gl-tools"><h3>${t('أدوات واستعلام الخريطة','Map tools & identify')}</h3><details class="gl-map-tools"><summary>${t('أدوات الخريطة والطبقات','Map tools and layers')}</summary> <div class="gis-selects">
  <label>${t('الشفافية %','Opacity %')}<select id="glMapAlpha">${[20,40,60,80,100].map(v=>`<option ${v===GLS.alpha?'selected':''}>${v}</option>`).join('')}</select></label>
  <label>${t('مسافة النطاق حول الأودية (م)','Stream buffer distance (m)')}<select id="glBuffer">${[100,250,500,1000].map(v=>`<option ${v===GLS.buffer?'selected':''}>${v}</option>`).join('')}</select></label>
  <label>${t('سيناريو معدل الأمطار السنوي %','Annual rainfall scenario %')}<select id="glRainPct">${[50,75,90,100,110,125,150,200].map(v=>`<option ${v===GLS.rainPct?'selected':''}>${v}</option>`).join('')}</select><span class="note">${t('تجربة حساسية CHIRPS وليست توقعًا لعاصفة.','CHIRPS sensitivity only, not a storm forecast.')}</span></label>
@@ -3756,6 +3803,7 @@ async function glRender(){
  const canvas=document.getElementById('glMap');if(!canvas)return;if(['rf','disagree'].includes(GLS.layer)){canvas.width=360;canvas.height=383;}else{canvas.width=720;canvas.height=766;}await glLoadSpatial();if(!canvas.isConnected)return;
  const status=document.getElementById('glMapStatus');if(!GLS.packed){status.textContent=t('تعذر تحميل الطبقة: ','Could not load raster: ')+GLS.error;return;}
  const m=GLS.manifest,w=m.width,h=m.height,n=w*h,view=glView(w,h),weights=glNormalize(GL.raw);
+ const stats=$('rsDashStats');if(stats){const values=stats.querySelectorAll('b');if(values.length===4){values[1].textContent=Number(m.common_valid_cells).toLocaleString('en-US');values[2].textContent=m.coverage_pct.toFixed(2)+'%';}}
  const ctx=canvas.getContext('2d'),cw=canvas.width,ch=canvas.height,im=ctx.createImageData(cw,ch),out=im.data;
  const colors=glPalette.map(c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]);
  const opacity=GLS.alpha/100,base=[16,31,46];
@@ -3878,12 +3926,13 @@ function drawResearch(){
  const host=$('rsContent');if(!host)return;
  $('rsHead').textContent=t('مركز البحث والتحقق','Research & validation centre');
  $('rsSub').textContent=t('تجارب قابلة لإعادة الإنتاج مع فصل واضح بين النتائج التجريبية والاعتماد العلمي.','Reproducible experiments with a clear separation between experimental results and scientific approval.');
+ $('rsDashStats').innerHTML=rasdDashCards([[D.ahp.length,t('عوامل التحليل','Analysis factors')],[GLS.packed?Number(GLS.manifest.common_valid_cells).toLocaleString('en-US'):'—',t('خلايا مكتملة · 250م','Complete cells · 250 m')],[GLS.packed?GLS.manifest.coverage_pct.toFixed(2)+'%':'—',t('التغطية المشتركة','Common coverage')],[GLRF.report?GLRF.report.rfRoc.auc.toFixed(3):t('تجريبي','Experimental'),t('GeoAI · AUC تجريبي','GeoAI · experimental AUC')]]); 
  $('rsTabs').innerHTML=[['validation',t('التحقق العلمي','Scientific validation')],['workspace',t('مساحة الباحث','Research workspace')],['geolab',t('مختبر رصد GIS','RASD GeoLab')]].map(([k,l])=>`<button class="btn ${RS.view===k?'on':''}" data-rview="${k}" aria-pressed="${RS.view===k}">${l}</button>`).join('');
  const opts=(values,sel)=>values.map(([k,v])=>`<option value="${gisEsc(k)}" ${String(k)===String(sel)?'selected':''}>${gisEsc(v)}</option>`).join('');
  const ctrl=`<div class="card rs-panel"><h3>${t('إعداد تجربة','Configure experiment')}</h3><div class="gis-selects"><label>${t('طريقة التحليل','Analysis method')}<select id="rsMethod">${opts([['climate',rsMethod('climate')],['sensitivity',rsMethod('sensitivity')]],RS.method)}</select></label>${RS.method==='climate'?`<label>${t('سنة نهاية التدريب','Training cutoff year')}<select id="rsCut">${opts(Array.from({length:24},(_,i)=>[1980+i,1980+i]),RS.cut)}</select></label><label>${t('محطة الاختبار','Test gauge')}<select id="rsTarget">${opts([['all',t('كل المحطات','All gauges')],...R.map(s=>[s.code,SN(s.code)+' · '+s.code])],RS.target)}</select></label>`:`<label>${t('العامل المختار','Factor')}<select id="rsFactor">${opts(D.ahp.map((x,i)=>[i,FN(x)]),RS.factor)}</select></label><label>${t('التغيير النسبي % (±20)','Relative perturbation % (±20)')}<select id="rsDelta">${opts(Array.from({length:41},(_,i)=>[i-20,i-20]),RS.delta)}</select></label>`}</div><div class="rs-actions"><button class="btn rs-primary" data-ract="run">${t('تشغيل التحليل التجريبي','Run experimental analysis')}</button></div>${RS.view==='validation'?'<p role="status">'+gisEsc(RS.notice)+'</p>':''}${RS.run?`<div class="rs-output">${rsResult(RS.run)}</div>`:''}</div>`;
  if(RS.view==='geolab'){
- const tabs=[['map',t('الخريطة والأوزان','Map and weights')],['weights',t('الأوزان','Weights')],['ahp',t('مصفوفة AHP','AHP matrix')],['rf',t('GeoAI والتحقق','GeoAI & validation')],['cell',t('اختبار WLC','WLC test')]];
- host.innerHTML='<div class="gl-tabs" role="group" aria-label="GeoLab tools">'+tabs.map(([k,l])=>`<button class="btn ${GL.view===k?'on':''}" data-glview="${k}" aria-pressed="${GL.view===k}">${l}</button>`).join('')+'</div><div class="gl-body">'+(['map','weights'].includes(GL.view)?`<div class="gl-layout" data-glmode="${GL.view}">${glSpatialPanel()}${glDraw()}</div>`:GL.view==='ahp'?glAHPPanel():GL.view==='rf'?glRFPanel():glDraw('cell'))+'</div>';requestAnimationFrame(rasdFitWorkPages);glRender();return;}
+ const tabs=[['map',t('الخريطة','Map')],['weights',t('الأوزان','Weights')],['tools',t('الأدوات','Tools')],['ahp',t('مصفوفة AHP','AHP matrix')],['rf',t('GeoAI والتحقق','GeoAI & validation')],['cell',t('اختبار WLC','WLC test')]];
+ host.innerHTML='<div class="gl-tabs" role="group" aria-label="GeoLab tools">'+tabs.map(([k,l])=>`<button class="btn ${GL.view===k?'on':''}" data-glview="${k}" aria-pressed="${GL.view===k}">${l}</button>`).join('')+'</div><div class="gl-body">'+(['map','weights','tools'].includes(GL.view)?`<div class="gl-layout" data-glmode="${GL.view}">${glSpatialPanel()}${glDraw()}</div>`:GL.view==='ahp'?glAHPPanel():GL.view==='rf'?glRFPanel():glDraw('cell'))+'</div>';requestAnimationFrame(rasdFitWorkPages);glRender();return;}
  if(RS.view==='validation'){
  const pages=[['factors',t('العوامل والاعتماد','Factors & readiness'),rsReadiness()],['intake',t('البيانات والحدود','Data & boundary'),rsGisIntake()],['hydro',t('الهيدرولوجيا','Hydrology'),rsHydroPilot()],['experiment',t('التجارب','Experiments'),ctrl+rsExtraPanel()]];
  host.innerHTML='<div class="gl-tabs" role="group" aria-label="Validation sections">'+pages.map(([k,l])=>`<button class="btn ${GL.validationView===k?'on':''}" data-glvalidation="${k}" aria-pressed="${GL.validationView===k}">${l}</button>`).join('')+'</div><div class="gl-body">'+pages.find(([k])=>k===GL.validationView)[2]+'</div>';return;}
@@ -3892,7 +3941,7 @@ function drawResearch(){
 }
 function rasdFitGeoLabMap(){
  const panel=document.querySelector('#p-research.on #glSpatialPanel'),canvas=document.getElementById('glMap');if(!panel||!canvas||!panel.clientHeight)return;
- const remaining=panel.clientHeight-canvas.offsetTop-58;
+ const remaining=panel.clientHeight-(canvas.getBoundingClientRect().top-panel.getBoundingClientRect().top)-62;
  canvas.style.setProperty('--gl-fit-height',Math.max(64,Math.floor(remaining))+'px');
 }
 function rasdFitWorkPages(){
@@ -3904,6 +3953,27 @@ function rasdFitWorkPages(){
 }
 window.addEventListener('resize',rasdFitWorkPages);window.visualViewport?.addEventListener('resize',rasdFitWorkPages);
 document.addEventListener('DOMContentLoaded',()=>{const ob=new MutationObserver(()=>requestAnimationFrame(rasdFitWorkPages));document.querySelectorAll('#p-src,#p-research,#p-gis').forEach(page=>ob.observe(page,{attributes:true,attributeFilter:['class']}));if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(rasdFitWorkPages));const header=document.querySelector('header');if(header)ro.observe(header);}requestAnimationFrame(rasdFitWorkPages);});
+
+function rasdPaginateWorkTables(){
+ const page=document.querySelector('#p-src.on,#p-gis.on,#p-research.on');if(!page)return;
+ for(const table of page.querySelectorAll('table')){
+  if(table.getBoundingClientRect().width===0||table.closest('[hidden]'))continue;
+  const rows=Array.from(table.querySelectorAll('tr')).filter(r=>r.querySelector('td'));
+  const old=table.nextElementSibling;let controls=old?.classList.contains('rasd-table-pagination')?old:null;
+  const limit=window.innerHeight<650?4:window.innerHeight<850?6:8;
+  if(rows.length<=limit){rows.forEach(r=>r.removeAttribute('data-rasd-paged-hidden'));controls?.remove();continue;}
+  let index=Math.min(Number(table.dataset.rasdTablePage||0),Math.ceil(rows.length/limit)-1);
+  if(!controls){controls=document.createElement('div');controls.className='rasd-table-pagination';table.after(controls);controls.innerHTML='<button type="button" class="btn" data-dir="-1"></button><span role="status"></span><button type="button" class="btn" data-dir="1"></button>';controls.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;table.dataset.rasdTablePage=String(Math.max(0,Number(table.dataset.rasdTablePage||0)+Number(b.dataset.dir)));rasdPaginateWorkTables();});}
+  table.dataset.rasdTablePage=index;rows.forEach((row,i)=>row.setAttribute('data-rasd-paged-hidden',String(i<index*limit||i>=(index+1)*limit)));
+  const [prev,next]=controls.querySelectorAll('button'),info=controls.querySelector('span');prev.disabled=index===0;next.disabled=(index+1)*limit>=rows.length;
+  const left=t('السابق','Previous'),right=t('التالي','Next'),msg=(index*limit+1)+'–'+Math.min((index+1)*limit,rows.length)+' / '+rows.length;
+  if(prev.textContent!==left)prev.textContent=left;if(next.textContent!==right)next.textContent=right;if(info.textContent!==msg)info.textContent=msg;
+ }
+}
+let rasdPageFrame;function rasdRefreshPaging(){cancelAnimationFrame(rasdPageFrame);rasdPageFrame=requestAnimationFrame(rasdPaginateWorkTables);}
+document.addEventListener('DOMContentLoaded',()=>{const o=new MutationObserver(rasdRefreshPaging);for(const p of document.querySelectorAll('#p-src,#p-gis,#p-research'))o.observe(p,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});rasdRefreshPaging();});
+window.addEventListener('resize',rasdRefreshPaging);
+
 function rsEnsure(){if(!RS.run||JSON.stringify(RS.run.config)!==JSON.stringify(rsConfig())){RS.notice=t('شغّل التحليل بالإعدادات الحالية أولًا','Run the current configuration first');drawResearch();return false;}return true;}
 function rsRows(run){
  const r=run.result;
