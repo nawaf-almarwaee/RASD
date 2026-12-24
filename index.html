@@ -996,44 +996,6 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
  @media(max-width:560px){.rs-panel{padding:12px}.rs-saved>div{display:grid;grid-template-columns:1fr 1fr}.rs-saved b,.rs-saved small{grid-column:1/-1}.rs-saved small{overflow-wrap:normal}.rs-output .gis-table{min-width:0;table-layout:fixed}.rs-output .gis-table th,.rs-output .gis-table td{padding:6px 4px;font-size:11px;overflow-wrap:anywhere}.rs-chart>div{grid-template-columns:86px minmax(0,1fr) 48px;font-size:12px}}
 }
 @media screen{
- body.atHome{overflow:hidden}
- #welcome:not([hidden]){display:flex;position:fixed;inset:0;z-index:20000;isolation:isolate;background:#061520;color:#f2fcfc;flex-direction:column;overflow:auto}
- #introMap{position:absolute;inset-block:0;left:0;width:61%;z-index:-2;background:radial-gradient(ellipse,#124252,#061520 80%)}
- html[dir=ltr] #introMap{left:auto;right:0}
- #introMap .leaflet-tile-pane{filter:grayscale(.67) brightness(.58) contrast(1.12)}
- #introMap .leaflet-control-attribution{background:#071622d9;color:#b1c9d1;font-size:10px}
- #introMap .leaflet-control-attribution a{color:#88e2d8}
- #introMap .leaflet-control-zoom{margin:0 24px 125px;box-shadow:none}
- #introMap .leaflet-control-zoom a{background:#0c2636;color:white;border-color:#406170}
- #introMap .leaflet-tooltip{background:#071b29ed;border:1px solid #456671;color:#fff;border-radius:8px;font-family:inherit;font-size:13px;font-weight:600}
- #introMap .leaflet-tooltip:before{display:none}
- #introMap:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:850;background:linear-gradient(to left,#061520,#061520eb 5%,transparent 41%),linear-gradient(#061520dc,transparent 20%,transparent 82%,#06152088)}
- [dir=ltr] #introMap:after{transform:scaleX(-1)}
- .introBar,.introLinks,.introActions,.introIdentity,#introStats{display:flex;align-items:center}
- .introBar{justify-content:space-between;padding:24px 5.5vw;gap:14px;pointer-events:none}
- .introBar button{pointer-events:auto}
- .introIdentity{gap:10px;font-size:28px}
- #introLogo svg{display:block;width:43px;height:43px}
- #welcome button{font:600 15px/1.5 inherit;font-family:inherit;font-weight:600;font-size:15px;background:#0c2432dd;color:#e4f7fa;border:1px solid #426170;border-radius:10px;cursor:pointer;padding:10px 18px}
- #welcome button:hover{border-color:#61edda;color:#fff}
- .introLinks,.introActions{gap:12px;flex-wrap:wrap}
- .introCopy{margin-block:auto;padding:30px 0 9vh;margin-inline-start:6vw;width:40%;pointer-events:none}
- .introCopy button{pointer-events:auto}
- .introKau{color:#7ae0ce;font-size:16px;font-weight:600}
- .introCopy h1{font-size:clamp(40px,4.1vw,74px);font-weight:750;line-height:1.34;margin:20px 0 14px;letter-spacing:0}
- .introCopy h1 span{display:block;color:#61decd}
- .introCopy p{font-size:clamp(16px,1.4vw,21px);line-height:1.9;color:#bed1dc;max-width:32em;margin:0 0 28px}
- #welcome .introActions button{padding:13px 24px;font-size:16px}
- #welcome #enterMap{background:#56e1cb;color:#06252d;border-color:#56e1cb}
- #welcome #enterMap:hover{background:#8bf7e5}
- #introStats{margin:38px 0 24px;gap:0}
- #introStats div{display:grid;gap:2px;padding-inline:clamp(14px,2vw,38px);border-inline-start:1px solid #31505a}
- #introStats div:first-child{padding-inline-start:0;border:0}
- #introStats b{font-size:clamp(22px,2.2vw,36px);line-height:1.4;direction:ltr;unicode-bidi:isolate;text-align:center}
- #introStats span{font-size:14px;color:#b8ced6;text-align:center}
- #introNote{color:#9fb9c4;font-size:13px;line-height:1.8}
- #welcome #introReset{position:absolute;inset-inline-end:24px;bottom:57px;font-size:13px}
- [dir=ltr] #introMap .leaflet-control-zoom{margin-bottom:115px}
  header .brand{cursor:pointer}
  header .upd{margin-inline-start:auto!important}
  header .hbtn svg{display:block;width:17px;height:17px}
@@ -1060,23 +1022,6 @@ body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-o
  #p-ov .maptop{justify-content:flex-start}
  }
  @media(max-width:900px){
- #introMap{width:100%;height:44svh;inset-block-start:auto;bottom:auto;top:0}
- #introMap:after{height:44svh;background:linear-gradient(#061520bb,transparent 25%,transparent 68%,#061520)}
- .introBar{padding:12px 5%;height:68px;flex:none}
- .introCopy{padding:0 6% 26px;margin:calc(41svh - 68px) 0 0;width:100%}
- .introCopy h1{font-size:clamp(32px,6vw,44px);margin:8px 0}
- .introCopy p{font-size:16px;line-height:1.7;margin:0 0 16px}
- .introKau{font-size:14px}
- #introStats{margin:20px 0 14px;justify-content:space-between}
- #introStats div{flex:1;padding-inline:6px}
- #introStats span{font-size:12px}
- #introStats b{font-size:clamp(17px,5vw,21px);white-space:nowrap}
- #introNote{font-size:12px}
- #welcome .introActions button{padding:11px 12px;font-size:14px;flex:auto}
- #welcome .introLinks button{font-size:13px;padding:7px 10px}
- #welcome #introReset{top:calc(44svh - 73px);bottom:auto;inset-inline-end:16px;padding:6px 10px}
- #introMap .leaflet-control-zoom,[dir=ltr] #introMap .leaflet-control-zoom{margin:0 10px 94px}
- #introMap .leaflet-control-attribution{font-size:9px;margin-bottom:29px}
  #p-ov .maptop #baseSeg{width:auto!important;order:0;flex:1;display:flex}
  #p-ov .maptop #baseSeg button{padding:5px!important;font-size:12px!important;white-space:nowrap}
  #p-ov .maptop #gsWrap{flex:1 0 100%;width:100%;order:3}
@@ -1117,9 +1062,7 @@ html,body{max-width:100%;overflow-x:hidden} header{padding-inline:8px!important;
 @media screen and (max-width:360px){header .upd .hbtn{min-width:30px!important;padding:4px!important} #p-ov>.g4 .kpi .hd>span[data-i]{font-size:10px!important} #p-ov .maptop #modelSeg button{font-size:10px!important}}
 </style>
 <style id="mobile-fix-v2">
-#welcome #enterWeather{display:flex;align-items:center;justify-content:center;background:#102b38;color:#d7f5f1;border:1px solid #38616d;border-radius:12px;padding:13px 24px;font-weight:600;text-decoration:none}
 @media screen and (max-width:760px){
-#welcome .introActions{display:grid;grid-template-columns:1fr 1fr;gap:8px} #welcome #enterWeather{grid-column:1/-1;padding:11px 12px;font-size:14px} #welcome .introActions button{min-width:0}
 body.ovon #p-ov.on{height:auto!important;min-height:0!important;overflow:visible!important} body.ovon main{height:auto!important;max-height:none!important;overflow:visible!important} body.ovon{height:auto!important;overflow-y:auto!important} #p-ov>.g3{flex:0 0 auto!important;min-height:0!important} #p-ov>.g3>.card{height:auto!important} #p-ov #stage{height:clamp(320px,48svh,480px)!important;min-height:0!important;flex:0 0 auto!important} #p-ov .mapcard{overflow:visible!important} #p-ov #player{bottom:22px!important} header #nav{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start;gap:3px!important;overflow:visible!important} header #nav button{font-size:11px!important;min-height:30px;padding:5px 7px!important}
 }
 </style><style id="mobile-map-tools">
@@ -1142,9 +1085,6 @@ header #projBox{display:flex!important;position:static!important;inset:auto;tran
 header #projBox>div{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
 header .brand,header .upd{flex:0 0 auto}
 header .upd{margin-inline-start:auto!important}
-.introBar .project-credit{flex:1 1 0;max-width:680px;padding:0 8px}
-.introBar .introIdentity,.introBar .introLinks{flex:0 0 auto}
-.introCopy a{pointer-events:auto;touch-action:manipulation}
 @media screen and (min-width:1700px){header{min-height:84px}}
 @media screen and (max-width:1099.98px){
  header{flex-wrap:wrap!important;position:relative!important}
@@ -1154,28 +1094,13 @@ header .upd{margin-inline-start:auto!important}
  header #nav{order:3;flex:1 0 100%;width:100%}
 }
 @media screen and (max-width:900px){
- #welcome .introBar{order:0;height:auto;flex-wrap:wrap;padding:12px 4%;gap:10px;background:#061520}
- #welcome .introBar .project-credit{order:2;flex:1 0 100%;max-width:none;padding:8px 0 0;border-top:1px solid #274452}
- #welcome .introBar .introLinks{margin-inline-start:auto}
- #welcome #introMap{position:relative;inset:auto;order:1;width:100%;height:clamp(250px,38svh,410px);flex:none;z-index:0}
- #welcome #introMap:after{height:100%}
- #welcome #introMap .leaflet-control-zoom{margin:0 12px 15px}
- #welcome #introMap .leaflet-control-attribution{margin-bottom:0}
- #welcome #introReset{order:2;position:relative;inset:auto;align-self:flex-end;margin:8px 5% 0;font-size:12px}
- #welcome .introCopy{order:3;margin:0;width:100%;padding:10px 6% 26px}
 }
 @media screen and (max-width:390px){
  header .upd{gap:3px!important}
  header .upd .hbtn{min-width:28px!important;padding:4px!important}
- #welcome .introBar .introLinks{gap:5px}
- #welcome .introBar .introLinks button{padding:6px 8px}
 }
 </style><style id="rasd-overview-repair">
 /* A single overview-specific layout. The same styles are not included in reportShell(). */
-#welcome #introStats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:12px 0!important}
-#welcome #introStats div{border:1px solid #31505a;border-radius:10px;padding:8px}
-#welcome #introStats b{font-size:clamp(18px,2vw,28px)}
-#welcome #modernRainLink{display:inline-flex;border:1px solid #38616d;border-radius:10px;padding:8px;text-decoration:none}
 #p-team .phead{text-align:center}#p-team .phead .sub{text-align:center;margin-inline:auto}
 #p-ov .mapcard{min-width:0!important;display:flex;flex-direction:column}
 #p-ov .maptop{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;margin:0 0 6px!important;min-width:0}
@@ -1295,24 +1220,10 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
 <style id="source-layer-ui">#p-ov .maptop #chips:not([hidden]){scrollbar-color:#38616d #0a202b}#p-ov .maptop #chips::-webkit-scrollbar-track{background:#0a202b}#p-ov .maptop #chips::-webkit-scrollbar-thumb{background:#38616d;border-radius:5px}#p-ov .mapcard>.legbar #geoRefLegend,#p-ov .mapcard>.legbar #soilRefLegend{width:100%;flex:1 0 100%!important}#p-ov .mapcard>.legbar #geoRefLegend span,#p-ov .mapcard>.legbar #soilRefLegend span{font-size:10.5px;white-space:normal}</style>
 <style id="supervisor-update">
 #dashboardBar{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:11px;color:var(--mut,#a8bdc9);padding:3px 6px;flex-wrap:wrap} #dashboardBar>div,.floodLinks,#pageActions{display:flex;gap:8px;flex-wrap:wrap} #pageActions[hidden]{display:none!important} #pageActions{justify-content:flex-end;margin-bottom:6px} #pageActions button,#dashboardBar button,.floodLinks a,.floodLinks button,#basinInventory a{border:1px solid #38616d;background:#102b38;color:#d7f5f1;border-radius:8px;padding:7px 12px;cursor:pointer;text-decoration:none;font:inherit} #pageClose,#pageBack,#layersClose,.radarInfo .rx,#qrClose,body.mapExpanded #mapExpand{background:#7f2630!important;color:#fff!important;border-color:#fd7777!important} #projBox .p3{line-height:1.3} #floodRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;margin:12px 0} .floodArchive{padding:16px;display:block!important} .floodRow{border:1px solid #38616d;border-radius:10px;padding:12px;overflow-wrap:anywhere} .floodRow h3{font-size:15px} .floodRow p{line-height:1.6} .floodRow a,.floodArchive a{color:#5eead4} #floodQuery{background:#102b38;color:white;border:1px solid #38616d;padding:9px;border-radius:8px;width:min(100%,420px);display:block;margin:8px 0} #floodSummary,#floodStatus,#basinPending{margin:8px 0;font-size:12px} #floodRefs li{overflow-wrap:anywhere;margin-bottom:7px} #basinInventory{padding:12px} #p-floods{overflow:auto} #welcome[hidden]{display:none!important} @media screen and (min-width:1100px){html body #p-ov.on,html body.uiz #p-ov.on{grid-template-rows:auto auto minmax(0,1fr)!important;grid-template-areas:"notice notice notice" "k m w" "g m w"!important} #dashboardBar{grid-area:notice}}
-</style><style id="header-navigation-splash">
-#pageActions{justify-content:flex-start} #pageClose[hidden]{display:none!important} header .upd #pageClose{white-space:nowrap;min-width:max-content!important;border:1px solid #fd7777!important} #pageClose:focus-visible,#pageBack:focus-visible{outline:2px solid #5fe0cf;outline-offset:2px} .project-credit .pteam{display:block;white-space:normal!important;line-height:1.45!important;overflow-wrap:anywhere} .pteam .credit-supervisor{display:inline-block;max-width:100%} .pteam .credit-students{display:inline} .pteam .credit-divider{padding-inline:3px;opacity:.6} #welcome .introLinks,#welcome .introActions,#welcome #introReset,#welcome .leaflet-control-container{display:none!important} #welcome #introMap{pointer-events:none!important} @media screen and (max-width:760px){header .upd{max-width:100%;flex-wrap:wrap!important}#pageClose{min-height:36px}} @media print{#pageActions,#pageClose{display:none!important}}
+</style><style id="header-navigation">
+#pageActions{justify-content:flex-start} #pageClose[hidden]{display:none!important} header .upd #pageClose{white-space:nowrap;min-width:max-content!important;border:1px solid #fd7777!important} #pageClose:focus-visible,#pageBack:focus-visible{outline:2px solid #5fe0cf;outline-offset:2px} .project-credit .pteam{display:block;white-space:normal!important;line-height:1.45!important;overflow-wrap:anywhere} .pteam .credit-supervisor{display:inline-block;max-width:100%} .pteam .credit-students{display:inline} .pteam .credit-divider{padding-inline:3px;opacity:.6} @media screen and (max-width:760px){header .upd{max-width:100%;flex-wrap:wrap!important}#pageClose{min-height:36px}} @media print{#pageActions,#pageClose{display:none!important}}
 </style></head>
 <body>
-<section id="welcome" hidden aria-labelledby="welcomeTitle">
- <div id="introMap"></div>
- <div class="introBar"><div class="introIdentity"><div id="introLogo"></div><strong data-i="brand">رَصْد</strong></div>
- <div class="proj project-credit" id="introProjBox"></div>
- <div class="introLinks"><button id="introGuide"></button><button id="introLang"></button></div></div>
- <div class="introCopy">
-  <h1 id="welcomeTitle"></h1>
-  <p id="introDesc"></p>
-  <div class="introActions"><button id="enterMap"></button><button id="enterTeam"></button><a id="enterWeather" href="#p=ov" style="position:relative;z-index:20;pointer-events:auto;touch-action:manipulation">الطقس المباشر</a></div>
-  <div id="introStats"></div><p id="modernRecordNote" style="font-size:13px;color:#b8ced6;margin:0 0 12px"></p>
-  <small id="introNote"></small><aside id="officialNotice" role="note" style="margin-top:8px;background:rgba(16,42,55,.88);color:#b9cdd6;border:1px solid #355665;border-radius:8px;padding:7px 10px;font-size:11px;line-height:1.5;font-weight:500">تنبيه: رَصْد منصة بحثية لدعم القرار ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والمديرية العامة للدفاع المدني.</aside>
- </div>
- <button id="introReset"></button>
-</section>
 <header>
   <div class="brand">
     <svg viewBox="0 0 40 40"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5fe0cf"/><stop offset="1" stop-color="#12a39a"/></linearGradient></defs>
@@ -1745,7 +1656,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.
 function navMoreLbl(){ const b=document.querySelector('#navDD button.on'); $('navMoreT').textContent=b?b.textContent:t('الصفحات','Pages'); $('navMore').classList.toggle('on',!!b); }
 function showPage(p){
   if(!$('p-'+p)) return; if(p!==curPage&&!returningPage) pageTrail.push(curPage);
-  leaveHome();setDrawer(p==='ov'&&!isCompactUI());
+  setDrawer(p==='ov'&&!isCompactUI());
   $('pageActions').hidden=p==='ov'; $('pageClose').hidden=p==='ov'; document.body.classList.remove('mapExpanded');
   curPage=p;
   document.querySelectorAll('#nav button[data-p]').forEach(x=>x.classList.toggle('on',x.dataset.p===p)); try{navMoreLbl();}catch(e){}
@@ -3368,7 +3279,7 @@ function fitOv(){ uiZoom(); try{ requestAnimationFrame(fitArrive); }catch(e){} c
   try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); try{ map.setMinZoom(0); const z0=map.getBoundsZoom(HOME,false,L.point(20,20)); map.setMaxBounds(HOME.pad(0.25)); map.options.maxBoundsViscosity=0.9; map.setMinZoom(Math.max(4,Math.floor((z0-0.5)*4)/4)); }catch(e){} if(!fitOv.done || map.getZoom()>12 || map.getZoom()<map.getMinZoom()){ map.fitBounds(HOME,{padding:[10,10]}); fitOv.done=true; } },80); }catch(e){}
 }
 addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
-function drawCredit(){ for(const pb of [$('projBox'),$('introProjBox')].filter(Boolean)){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
+function drawCredit(){ for(const pb of [$('projBox')].filter(Boolean)){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
     const nm=m=>LANG==='en'?m.name[1]:m.name[0];
     const A=(u,x)=>u?`<a href="${u}" target="_blank" rel="noopener">${x}</a>`:x, nml=m=>`<span class="${m.role[1]==='Supervisor'?'psup':'pstu'}">${A(m.link,nm(m))}</span>`;
     pb.innerHTML=`<div class="p1">${t('منصة علمية لرصد الأمطار ودراسة السيول','Scientific platform for rainfall monitoring and flood research')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم الجيولوجيا والجيوفيزياء','Faculty of Mining — Department of Geology and Geophysics')}</div><div class="p3 pteam">${sup?`<span class="credit-supervisor">${t('بإشراف: ','Supervised by: ')+nml(sup)}</span><span class="credit-divider" aria-hidden="true"> | </span>`:''}<span class="credit-students">${t('الطلاب: ','Students: ')+st.map(nml).join(' · ')}</span></div>`;
@@ -3885,8 +3796,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#p-research [dat
 });
 
 /* RASD entrance and overview controls */
-let introZoom=null,introMap=null, introBounds=null;
-const welcome=$('welcome'),homeBrand=document.querySelector('header .brand');
+const homeBrand=document.querySelector('header .brand');
 const lineIcon=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
 const actions={
  refresh:['تحديث الطقس','Refresh weather','M20 10a8 8 0 1 0-1 7 M20 4v6h-6'],
@@ -3895,72 +3805,28 @@ const actions={
  qrBtn:['رمز QR','QR code','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h4v4h-3 M14 20v1 M21 14v.1'],
  printBtn:['طباعة تقرير PDF','Print PDF report','M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z']
 };
-function homeLabels(){ $('officialNotice').textContent=t('تنبيه: رَصْد منصة بحثية لدعم القرار ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والمديرية العامة للدفاع المدني.','Notice: RASD is a research decision-support platform and does not replace official NCM and Civil Defense warnings.');  $('modernRecordNote').textContent=t('الأمطار الحديثة: GSOD 2014–2025 وCHIRPS 2014–2026 (حتى أكتوبر)، خمس محطات في مكة؛ السجلات غير متصلة.','Modern rainfall: GSOD 2014–2025 and CHIRPS 2014–October 2026, five Makkah stations; discontinuous records.');
+function homeLabels(){
  homeBrand.setAttribute('aria-label',t('العودة إلى النظرة العامة','Back to overview')); supervisorLabels();
  homeBrand.title=homeBrand.getAttribute('aria-label');
  for(const [id,[ar,en,d]] of Object.entries(actions)){
    const btn=$(id);btn.innerHTML=lineIcon(d);btn.title=t(ar,en);btn.setAttribute('aria-label',btn.title);
  }
- $('introLang').textContent=LANG==='ar'?'EN':'عربي';
- $('introGuide').textContent=t('دليل الاستخدام','Guide');
- $('welcomeTitle').innerHTML=t('رَصْد الأمطار<span>ودراسة السيول</span>','Rainfall atlas<span>and flood research</span>');
- $('introDesc').textContent=t('رَصْد يحوّل بيانات الجيولوجيا والمياه والأمطار إلى خرائط لقابلية السيول وتنبيهات بحثية استباقية لدعم القرار. لا يغني عن الإنذارات الرسمية من المركز الوطني للأرصاد والدفاع المدني.','RASD combines geology, water and rainfall data for flood susceptibility mapping and experimental proactive advisories. It does not replace official NCM or Civil Defense warnings.');
- $('enterMap').textContent=t('استكشف المنصة  ←','Explore the map  →'); $('enterWeather').textContent=t('الطقس المباشر','Live weather'); $('enterWeather').onclick=e=>{e.preventDefault();e.stopPropagation();$('enterMap').click();$('rainSeg').querySelector('[data-r="d0"]').click();};
- $('enterTeam').textContent=t('الفريق العلمي','Research team');
- $('introReset').textContent=t('نطاق الدراسة','Study extent');
- const years=R.flatMap(s=>s.years.map(v=>v[0]));
- $('introStats').innerHTML=[[BAS.features.length,t('حوضًا مائيًا','Watersheds')],[R.length+' + 5',t('محطات تاريخية وحديثة','Historical & modern gauges')],[Math.min(...years)+'–2026',t('سجلات الأمطار التاريخية والحديثة (متقطعة)','Historical & modern rainfall (discontinuous)')]].map(([n,label])=>'<div><b>'+n+'</b><span>'+label+'</span></div>').join('');
- $('introNote').textContent=t('منصة بحثية. للتنبيهات الرسمية راجع المركز الوطني للأرصاد والدفاع المدني.','Research platform. Refer to NCM and Civil Defense for official warnings.');
- $('introMap').setAttribute('aria-label',t('خريطة حدود منطقة الدراسة','Study area boundary map'));
  $('layerToggle').innerHTML=lineIcon('M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5')+t('الطبقات','Layers');
  $('layersClose').textContent=t('طبقات الخريطة  ×','Map layers  ×');
  $('gsQ').placeholder=t('ابحث عن مدينة أو محطة أو حوض','Search cities, gauges or basins');
  document.querySelectorAll('#ovTabs button,#gTabs button,#p-ov .rainbar>b,#wCard [data-i],#goAtlas span').forEach(el=>{if(!el.children.length)el.textContent=el.textContent.replace(/^[^a-zA-Z\u0600-\u06ff0-9]+/u,'');});
- introMap?.closePopup();
- introZoom?.setPosition(LANG==='ar'?'bottomleft':'bottomright');
-}
-function resetIntro(){
- if(!introMap||welcome.hidden)return;
- introMap.invalidateSize();
- introMap.fitBounds(introBounds,{paddingTopLeft:[32,innerWidth<=900?68:85],paddingBottomRight:[32,innerWidth<=900?52:68],animate:false});
-}
-function openHome(){
- setDrawer(false);welcome.hidden=false;
- document.body.classList.add('atHome');
- document.querySelector('main').inert=true;document.querySelector('header').inert=true;
- homeLabels();
- if(!introMap){
-  introMap=L.map('introMap',{scrollWheelZoom:false,zoomSnap:.25,zoomControl:false,minZoom:4,maxZoom:12,dragging:false,tapHold:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});
-  // The one-second introduction has no interactive map controls.
-  introBounds=L.geoJSON(D.boundary).getBounds();resetIntro();
-  imagery().addTo(introMap);
-  L.geoJSON(D.boundary,{style:{color:'#b5fff1',weight:2.2,fillColor:'#15b6a1',fillOpacity:.09},interactive:false}).addTo(introMap);
- }
- resetIntro();welcome.scrollTop=0;
-}
-function leaveHome(){
- if(welcome.hidden)return;
- welcome.hidden=true;document.body.classList.remove('atHome');
- document.querySelector('header').inert=false;document.querySelector('main').inert=false;
 }
 function setDrawer(on){
  $('chips').hidden=!on;$('layerToggle').setAttribute('aria-expanded',String(on));
 }
-$('introLogo').innerHTML=homeBrand.querySelector('svg').outerHTML.replaceAll('lg','introGradient');
 homeBrand.tabIndex=0;homeBrand.setAttribute('role','button');
 homeBrand.onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('pageClose').click();homeBrand.focus({preventScroll:true});};
 homeBrand.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();homeBrand.click();}};
-$('introLang').onclick=()=>$('langBtn').click();
-$('introReset').onclick=resetIntro;
-$('enterMap').onclick=()=>{showPage('ov');$('ovTabs').querySelector('[data-t=map]').click();window.scrollTo(0,0);homeBrand.focus({preventScroll:true});};
-$('enterTeam').onclick=()=>{showPage('team');homeBrand.focus({preventScroll:true});};
-$('introGuide').onclick=()=>{$('enterMap').click();setTimeout(()=>$('tourBtn').click(),120);};
 $('layerToggle').onclick=()=>{setDrawer($('chips').hidden);if(!$('chips').hidden&&isCompactUI())$('chips').querySelector('button:not(#layersClose)').focus({preventScroll:true});};
 $('layersClose').onclick=()=>{setDrawer(false);$('layerToggle').focus();};
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('tourBox')){tourI=-1;tourShow();}if(!$('chips').hidden)$('layersClose').click();}});
 document.querySelectorAll('#chips .chip,#goAtlas').forEach(btn=>{if(btn.firstChild.nodeType===3)btn.firstChild.remove();});
-window.addEventListener('resize',resetIntro);
 function declutterStations(){
  const zoom=map.getZoom();
  stLayer.eachLayer(layer=>{const station=R.find(s=>s.lat===layer.getLatLng().lat&&s.lon===layer.getLatLng().lng);if(station)layer.setRadius((4+Math.sqrt(station.mean)/2.2)*(zoom<8?.49:zoom<9?.74:1));});
@@ -4011,19 +3877,12 @@ $('floodDOCX').onclick=async()=>{
 
 /* ---------- init ---------- */
 drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); drawGauge(null); setMode('hist'); renderRisk(); loadWX();
-setInterval(loadWX, 15*60*1000); setTimeout(()=>{if(welcome.hidden)geoLocate(false);},1500); const LocCtl=L.Control.extend({options:{position:'topright'},onAdd(){ const b=L.DomUtil.create('a','leaflet-bar locctl'); b.href='#'; b.title=t('موقعي: انتقل لموقعي واعرض حرارته','My location'); b.innerHTML='📍'; L.DomEvent.on(b,'click',e=>{ L.DomEvent.stop(e); geoLocate(true); }); return b; }});
+setInterval(loadWX, 15*60*1000); setTimeout(()=>geoLocate(false),1500); const LocCtl=L.Control.extend({options:{position:'topright'},onAdd(){ const b=L.DomUtil.create('a','leaflet-bar locctl'); b.href='#'; b.title=t('موقعي: انتقل لموقعي واعرض حرارته','My location'); b.innerHTML='📍'; L.DomEvent.on(b,'click',e=>{ L.DomEvent.stop(e); geoLocate(true); }); return b; }});
 map.addControl(new LocCtl());
 let hidAt=0; document.addEventListener('visibilitychange',()=>{ if(document.hidden){ hidAt=Date.now(); return; } if(hidAt&&Date.now()-hidAt>10*60e3){ try{loadWX();}catch(e){} try{loadRainGrid();}catch(e){} } });
 loadRainGrid(); setInterval(loadRainGrid, 3*60*60*1000);
 let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{drawChart(); if(curPage==='rain')drawRain(); if(curPage==='atlas'){ atMap&&atMap.invalidateSize(); drawAtChart(); } if(curPage==='lab'&&labMap) labMap.invalidateSize();},200);});
-function startIntroSplash(){
- const directPage=new URLSearchParams(location.hash.slice(1)).get('p');
- if(directPage){applyHash();return;}
- if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
- setTimeout(()=>{if(!welcome.hidden)showPage('ov');},3000);
- try{openHome();}catch(e){leaveHome();showPage('ov');}
-}
-showPage('ov'); startIntroSplash(); window.addEventListener('hashchange',applyHash);
+showPage('ov'); applyHash(); window.addEventListener('hashchange',applyHash);
 setInterval(()=>{if(document.querySelector('#chips [data-l=radar].on')&&!plOn)startRadar()},10*60*1000);
 </script><script>
 (function(){const E=id=>document.getElementById(id);let measuring=false,areaMode=false,pts=[],line=L.polyline([],{color:'#5eead4',weight:4}).addTo(map),polygon=L.polygon([],{color:"#5eead4",fillOpacity:.18,interactive:false}).addTo(map);L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
