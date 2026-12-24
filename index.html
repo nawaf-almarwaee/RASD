@@ -1268,6 +1268,86 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
  @media(max-width:480px){#p-src .phead h2,#p-research .phead h2{font-size:16px}.gl-tabs .btn,#rsTabs .btn{font-size:11px;padding:5px 7px}.gl-layout>.rs-panel{padding:8px}.gl-layout h3{font-size:14px}}
 }
 </style>
+<style id="v37-fit">
+/* v3.7: one-screen overview at every size */
+#p-ov>#dashboardBar{display:none!important}
+#p-ov #stage{min-height:200px!important}
+html body #p-ov #stage{overflow:hidden!important}
+/* supervisor = gold on team page */
+html body #p-team .tcard.sup{border-color:#b8913a!important;background:linear-gradient(105deg,#2a2614,#122334 75%)!important;box-shadow:0 0 0 1px #6b5a22 inset}
+html body #p-team .tcard.sup .av{background:linear-gradient(135deg,#ffe08a,#f5c84c)!important;color:#2a2108!important}
+html body #p-team .tcard.sup .tr{color:#f5c84c!important}
+html body #p-team .tcard.sup .tn{color:#ffe7a3!important}
+@media (max-height:400px){html body header{padding-top:3px!important;padding-bottom:3px!important;row-gap:3px!important;gap:4px!important}html body main{padding-top:4px!important;padding-bottom:4px!important}}
+@media (max-height:500px) and (max-width:1099px){
+ html body header #projBox{display:none!important}
+ html body #p-ov #baseSeg{display:none!important}
+ html body #p-ov .rainbar>b{display:none!important}
+ html body #p-ov .ovtabs button{min-height:26px!important;padding:2px 8px!important}
+}
+@media (max-width:300px){ html body header #projBox .p1{font-size:11px!important} html body #p-ov #baseSeg{display:none!important} }
+html body #p-ov #stage #mapTools{max-height:calc(100% - 132px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+html body #p-ov>.g2,html body #p-ov>#credit{display:none!important}
+@media (min-width:1100px) and (min-height:560px){html body #p-ov.on.on,html body.uiz #p-ov.on.on{min-height:0!important}}
+#projBox .p4{font-size:10px;opacity:.75;color:#f3c77b;line-height:1.3;margin-top:1px}
+@media (max-width:899px){
+ #projBox .p1{font-size:13px!important;line-height:1.3!important}
+ #projBox .p2{font-size:11px!important;line-height:1.3!important}
+ #projBox .p3{font-size:11px!important;line-height:1.35!important}
+ #projBox .p4{font-size:9.5px}
+}
+
+/* phones portrait/landscape: everything on one screen */
+@media (max-width:599px), (max-width:1099px) and (max-height:800px){
+ header .upd .hbtn{min-height:30px!important;height:30px!important;min-width:30px!important;padding:0 6px!important;font-size:12px!important}
+ header #qrBtn,header #printBtn,header #fsBtn{display:none!important}
+ header .upd{margin:0!important}
+ #projBox{padding-top:2px!important;padding-bottom:2px!important}
+ #projBox .p1{font-size:12px!important}
+ #projBox .p2,#projBox .p3{font-size:10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ #projBox .p4{font-size:9px!important}
+ #p-ov>.g4{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+ #p-ov>.g4 .kpi{padding:4px 5px!important;min-height:0!important}
+ #p-ov>.g4 .kpi .hd{font-size:9px!important;line-height:1.2!important;white-space:normal!important}
+ #p-ov>.g4 .kpi .v{font-size:13px!important}
+ html body #p-ov.page .mapcard .maphd>h3,html body #p-ov.page .mapcard #gsWrap,html body #p-ov.page .mapcard .maphd .opac{display:none!important}
+ #p-ov .rainbar #modelSeg,#p-ov .rainbar #modelSeg~*,#p-ov .rainbar b:nth-of-type(2){display:none!important}
+ #p-ov .legbar .legrow:nth-child(n+3){display:none!important}
+ #p-ov .legbar{font-size:10px!important}
+}
+@media (max-width:1099px) and (max-height:620px), (max-width:340px){
+ #projBox .p2,#projBox .p3,#projBox .p4{display:none!important}
+ html body #p-ov.page .mapcard .legbar{display:none!important}
+ #p-ov .maphd{row-gap:4px!important}
+}
+@media (max-width:599px), (max-width:1099px) and (max-height:620px){
+ html body #p-ov>.g4{display:none!important}
+}
+
+/* GeoLab presentation layout */
+#p-research:has(.gl-layout) #rsSub{display:none!important}
+#p-research:has(.gl-layout) .phead{margin:0 0 4px!important;padding:0!important}
+#p-research:has(.gl-layout) #rsHead{font-size:18px!important;margin:0!important}
+#p-research:has(.gl-layout) #rsTabs{margin:2px 0 4px!important}
+#p-research:has(.gl-layout) .gl-tabs{margin:0 0 6px!important}
+#p-research:has(.gl-layout) #rsTabs .btn,#p-research:has(.gl-layout) .gl-tabs .btn{padding:4px 12px!important;min-height:30px!important;font-size:13px!important}
+#p-research:has(.gl-layout) #glSpatialPanel>p.note:first-of-type{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:11px!important;opacity:.75}
+#p-research:has(.gl-layout) #glSpatialPanel h3{margin-bottom:2px!important}
+body:has(#p-research.on .gl-layout) #pageActions{position:absolute;left:22px;margin:0!important;z-index:5}
+#p-research:has(.gl-layout) .phead{display:none!important}
+#p-research:has(.gl-layout) #rsTabs{float:left;margin:0 0 6px!important;padding-left:110px}
+#p-research:has(.gl-layout) .gl-body{clear:both}
+#p-research:has(.gl-layout) .gl-layout[data-glmode=map]{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important}
+#p-research:has(.gl-layout) .gl-slide{grid-template-columns:minmax(110px,40%) 1fr 48px}
+.gl-weights .gis-selects{display:flex!important;flex-direction:column!important;gap:7px!important}
+.gl-slide{display:grid!important;grid-template-columns:minmax(120px,38%) 1fr 52px;align-items:center;gap:8px;font-size:13px;margin:0!important}
+.gl-slide .gl-sn{font-weight:600;line-height:1.25}.gl-slide .gl-stored{opacity:.6;font-weight:400;font-size:11px}
+.gl-slide .gl-nw{font-variant-numeric:tabular-nums;color:#5eead4;text-align:end;font-size:14px}
+.gl-slide input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:6px;background:linear-gradient(to left,#2dd4bf var(--p),#22384a var(--p));direction:rtl;cursor:pointer;margin:0}
+html[dir=ltr] .gl-slide input[type=range],body.en .gl-slide input[type=range]{direction:ltr;background:linear-gradient(to right,#2dd4bf var(--p),#22384a var(--p))}
+.gl-slide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#e6fffb;border:3px solid #14b8a6;box-shadow:0 1px 4px #0008}
+.gl-slide input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#e6fffb;border:3px solid #14b8a6}
+</style>
 </head>
 <body>
 <header>
@@ -3333,10 +3413,15 @@ function fitOv(){ uiZoom(); try{ requestAnimationFrame(fitArrive); }catch(e){} c
   try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); try{ map.setMinZoom(0); const z0=map.getBoundsZoom(HOME,false,L.point(20,20)); map.setMaxBounds(HOME.pad(0.25)); map.options.maxBoundsViscosity=0.9; map.setMinZoom(Math.max(4,Math.floor((z0-0.5)*4)/4)); }catch(e){} if(!fitOv.done || map.getZoom()>12 || map.getZoom()<map.getMinZoom()){ map.fitBounds(HOME,{padding:[10,10]}); fitOv.done=true; } },80); }catch(e){}
 }
 addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
+/* v3.7: shrink the map just enough so the overview fits one screen */
+function fitStage(){ const pg=$('p-ov'), st=$('stage'); if(!pg||!st) return; ['height','min-height','flex'].forEach(k=>st.style.removeProperty(k));
+  if(!pg.classList.contains('on')) return;
+  requestAnimationFrame(()=>{ const over=document.documentElement.scrollHeight-(window.visualViewport?visualViewport.height:innerHeight); if(over>1){ const h=st.getBoundingClientRect().height, nh=Math.max(innerHeight<420?120:170,Math.floor(h-over-2)); st.style.setProperty('height',nh+'px','important'); st.style.setProperty('min-height',nh+'px','important'); st.style.setProperty('flex','0 0 auto','important'); try{ map.invalidateSize(); }catch(e){} } }); }
+{ const _fitOv0=fitOv; fitOv=function(){ const r=_fitOv0.apply(this,arguments); clearTimeout(window._fst); window._fst=setTimeout(fitStage,90); return r; }; }
 function drawCredit(){ for(const pb of [$('projBox')].filter(Boolean)){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
     const nm=m=>LANG==='en'?m.name[1]:m.name[0];
     const A=(u,x)=>u?`<a href="${u}" target="_blank" rel="noopener">${x}</a>`:x, nml=m=>`<span class="${m.role[1]==='Supervisor'?'psup':'pstu'}">${A(m.link,nm(m))}</span>`;
-    pb.innerHTML=`<div class="p1">${t('منصة علمية لرصد الأمطار ودراسة السيول','Scientific platform for rainfall monitoring and flood research')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم علوم الأرض والجيوفيزياء','School of Mines — Department of Earth Sciences and Geophysics')}</div><div class="p3 pteam">${sup?`<span class="credit-supervisor">${t('بإشراف: ','Supervised by: ')+nml(sup)}</span><span class="credit-divider" aria-hidden="true"> | </span>`:''}<span class="credit-students">${t('الطلاب: ','Students: ')+st.map(nml).join(' · ')}</span></div>`;
+    pb.innerHTML=`<div class="p1">${t('منصة علمية لرصد الأمطار ودراسة السيول','Scientific platform for rainfall monitoring and flood research')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم علوم الأرض والجيوفيزياء','School of Mines — Department of Earth Sciences and Geophysics')}</div><div class="p3 pteam">${sup?`<span class="credit-supervisor">${t('بإشراف: ','Supervised by: ')+nml(sup)}</span><span class="credit-divider" aria-hidden="true"> | </span>`:''}<span class="credit-students">${t('الطلاب: ','Students: ')+st.map(nml).join(' · ')}</span></div><div class="p4">⚠️ ${t('منصة بحثية — لا تغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني','Research platform — does not replace NCM / Civil Defense warnings')}</div>`;
     pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
   $('credit').innerHTML=tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
 function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
@@ -3537,7 +3622,7 @@ function rsResult(run){
  }
  return `<h3>${t('حساسية الأوزان فقط','Weight-only sensitivity')}</h3><p class="note">${t('العامل المختار','Selected factor')}: ${FN(D.ahp[run.config.factor])} · ${run.config.delta}%</p><div class="gis-scroll"><table class="tbl gis-table"><thead><tr><th>${t('العامل','Factor')}</th><th>${t('المسجل %','Stored %')}</th><th>${t('أساس مطبّع %','Normalized baseline %')}</th><th>${t('سيناريو %','Scenario %')}</th><th>Δ pp</th></tr></thead><tbody>${r.map((x,i)=>`<tr><th>${FN(D.ahp[i])}</th><td>${rsNum(x.stored)}</td><td>${rsNum(x.base)}</td><td>${rsNum(x.scenario)}</td><td>${rsNum(x.change)}</td></tr>`).join('')}</tbody></table></div><p class="note">${t('تغيير نسبي لعامل واحد وإعادة تطبيع الأوزان العشرة إلى 100% في نسخة تجريبية فقط. لا تُحسب قابلية مكانية ولا يتغير AHP المعتمد أو CR أو العتبات. لا تُقبل عوامل ناقصة.','A relative change to a single factor, renormalizing all ten weights to 100% in an experimental copy only. No spatial susceptibility is calculated and the original AHP, CR and thresholds remain unchanged. Incomplete factor weights are rejected.')}</p>`;
 }
-function rsReadiness(){return `<div class="card rs-panel"><h3>${t('بوابة اعتماد مؤشر FSI','FSI validation gate')}</h3><div class="rs-warning">${t('غير معتمد للنشر العلمي أو الإنذار التشغيلي','Not approved for scientific release or operational alerts')}</div><div class="gis-scroll"><table class="tbl gis-basin-table"><thead><tr><th>${t('العامل','Factor')}</th><th>${t('الوزن المسجل','Stored weight')}</th><th>${t('حالة الطبقة العلمية الحالية','Current scientific layer status')}</th></tr></thead><tbody>${D.ahp.map(x=>`<tr><th>${FN(x)}</th><td>${rsNum(x.weight_pct)}%</td><td>${t('متاح تجريبيًا (90م / معاينة 250م)؛ الاعتماد النهائي معلّق','Available experimentally (90 m / 250 m preview); final approval pending')}</td></tr>`).join('')}</tbody></table></div><ul class="rs-check"><li>${t('طبقات عوامل متوافقة مكانيًا ومرخصة، مع حدود دراسة نهائية','Aligned, licensed factor layers and final study boundary')}</li><li>${t('تصنيف العوامل وأوزان نهائية وعتبات FSI معتمدة','Approved factor classification, final weights and FSI thresholds')}</li><li>${t('سجل أحداث إيجابية وسلبية مستقل وتوقعات مؤرخة قبل الحدث لقياس الإنذارات الكاذبة والفائتة','Independent positive and negative event records and pre-event dated forecasts to measure false and missed alerts')}</li></ul><p class="note">${t('لا تُعرض AUC أو POD أو FAR أو CSI دون بيانات تحقق مناسبة. البيانات الحالية للأمطار لا تكفي لاعتماد إنذار سيول.','AUC, POD, FAR and CSI are not reported without appropriate validation data. Current rainfall records are insufficient for flood alert approval.')}</p><button class="btn" data-rnav="method">${t('المنهجية ومصفوفة AHP','Methodology and AHP matrix')}</button> <button class="btn" data-rview="geolab">${t('مختبر رصد GIS','RASD GeoLab')}</button></div>`;}
+function rsReadiness(){return `<div class="card rs-panel"><h3>${t('بوابة اعتماد مؤشر FSI','FSI validation gate')}</h3><div class="rs-warning">${t('غير معتمد للنشر العلمي أو الإنذار التشغيلي','Not approved for scientific release or operational alerts')}</div><div class="gis-scroll"><table class="tbl gis-basin-table"><thead><tr><th>${t('العامل','Factor')}</th><th>${t('الوزن المسجل','Stored weight')}</th><th>${t('حالة الطبقة العلمية الحالية','Current scientific layer status')}</th></tr></thead><tbody>${D.ahp.map(x=>`<tr><th>${FN(x)}</th><td>${rsNum(x.weight_pct)}%</td><td>${t('متاح تجريبيًا (90م / معاينة 250م)؛ الاعتماد النهائي معلّق','Available experimentally (90 m / 250 m preview); final approval pending')}</td></tr>`).join('')}</tbody></table></div><ul class="rs-check"><li>${t('طبقات عوامل متوافقة مكانيًا ومرخصة، مع حدود دراسة نهائية','Aligned, licensed factor layers and final study boundary')}</li><li>${t('تصنيف العوامل وأوزان نهائية وعتبات FSI معتمدة','Approved factor classification, final weights and FSI thresholds')}</li><li>${t('سجل أحداث إيجابية وسلبية مستقل وتوقعات مؤرخة قبل الحدث لقياس الإنذارات الكاذبة والفائتة','Independent positive and negative event records and pre-event dated forecasts to measure false and missed alerts')}</li></ul><p class="note">${t('AUC تجريبي متاح الآن في «مختبر رصد GIS ← GeoAI والتحقق» باستخدام حصر Sentinel-1 منشور لأودية مكة الحضرية (Usman وآخرون 2026) — تغطية جزئية (~0.3% من المنطقة)، فلا يُعمَّم على كامل منطقة الدراسة. لا تُعرض POD أو FAR أو CSI، والبيانات الحالية لا تكفي لاعتماد إنذار سيول.','Experimental AUC is now available in GeoLab → GeoAI & validation using a published Sentinel-1 inventory of Makkah urban wadis (Usman et al. 2026) — partial coverage (~0.3% of the area), not generalisable to the whole study area. POD, FAR and CSI are not reported; current data are insufficient for flood alert approval.')}</p><button class="btn" data-rnav="method">${t('المنهجية ومصفوفة AHP','Methodology and AHP matrix')}</button> <button class="btn" data-rview="geolab">${t('مختبر رصد GIS','RASD GeoLab')}</button></div>`;}
 function rsGisIntake(){return `<div class="card rs-panel" id="gis-intake-review"><h3>${t('استلام طبقات GIS — تحقق تجريبي','GIS intake — experimental validation')}</h3><div class="rs-warning">${t('اعتماد الاستلام والمعالجة التجريبية فقط؛ لا اعتماد لمؤشر السيول المكاني','Intake and experimental processing only; spatial FSI not approved')}</div><ul class="rs-check"><li>${t('FABDEM 30م: استلم وفُحص؛ تغطية عددية 100% داخل حدود المستودع الحالية. الانحدار مشتق تجريبيًا على الشبكة الأصلية.','FABDEM 30 m received and checked; 100% finite cell-centre coverage within current repository boundary. Provisional native-grid slope derived.')}</li><li>${t('CHIRPS 1981–2025: تطابق كامل لقيم الخريطتين؛ مدخل واحد فقط حتى توثيق طريقة الاشتقاق.','CHIRPS 1981–2025: identical pixel values in both maps; only one input until derivation is documented.')}</li><li>${t('مساحة الحدود الحالية المحسوبة 151,077 كم²؛ تقرير السيول يذكر نحو 202,600 كم². ملف الحدود المصححة غير متاح للتحقق.','Current boundary geometry: 151,077 km²; flood report cites about 202,600 km². Corrected boundary not available for verification.')}</li><li>${t('36 سجلًا تاريخيًا بلا إحداثيات دقيقة لكل واقعة؛ تبقى قرائن وصفية لا نقاط تحقق مكاني مستقلة.','36 historical records without incident coordinates; descriptive evidence, not independent spatial validation points.')}</li></ul><p class="note">${t('لا تتغير أوزان AHP أو العتبات أو الحسابات الحالية ولا تستبدل بيانات الرصد. الطبقات العشر متاحة للتجربة؛ يلزم توثيق حدود الدراسة النهائية والتحقق المستقل قبل اعتماد FSI.','Existing AHP weights, thresholds, calculations and observation data remain unchanged. All ten factors are available experimentally; final boundary documentation and independent validation are required before FSI approval.')}</p><a class="btn" href="data/gis-validation/validation.json" target="_blank" rel="noopener">${t('نتائج التحقق الرقمي JSON','Digital validation results JSON')}</a></div>`;}
 function rsHydroPilot(){return `<div class="card rs-panel" id="hydrology-pilot-review"><h3>${t('تجربة العوامل الهيدرولوجية','Hydrological factor pilot')}</h3><p class="note">${t('شبكة تجريبية UTM 37N بدقة 90م؛ ليست النتائج النهائية بدقة 30م. الحدود الحالية فقط؛ المساحة الواردة في تقرير السيول 202,600 كم² مرجع وصفي.','Experimental 90 m UTM 37N grid, not final 30 m results. Current boundary only; the flood-report area of 202,600 km² is a descriptive reference.')}</p><ul class="rs-check"><li>${t('14 طبقة مشتقة ومُحاذاة؛ 18,668,852 خلية داخل الحدود الحالية.','14 derived and aligned layers; 18,668,852 cells within current boundary.')}</li><li>${t('اتجاه وتراكم الجريان، شبكة التصريف، المسافة، الكثافة، TWI وSPI اجتازت فحوص الشبكة والقيم العددية.','Flow direction, accumulation, streams, distance, density, TWI and SPI passed grid and numeric checks.')}</li><li>${t('10 من 10 عوامل مرشحة متاحة تجريبيًا؛ الغطاء الأرضي ESA WorldCover 2021 يغطي 100% من الحدود الحالية. تغطية التربة 99.74%، وتصنيف الجيولوجيا المحسّن 92.70%؛ لا تملأ الفجوات.','10 of 10 candidate factors available experimentally; ESA WorldCover 2021 covers 100% of current boundary. Soil coverage 99.74%, revised lithology classification 92.70%; gaps not filled.')}</li></ul><div class="rs-warning">${t('حُسب مؤشر FSI تجريبي لـ 17,284,185 خلية (92.58%)؛ لم يعتمد علميًا. تحقق الحدود والطبقات والتصريف الساحلي وعينات السيول المستقلة معلّق.','Experimental FSI calculated for 17,284,185 cells (92.58%); not scientifically validated. Corrected boundary, factors, coastal routing and independent flood samples remain unverified.')}</div><a class="btn" href="data/gis-validation/hydrology_validation.json" target="_blank" rel="noopener">${t('نتائج التجربة الهيدرولوجية JSON','Hydrology pilot results JSON')}</a> <a class="btn" href="data/gis-validation/worldcover_validation.json" target="_blank" rel="noopener">${t('فحص الغطاء الأرضي JSON','Land-cover validation JSON')}</a> <a class="btn" href="data/gis-validation/fsi_revised_validation.json" target="_blank" rel="noopener">${t('المؤشر التجريبي JSON','Experimental index JSON')}</a></div>`;}
 /* RASD 3.0: direct scenario weights; original project weights remain immutable. */
@@ -3557,8 +3642,8 @@ function glDraw(part="weights"){
  if(!GL.raw)glReset();
  const weights=glNormalize(GL.raw);
  const score=GL.scores.every(x=>x!=='')?glWeighted(GL.raw,GL.scores.map(Number)):null;
- return part==="weights"?`<div class="card rs-panel gl-weights"><h3>${t('مختبر رصد — أوزان العوامل العشرة','RASD GeoLab — ten factor weights')}</h3><p class="note">${t('اختر قيمة من القائمة لكل عامل؛ يعاد تطبيع الأوزان مباشرة إلى 100%. هذه سيناريوهات مستقلة ولا تغيّر أوزان المشروع المسجلة.','Choose a number for each factor; weights are immediately normalized to 100%. These independent scenarios leave the original project weights unchanged.')}</p>
- <div class="gis-selects">${D.ahp.map((x,i)=>{const vals=[...new Set([x.weight_pct,GL.raw[i],...Array.from({length:40},(_,k)=>k+1)])].sort((a,b)=>a-b);return `<label>${FN(x)} <span class="gl-stored">(${x.weight_pct}%)</span><select data-glweight="${i}" aria-label="${FN(x)}">${vals.map(v=>`<option value="${v}" ${v===GL.raw[i]?'selected':''}>${v}</option>`).join('')}</select><span class="note">${t('الناتج بعد التطبيع','Normalized weight')}: <b>${weights[i].toFixed(2)}%</b></span></label>`;}).join('')}</div>
+ return part==="weights"?`<div class="card rs-panel gl-weights"><h3>${t('مختبر رصد — أوزان العوامل العشرة','RASD GeoLab — ten factor weights')}</h3><p class="note">${t('حرّك الشريط وشاهد الخريطة تتغير مباشرة؛ تُطبَّع الأوزان تلقائيًا إلى 100%. السيناريو مستقل ولا يغيّر أوزان المشروع المسجلة.','Drag a slider and watch the map update live; weights auto-normalize to 100%. Scenarios leave the original project weights unchanged.')}</p>
+ <div class="gis-selects">${D.ahp.map((x,i)=>{const vals=[...new Set([x.weight_pct,GL.raw[i],...Array.from({length:40},(_,k)=>k+1)])].sort((a,b)=>a-b);return `<label class="gl-slide"><span class="gl-sn">${FN(x)} <span class="gl-stored">(${x.weight_pct}%)</span></span><input type="range" min="0.5" max="40" step="0.5" value="${GL.raw[i]}" data-glweight="${i}" aria-label="${FN(x)}" style="--p:${(GL.raw[i]/40*100).toFixed(1)}%"><b class="gl-nw" data-glnw="${i}">${weights[i].toFixed(1)}%</b></label>`;}).join('')}</div>
  <div class="rs-actions"><button class="btn" data-glreset="true">${t('استعادة أوزان المشروع الأصلية','Restore original project weights')}</button><span class="note">${t('المجموع بعد التطبيع','Normalized total')}: ${weights.reduce((a,b)=>a+b,0).toFixed(2)}%</span></div>
  <p class="note">${t('اختيار الأوزان مباشرة ليس فحص اتساق AHP؛ نسبة CR تتطلب مصفوفة مقارنات زوجية مستقلة.','Direct weight selection is not an AHP consistency test; CR requires an independent pairwise comparison matrix.')}</p></div>`:
  `<div class="card rs-panel"><h3>${t('اختبار WLC لخلية واحدة','Single-cell WLC test')}</h3><p class="note">${t('اختر درجات التصنيف (1–5) لجميع العوامل لاختبار تأثير الأوزان. لا تُستنتج قيم مكانية ولا احتمالات سيول تلقائيًا.','Choose classified scores (1–5) for every factor to test the weights. No geographic values or flood probabilities are inferred.')}</p><div class="gis-selects">${D.ahp.map((x,i)=>`<label>${FN(x)}<select data-glscore="${i}"><option value="">—</option>${[1,2,3,4,5].map(v=>`<option value="${v}" ${String(v)===GL.scores[i]?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div><p role="status"><b>${score===null?t('اختر جميع درجات التصنيف','Select all ten scores'):`${t('متوسط موزون تجريبي','Experimental weighted mean')}: ${score.toFixed(3)} / 5`}</b></p></div>
@@ -3723,6 +3808,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-glrf-report]')&&GLRF.report)rsDownload('RASD_RF_ROC_EXPERIMENTAL.json',JSON.stringify(GLRF.report,null,2),'application/json');
 });
 
+document.addEventListener('input',e=>{ if(!e.target.matches('input[type=range][data-glweight]'))return; const i=Number(e.target.dataset.glweight),v=Number(e.target.value); if(!(i>=0&&i<10)||!(v>0))return; GL.raw[i]=v; e.target.style.setProperty('--p',(v/40*100).toFixed(1)+'%'); const w=glNormalize(GL.raw); document.querySelectorAll('[data-glnw]').forEach(el=>{el.textContent=w[Number(el.dataset.glnw)].toFixed(1)+'%';}); clearTimeout(window._glLive); window._glLive=setTimeout(()=>{ try{ glRender(); }catch(err){} },60); });
 /* Experimental RF with explicit observed sample input. No synthetic event data are bundled. */
 const GLRF={samples:null,model:null,error:'',source:'',report:null};
 function glRng(seed){let a=seed>>>0;return ()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296;};}
@@ -3797,7 +3883,7 @@ function drawResearch(){
  const ctrl=`<div class="card rs-panel"><h3>${t('إعداد تجربة','Configure experiment')}</h3><div class="gis-selects"><label>${t('طريقة التحليل','Analysis method')}<select id="rsMethod">${opts([['climate',rsMethod('climate')],['sensitivity',rsMethod('sensitivity')]],RS.method)}</select></label>${RS.method==='climate'?`<label>${t('سنة نهاية التدريب','Training cutoff year')}<select id="rsCut">${opts(Array.from({length:24},(_,i)=>[1980+i,1980+i]),RS.cut)}</select></label><label>${t('محطة الاختبار','Test gauge')}<select id="rsTarget">${opts([['all',t('كل المحطات','All gauges')],...R.map(s=>[s.code,SN(s.code)+' · '+s.code])],RS.target)}</select></label>`:`<label>${t('العامل المختار','Factor')}<select id="rsFactor">${opts(D.ahp.map((x,i)=>[i,FN(x)]),RS.factor)}</select></label><label>${t('التغيير النسبي % (±20)','Relative perturbation % (±20)')}<select id="rsDelta">${opts(Array.from({length:41},(_,i)=>[i-20,i-20]),RS.delta)}</select></label>`}</div><div class="rs-actions"><button class="btn rs-primary" data-ract="run">${t('تشغيل التحليل التجريبي','Run experimental analysis')}</button></div>${RS.view==='validation'?'<p role="status">'+gisEsc(RS.notice)+'</p>':''}${RS.run?`<div class="rs-output">${rsResult(RS.run)}</div>`:''}</div>`;
  if(RS.view==='geolab'){
  const tabs=[['map',t('الخريطة والأوزان','Map and weights')],['weights',t('الأوزان','Weights')],['ahp',t('مصفوفة AHP','AHP matrix')],['rf',t('GeoAI والتحقق','GeoAI & validation')],['cell',t('اختبار WLC','WLC test')]];
- host.innerHTML='<div class="gl-tabs" role="group" aria-label="GeoLab tools">'+tabs.map(([k,l])=>`<button class="btn ${GL.view===k?'on':''}" data-glview="${k}" aria-pressed="${GL.view===k}">${l}</button>`).join('')+'</div><div class="gl-body">'+(['map','weights'].includes(GL.view)?`<div class="gl-layout" data-glmode="${GL.view}">${glSpatialPanel()}${glDraw()}</div>`:GL.view==='ahp'?glAHPPanel():GL.view==='rf'?glRFPanel():glDraw('cell'))+'</div>';requestAnimationFrame(rasdFitGeoLabMap);glRender();return;}
+ host.innerHTML='<div class="gl-tabs" role="group" aria-label="GeoLab tools">'+tabs.map(([k,l])=>`<button class="btn ${GL.view===k?'on':''}" data-glview="${k}" aria-pressed="${GL.view===k}">${l}</button>`).join('')+'</div><div class="gl-body">'+(['map','weights'].includes(GL.view)?`<div class="gl-layout" data-glmode="${GL.view}">${glSpatialPanel()}${glDraw()}</div>`:GL.view==='ahp'?glAHPPanel():GL.view==='rf'?glRFPanel():glDraw('cell'))+'</div>';requestAnimationFrame(rasdFitWorkPages);glRender();return;}
  if(RS.view==='validation'){
  const pages=[['factors',t('العوامل والاعتماد','Factors & readiness'),rsReadiness()],['intake',t('البيانات والحدود','Data & boundary'),rsGisIntake()],['hydro',t('الهيدرولوجيا','Hydrology'),rsHydroPilot()],['experiment',t('التجارب','Experiments'),ctrl+rsExtraPanel()]];
  host.innerHTML='<div class="gl-tabs" role="group" aria-label="Validation sections">'+pages.map(([k,l])=>`<button class="btn ${GL.validationView===k?'on':''}" data-glvalidation="${k}" aria-pressed="${GL.validationView===k}">${l}</button>`).join('')+'</div><div class="gl-body">'+pages.find(([k])=>k===GL.validationView)[2]+'</div>';return;}

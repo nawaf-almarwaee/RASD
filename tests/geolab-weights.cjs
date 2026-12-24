@@ -9,6 +9,6 @@ assert.throws(()=>vm.runInContext('glWeighted(raw,Array(10).fill(0))',c));
 assert.throws(()=>vm.runInContext('glNormalize([10,20])',c));
 assert.throws(()=>vm.runInContext('glNormalize(Array(10).fill(-1))',c));
 assert.deepEqual(raw,[13.67,12.36,13.67,11.86,11.86,10.77,9.45,7.14,5.09,4.12]);
-assert(h.includes('<select data-glweight="'));assert(h.includes('<select id="rsDelta">'));assert(!h.includes('<input id="rsDelta"'));
+assert(h.includes('type="range"')&&h.includes('data-glweight="'));assert(h.includes('<select id="rsDelta">'));assert(!h.includes('<input id="rsDelta"'));
 assert(h.includes("RS.view==='geolab'"));
 console.log('PASS selectable weights, normalization, WLC validation, unchanged baseline and GeoLab tab');
