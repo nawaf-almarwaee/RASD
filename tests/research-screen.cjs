@@ -1,0 +1,18 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),vm=require('node:vm');
+const h=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const seg=(a,b)=>h.slice(h.indexOf(a),h.indexOf(b,h.indexOf(a)));
+const factors=Array.from({length:10},(_,i)=>({name:'factor '+i,weight_pct:i+1,status_ar:'قيد التجهيز'}));
+const ctx=vm.createContext({D:{ahp:factors},FN:x=>x.name,t:(a,b)=>a,rsNum:x=>x, f:x=>String(x),GLRF:{model:null},GLS:{layer:'fsi',alpha:100,buffer:250,rainPct:100,zoom:1,rawStatus:''},glPalette:['#111','#222','#333','#444','#555','#666'],gisEsc:x=>x});
+vm.runInContext(seg('const GL={raw:null','document.addEventListener(\'change\',e=>{\n if(e.target.matches(\'[data-glweight]')+seg('function glSpatialPanel(){','function glRainRating(')+seg('function rsReadiness(){','function rsGisIntake(){'),ctx);
+const weights=vm.runInContext('glDraw()',ctx),cell=vm.runInContext('glDraw("cell")',ctx),map=vm.runInContext('glSpatialPanel()',ctx),ready=vm.runInContext('rsReadiness()',ctx);
+assert.equal((weights.match(/data-glweight=/g)||[]).length,10);
+assert.equal((cell.match(/data-glscore=/g)||[]).length,10);
+assert(!weights.includes('data-glscore='));
+assert(map.indexOf('id="glMapLayer"')<map.indexOf('id="glMap"'));
+assert(map.includes('CC BY-NC-SA 4.0')&&map.includes('data-glexport'));
+assert.equal((ready.match(/متاح تجريبيًا/g)||[]).length,10);
+assert(!ready.includes('قيد التجهيز'));
+for(const id of ['p-src','p-research','p-gis'])assert(h.includes('#'+id+'.on'));
+assert(h.includes('data-sourceview')&&h.includes('data-glvalidation')&&h.includes('data-gis-pane-button'));
+assert(h.includes('data-gltemplate')&&h.includes('record_fields:')&&h.includes('records:[]'));
+console.log('PASS rendered ten weight controls, isolated WLC, map layer selector, attribution, accurate pilot readiness, screen workspace selectors and empty sample template; browser viewport test still required');
