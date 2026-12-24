@@ -1,0 +1,252 @@
+{
+  "status": "experimental sampled preview, not final FSI or hazard warning",
+  "epsg": 32637,
+  "width": 2544,
+  "height": 2706,
+  "geotransform": [
+    394110.0,
+    250,
+    0,
+    2666520.0,
+    0,
+    -250
+  ],
+  "factor_order": [
+    "elev",
+    "slope",
+    "dist_stream",
+    "drain_dens",
+    "rain",
+    "twi",
+    "lulc",
+    "soil",
+    "litho",
+    "curv"
+  ],
+  "source_resolution_m": 90,
+  "resolution_m": 250,
+  "sampling": "nearest neighbour to 90m source; original 90m values unchanged",
+  "source_report": "data/gis-validation/fsi_revised_validation.json",
+  "factors": [
+    {
+      "key": "elev",
+      "valid_cells": 2419441,
+      "min": -3.0,
+      "max": 2633.246826171875,
+      "raw_offset": -3.0,
+      "raw_step": 0.04022716187279694,
+      "raw_max_abs_quantization_error": 0.02011358093639847,
+      "unit": "m",
+      "recorded_weight_pct": 13.67,
+      "class_rule": {
+        "jenks_breaks": [
+          286.40203857421875,
+          716.1085815429688,
+          1133.5872802734375,
+          1589.9417724609375
+        ],
+        "sample_n": 20000,
+        "seed": 0
+      },
+      "raw_sha256": "24087bf3d017ebba7fd3579df4c57a4ea22f08c4dacf60f0a86e2852e522868f"
+    },
+    {
+      "key": "slope",
+      "valid_cells": 2419441,
+      "min": 0.0,
+      "max": 64.49906158447266,
+      "raw_offset": 0.0,
+      "raw_step": 0.0009842076110793277,
+      "raw_max_abs_quantization_error": 0.0004921038055396639,
+      "unit": "degrees",
+      "recorded_weight_pct": 12.36,
+      "class_rule": [
+        2,
+        5,
+        10,
+        20
+      ],
+      "raw_sha256": "00058a6d1ec028f71ea36f0495dbd8a34d61a84509435eb54b87d7f697d3eacf"
+    },
+    {
+      "key": "dist_stream",
+      "valid_cells": 2419441,
+      "min": 0.0,
+      "max": 4327.49365234375,
+      "raw_offset": 0.0,
+      "raw_step": 0.06603432801818522,
+      "raw_max_abs_quantization_error": 0.03301716400909261,
+      "unit": "m",
+      "recorded_weight_pct": 13.67,
+      "class_rule": [
+        100,
+        250,
+        500,
+        1000
+      ],
+      "raw_sha256": "1d11469e8e91f36117b4b2c74a76ba587af32c85889214019a340840c84ed21b"
+    },
+    {
+      "key": "drain_dens",
+      "valid_cells": 2419441,
+      "min": 0.0,
+      "max": 15.713483810424805,
+      "raw_offset": 0.0,
+      "raw_step": 0.00023977605228468892,
+      "raw_max_abs_quantization_error": 0.00011988802614234446,
+      "unit": "km/km\u00b2",
+      "recorded_weight_pct": 11.86,
+      "class_rule": {
+        "jenks_breaks": [
+          0.6427915692329407,
+          1.7197357416152954,
+          5.004359722137451,
+          11.557851791381836
+        ],
+        "sample_n": 20000,
+        "seed": 0
+      },
+      "raw_sha256": "7d4a71fbcdc8b26683e73aee7e4509ca152bc34ce0499fa6865a31451293a58b"
+    },
+    {
+      "key": "rain",
+      "valid_cells": 2419297,
+      "min": 35.01831817626953,
+      "max": 243.24476623535156,
+      "raw_offset": 35.01831817626953,
+      "raw_step": 0.003177380414122166,
+      "raw_max_abs_quantization_error": 0.001588690207061083,
+      "unit": "source value",
+      "recorded_weight_pct": 11.86,
+      "class_rule": {
+        "jenks_breaks": [
+          74.07730102539062,
+          98.72848510742188,
+          121.11225128173828,
+          152.71194458007812
+        ],
+        "sample_n": 20000,
+        "seed": 0
+      },
+      "raw_sha256": "73b9201f583bb70f1fc3272b764f559599fdd2740b43aa4c1ef936e15f8e0a50"
+    },
+    {
+      "key": "twi",
+      "valid_cells": 2419441,
+      "min": 3.759561538696289,
+      "max": 28.043394088745117,
+      "raw_offset": 3.759561538696289,
+      "raw_step": 0.0003705531868960971,
+      "raw_max_abs_quantization_error": 0.00018527659344804855,
+      "unit": "dimensionless",
+      "recorded_weight_pct": 10.77,
+      "class_rule": {
+        "jenks_breaks": [
+          7.942347526550293,
+          10.331640243530273,
+          12.725065231323242,
+          16.101102828979492
+        ],
+        "sample_n": 20000,
+        "seed": 0
+      },
+      "raw_sha256": "c82efb41d37c02761faa8b8c460e07297d05694b77df26df3ce3c835eb3c78a9"
+    },
+    {
+      "key": "lulc",
+      "valid_cells": 2419441,
+      "min": 10.0,
+      "max": 95.0,
+      "raw_offset": 10.0,
+      "raw_step": 0.0012970366527298807,
+      "raw_max_abs_quantization_error": 0.0006485183263649403,
+      "unit": "WorldCover code",
+      "recorded_weight_pct": 9.45,
+      "class_rule": {
+        "10": 1,
+        "20": 2,
+        "30": 2,
+        "40": 3,
+        "50": 5,
+        "60": 4,
+        "70": 1,
+        "80": 5,
+        "90": 5,
+        "95": 3,
+        "100": 2
+      },
+      "raw_sha256": "edcc6252fcdf00341f01d00760aeb18b5914f52448b3381515a3e6d7dcae6b94"
+    },
+    {
+      "key": "soil",
+      "valid_cells": 2413215,
+      "min": 1.0,
+      "max": 4.0,
+      "raw_offset": 1.0,
+      "raw_step": 4.577776421399579e-05,
+      "raw_max_abs_quantization_error": 2.2888882106997894e-05,
+      "unit": "HSG code",
+      "recorded_weight_pct": 7.14,
+      "class_rule": {
+        "1": 1,
+        "2": 2,
+        "3": 4,
+        "4": 5
+      },
+      "raw_sha256": "8c1f620fc5f31be9fd4a787afac78bc2f2d9a7e7a6abf7664995286586cf95bf"
+    },
+    {
+      "key": "litho",
+      "valid_cells": 2242901,
+      "min": 1.0,
+      "max": 5.0,
+      "raw_offset": 1.0,
+      "raw_step": 6.103701895199438e-05,
+      "raw_max_abs_quantization_error": 3.051850947599719e-05,
+      "unit": "proxy class",
+      "recorded_weight_pct": 5.09,
+      "class_rule": {
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      },
+      "raw_sha256": "752d390897b04b21452cc9440d5a4632d643ef4929b333e9ee2428acc30e634a"
+    },
+    {
+      "key": "curv",
+      "valid_cells": 2419441,
+      "min": -3.827733278274536,
+      "max": 4.2078633308410645,
+      "raw_offset": -3.827733278274536,
+      "raw_step": 0.00012261721563029267,
+      "raw_max_abs_quantization_error": 6.130860781514633e-05,
+      "unit": "100/m",
+      "recorded_weight_pct": 4.12,
+      "class_rule": [
+        -0.5,
+        -0.05,
+        0.05,
+        0.5
+      ],
+      "raw_sha256": "d1b6f824f67a82084457b3dd628e8aef01beadff7d63577e227596c32961c233"
+    }
+  ],
+  "ratings_sha256": "c2476dfdb3844223107ea29367997c87dea7f6b91e6242542d09524959c8ce64",
+  "inside_cells": 2419441,
+  "common_valid_cells": 2239966,
+  "coverage_pct": 92.5819641809823,
+  "baseline_max_abs_error_vs_90m_nearest": 0.0,
+  "rating_format": "gzip; 5 planes of pair-packed uint8; low nibble even factor, high nibble odd; 0 NoData",
+  "rating_parts": [
+    "ratings_00.b64",
+    "ratings_01.b64",
+    "ratings_02.b64",
+    "ratings_03.b64",
+    "ratings_04.b64",
+    "ratings_05.b64",
+    "ratings_06.b64"
+  ],
+  "raw_values_status": "raw quantized files not deployed; Identify displays actual reclassified ratings only"
+}

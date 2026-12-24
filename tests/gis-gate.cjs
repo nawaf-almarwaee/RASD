@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
+const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
+const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const data=scripts.find(x=>x.includes('window.FD_BASINS='));
+assert.equal(crypto.createHash('sha256').update(data).digest('hex'),'faa7a194996465ec2f1bcc3005a1d50306945c50fa36501b860e3f62fa293f0b');
+const eng=scripts.find(x=>x.includes('function rsWlc'));const context=vm.createContext({});
+vm.runInContext(eng.slice(eng.indexOf('function rsWlc'),eng.indexOf('function rsExtraPanel')),context);
+const factors=Array.from({length:10},(_,i)=>({factor:String(i),weight_pct:i+1}));context.factors=factors;
+assert.equal(vm.runInContext('rsWlc(factors,Array(10).fill(3))',context),3);
+assert.throws(()=>vm.runInContext('rsWlc(factors,Array(9).fill(3))',context));
+assert.throws(()=>vm.runInContext('rsWlc(factors,Array(10).fill(0))',context));
+assert.throws(()=>vm.runInContext('rsWlc(factors.map(x=>({...x,factor:"duplicate"})),Array(10).fill(3))',context));
+const report=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/gis-validation/validation.json'),'utf8'));
+assert.equal(report.rainfall.identical_grid_values,true);assert.equal(report.rainfall.independent_factor_count,1);assert.equal(report.fsi.spatial_release,false);assert.equal(report.historical_inventory.records,36);assert.equal(report.historical_inventory.records_with_explicit_lat_lon,0);
+assert(report.dem.slope.valid_cells>0&&report.dem.slope.valid_cells<=report.dem.slope.inside_cells);assert(report.dem.slope.max<=90&&report.dem.slope.min>=0);
+assert(html.includes('gis-intake-review')); assert(html.includes('Not approved for scientific release or operational alerts'));
+console.log('PASS WLC rejects missing/duplicate factors, original data unchanged, duplicate rainfall gate, slope bounds and no scientific release.');

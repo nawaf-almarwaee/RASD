@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-23",
+  "decision": "User selected the larger study-area reference described in the historical floods report.",
+  "target_reference_area_km2": 202600,
+  "reference": "Study_Area_Floods_7, description of Study_Area_Corrected.shp",
+  "reference_area_status": "user approved descriptive target, geometry not verified",
+  "existing_repository_geometry_area_km2": 151076.96,
+  "existing_geometry": "research-toolkit/data/RASD_boundary.shp",
+  "pilot_geometry_status": "existing repository boundary only; not the larger scope",
+  "dem_received": "FABDEM_30m.tif (not a boundary polygon)",
+  "scientific_release": "blocked until actual corrected polygon and rerun of all factors and validation"
+}
