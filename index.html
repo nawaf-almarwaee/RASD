@@ -1390,6 +1390,17 @@ tr[data-rasd-paged-hidden="true"]{display:none!important}
 @media(max-width:550px){.rasd-dash-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.rasd-dash-kpi{padding:4px 7px!important}.rasd-dash-kpi span{font-size:10px}.rasd-dash-kpi b{font-size:16px}#p-research .gl-layout .gl-weights .gis-selects{grid-template-columns:minmax(0,1fr)}}
 @media(max-height:600px){.rasd-dash-kpi{padding:3px 6px!important}.rasd-dash-kpi b{font-size:14px}.rasd-dash-kpi span{font-size:10px}#p-src .phead .sub,#p-gis .phead .sub,#p-research .phead .sub{display:none}}
 }
+@media screen{
+#p-research:has(.gl-layout) .gl-layout[data-glmode="map"]{grid-template-columns:minmax(205px,23%) minmax(0,1fr) minmax(205px,23%)!important}
+#p-research:has(.gl-layout) #rsDashStats{padding-inline-end:95px}
+#p-research:has(.gl-layout) #rsTabs{float:none;padding-left:2px!important;margin:0!important}
+#p-research:has(.gl-layout) .gl-tabs{margin:0!important}
+#p-research:has(.gl-layout) #rsTabs .btn,#p-research:has(.gl-layout) .gl-tabs .btn{min-height:25px!important;padding:3px 8px!important;font-size:11px!important}
+@media(max-width:1100px){#p-research:has(.gl-layout) .gl-layout[data-glmode="map"]{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:550px){#p-research:has(.gl-layout) #rsDashStats{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline-end:0;padding-top:30px}.rasd-dash-kpi span{font-size:9px!important}.rasd-dash-kpi b{font-size:12px!important}body:has(#p-research.on .gl-layout) #pageActions{left:9px}#p-research:has(.gl-layout) #glSpatialPanel>p.note:first-of-type{display:none!important}}
+@media(max-height:670px){#p-research:has(.gl-layout) #rsDashStats{grid-template-columns:repeat(4,minmax(0,1fr))}.rasd-dash-kpi span{font-size:9px!important}.rasd-dash-kpi b{font-size:13px!important}#p-research:has(.gl-layout) #glSpatialPanel h3{font-size:12px!important}#p-research:has(.gl-layout) #glSpatialPanel>p.note:first-of-type{display:none!important}}
+@media(max-height:480px){#p-research:has(.gl-layout) #rsDashStats{display:none!important}#p-research:has(.gl-layout) #rsTabs{padding-inline-end:90px!important}#p-research:has(.gl-layout) #glSpatialPanel .gl-attribution{font-size:9px!important}}
+}
 @media print{.rasd-table-pagination{display:none!important}tr[data-rasd-paged-hidden="true"]{display:table-row!important}}
 </style>
 </head>
