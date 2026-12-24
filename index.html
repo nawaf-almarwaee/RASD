@@ -1548,6 +1548,66 @@ html[dir=rtl] body #p-research:has(.gl-layout) #rsTabs{padding-left:66px!importa
 html[dir=ltr] body #p-research:has(.gl-layout) #rsTabs{padding-right:66px!important}
 }
 }
+</style><style id="rasd-mobile-weather">
+#rmwNav,#rmwWeather{display:none}
+@media screen and (max-width:760px),screen and (max-width:900px) and (max-height:480px){
+html body #p-ov.on #rmwNav{display:flex!important;flex:0 0 auto;gap:5px;padding:4px;background:#0e243b;border:1px solid #2b4c6a;border-radius:11px;margin:0 0 8px}
+#rmwNav button{flex:1;background:transparent;border:1px solid transparent;border-radius:7px;color:#bfd5e9;padding:9px 5px;font-size:13px;cursor:pointer}
+#rmwNav button[aria-pressed=true]{background:#23609b;border-color:#78b8ef;color:white;font-weight:700}
+html body.ovon:has(#p-ov.on[data-rmw-view=weather]){height:auto!important;max-height:none!important;overflow-y:auto!important}
+html body.ovon:has(#p-ov.on[data-rmw-view=weather]) main{height:auto!important;max-height:none!important;overflow:visible!important;padding:8px!important}
+html body #p-ov.on[data-rmw-view=weather]{display:flex!important;flex-direction:column!important;height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;gap:0!important}
+html body #p-ov.on[data-rmw-view=weather]>.g3,html body #p-ov.on[data-rmw-view=weather]>.g4,html body #p-ov.on[data-rmw-view=weather]>.ovtabs,html body #p-ov.on[data-rmw-view=weather]>.g2,html body #p-ov.on[data-rmw-view=weather]>#credit,html body #p-ov.on[data-rmw-view=weather]>#gCard{display:none!important}
+html body #p-ov.on[data-rmw-view=weather] #rmwWeather{display:flex!important;flex-direction:column;gap:10px;min-width:0;width:100%;color:#eaf5ff}
+html body #p-ov.on[data-rmw-view=map] #rmwWeather{display:none!important}
+.rmw-hero{background:linear-gradient(150deg,#124b78 0%,#173866 48%,#0b2036 100%);border:1px solid #416d95;border-radius:17px;padding:15px;overflow:hidden}
+.rmw-top{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start}
+.rmw-top>div{min-width:0}
+.rmw-kicker{display:block;font-size:11px;letter-spacing:.5px;color:#abd5f9}
+.rmw-top label{display:block;font-size:11px;color:#b6d1ee;margin:4px 0}
+#rmwCity{max-width:100%;font:inherit;font-size:13px;color:white;background:#122e4c;border:1px solid #5a8bb4;border-radius:8px;padding:6px 10px}
+#rmwRefresh{display:block;border:1px solid #689dc5;border-radius:9px;background:#183b5d;color:#e7f5ff;font-size:22px;min-width:40px;height:40px;cursor:pointer}
+#rmwCurrent{text-align:center;padding:12px 0}
+.rmw-place{font-size:23px;font-weight:700;display:block}
+.rmw-temperature{display:flex;justify-content:center;gap:12px;align-items:center}
+.rmw-temperature b{font-size:65px;font-weight:700;line-height:1.12;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.rmw-symbol{font-size:36px;color:#f7d675}
+.rmw-condition{font-size:17px;font-weight:600}
+.rmw-range{font-size:13px;color:#d8ecfc;margin-top:7px}
+.rmw-range span{margin:0 6px;color:#87b2db}
+#rmwState{font-size:10.5px;color:#c6def6;text-align:center;padding-top:5px}
+.rmw-panel{border:1px solid #294b68;background:#10273f;border-radius:13px;padding:12px;min-width:0}
+.rmw-panel h3{font-size:13px;color:#b8d7ed;margin:0 0 10px}
+.rmw-rain-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rmw-rain-top div{display:grid;gap:4px}
+.rmw-rain-top span{font-size:12px;color:#a9c7df}
+.rmw-rain-top b{font-size:25px;font-variant-numeric:tabular-nums}
+.rmw-drop{color:#65c3fa!important;font-size:28px!important}
+#rmwRain p{font-size:13px;margin:6px 0}
+#rmwRain small{font-size:10px;color:#a8bfd1}
+.rmw-hour-strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;overscroll-behavior-inline:contain;padding-bottom:5px}
+.rmw-hour{flex:0 0 61px;display:flex;flex-direction:column;gap:6px;align-items:center;scroll-snap-align:start;border-inline-end:1px solid #25445f;font-size:12px}
+.rmw-hour-icon{font-size:23px;min-height:28px;color:#badeff}
+.rmw-hour b{font-size:16px}.rmw-hour small{color:#80cdf8;font-size:11px}
+.rmw-day-head,.rmw-day{display:grid;grid-template-columns:52px 38px minmax(70px,1fr) 57px;gap:5px;align-items:center;min-width:0;text-align:center}
+.rmw-day-head{font-size:9px;color:#b3c9de;padding:2px 0 8px;border-bottom:1px solid #25445f}
+.rmw-day{min-height:46px;border-bottom:1px solid #25445f;font-size:12px}
+.rmw-day:last-child{border-bottom:0}.rmw-day-icon{font-size:22px;color:#badeff}
+.rmw-thermo{display:flex;gap:4px;align-items:center;min-width:0;direction:ltr;font-size:11px;font-variant-numeric:tabular-nums}
+.rmw-thermo i{position:relative;flex:1;min-width:18px;height:5px;border-radius:10px;background:#24425e;overflow:hidden}
+.rmw-thermo em{position:absolute;height:100%;background:linear-gradient(90deg,#56a2e8,#e1b65c);border-radius:10px}
+.rmw-day-rain{display:grid;gap:2px;color:#7dd0ff}.rmw-day-rain small{font-size:9px;color:#b6d9f1}
+.rmw-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.rmw-details>div{background:#142f4a;border:1px solid #264965;border-radius:8px;padding:9px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.rmw-details span{font-size:10px;color:#b8d5e9;line-height:1.3}
+.rmw-details b{font-size:19px;font-weight:600;overflow-wrap:anywhere}
+.rmw-quick{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.rmw-quick button{background:#1b4f7b;color:#ebf7ff;border-radius:8px;padding:9px 5px;border:1px solid #508ec2;font-size:11px;cursor:pointer}
+.rmw-source,.rmw-empty{font-size:10.5px;color:#a9c9e0;line-height:1.5;margin:3px 0}
+.rmw-source a{color:#86ceff}
+html body #p-ov.on[data-rmw-view=weather] #rmwWeather button:focus-visible,html body #p-ov.on[data-rmw-view=weather] #rmwCity:focus-visible{outline:2px solid #87d7ff;outline-offset:2px}
+@media(max-width:360px){.rmw-day-head,.rmw-day{grid-template-columns:42px 29px minmax(65px,1fr) 48px;gap:3px}.rmw-panel{padding:9px}.rmw-temperature b{font-size:56px}}
+}
 </style></head>
 <body>
 <header>
@@ -1593,7 +1653,24 @@ html[dir=ltr] body #p-research:has(.gl-layout) #rsTabs{padding-right:66px!import
 
 <main>
 <div id="pageActions" hidden><button id="pageBack" type="button" title="الرجوع إلى الصفحة السابقة">رجوع →</button></div>
-<section class="page on" id="p-ov">
+<section class="page on" id="p-ov" data-rmw-view="weather">
+  <div id="rmwNav" role="group" aria-label="Mobile overview">
+    <button type="button" data-rmw="weather" aria-pressed="true">الطقس</button>
+    <button type="button" data-rmw="map" aria-pressed="false">الخريطة والتحليل</button>
+  </div>
+  <div id="rmwWeather" aria-label="Weather by city">
+    <div class="rmw-hero">
+      <div class="rmw-top"><div><span class="rmw-kicker">رصد · الطقس</span><label for="rmwCity" id="rmwCityLabel">اختر المدينة</label><select id="rmwCity"></select></div><button id="rmwRefresh" type="button" aria-label="تحديث الطقس" title="تحديث الطقس">↻</button></div>
+      <div id="rmwCurrent" aria-live="polite"></div>
+      <div id="rmwState" role="status"></div>
+    </div>
+    <div id="rmwRain" class="rmw-panel"></div>
+    <div class="rmw-panel"><h3 id="rmwHourlyTitle">الساعات القادمة</h3><div id="rmwHourly" class="rmw-hour-strip"></div></div>
+    <div class="rmw-panel"><h3 id="rmwDailyTitle">توقعات 7 أيام</h3><div id="rmwDaily"></div></div>
+    <div class="rmw-panel"><h3 id="rmwDetailsTitle">تفاصيل الطقس</h3><div id="rmwDetails" class="rmw-details"></div></div>
+    <div class="rmw-panel rmw-quick"><button type="button" data-rmw="map" id="rmwMapGo">عرض خريطة الأمطار والسيول</button><button type="button" id="rmwAtlasGo">أطلس الأمطار</button></div>
+    <p id="rmwSource" class="rmw-source"></p>
+  </div>
   
   <div class="grid g4">
     <div class="card kpi">
@@ -3113,7 +3190,7 @@ function next24(w){
   let i=tm.findIndex(x=>x.slice(0,13)>=now); if(i<0) i=0;
   return d3.sum(p.slice(i,i+24));
 }
-function fillCitySel(){ const s=$('citySel'); s.innerHTML=''; CITIES.forEach((c,i)=>s.append(new Option(CN(c),i))); s.value=sel; }
+function fillCitySel(){ const s=$('citySel'); s.innerHTML=''; CITIES.forEach((c,i)=>s.append(new Option(CN(c),i))); s.value=sel; const m=$('rmwCity');if(m){m.innerHTML='';CITIES.forEach((c,i)=>m.append(new Option(CN(c),i)));m.value=sel;} }
 $('citySel').onchange=e=>selectCity(+e.target.value);
 let geoCity=-1, userPicked=false;
 let GEO=null;
@@ -3136,6 +3213,7 @@ function geoLocate(manual){ const say=m=>{ if(manual) toast(m); };
     navigator.geolocation.getCurrentPosition(ok,fail,{maximumAge:10*60e3,timeout:12000}); }catch(e){ fail(null); } }
 function selectCity(i,auto){ if(!auto) userPicked=true; sel=i; $('citySel').value=i; renderCity(); updateCityMarkers(); if(mode==='fc') drawChart(); }
 function renderCity(){
+  renderMobileWeather();
   const c=CITIES[sel];
   if(!WX){ drawGauge(null); $('k2s').textContent=$('k3s').textContent=''; return; }
   const w=WX[sel], mine=GEO&&GEO.cur&&sel===geoCity, cu=mine?GEO.cur:w.current, where=mine?t('📍 موقعك (قرب ','📍 You (near ')+CN(c)+')':CN(c);
@@ -3150,26 +3228,74 @@ let wxErr=false, wxTime=null;
 let wxForce=false, wxStale='';
 function wxFresh(wx){ try{ const d=new Date(Date.now()+3*3600e3).toISOString().slice(0,10); return wx&&wx[0]&&wx[0].daily&&wx[0].daily.time[0]>=d; }catch(e){ return false; } }
 async function loadWX(){ wxStale='';
-  $('updT').textContent=t('جارٍ التحميل…','Loading…');
+  $('updT').textContent=t('جارٍ التحميل…','Loading…');renderMobileWeather(true);
   const url='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+'&longitude='+CITIES.map(c=>c.lon).join(',')+
-    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m'+
-    '&hourly=precipitation,precipitation_probability&daily=precipitation_sum,precipitation_probability_max&forecast_days=7&timezone=Asia%2FRiyadh';
-  try{ const c=JSON.parse(localStorage.getItem('rasd_wx1')||'null'); if(!wxForce&&c&&c.ts<=Date.now()&&Date.now()-c.ts<30*60e3&&wxFresh(c.wx)){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); renderLive(); return; } }catch(e){}
+    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,is_day,surface_pressure,wind_gusts_10m'+
+    '&hourly=precipitation,precipitation_probability,temperature_2m,weather_code,is_day,visibility,uv_index&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset,uv_index_max&forecast_days=7&timezone=Asia%2FRiyadh';
+  try{ const c=JSON.parse(localStorage.getItem('rasd_wx2')||'null'); if(!wxForce&&c&&c.ts<=Date.now()&&Date.now()-c.ts<30*60e3&&wxFresh(c.wx)){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); renderLive(); return; } }catch(e){}
   wxForce=false;
   try{
     const r=await fetch(url); if(!r.ok) throw new Error(r.status);
     const js=await r.json(); WX=Array.isArray(js)?js:[js]; wxErr=false; wxTime=new Date();
-    try{ localStorage.setItem('rasd_wx1',JSON.stringify({ts:Date.now(),wx:WX})); }catch(e){}
+    try{ localStorage.setItem('rasd_wx2',JSON.stringify({ts:Date.now(),wx:WX})); }catch(e){}
   }catch(e){
-    try{ const c=JSON.parse(localStorage.getItem('rasd_wx1')||'null'); if(c&&Date.now()-c.ts<24*3600e3){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); wxStale=omErr(e); } else wxErr=true; }catch(e2){ wxErr=true; }
+    try{ const c=JSON.parse(localStorage.getItem('rasd_wx2')||localStorage.getItem('rasd_wx1')||'null'); if(c&&c.ts<=Date.now()&&Date.now()-c.ts<24*3600e3){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); wxStale=omErr(e); } else wxErr=true; }catch(e2){ wxErr=true; }
   }
   renderLive();
 }
+
+/* Mobile-first weather presentation — all values from the existing city forecast, not FSI. */
+const RMW_MQ='(max-width:760px), (max-width:900px) and (max-height:480px)';
+function rmwWeatherActive(){return matchMedia(RMW_MQ).matches&&$('p-ov')?.dataset.rmwView==='weather';}
+function rmwSetView(view){const pg=$('p-ov');pg.dataset.rmwView=view;document.querySelectorAll('#rmwNav [data-rmw]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rmw===view)));if(view==='map'){pg.dataset.ovt='map';document.querySelectorAll('#ovTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='map'));}window.scrollTo(0,0);requestAnimationFrame(()=>{fitOv();if(view==='map')setTimeout(()=>{try{map.invalidateSize();}catch(e){}},120);});}
+function rmwCond(code,day=1){
+ if(code==null||!Number.isFinite(code))return ['—',t('غير متاح','Unavailable')];
+ if(code===0)return [day===0?'☾':'☀',t('صافي','Clear')];
+ if(code===1||code===2)return [day===0?'☁':'⛅',t('غائم جزئيًا','Partly cloudy')];
+ if(code===3)return ['☁',t('غائم','Overcast')];
+ if(code===45||code===48)return ['≋',t('ضباب','Fog')];
+ if(code>=95)return ['⛈',t('عواصف رعدية','Thunderstorms')];
+ if([71,73,75,77,85,86].includes(code))return ['❄',t('ثلوج','Snow')];
+ if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code))return ['🌧',t('أمطار','Rain')];
+ return ['—',t('غير متاح','Unavailable')];
+}
+function rmwVal(v,unit='',digits=0){return Number.isFinite(v)?v.toFixed(digits)+unit:'—';}
+function rmwClock(s){return typeof s==='string'&&s.includes('T')?s.slice(11,16):'—';}
+function rmwDay(s,i){if(i===0)return t('اليوم','Today');try{return new Date(s+'T12:00:00').toLocaleDateString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory-nu-latn',{weekday:'short'});}catch(e){return s;}}
+function renderMobileWeather(loading=false){
+ const root=$('rmwWeather');if(!root)return;
+ const tr=(id,ar,en)=>{$(id).textContent=t(ar,en);};
+ document.querySelector('#rmwNav [data-rmw=weather]').textContent=t('الطقس','Weather');document.querySelector('#rmwNav [data-rmw=map]').textContent=t('الخريطة والتحليل','Map & analysis');
+ tr('rmwCityLabel','اختر المدينة','Choose a city');tr('rmwHourlyTitle','الساعات القادمة · 24 ساعة','Next 24 hours');tr('rmwDailyTitle','توقعات 7 أيام','7-day outlook');tr('rmwDetailsTitle','تفاصيل الطقس','Weather details');tr('rmwMapGo','عرض خريطة الأمطار والسيول','Rain & flood map');tr('rmwAtlasGo','أطلس الأمطار','Rainfall atlas');
+ $('rmwRefresh').title=$('rmwRefresh').ariaLabel=t('تحديث الطقس','Refresh weather');
+ if($('rmwCity').options.length!==CITIES.length)fillCitySel();$('rmwCity').value=sel;
+ const w=(!wxErr&&WX&&WX[sel])||null,cu=w?.current||{},hr=w?.hourly||{},dd=w?.daily||{};
+ const city=CN(CITIES[sel]),condition=rmwCond(cu.weather_code,cu.is_day),current=$('rmwCurrent');const u=t('ملم','mm'),hunit=t('كم/س','km/h');
+ const empty=t('غير متاح حاليًا','Currently unavailable');
+ current.innerHTML='<span class="rmw-place">'+city+'</span><div class="rmw-temperature"><span aria-hidden="true" class="rmw-symbol">'+condition[0]+'</span><b dir="ltr">'+rmwVal(cu.temperature_2m,'°')+'</b></div><div class="rmw-condition">'+condition[1]+'</div><div class="rmw-range">'+t('العظمى','High')+' '+rmwVal(dd.temperature_2m_max?.[0],'°')+' <span>·</span> '+t('الصغرى','Low')+' '+rmwVal(dd.temperature_2m_min?.[0],'°')+'</div>';
+ $('rmwState').textContent=loading?t('جارٍ تحديث البيانات…','Refreshing weather…'):!w?t('تعذر تحميل الطقس؛ اضغط تحديث.','Weather unavailable; tap refresh.'):wxStale?t('بيانات مخزّنة — ليست تحديثًا آنيًا','Cached forecast — not a live update')+(wxTime?' · '+wxTime.toLocaleString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory',{timeZone:'Asia/Riyadh'}):''):t('توقعات نموذجية · تحديث ','Model forecast · Updated ')+(wxTime?wxTime.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'}):'—');
+ const hours=Array.isArray(hr.time)?hr.time:[],now=typeof cu.time==='string'?cu.time.slice(0,13):'',start=now?hours.findIndex(x=>x.slice(0,13)>=now):-1;
+ const indices=start>=0?Array.from({length:Math.min(24,hours.length-start)},(_,i)=>start+i):[];
+ const rainfall=indices.length===24&&indices.every(i=>Number.isFinite(hr.precipitation?.[i]))?indices.reduce((total,i)=>total+hr.precipitation[i],0):null;
+ const first=indices.find(i=>Number.isFinite(hr.precipitation?.[i])&&hr.precipitation[i]>0);
+ const rainLabel=first==null?(indices.length===24&&indices.every(i=>Number.isFinite(hr.precipitation?.[i]))?t('لا هطول متوقع خلال 24 ساعة','No rain forecast in 24 hours'):empty):first===start?t('هطول متوقع في الساعة الحالية','Rain forecast during current hour'):t('أول ساعة هطول متوقعة: ','First forecast rain hour: ')+rmwClock(hours[first]);
+ $('rmwRain').innerHTML='<div class="rmw-rain-top"><div><span>'+t('الأمطار خلال 24 ساعة','Rain in next 24 hours')+'</span><b dir="ltr">'+rmwVal(rainfall,' '+u,1)+'</b></div><span class="rmw-drop" aria-hidden="true">◆</span></div><p>'+rainLabel+'</p><small>'+t('توقع المدينة وليس إنذار سيول رسميًا.','City forecast, not an official flood warning.')+'</small>';
+ $('rmwHourly').innerHTML=indices.length?indices.map((i,j)=>{const [sym,lab]=rmwCond(hr.weather_code?.[i],hr.is_day?.[i]);return '<div class="rmw-hour"><span>'+ (j===0?t('الآن','Now'):rmwClock(hours[i]))+'</span><span class="rmw-hour-icon" title="'+lab+'" aria-label="'+lab+'">'+sym+'</span><b dir="ltr">'+rmwVal(hr.temperature_2m?.[i],'°')+'</b><small dir="ltr">'+rmwVal(hr.precipitation_probability?.[i],'%')+'</small><small dir="ltr">'+rmwVal(hr.precipitation?.[i],' '+u,1)+'</small></div>';}).join(''):'<p class="rmw-empty">'+empty+'</p>';
+ const days=Array.isArray(dd.time)?dd.time.slice(0,7):[],lo=dd.temperature_2m_min||[],hi=dd.temperature_2m_max||[],temps=[...lo.slice(0,days.length),...hi.slice(0,days.length)].filter(Number.isFinite),min=Math.min(...temps),max=Math.max(...temps),span=Math.max(1,max-min);
+ $('rmwDaily').innerHTML=days.length?'<div class="rmw-day-head"><span>'+t('اليوم','Day')+'</span><span>'+t('الطقس','Weather')+'</span><span>'+t('الصغرى — العظمى','Low — high')+'</span><span>'+t('الأمطار','Rain')+'</span></div>'+days.map((d,i)=>{const [sym,lab]=rmwCond(dd.weather_code?.[i]);const ok=Number.isFinite(lo[i])&&Number.isFinite(hi[i])&&hi[i]>=lo[i];const pct=ok?Math.max(0,Math.min(100,(lo[i]-min)/span*100)):0,wide=ok?Math.max(2,(hi[i]-lo[i])/span*100):0;return '<div class="rmw-day"><b>'+rmwDay(d,i)+'</b><span class="rmw-day-icon" title="'+lab+'">'+sym+'</span><div class="rmw-thermo"><span dir="ltr">'+rmwVal(lo[i],'°')+'</span><i aria-hidden="true">'+(ok?'<em style="left:'+pct+'%;width:'+wide+'%"></em>':'')+'</i><span dir="ltr">'+rmwVal(hi[i],'°')+'</span></div><div class="rmw-day-rain"><b dir="ltr">'+rmwVal(dd.precipitation_probability_max?.[i],'%')+'</b><small dir="ltr">'+rmwVal(dd.precipitation_sum?.[i],' '+u,1)+'</small></div></div>';}).join(''):'<p class="rmw-empty">'+empty+'</p>';
+ const details=[[t('تحس بها','Feels like'),rmwVal(cu.apparent_temperature,'°')],[t('الرطوبة','Humidity'),rmwVal(cu.relative_humidity_2m,'%')],[t('الرياح','Wind'),rmwVal(cu.wind_speed_10m,' '+hunit)],[t('هبات الرياح','Wind gusts'),rmwVal(cu.wind_gusts_10m,' '+hunit)],[t('الضغط السطحي','Surface pressure'),rmwVal(cu.surface_pressure,' hPa')],[t('مؤشر الأشعة فوق البنفسجية (أقصى اليوم)','UV index (daily max)'),rmwVal(dd.uv_index_max?.[0],'',1)],[t('الشروق','Sunrise'),rmwClock(dd.sunrise?.[0])],[t('الغروب','Sunset'),rmwClock(dd.sunset?.[0])]];
+ $('rmwDetails').innerHTML=details.map(([k,v])=>'<div><span>'+k+'</span><b dir="ltr">'+v+'</b></div>').join('');
+ $('rmwSource').innerHTML=t('المصدر: ','Source: ')+'<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · '+t('توقعات نقطية بتوقيت السعودية. تابع التنبيهات الرسمية من المركز الوطني للأرصاد والدفاع المدني.','Point forecasts in Saudi Arabia time. Follow official NCM and Civil Defense alerts.');
+}
+$('rmwCity').addEventListener('change',e=>selectCity(+e.target.value));
+$('rmwRefresh').addEventListener('click',()=>{wxForce=true;loadWX();});
+$('rmwAtlasGo').addEventListener('click',()=>showPage('atlas'));
+document.addEventListener('click',e=>{const b=e.target.closest('#rmwNav [data-rmw],#rmwMapGo');if(b)rmwSetView(b.dataset.rmw);});
 function renderLive(){
   if(wxErr||!WX){
     $('updT').textContent=t('تعذّر الاتصال','Offline');
     $('stBox').className='stbox'; $('stCk').textContent='—'; $('stT').textContent=t('تعذّر قراءة الطقس','Weather unavailable'); $('stD').textContent=t('تحقق من الاتصال بالإنترنت ثم اضغط زر التحديث. باقي الداشبورد يعمل.','Check your connection and press refresh. The rest of the dashboard works.');
-    $('k4').textContent='—'; $('k1s').textContent=''; drawGauge(null); renderRisk(); return;
+    $('k4').textContent='—'; $('k1s').textContent=''; drawGauge(null); renderRisk(); renderMobileWeather(); return;
   }
   $('updT').innerHTML='<span class="num">'+wxTime.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+' · '+wxTime.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span>';
   renderSummary(); if(wxStale){ $('updT').append(' · '+t('مخزّن','Cached')); $('stD').append(' · '+t('بيانات مخزنة وليست تحديثًا آنيًا','Cached data, not a live update')); } renderCity(); updateCityMarkers(); renderRisk(); renderArrive(); if(mode==='fc') drawChart();
@@ -3199,7 +3325,7 @@ function renderSummary(){
     alert:[t('إرشادات السلامة — تنبيه سيول','Safety advice — flood alert'),t('ابتعد عن مجاري الأودية والأنفاق، ولا تعبر المياه الجارية بالسيارة، واتبع تعليمات الدفاع المدني (998).','Stay away from wadi channels and underpasses, never drive through running water, follow Civil Defense instructions (998).')]};
   $('d5').className='tipbox '+(lv==='ok'?'':lv); $('d5').innerHTML=`<b>🛡️ ${TIPS[lv][0]}</b>${TIPS[lv][1]}`;
 }
-function goCity(i){ closeSheets(); const c=CITIES[i]; selectCity(i); window.scrollTo({top:$('stage').getBoundingClientRect().top+scrollY-120,behavior:'smooth'}); map.flyTo([c.lat,c.lon],10,{duration:1.1}); }
+function goCity(i){ closeSheets();if(rmwWeatherActive())rmwSetView('map'); const c=CITIES[i]; selectCity(i); window.scrollTo({top:$('stage').getBoundingClientRect().top+scrollY-120,behavior:'smooth'}); map.flyTo([c.lat,c.lon],10,{duration:1.1}); }
 function renderRisk(){
   const g=$('riskGrid'); g.innerHTML='';
   const LVN=[t('منخفض','Low'),t('مراقبة','Watch'),t('مرتفع','High')];
@@ -3619,12 +3745,13 @@ function fitOv(){ uiZoom(); try{ requestAnimationFrame(fitArrive); }catch(e){} c
   const vh=(window.visualViewport?visualViewport.height:innerHeight), z=1; const H=vh-(h?h.getBoundingClientRect().height:0)-pad;
   pg.style.setProperty('--ovH',Math.max(isCompactUI()?180:360,H)+'px');
   document.body.classList.toggle('ovon', pg.classList.contains('on'));
+  if(rmwWeatherActive())return;
   try{ if(map && map.invalidateSize) setTimeout(()=>{ map.invalidateSize(); try{ map.setMinZoom(0); const z0=map.getBoundsZoom(HOME,false,L.point(20,20)); map.setMaxBounds(HOME.pad(0.25)); map.options.maxBoundsViscosity=0.9; map.setMinZoom(Math.max(4,Math.floor((z0-0.5)*4)/4)); }catch(e){} if(!fitOv.done || map.getZoom()>12 || map.getZoom()<map.getMinZoom()){ map.fitBounds(HOME,{padding:[10,10]}); fitOv.done=true; } },80); }catch(e){}
 }
 addEventListener('resize',()=>{clearTimeout(window._fo); window._fo=setTimeout(fitOv,120);});
 /* v3.7: shrink the map just enough so the overview fits one screen */
 function fitStage(){ const pg=$('p-ov'), st=$('stage'); if(!pg||!st) return; ['height','min-height','flex'].forEach(k=>st.style.removeProperty(k));
-  if(!pg.classList.contains('on')) return;
+  if(!pg.classList.contains('on')||rmwWeatherActive()) return;
   requestAnimationFrame(()=>{ const over=document.documentElement.scrollHeight-(window.visualViewport?visualViewport.height:innerHeight); if(over>1){ const h=st.getBoundingClientRect().height, nh=Math.max(innerHeight<420?120:170,Math.floor(h-over-2)); st.style.setProperty('height',nh+'px','important'); st.style.setProperty('min-height',nh+'px','important'); st.style.setProperty('flex','0 0 auto','important'); try{ map.invalidateSize(); }catch(e){} } }); }
 { const _fitOv0=fitOv; fitOv=function(){ const r=_fitOv0.apply(this,arguments); clearTimeout(window._fst); window._fst=setTimeout(fitStage,90); return r; }; }
 function drawCredit(){ for(const pb of [$('projBox')].filter(Boolean)){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
