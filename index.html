@@ -1403,6 +1403,29 @@ tr[data-rasd-paged-hidden="true"]{display:none!important}
 }
 @media print{.rasd-table-pagination{display:none!important}tr[data-rasd-paged-hidden="true"]{display:table-row!important}}
 </style>
+<style id="rasd-primary-navigation">
+@media screen {
+html body header{flex-wrap:wrap!important;column-gap:12px!important;row-gap:4px!important;padding-block:5px!important}
+html body header .brand{order:0}
+html body header #projBox{order:1}
+html body header .upd{order:2}
+html body header #nav{order:3;flex:1 0 100%!important;width:100%!important;max-width:100%!important;display:flex!important;align-items:center;justify-content:flex-start!important;flex-wrap:nowrap!important;position:relative;overflow:visible!important;gap:6px!important;padding:4px 0 0!important;border-top:1px solid rgba(112,177,190,.23)}
+#navPrimary{display:flex;flex:1 1 auto;min-width:0;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-inline:contain}
+html body header #navPrimary button,html body header #navMore{flex:1 0 auto;white-space:nowrap;justify-content:center;min-height:30px!important;padding:5px 12px!important;font-size:13px!important;border:1px solid #31576a;border-radius:7px;background:#142d40;color:#d5e6e5}
+html body header #navPrimary button.on,html body header #navMore.on{background:#28616c;color:#e0fffb;border-color:#61caba}
+html body header #navMore{flex:0 0 auto;display:inline-flex!important;align-items:center;gap:5px}
+html body header #navDD{display:none!important;position:absolute;top:100%;inset-inline-end:0;inset-inline-start:auto;width:min(245px,90vw);max-height:55dvh;overflow:auto;z-index:4000;background:#102b38;border:1px solid #38616d;border-radius:10px;padding:6px;box-shadow:0 12px 24px #0008}
+html body header #nav.open #navDD{display:flex!important;flex-direction:column;gap:3px}
+html body header #navDD button{width:100%;text-align:start;min-height:34px!important}
+html body #p-research #rsTabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;float:none!important;margin:0!important;padding:2px!important;gap:6px;overflow:visible!important;align-items:stretch}
+html body #p-research #rsTabs .btn{width:100%;min-width:0;min-height:30px!important;font-size:13px!important;white-space:normal;text-align:center;line-height:1.25;padding:5px 8px!important}
+html body #p-research #rsDashStats{padding:0!important}
+body:has(#p-research.on .gl-layout) #pageActions{position:static!important;margin:0 0 3px!important}
+@media(max-width:1099px){html body header .brand{order:0}html body header .upd{order:1}html body header #projBox{order:2}}
+@media(max-width:760px){html body header #navPrimary button,html body header #navMore{min-height:30px!important;font-size:11px!important;padding:4px 7px!important}html body #p-research #rsTabs .btn{font-size:11px!important;padding:4px 3px!important}}
+@media(max-height:480px){html body #p-research #rsTabs .btn{min-height:24px!important;padding:3px!important}html body header #navPrimary button,html body header #navMore{min-height:25px!important;padding:3px 6px!important}}
+}
+</style>
 </head>
 <body>
 <header>
@@ -1413,21 +1436,21 @@ tr[data-rasd-paged-hidden="true"]{display:none!important}
       <path d="M13.5 31c2.6-2 4.3-2 6.5 0s3.9 2 6.5 0" stroke="#0c4449" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></svg>
     <div><b>رصد | RASD</b></div>
   </div>
-  <nav id="nav">
-    <button data-p="ov" class="on" data-i="navOv">نظرة عامة</button>
+  <nav id="nav" aria-label="Platform pages">
+    <div id="navPrimary">
+      <button data-p="ov" class="on" data-i="navOv">نظرة عامة</button>
+      <button data-p="atlas" data-i="navAtlas">أطلس الأمطار</button>
+      <button data-p="gis" data-i="navGIS">البيانات الجيومكانية</button>
+      <button data-p="lab" data-i="navLab">مختبر السيناريوهات</button>
+      <button data-p="research" data-i="navResearch">البحث والتحقق</button>
+    </div>
     <button class="navmore" id="navMore" type="button" aria-haspopup="true" aria-expanded="false">☰ <span id="navMoreT">الصفحات</span> ▾</button>
     <div class="navdd" id="navDD">
-    <button data-p="rain" data-i="navRain">الأمطار</button>
-    <button data-p="floods" id="floodNav">السيول التاريخية</button>
-    <button data-p="atlas" data-i="navAtlas">أطلس الأمطار</button>
-    <button data-p="gis" data-i="navGIS">البيانات الجيومكانية</button>
-    <button data-p="lab" data-i="navLab">مختبر السيناريوهات</button>
-    <button data-p="method" data-i="navMethod">المنهجية</button>
-
-
-    <button data-p="research" data-i="navResearch">البحث والتحقق</button>
-    <button data-p="src" data-i="navSrc">المصادر والمراجع</button>
-    <button data-p="team" data-i="navTeam">الفريق العلمي</button>
+      <button data-p="rain" data-i="navRain">الأمطار</button>
+      <button data-p="floods" id="floodNav">السيول التاريخية</button>
+      <button data-p="method" data-i="navMethod">المنهجية</button>
+      <button data-p="src" data-i="navSrc">المصادر والمراجع</button>
+      <button data-p="team" data-i="navTeam">الفريق العلمي</button>
     </div>
   </nav>
   <div class="proj project-credit" id="projBox"></div>
@@ -1449,7 +1472,7 @@ tr[data-rasd-paged-hidden="true"]{display:none!important}
 <main>
 <div id="pageActions" hidden><button id="pageBack" type="button" title="الرجوع إلى الصفحة السابقة">رجوع →</button></div>
 <section class="page on" id="p-ov">
-  <div id="dashboardBar"><span id="dashboardNotice"></span><div><button id="quickRain" type="button">الأمطار</button><button id="quickFlood" type="button">السيول التاريخية</button></div></div>
+  
   <div class="grid g4">
     <div class="card kpi">
       <div class="hd"><span data-i="k1h">أعلى أمطار خلال 24 ساعة</span><span class="badge in"><span class="n">1</span><span class="t" data-i="liveFc">توقع مباشر</span></span><span class="ic end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 15a4 4 0 0 1 .5-8A6 6 0 0 1 19 9a3.5 3.5 0 0 1-1 6.9"/><path d="M8 19l-1 2M12 18l-1 3M16 19l-1 2"/></svg></span></div>
@@ -1714,7 +1737,7 @@ tr[data-rasd-paged-hidden="true"]{display:none!important}
  <div class="phead"><h2 id="gisHead">مستكشف البيانات الجيومكانية</h2><div class="sub" id="gisSub"></div></div>
  <details class="card" id="basinInventory"><summary id="basinInventoryTitle">حالة أسماء الأحواض وملفاتها</summary><a id="basinCSV" href="data/historical-floods/basin-naming-inventory.csv" download></a> · <a id="basinGeo" href="data/historical-floods/basin-naming-inventory.geojson" download></a><p id="basinPending"></p></details><div id="gisStats"></div><div id="gisTabs" role="group" aria-label="GIS explorer"></div><div id="gisPaneTabs" class="gl-tabs"></div><div id="gisScreenBody" data-gis-pane="map"><div id="gisMapFrame" class="card" style="margin:10px 0"><h3 id="gisMapTitle"></h3><div id="gisLocalMap" style="height:clamp(280px,45vh,520px);border-radius:10px;overflow:hidden"></div></div><div id="gisContent"></div></div>
 </section>
-<section class="page" id="p-research"><div class="phead"><h2 id="rsHead">مركز البحث والتحقق</h2><div id="rsSub" class="sub"></div></div><div id="rsDashStats" class="rasd-dash-kpis"></div><div id="rsTabs" role="group" aria-label="Research sections"></div><div id="rsContent"></div></section>
+<section class="page" id="p-research"><div class="phead"><h2 id="rsHead">مركز البحث والتحقق</h2><div id="rsSub" class="sub"></div></div><div id="rsTabs" role="group" aria-label="Research sections"></div><div id="rsDashStats" class="rasd-dash-kpis"></div><div id="rsContent"></div></section>
 </main>
 
 <div class="modal" id="qrModal"><div class="box">
@@ -1858,7 +1881,7 @@ function showPage(p){
 }
 $('pageBack').onclick=()=>{returningPage=true;try{showPage(pageTrail.pop()||'ov');if(curPage==='ov')document.querySelector('#nav button[data-p="ov"]')?.focus({preventScroll:true});}finally{returningPage=false}};
 $('pageClose').onclick=()=>{pageTrail.length=0;returningPage=true;try{showPage('ov');document.querySelector('#nav button[data-p="ov"]')?.focus({preventScroll:true});}finally{returningPage=false}};
-$('quickRain').onclick=()=>showPage('rain'); $('quickFlood').onclick=()=>showPage('floods');
+
 
 /* ---------- gauge ---------- */
 let gaugeVal=null;
@@ -3479,7 +3502,7 @@ function fitStage(){ const pg=$('p-ov'), st=$('stage'); if(!pg||!st) return; ['h
 function drawCredit(){ for(const pb of [$('projBox')].filter(Boolean)){ const sup=TEAM.find(m=>m.role[1]==='Supervisor'), st=TEAM.filter(m=>m!==sup);
     const nm=m=>LANG==='en'?m.name[1]:m.name[0];
     const A=(u,x)=>u?`<a href="${u}" target="_blank" rel="noopener">${x}</a>`:x, nml=m=>`<span class="${m.role[1]==='Supervisor'?'psup':'pstu'}">${A(m.link,nm(m))}</span>`;
-    pb.innerHTML=`<div class="p1">${t('منصة علمية لرصد الأمطار ودراسة السيول','Scientific platform for rainfall monitoring and flood research')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم علوم الأرض والجيوفيزياء','School of Mines — Department of Earth Sciences and Geophysics')}</div><div class="p3 pteam">${sup?`<span class="credit-supervisor">${t('بإشراف: ','Supervised by: ')+nml(sup)}</span><span class="credit-divider" aria-hidden="true"> | </span>`:''}<span class="credit-students">${t('الطلاب: ','Students: ')+st.map(nml).join(' · ')}</span></div><div class="p4">⚠️ ${t('منصة بحثية — لا تغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني','Research platform — does not replace NCM / Civil Defense warnings')}</div>`;
+    pb.innerHTML=`<div class="p1">${t('منصة علمية لرصد الأمطار ودراسة السيول','Scientific platform for rainfall monitoring and flood research')}</div><div class="p2">${A('https://www.kau.edu.sa',t('جامعة الملك عبدالعزيز','King Abdulaziz University'))} — ${t('كلية التعدين — قسم علوم الأرض والجيوفيزياء','School of Mines — Department of Earth Sciences and Geophysics')}</div><div class="p3 pteam">${sup?`<span class="credit-supervisor">${t('بإشراف: ','Supervised by: ')+nml(sup)}</span><span class="credit-divider" aria-hidden="true"> | </span>`:''}<span class="credit-students">${t('الطلاب: ','Students: ')+st.map(nml).join(' · ')}</span></div>`;
     pb.title=pb.innerText.replace(/\n/g,' — '); } fitOv();
   $('credit').innerHTML=tt(AFF)+'<br>'+TEAM.map(m=>LANG==='en'?m.name[1]:m.name[0]).join(' · ')+`<br><span style="opacity:.8">⚠️ ${t('للبحث والتوعية فقط، ولا تُغني عن إنذارات المركز الوطني للأرصاد والدفاع المدني.','For research and awareness only; does not replace NCM or Civil Defense warnings.')} · v${VERSION} · ${BUILD_DATE}</span>`; drawSources(); }
 function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
@@ -4113,7 +4136,7 @@ map.on('zoomend',declutterStations);declutterStations();
 
 let floodArchive=null, floodLoad=null;
 function supervisorLabels(){
- const labels={dashboardNotice:['تنبيه: رصد منصة بحثية ولا تغني عن الإنذارات الرسمية للمركز الوطني للأرصاد والدفاع المدني.','Research platform; does not replace official NCM and Civil Defense warnings.'],quickRain:['الأمطار','Rainfall'],quickFlood:['السيول التاريخية','Historical floods'],floodNav:['السيول التاريخية','Historical floods'],pageBack:['رجوع →','← Back'],pageClose:['إغلاق ×','Close ×'],basinCSV:['جدول معرفات الأحواض (CSV)','Basin naming inventory (CSV)'],basinGeo:['هندسة الأحواض الأصلية (GeoJSON)','Original basin geometry (GeoJSON)'],basinPending:['63 حوضًا بلا اسم، و7 أسماء تقريبية تحتاج اعتمادًا.','63 unnamed basins; 7 provisional names require approval.']};
+ const labels={floodNav:['السيول التاريخية','Historical floods'],pageBack:['رجوع →','← Back'],pageClose:['إغلاق ×','Close ×'],basinCSV:['جدول معرفات الأحواض (CSV)','Basin naming inventory (CSV)'],basinGeo:['هندسة الأحواض الأصلية (GeoJSON)','Original basin geometry (GeoJSON)'],basinPending:['63 حوضًا بلا اسم، و7 أسماء تقريبية تحتاج اعتمادًا.','63 unnamed basins; 7 provisional names require approval.']};
  for(const [id,words] of Object.entries(labels)) $(id).textContent=t(...words);
  $('pageBack').title=t('الرجوع إلى الصفحة السابقة','Back to previous page');$('pageBack').setAttribute('aria-label',$('pageBack').title);$('pageClose').title=t('إغلاق الصفحة والعودة إلى النظرة العامة','Close page and return to overview');$('pageClose').setAttribute('aria-label',$('pageClose').title);
 }
