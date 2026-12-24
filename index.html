@@ -1566,7 +1566,7 @@ html body #p-ov.on[data-rmw-view=map] #rmwWeather{display:none!important}
 .rmw-kicker{display:block;font-size:11px;letter-spacing:.5px;color:#abd5f9}
 .rmw-top label{display:block;font-size:11px;color:#b6d1ee;margin:4px 0}
 #rmwCity{max-width:100%;font:inherit;font-size:13px;color:white;background:#122e4c;border:1px solid #5a8bb4;border-radius:8px;padding:6px 10px}
-#rmwRefresh{display:block;border:1px solid #689dc5;border-radius:9px;background:#183b5d;color:#e7f5ff;font-size:22px;min-width:40px;height:40px;cursor:pointer}
+#rmwLocate{border:1px solid #689dc5;border-radius:9px;background:#183b5d;color:#e7f5ff;font:inherit;font-size:12px;padding:9px 7px;cursor:pointer}#rmwRefresh{display:block;border:1px solid #689dc5;border-radius:9px;background:#183b5d;color:#e7f5ff;font-size:22px;min-width:40px;height:40px;cursor:pointer}
 #rmwCurrent{text-align:center;padding:12px 0}
 .rmw-place{font-size:23px;font-weight:700;display:block}
 .rmw-temperature{display:flex;justify-content:center;gap:12px;align-items:center}
@@ -1660,7 +1660,7 @@ html body #p-ov.on[data-rmw-view=weather] #rmwWeather button:focus-visible,html 
   </div>
   <div id="rmwWeather" aria-label="Weather by city">
     <div class="rmw-hero">
-      <div class="rmw-top"><div><span class="rmw-kicker">رصد · الطقس</span><label for="rmwCity" id="rmwCityLabel">اختر المدينة</label><select id="rmwCity"></select></div><button id="rmwRefresh" type="button" aria-label="تحديث الطقس" title="تحديث الطقس">↻</button></div>
+      <div class="rmw-top"><div><span class="rmw-kicker">رصد · الطقس</span><label for="rmwCity" id="rmwCityLabel">اختر المدينة</label><select id="rmwCity"></select></div><div style="display:flex;gap:6px;align-items:center"><button id="rmwLocate" type="button" aria-label="طقس موقعي" title="طقس موقعي">⌖ موقعي</button><button id="rmwRefresh" type="button" aria-label="تحديث الطقس" title="تحديث الطقس">↻</button></div></div>
       <div id="rmwCurrent" aria-live="polite"></div>
       <div id="rmwState" role="status"></div>
     </div>
@@ -3211,7 +3211,7 @@ function geoLocate(manual){ const say=m=>{ if(manual) toast(m); };
     say(err&&err.code===1?t('المتصفح منع الموقع: اضغط أيقونة القفل 🔒 بجانب الرابط واسمح بالموقع، وتأكد أن خدمات الموقع مفعّلة في Windows','Location blocked: allow it from the 🔒 icon and enable Windows location services'):t('تعذّر تحديد موقعك — تأكد أن خدمات الموقع مفعّلة في Windows','Could not get your location — check Windows location services')); };
   try{ if(!navigator.geolocation){ fail(null); return; } if(manual) toast(t('جارٍ تحديد موقعك…','Finding your location…'),2500);
     navigator.geolocation.getCurrentPosition(ok,fail,{maximumAge:10*60e3,timeout:12000}); }catch(e){ fail(null); } }
-function selectCity(i,auto){ if(!auto) userPicked=true; sel=i; $('citySel').value=i; renderCity(); updateCityMarkers(); if(mode==='fc') drawChart(); }
+function selectCity(i,auto){ if(!auto){userPicked=true;rmwClearLocation();} sel=i; $('citySel').value=i; renderCity(); updateCityMarkers(); if(mode==='fc') drawChart(); }
 function renderCity(){
   renderMobileWeather();
   const c=CITIES[sel];
@@ -3227,12 +3227,12 @@ function renderCity(){
 let wxErr=false, wxTime=null;
 let wxForce=false, wxStale='';
 function wxFresh(wx){ try{ const d=new Date(Date.now()+3*3600e3).toISOString().slice(0,10); return wx&&wx[0]&&wx[0].daily&&wx[0].daily.time[0]>=d; }catch(e){ return false; } }
+function rmwForecastUrl(lat,lon){return 'https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&models=best_match&temperature_unit=celsius'+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,is_day,surface_pressure,wind_gusts_10m'+
+    '&hourly=precipitation,precipitation_probability,temperature_2m,weather_code,is_day,visibility,uv_index&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset,uv_index_max&forecast_days=7&timezone=Asia%2FRiyadh';}
 async function loadWX(){ wxStale='';
   $('updT').textContent=t('جارٍ التحميل…','Loading…');renderMobileWeather(true);
-  const url='https://api.open-meteo.com/v1/forecast?latitude='+CITIES.map(c=>c.lat).join(',')+'&longitude='+CITIES.map(c=>c.lon).join(',')+
-    '&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,is_day,surface_pressure,wind_gusts_10m'+
-    '&hourly=precipitation,precipitation_probability,temperature_2m,weather_code,is_day,visibility,uv_index&daily=precipitation_sum,precipitation_probability_max,temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset,uv_index_max&forecast_days=7&timezone=Asia%2FRiyadh';
-  try{ const c=JSON.parse(localStorage.getItem('rasd_wx2')||'null'); if(!wxForce&&c&&c.ts<=Date.now()&&Date.now()-c.ts<30*60e3&&wxFresh(c.wx)){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); renderLive(); return; } }catch(e){}
+  const url=rmwForecastUrl(CITIES.map(c=>c.lat).join(','),CITIES.map(c=>c.lon).join(','));
+  try{ const c=JSON.parse(localStorage.getItem('rasd_wx2')||'null'); if(!wxForce&&c&&c.ts<=Date.now()&&Date.now()-c.ts<15*60e3&&wxFresh(c.wx)){ WX=c.wx; wxErr=false; wxTime=new Date(c.ts); renderLive(); return; } }catch(e){}
   wxForce=false;
   try{
     const r=await fetch(url); if(!r.ok) throw new Error(r.status);
@@ -3245,6 +3245,29 @@ async function loadWX(){ wxStale='';
 }
 
 /* Mobile-first weather presentation — all values from the existing city forecast, not FSI. */
+let rmwLocation=null,rmwPoint=null,rmwPointFetched=null,rmwPointStatus='',rmwPointSeq=0;
+function rmwClearLocation(){rmwPointSeq++;rmwLocation=null;rmwPoint=null;rmwPointFetched=null;rmwPointStatus='';}
+function rmwModelAge(cu){const stamp=cu?.time;const ms=typeof stamp==='string'?Date.parse(stamp+'+03:00'):NaN;return Number.isFinite(ms)?(Date.now()-ms)/60000:Infinity;}
+async function rmwFetchLocation(){
+ if(!rmwLocation)return;
+ const seq=++rmwPointSeq;rmwPointStatus='loading';renderMobileWeather();
+ try{
+  const {lat,lon}=rmwLocation;const r=await fetch(rmwForecastUrl(lat,lon),{signal:AbortSignal.timeout(15000)});
+  if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.json(),w=Array.isArray(raw)?raw[0]:raw;
+  if(!Number.isFinite(w?.current?.temperature_2m)||!Array.isArray(w?.hourly?.time)||!Array.isArray(w?.daily?.time))throw Error('Invalid forecast');
+  if(seq!==rmwPointSeq)return;rmwPoint=w;rmwPointFetched=new Date();rmwPointStatus='';
+ }catch(e){if(seq!==rmwPointSeq)return;rmwPointStatus='failed';}
+ renderMobileWeather();
+}
+function rmwLocate(){
+ if(!navigator.geolocation){toast(t('الموقع غير متاح','Location unavailable'));return;}
+ const seq=++rmwPointSeq;rmwPointStatus='locating';renderMobileWeather();
+ navigator.geolocation.getCurrentPosition(pos=>{
+  if(seq!==rmwPointSeq)return;const {latitude,longitude,accuracy}=pos.coords;
+  if(!Number.isFinite(latitude)||!Number.isFinite(longitude)){rmwPointStatus='';renderMobileWeather();return;}
+  rmwLocation={lat:latitude.toFixed(4),lon:longitude.toFixed(4),accuracy};rmwPoint=null;rmwPointFetched=null;rmwFetchLocation();
+ },()=>{if(seq!==rmwPointSeq)return;rmwPointStatus='';renderMobileWeather();toast(t('تعذر تحديد الموقع؛ اختر المدينة أو اسمح بالموقع','Location unavailable; choose a city or grant permission'));},{enableHighAccuracy:true,maximumAge:60000,timeout:15000});
+}
 const RMW_MQ='(max-width:760px), (max-width:900px) and (max-height:480px)';
 function rmwWeatherActive(){return matchMedia(RMW_MQ).matches&&$('p-ov')?.dataset.rmwView==='weather';}
 function rmwSetView(view){const pg=$('p-ov');pg.dataset.rmwView=view;document.querySelectorAll('#rmwNav [data-rmw]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rmw===view)));if(view==='map'){pg.dataset.ovt='map';document.querySelectorAll('#ovTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==='map'));}window.scrollTo(0,0);requestAnimationFrame(()=>{fitOv();if(view==='map')setTimeout(()=>{try{map.invalidateSize();}catch(e){}},120);});}
@@ -3269,26 +3292,30 @@ function renderMobileWeather(loading=false){
  tr('rmwCityLabel','اختر المدينة','Choose a city');tr('rmwHourlyTitle','الساعات القادمة · 24 ساعة','Next 24 hours');tr('rmwDailyTitle','توقعات 7 أيام','7-day outlook');tr('rmwDetailsTitle','تفاصيل الطقس','Weather details');tr('rmwMapGo','عرض خريطة الأمطار والسيول','Rain & flood map');tr('rmwAtlasGo','أطلس الأمطار','Rainfall atlas');
  $('rmwRefresh').title=$('rmwRefresh').ariaLabel=t('تحديث الطقس','Refresh weather');
  if($('rmwCity').options.length!==CITIES.length)fillCitySel();$('rmwCity').value=sel;
- const w=(!wxErr&&WX&&WX[sel])||null,cu=w?.current||{},hr=w?.hourly||{},dd=w?.daily||{};
- const city=CN(CITIES[sel]),condition=rmwCond(cu.weather_code,cu.is_day),current=$('rmwCurrent');const u=t('ملم','mm'),hunit=t('كم/س','km/h');
+ const point=!!rmwLocation,w=point?rmwPoint:((!wxErr&&WX&&WX[sel])||null),cu=w?.current||{},hr=w?.hourly||{},dd=w?.daily||{};
+ const stamp=point?rmwPointFetched:wxTime,age=rmwModelAge(cu),fresh=age>=-15&&age<=45&&!(point?rmwPointStatus==='failed':wxStale),isOld=!!w&&!fresh;
+ $('rmwLocate').textContent=point?t('⌖ موقعي ✓','⌖ My location ✓'):t('⌖ موقعي','⌖ My location');$('rmwLocate').title=$('rmwLocate').ariaLabel=point?t('العودة إلى المدينة','Return to city'):t('طقس موقعي','Weather at my location');$('rmwLocate').setAttribute('aria-pressed',String(point));
+ const city=point?t('موقعي','My location'):CN(CITIES[sel]),condition=rmwCond(cu.weather_code,cu.is_day),current=$('rmwCurrent');const u=t('ملم','mm'),hunit=t('كم/س','km/h');
  const empty=t('غير متاح حاليًا','Currently unavailable');
- current.innerHTML='<span class="rmw-place">'+city+'</span><div class="rmw-temperature"><span aria-hidden="true" class="rmw-symbol">'+condition[0]+'</span><b dir="ltr">'+rmwVal(cu.temperature_2m,'°')+'</b></div><div class="rmw-condition">'+condition[1]+'</div><div class="rmw-range">'+t('العظمى','High')+' '+rmwVal(dd.temperature_2m_max?.[0],'°')+' <span>·</span> '+t('الصغرى','Low')+' '+rmwVal(dd.temperature_2m_min?.[0],'°')+'</div>';
- $('rmwState').textContent=loading?t('جارٍ تحديث البيانات…','Refreshing weather…'):!w?t('تعذر تحميل الطقس؛ اضغط تحديث.','Weather unavailable; tap refresh.'):wxStale?t('بيانات مخزّنة — ليست تحديثًا آنيًا','Cached forecast — not a live update')+(wxTime?' · '+wxTime.toLocaleString(LANG==='en'?'en-GB':'ar-SA-u-ca-gregory',{timeZone:'Asia/Riyadh'}):''):t('توقعات نموذجية · تحديث ','Model forecast · Updated ')+(wxTime?wxTime.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'}):'—');
+ current.innerHTML='<span class="rmw-place">'+city+'</span><div class="rmw-temperature"><span aria-hidden="true" class="rmw-symbol">'+condition[0]+'</span><b dir="ltr">'+rmwVal(cu.temperature_2m,'°',1)+'</b></div><div class="rmw-condition">'+condition[1]+'</div><div class="rmw-range">'+t('العظمى','High')+' '+rmwVal(dd.temperature_2m_max?.[0],'°')+' <span>·</span> '+t('الصغرى','Low')+' '+rmwVal(dd.temperature_2m_min?.[0],'°')+'</div>';
+ $('rmwState').textContent=rmwPointStatus==='locating'?t('جارٍ تحديد موقعك…','Locating…'):loading&&!point||rmwPointStatus==='loading'?t('جارٍ تحديث البيانات…','Refreshing weather…'):!w?t('تعذر تحميل الطقس؛ اضغط تحديث.','Weather unavailable; tap refresh.'): (isOld?t('قراءة نموذجية قديمة · ليست آنية','Older model estimate · not live'):t('تقدير النموذج للحرارة الآن','Current model temperature estimate'))+' · '+t('وقت القراءة ','Valid at ')+rmwClock(cu.time)+(stamp?' · '+t('جلب ','Fetched ')+stamp.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Riyadh'}):'')+(point&&Number.isFinite(rmwLocation.accuracy)?' · '+t('دقة تحديد الموقع نحو ','Location accuracy about ')+Math.round(rmwLocation.accuracy)+t(' م',' m'):'');
  const hours=Array.isArray(hr.time)?hr.time:[],now=typeof cu.time==='string'?cu.time.slice(0,13):'',start=now?hours.findIndex(x=>x.slice(0,13)>=now):-1;
  const indices=start>=0?Array.from({length:Math.min(24,hours.length-start)},(_,i)=>start+i):[];
  const rainfall=indices.length===24&&indices.every(i=>Number.isFinite(hr.precipitation?.[i]))?indices.reduce((total,i)=>total+hr.precipitation[i],0):null;
  const first=indices.find(i=>Number.isFinite(hr.precipitation?.[i])&&hr.precipitation[i]>0);
  const rainLabel=first==null?(indices.length===24&&indices.every(i=>Number.isFinite(hr.precipitation?.[i]))?t('لا هطول متوقع خلال 24 ساعة','No rain forecast in 24 hours'):empty):first===start?t('هطول متوقع في الساعة الحالية','Rain forecast during current hour'):t('أول ساعة هطول متوقعة: ','First forecast rain hour: ')+rmwClock(hours[first]);
- $('rmwRain').innerHTML='<div class="rmw-rain-top"><div><span>'+t('الأمطار خلال 24 ساعة','Rain in next 24 hours')+'</span><b dir="ltr">'+rmwVal(rainfall,' '+u,1)+'</b></div><span class="rmw-drop" aria-hidden="true">◆</span></div><p>'+rainLabel+'</p><small>'+t('توقع المدينة وليس إنذار سيول رسميًا.','City forecast, not an official flood warning.')+'</small>';
- $('rmwHourly').innerHTML=indices.length?indices.map((i,j)=>{const [sym,lab]=rmwCond(hr.weather_code?.[i],hr.is_day?.[i]);return '<div class="rmw-hour"><span>'+ (j===0?t('الآن','Now'):rmwClock(hours[i]))+'</span><span class="rmw-hour-icon" title="'+lab+'" aria-label="'+lab+'">'+sym+'</span><b dir="ltr">'+rmwVal(hr.temperature_2m?.[i],'°')+'</b><small dir="ltr">'+rmwVal(hr.precipitation_probability?.[i],'%')+'</small><small dir="ltr">'+rmwVal(hr.precipitation?.[i],' '+u,1)+'</small></div>';}).join(''):'<p class="rmw-empty">'+empty+'</p>';
+ $('rmwRain').innerHTML='<div class="rmw-rain-top"><div><span>'+t('الأمطار خلال 24 ساعة','Rain in next 24 hours')+'</span><b dir="ltr">'+rmwVal(rainfall,' '+u,1)+'</b></div><span class="rmw-drop" aria-hidden="true">◆</span></div><p>'+rainLabel+'</p><small>'+t('توقع نموذجي وليس إنذار سيول رسميًا.','Model forecast, not an official flood warning.')+'</small>';
+ $('rmwHourly').innerHTML=indices.length?indices.map((i,j)=>{const [sym,lab]=rmwCond(hr.weather_code?.[i],hr.is_day?.[i]);return '<div class="rmw-hour"><span>'+ (j===0&&fresh?t('الآن','Now'):rmwClock(hours[i]))+'</span><span class="rmw-hour-icon" title="'+lab+'" aria-label="'+lab+'">'+sym+'</span><b dir="ltr">'+rmwVal(hr.temperature_2m?.[i],'°')+'</b><small dir="ltr">'+rmwVal(hr.precipitation_probability?.[i],'%')+'</small><small dir="ltr">'+rmwVal(hr.precipitation?.[i],' '+u,1)+'</small></div>';}).join(''):'<p class="rmw-empty">'+empty+'</p>';
  const days=Array.isArray(dd.time)?dd.time.slice(0,7):[],lo=dd.temperature_2m_min||[],hi=dd.temperature_2m_max||[],temps=[...lo.slice(0,days.length),...hi.slice(0,days.length)].filter(Number.isFinite),min=Math.min(...temps),max=Math.max(...temps),span=Math.max(1,max-min);
  $('rmwDaily').innerHTML=days.length?'<div class="rmw-day-head"><span>'+t('اليوم','Day')+'</span><span>'+t('الطقس','Weather')+'</span><span>'+t('الصغرى — العظمى','Low — high')+'</span><span>'+t('الأمطار','Rain')+'</span></div>'+days.map((d,i)=>{const [sym,lab]=rmwCond(dd.weather_code?.[i]);const ok=Number.isFinite(lo[i])&&Number.isFinite(hi[i])&&hi[i]>=lo[i];const pct=ok?Math.max(0,Math.min(100,(lo[i]-min)/span*100)):0,wide=ok?Math.max(2,(hi[i]-lo[i])/span*100):0;return '<div class="rmw-day"><b>'+rmwDay(d,i)+'</b><span class="rmw-day-icon" title="'+lab+'">'+sym+'</span><div class="rmw-thermo"><span dir="ltr">'+rmwVal(lo[i],'°')+'</span><i aria-hidden="true">'+(ok?'<em style="left:'+pct+'%;width:'+wide+'%"></em>':'')+'</i><span dir="ltr">'+rmwVal(hi[i],'°')+'</span></div><div class="rmw-day-rain"><b dir="ltr">'+rmwVal(dd.precipitation_probability_max?.[i],'%')+'</b><small dir="ltr">'+rmwVal(dd.precipitation_sum?.[i],' '+u,1)+'</small></div></div>';}).join(''):'<p class="rmw-empty">'+empty+'</p>';
  const details=[[t('تحس بها','Feels like'),rmwVal(cu.apparent_temperature,'°')],[t('الرطوبة','Humidity'),rmwVal(cu.relative_humidity_2m,'%')],[t('الرياح','Wind'),rmwVal(cu.wind_speed_10m,' '+hunit)],[t('هبات الرياح','Wind gusts'),rmwVal(cu.wind_gusts_10m,' '+hunit)],[t('الضغط السطحي','Surface pressure'),rmwVal(cu.surface_pressure,' hPa')],[t('مؤشر الأشعة فوق البنفسجية (أقصى اليوم)','UV index (daily max)'),rmwVal(dd.uv_index_max?.[0],'',1)],[t('الشروق','Sunrise'),rmwClock(dd.sunrise?.[0])],[t('الغروب','Sunset'),rmwClock(dd.sunset?.[0])]];
  $('rmwDetails').innerHTML=details.map(([k,v])=>'<div><span>'+k+'</span><b dir="ltr">'+v+'</b></div>').join('');
- $('rmwSource').innerHTML=t('المصدر: ','Source: ')+'<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · '+t('توقعات نقطية بتوقيت السعودية. تابع التنبيهات الرسمية من المركز الوطني للأرصاد والدفاع المدني.','Point forecasts in Saudi Arabia time. Follow official NCM and Civil Defense alerts.');
+ $('rmwSource').innerHTML=t('المصدر: ','Source: ')+'<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · '+t('توقعات نقطية بالنموذج الأنسب (Best Match)، ليست قياس محطة. بتوقيت السعودية. تابع التنبيهات الرسمية من المركز الوطني للأرصاد والدفاع المدني.','Best Match model estimates, not station observations. Saudi Arabia time. Follow official NCM and Civil Defense alerts.');
 }
 $('rmwCity').addEventListener('change',e=>selectCity(+e.target.value));
-$('rmwRefresh').addEventListener('click',()=>{wxForce=true;loadWX();});
+$('rmwLocate').addEventListener('click',()=>{if(rmwLocation){rmwClearLocation();renderMobileWeather();return;}rmwLocate();});
+$('rmwRefresh').addEventListener('click',()=>{if(rmwLocation){rmwFetchLocation();return;}wxForce=true;loadWX();});
+setInterval(()=>{if(!document.hidden&&rmwWeatherActive()&&rmwLocation)rmwFetchLocation();},15*60e3);
 $('rmwAtlasGo').addEventListener('click',()=>showPage('atlas'));
 document.addEventListener('click',e=>{const b=e.target.closest('#rmwNav [data-rmw],#rmwMapGo');if(b)rmwSetView(b.dataset.rmw);});
 function renderLive(){
