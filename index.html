@@ -1225,8 +1225,8 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
 </style>
 <style id="rasd-research-screen">
 @media screen {
- #p-src.on,#p-research.on{display:flex;flex-direction:column;min-height:0;min-width:0;height:var(--rasd-panel-height,calc(100dvh - 150px));max-height:var(--rasd-panel-height,calc(100dvh - 150px));overflow:hidden;gap:6px;max-width:none}
- #p-src .phead,#p-research .phead{flex:none;margin:0}
+ #p-src.on,#p-research.on,#p-gis.on{display:flex;flex-direction:column;min-height:0;min-width:0;height:var(--rasd-panel-height,calc(100dvh - 150px));max-height:var(--rasd-panel-height,calc(100dvh - 150px));overflow:hidden;gap:6px;max-width:none}
+ #p-src .phead,#p-research .phead,#p-gis .phead{flex:none;margin:0}
  #p-src .rasd-source-pane{flex:1;min-height:0;overflow:auto;margin:0!important;overscroll-behavior:contain}
  #p-src .rasd-source-pane[hidden]{display:none!important}
  #p-src #refTable{min-width:560px}
@@ -1234,6 +1234,22 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
  #p-research #rsTabs,.gl-tabs{display:flex;flex:0 0 auto;align-items:center;gap:6px;margin:3px 0;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;max-width:100%;padding:2px}
  .gl-tabs .btn,#rsTabs .btn{flex:none;white-space:nowrap;font-size:12px;padding:7px 10px}
  .gl-tabs .btn.on{background:#194b51;color:#c3fff2;border-color:#60cbbc}
+
+ #p-gis #basinInventory{padding:5px 9px;flex:none;margin:0;max-height:90px;overflow:auto}
+ #p-gis #basinInventory summary{cursor:pointer;font-size:12px}
+ #p-gis #gisStats{margin:0;gap:6px;flex:none}
+ #p-gis .gis-stat{padding:5px 8px}
+ #p-gis .gis-stat b{font-size:18px;line-height:1.2}
+ #p-gis .gis-stat span{font-size:11px}
+ #p-gis #gisTabs{flex:none;display:flex;gap:5px;flex-wrap:nowrap;overflow-x:auto;margin:0;padding:2px;scrollbar-width:thin}
+ #p-gis #gisTabs .btn{white-space:nowrap;flex:none;font-size:12px;padding:6px 8px}
+ #gisScreenBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;flex:1;min-height:0;overflow:hidden}
+ #gisScreenBody[data-map-available="false"]{grid-template-columns:minmax(0,1fr)}
+ #gisMapFrame:not([hidden]){display:flex;flex-direction:column;margin:0!important;padding:8px;min-height:0;overflow:hidden}
+ #gisLocalMap{height:auto!important;flex:1;min-height:0}
+ #gisContent{min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
+ #gisPaneTabs{display:none}
+ @media(max-width:900px){#gisScreenBody{grid-template-columns:minmax(0,1fr)}#gisScreenBody[data-map-available="true"][data-gis-pane="map"] #gisContent,#gisScreenBody[data-map-available="true"][data-gis-pane="details"] #gisMapFrame{display:none}#gisPaneTabs:not([hidden]){display:flex}#gisScreenBody[data-map-available="false"] #gisContent{display:block}}
  .gl-body{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain}
  .gl-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px;min-width:0;height:100%}
  .gl-layout>.rs-panel{min-width:0;min-height:0;overflow:auto;margin:0;padding:12px;overscroll-behavior:contain}
@@ -1561,7 +1577,7 @@ body.mapExpanded #p-ov .mapcard #stage{flex:1 0 350px!important;min-height:350px
 </section>
 <section class="page" id="p-gis">
  <div class="phead"><h2 id="gisHead">مستكشف البيانات الجيومكانية</h2><div class="sub" id="gisSub"></div></div>
- <div class="card" id="basinInventory"><a id="basinCSV" href="data/historical-floods/basin-naming-inventory.csv" download></a> · <a id="basinGeo" href="data/historical-floods/basin-naming-inventory.geojson" download></a><p id="basinPending"></p></div><div id="gisStats"></div><div id="gisTabs" role="group" aria-label="GIS explorer"></div><div id="gisMapFrame" class="card" style="margin:10px 0"><h3 id="gisMapTitle"></h3><div id="gisLocalMap" style="height:clamp(280px,45vh,520px);border-radius:10px;overflow:hidden"></div></div><div id="gisContent"></div>
+ <details class="card" id="basinInventory"><summary id="basinInventoryTitle">حالة أسماء الأحواض وملفاتها</summary><a id="basinCSV" href="data/historical-floods/basin-naming-inventory.csv" download></a> · <a id="basinGeo" href="data/historical-floods/basin-naming-inventory.geojson" download></a><p id="basinPending"></p></details><div id="gisStats"></div><div id="gisTabs" role="group" aria-label="GIS explorer"></div><div id="gisPaneTabs" class="gl-tabs"></div><div id="gisScreenBody" data-gis-pane="map"><div id="gisMapFrame" class="card" style="margin:10px 0"><h3 id="gisMapTitle"></h3><div id="gisLocalMap" style="height:clamp(280px,45vh,520px);border-radius:10px;overflow:hidden"></div></div><div id="gisContent"></div></div>
 </section>
 <section class="page" id="p-research"><div class="phead"><h2 id="rsHead">مركز البحث والتحقق</h2><div id="rsSub" class="sub"></div></div><div id="rsTabs" role="group" aria-label="Research sections"></div><div id="rsContent"></div></section>
 </main>
@@ -3387,7 +3403,7 @@ function gisExport(i){
  const url=URL.createObjectURL(new Blob([JSON.stringify(fc,null,2)],{type:'application/geo+json'}));
  const a=document.createElement('a');a.href=url;a.download='RASD_basin_'+ft.properties.gridcode+'.geojson';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-let gisLocalMap, gisLocalGroup;function gisLocalFocus(i,station=false){if(!gisLocalMap)return;gisLocalMap.invalidateSize();if(station){const st=R.find(x=>String(x.code)===String(i));if(st){gisLocalMap.setView([st.lat,st.lon],11);gisLocalGroup.eachLayer(l=>{if(l.options.gaugeCode===String(i))l.openPopup()});}}else{const ft=BAS.features[i];if(ft)gisLocalMap.fitBounds(L.geoJSON(ft).getBounds(),{padding:[24,24],maxZoom:12});}}function gisLocalDraw(){const frame=$('gisMapFrame');frame.hidden=['layers','soilcodes'].includes(GIS_STATE.view);if(frame.hidden)return;$('gisMapTitle').textContent=t('الخريطة التفاعلية للبيانات','Interactive data map');if(!gisLocalMap){gisLocalMap=L.map('gisLocalMap').setView([21.2,40.6],7);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(gisLocalMap);gisLocalGroup=L.layerGroup().addTo(gisLocalMap);}gisLocalGroup.clearLayers();if(GIS_STATE.view==='basins'){L.geoJSON(BAS,{style:ft=>({color:ft===BAS.features[GIS_STATE.a]?'#14b8a6':ft===BAS.features[GIS_STATE.b]?'#f59e0b':'#64748b',weight:2,fillOpacity:.12}),onEachFeature:(ft,l)=>l.bindPopup(()=>basinTip(ft,BAS.features.indexOf(ft)))}).addTo(gisLocalGroup);}else{R.forEach(st=>L.circleMarker([st.lat,st.lon],{radius:6,color:'#0d9488',fillOpacity:.8,gaugeCode:String(st.code)}).bindPopup(()=>SN(st.code)+' · '+st.code).addTo(gisLocalGroup));}requestAnimationFrame(()=>gisLocalMap.invalidateSize());}function soilCodeTable(){
+let gisLocalMap, gisLocalGroup;function gisLocalFocus(i,station=false){rasdGisPane('map');if(!gisLocalMap)return;gisLocalMap.invalidateSize();if(station){const st=R.find(x=>String(x.code)===String(i));if(st){gisLocalMap.setView([st.lat,st.lon],11);gisLocalGroup.eachLayer(l=>{if(l.options.gaugeCode===String(i))l.openPopup()});}}else{const ft=BAS.features[i];if(ft)gisLocalMap.fitBounds(L.geoJSON(ft).getBounds(),{padding:[24,24],maxZoom:12});}}function gisLocalDraw(){const frame=$('gisMapFrame');frame.hidden=['layers','soilcodes'].includes(GIS_STATE.view);if(frame.hidden)return;$('gisMapTitle').textContent=t('الخريطة التفاعلية للبيانات','Interactive data map');if(!gisLocalMap){gisLocalMap=L.map('gisLocalMap').setView([21.2,40.6],7);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:19}).addTo(gisLocalMap);gisLocalGroup=L.layerGroup().addTo(gisLocalMap);}gisLocalGroup.clearLayers();if(GIS_STATE.view==='basins'){L.geoJSON(BAS,{style:ft=>({color:ft===BAS.features[GIS_STATE.a]?'#14b8a6':ft===BAS.features[GIS_STATE.b]?'#f59e0b':'#64748b',weight:2,fillOpacity:.12}),onEachFeature:(ft,l)=>l.bindPopup(()=>basinTip(ft,BAS.features.indexOf(ft)))}).addTo(gisLocalGroup);}else{R.forEach(st=>L.circleMarker([st.lat,st.lon],{radius:6,color:'#0d9488',fillOpacity:.8,gaugeCode:String(st.code)}).bindPopup(()=>SN(st.code)+' · '+st.code).addTo(gisLocalGroup));}requestAnimationFrame(()=>gisLocalMap.invalidateSize());}function soilCodeTable(){
  const q=GIS_STATE.soilQ.trim().toLowerCase();
  const rows=soilCodeRows.filter(r=>(GIS_STATE.soilFilter!=='present'||r[4]>0)&&r.slice(0,4).some(v=>String(v).toLowerCase().includes(q)));
  $('soilCodeCount').textContent=rows.length+' / 123 '+t('رمزًا','codes');
@@ -3400,8 +3416,20 @@ function renderSoilCodeGuide(host){
 document.addEventListener('input',e=>{if(e.target.id==='soilCodeQ'){GIS_STATE.soilQ=e.target.value;soilCodeTable();}});
 document.addEventListener('change',e=>{if(e.target.id==='soilCodeFilter'){GIS_STATE.soilFilter=e.target.value;soilCodeTable();}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-soil-catalog]')){GIS_STATE.view='soilcodes';showPage('gis');drawGIS();}});
+function rasdGisPane(pane){
+ const body=$('gisScreenBody'),bar=$('gisPaneTabs');if(!body||!bar)return;
+ const available=!['layers','soilcodes'].includes(GIS_STATE.view);
+ if(pane)body.dataset.gisPane=pane;
+ body.dataset.mapAvailable=String(available);
+ bar.hidden=!available;
+ bar.innerHTML=[['map',t('الخريطة','Map')],['details',t('البيانات والمقارنة','Data and comparison')]].map(([k,l])=>`<button class="btn ${body.dataset.gisPane===k?'on':''}" data-gis-pane-button="${k}" aria-pressed="${body.dataset.gisPane===k}">${l}</button>`).join('');
+ if(available&&body.dataset.gisPane==='map')setTimeout(()=>{if(gisLocalMap)gisLocalMap.invalidateSize();},100);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gis-pane-button]');if(b)rasdGisPane(b.dataset.gisPaneButton);});
 function drawGIS(){
  const host=$('gisContent');if(!host)return;
+ $('basinInventoryTitle').textContent=t('حالة أسماء الأحواض وملفاتها','Basin name status and files');
+ rasdGisPane();
  $('gisHead').textContent=t('مستكشف البيانات الجيومكانية','Geospatial data explorer');
  $('gisTabs').setAttribute('aria-label',t('أقسام المستكشف','Explorer sections'));
  $('gisSub').textContent=t('استكشف الطبقات والأحواض وسجلات المحطات ومصادرها. لا تمثل هذه البيانات اعتمادًا نهائيًا للمنهجية.','Explore layers, watersheds and station records with their provenance. This does not imply final scientific approval.');
@@ -3771,13 +3799,13 @@ function drawResearch(){
 }
 function rasdFitWorkPages(){
  const main=document.querySelector('main');if(!main)return;
- const page=document.querySelector('#p-src.on,#p-research.on');if(!page)return;
+ const page=document.querySelector('#p-src.on,#p-research.on,#p-gis.on');if(!page)return;
  const bottom=parseFloat(getComputedStyle(main).paddingBottom)||0;
  const vh=window.visualViewport?.height||window.innerHeight;
  page.style.setProperty('--rasd-panel-height',Math.max(140,Math.floor(vh-page.getBoundingClientRect().top-bottom))+'px');
 }
 window.addEventListener('resize',rasdFitWorkPages);window.visualViewport?.addEventListener('resize',rasdFitWorkPages);
-document.addEventListener('DOMContentLoaded',()=>{const ob=new MutationObserver(()=>requestAnimationFrame(rasdFitWorkPages));document.querySelectorAll('#p-src,#p-research').forEach(page=>ob.observe(page,{attributes:true,attributeFilter:['class']}));if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(rasdFitWorkPages));const header=document.querySelector('header');if(header)ro.observe(header);}requestAnimationFrame(rasdFitWorkPages);});
+document.addEventListener('DOMContentLoaded',()=>{const ob=new MutationObserver(()=>requestAnimationFrame(rasdFitWorkPages));document.querySelectorAll('#p-src,#p-research,#p-gis').forEach(page=>ob.observe(page,{attributes:true,attributeFilter:['class']}));if(window.ResizeObserver){const ro=new ResizeObserver(()=>requestAnimationFrame(rasdFitWorkPages));const header=document.querySelector('header');if(header)ro.observe(header);}requestAnimationFrame(rasdFitWorkPages);});
 function rsEnsure(){if(!RS.run||JSON.stringify(RS.run.config)!==JSON.stringify(rsConfig())){RS.notice=t('شغّل التحليل بالإعدادات الحالية أولًا','Run the current configuration first');drawResearch();return false;}return true;}
 function rsRows(run){
  const r=run.result;
