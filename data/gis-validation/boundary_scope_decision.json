@@ -1,25 +1,35 @@
 {
   "date": "2026-12-26",
-  "decision": "Project owner approved the existing repository analysis boundary as the project scope; supersedes the descriptive larger-area target selected 2026-12-23.",
-  "approved_analysis_area_km2": 151077,
-  "existing_repository_geometry_area_km2": 151076.95682028533,
-  "area_method": "Union of existing polygons, EPSG:6933 equal-area, rounded to nearest km²",
-  "existing_geometry": "research-toolkit/data/RASD_boundary.shp",
+  "decision": "Project owner set the final study scope to the larger area of about 202,600 km² (Study_Area_Corrected.shp, per Study_Area_Floods_7); supersedes the same-day adoption of the 151,077 km² repository boundary.",
+  "approved_study_area_km2": 202600,
+  "approved_geometry": "Study_Area_Corrected.shp — NOT YET RECEIVED",
+  "current_computation_geometry": "research-toolkit/data/RASD_boundary.shp (151,077 km², pilot)",
   "geometry_changed": false,
   "scientific_results_changed": false,
-  "historical_reference_area_km2": 202600,
-  "historical_reference_status": "Source-reported scope only; not used for analysis and not independently geometrically verified. Historical report preserved; inventory requires spatial re-screening before claiming it conforms to the adopted scope.",
+  "required_next": "Receive Study_Area_Corrected.shp, verify area, check factor coverage, rerun all factors, FSI, statistics and validation.",
   "previous_decision": {
-    "date": "2026-12-23",
-    "decision": "User selected the larger study-area reference described in the historical floods report.",
-    "target_reference_area_km2": 202600,
-    "reference": "Study_Area_Floods_7, description of Study_Area_Corrected.shp",
-    "reference_area_status": "user approved descriptive target, geometry not verified",
-    "existing_repository_geometry_area_km2": 151076.96,
+    "date": "2026-12-26",
+    "decision": "Project owner approved the existing repository analysis boundary as the project scope; supersedes the descriptive larger-area target selected 2026-12-23.",
+    "approved_analysis_area_km2": 151077,
+    "existing_repository_geometry_area_km2": 151076.95682028533,
+    "area_method": "Union of existing polygons, EPSG:6933 equal-area, rounded to nearest km²",
     "existing_geometry": "research-toolkit/data/RASD_boundary.shp",
-    "pilot_geometry_status": "existing repository boundary only; not the larger scope",
-    "dem_received": "FABDEM_30m.tif (not a boundary polygon)",
-    "scientific_release": "blocked until actual corrected polygon and rerun of all factors and validation"
-  },
-  "scientific_release": "Boundary selection is approved by project owner only. Independent validation, final factors, and source rights remain required."
+    "geometry_changed": false,
+    "scientific_results_changed": false,
+    "historical_reference_area_km2": 202600,
+    "historical_reference_status": "Source-reported scope only; not used for analysis and not independently geometrically verified. Historical report preserved; inventory requires spatial re-screening before claiming it conforms to the adopted scope.",
+    "previous_decision": {
+      "date": "2026-12-23",
+      "decision": "User selected the larger study-area reference described in the historical floods report.",
+      "target_reference_area_km2": 202600,
+      "reference": "Study_Area_Floods_7, description of Study_Area_Corrected.shp",
+      "reference_area_status": "user approved descriptive target, geometry not verified",
+      "existing_repository_geometry_area_km2": 151076.96,
+      "existing_geometry": "research-toolkit/data/RASD_boundary.shp",
+      "pilot_geometry_status": "existing repository boundary only; not the larger scope",
+      "dem_received": "FABDEM_30m.tif (not a boundary polygon)",
+      "scientific_release": "blocked until actual corrected polygon and rerun of all factors and validation"
+    },
+    "scientific_release": "Boundary selection is approved by project owner only. Independent validation, final factors, and source rights remain required."
+  }
 }
