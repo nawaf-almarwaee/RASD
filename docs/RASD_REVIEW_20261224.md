@@ -16,3 +16,6 @@
 
 ## QA
 Ran six Node test suites: header/navigation, UI regression (including immutable embedded data and team records), research regression, weight regression, packed raster hash and complete-cell computation, and new research screen rendering tests. Synthetic-only forest/ROC test is not field validation. GeoTIFF and NoData checks passed. Browser executable missing in local environment; no claim that all 33 physical viewport sizes have been verified. Run a real viewport suite and confirm usability of internal pane scrolling before declaring responsive QA complete.
+
+
+**2026-12-26 scope update:** Project owner adopted the existing analysis geometry (151,077 km²); this supersedes the earlier descriptive-area target and removes the need for a larger replacement polygon solely to match that target. Original historical source and earlier review findings remain preserved; independent scientific validation is still required. See [study-area scope decision](STUDY_AREA_SCOPE_20261226.md).
