@@ -1,0 +1,18 @@
+/* RASD weather additions; the desktop layout and scientific map remain unchanged. */
+.rmw-hero[data-sky=clear-day]{background:radial-gradient(ellipse at 82% 8%,#e7c47755 0%,transparent 35%),linear-gradient(145deg,#245f90,#113b65 60%,#0b263c)}
+.rmw-hero[data-sky=clear-night]{background:radial-gradient(circle at 80% 12%,#b2d4ea33 0%,transparent 23%),linear-gradient(145deg,#192746,#0c1832 65%,#10283f)}
+.rmw-hero[data-sky=cloud]{background:radial-gradient(ellipse at 80% 15%,#89adc566 0%,transparent 44%),linear-gradient(155deg,#3a5978,#17394e 65%,#12273e)}
+.rmw-hero[data-sky=rain]{background:repeating-linear-gradient(115deg,transparent 0 27px,#a7ddff19 28px 30px,transparent 31px 49px),linear-gradient(155deg,#294f75,#142e4c 70%,#132d43)}
+.rmw-hero[data-sky=storm]{background:radial-gradient(ellipse at 90% 10%,#b9b6e844 0%,transparent 45%),linear-gradient(140deg,#3b425d,#20273e 55%,#102639)}
+.rmw-hero[data-sky=fog]{background:linear-gradient(160deg,#536778,#2b4457 50%,#162c43)}
+.rplus-tools,.rplus-heading,#rplusSearch{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rplus-tools{justify-content:center}.rplus-heading{justify-content:space-between}.rplus-heading h3{margin:0}
+#rmwWeather .rplus-tools button,#rmwWeather #rplusSearchBtn,#rmwWeather #rplusCompare,#rmwWeather #rplusNotify,#rmwWeather #rplusFavs button,#rmwWeather #rplusResults button,#rmwWeather #rplusThreshold{font:inherit;font-size:12px;color:#eaf5ff;background:#1a466c;border:1px solid #5a88b3;border-radius:8px;padding:7px 10px;cursor:pointer}
+#rmwWeather [aria-pressed=true]#rplusStar,#rmwWeather [aria-pressed=true]#rplusNotify{color:#ffe1a0;border-color:#cca65d}
+#rplusSearch input{font:inherit;font-size:16px;flex:1;min-width:110px;color:#eaf5ff;background:#122e4c;border:1px solid #4d739a;border-radius:8px;padding:8px}
+#rplusResults,#rplusFavs{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0;align-items:center}
+#rplusResults small,#rplusFavs small,#rplusOfficialStatus,#rplusNotice,#rplusModelOutput,#rplusThresholdLabel{font-size:11px;color:#bfdaeb;line-height:1.5}
+#rplusResults button{text-align:start}#rplusNcm{display:inline-block;font-size:12px;font-weight:600;color:#99d9ff;margin-top:5px}
+#rplusModelOutput{margin-top:10px}#rplusModelOutput table{width:100%;border-collapse:collapse;font-size:12px;text-align:center;margin:6px 0}#rplusModelOutput td,#rplusModelOutput th{padding:6px 3px;border-bottom:1px solid #31536d}#rplusModelOutput strong{color:#edf7ff}
+#rplusThresholdLabel{display:inline-block;margin:10px 5px}#rplusNotice{margin:5px 0}#rplusOffline{color:#f2d9a0;font-size:12px}
+#rmwWeather [hidden]{display:none!important}
