@@ -4,3 +4,6 @@ PDF SHA-256: 6b82ddd9f3e4a6c5007bb84364bb1770f80f69c5ceb86eda375e64885e759eae
 DOCX SHA-256: 89ca0deac8258a2d9a7978caae58189a5a9d7387539c3caa63af9aeb604c93e4
 The report retains its original citations and photographs; confirm third-party rights before republication outside this project.
 Basin inventory CSV/GeoJSON are derived directly from the existing 70 embedded basin features (7 provisional names, 63 unnamed); blank approved-name fields are intentional.
+
+
+**2026-12-26 scope update:** Project owner adopted the existing analysis geometry (151,077 km²); this supersedes the earlier descriptive-area target and removes the need for a larger replacement polygon solely to match that target. Original historical source and earlier review findings remain preserved; independent scientific validation is still required. See [study-area scope decision](../../docs/STUDY_AREA_SCOPE_20261226.md).

@@ -12,3 +12,6 @@ Research & validation > RASD GeoLab: choose all ten raw scenario weights via num
 5. Compare maps, disagreement and uncertainty; scientific review, accessibility/mobile testing, then publish only approved results.
 
 The supervisor meeting report records interface requests and scientific review goals; it does not establish that every new 3.0 feature was explicitly requested in the recording. The 3-second intro is the user's later preference rather than supervisor's reported direct-entry preference.
+
+
+**2026-12-26 scope update:** Project owner adopted the existing analysis geometry (151,077 km²); this supersedes the earlier descriptive-area target and removes the need for a larger replacement polygon solely to match that target. Original historical source and earlier review findings remain preserved; independent scientific validation is still required. See [study-area scope decision](STUDY_AREA_SCOPE_20261226.md).
