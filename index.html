@@ -2174,10 +2174,51 @@ const wadiLayer = L.layerGroup().addTo(map);
 WADIS.forEach(w=>{
   L.marker([w.lat,w.lon],{icon:L.divIcon({className:'',html:'<div class="wmk"></div>',iconSize:[12,12],iconAnchor:[6,6]})})
    .bindTooltip(()=>LANG==='en'?w.en:w.ar,{permanent:true,direction:'right',offset:[6,0],className:'wlab'})
-   .bindPopup(()=>`<b>${LANG==='en'?w.en:w.ar}</b><br>${w.d[LANG==='en'?1:0]}<br><span style="color:#7d9194;font-size:11px">${t('موقع تقريبي — مسار الوادي الدقيق يُستخرج من نموذج الارتفاع الرقمي (DEM).','Approximate location — the exact channel is derived from the DEM.')}</span>`)
+   .bindPopup(()=>`<b>${LANG==='en'?w.en:w.ar}</b><br>${w.d[LANG==='en'?1:0]}<br><span style="color:#7d9194;font-size:11px">${t('تسمية الوادي. اضغط على المجرى الأزرق لمعلوماته الهيدرولوجية.','Wadi label. Click the blue channel for its hydrological details.')}</span>`)
    .addTo(wadiLayer);
 });
 
+/* ---------- v3.8: full wadi network (HydroSHEDS, clipped to the approved study area) ---------- */
+let wadiNet=null, wadiNetBusy=false, wadiSel=null, WNET=null;
+const WNET_W={5:3.4,6:2.8,7:2.2,8:1.5,9:1,10:.7};
+const WNET_C={5:'#1e88e5',6:'#2196f3',7:'#42a5f5',8:'#64b5f6',9:'#90caf9',10:'#a9d4f5'};
+const FSI_CL=()=>[t('منخفضة جداً','Very low'),t('منخفضة','Low'),t('متوسطة','Moderate'),t('عالية','High'),t('عالية جداً','Very high')];
+const FSI_CC=['#2e7d32','#9ccc65','#fdd835','#fb8c00','#e53935'];
+function wadiNetStyle(ft){ const o=ft.properties.o; return {color:WNET_C[o]||'#90caf9',weight:WNET_W[o]||.8,opacity:.9}; }
+function wadiDesc(ar){ const w=WADIS.find(x=>x.ar===ar||ar&&ar.startsWith(x.ar)); return w?w.d[LANG==='en'?1:0]:''; }
+function wadiPopup(p){
+  const sys=(WNET.systems||{})[p.s]||{}; const name=LANG==='en'?(p.en||''):(p.ar||'');
+  const title=name||(p.bas?t('رافد غير مسمّى — حوض ','Unnamed reach — basin ')+p.bas:t('وادٍ غير مسمّى','Unnamed wadi'));
+  const cl=p.c?`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${FSI_CC[p.c-1]};margin-inline-end:4px"></span>${FSI_CL()[p.c-1]} <span class="num">(${p.f})</span>`:'—';
+  const d=name?wadiDesc(p.ar):'';
+  return `<div style="min-width:230px"><b style="font-size:14px">${title}</b>${d?`<div style="margin:3px 0 6px;color:#b9c7c9">${d}</div>`:''}
+  <table style="font-size:12px;border-collapse:collapse;width:100%">
+  <tr><td>${t('قابلية السيول على المجرى','Flood susceptibility along reach')}</td><td>${cl}</td></tr>
+  <tr><td>${t('طول هذا المقطع','This reach length')}</td><td class="num">${f(p.L)} ${t('كم','km')}</td></tr>
+  <tr><td>${t('مساحة الحوض المغذي','Upstream catchment')}</td><td class="num">${f(p.A)} ${t('كم²','km²')}</td></tr>
+  <tr><td>${t('متوسط الجريان (نموذج)','Mean discharge (modelled)')}</td><td class="num">${p.Q} ${t('م³/ث','m³/s')}</td></tr>
+  <tr><td>${t('رتبة الجريان','Discharge order')}</td><td class="num">${p.o} <small>(${t('5 أكبر ← 10 أصغر','5 largest → 10 smallest')})</small></td></tr>
+  <tr><td>${t('يصب في','Drains to')}</td><td>${p.sea?t('البحر الأحمر','Red Sea'):t('حوض داخلي','Interior basin')}</td></tr>
+  <tr><td>${t('شبكة هذا الوادي داخل المنطقة','This wadi system in the area')}</td><td class="num">${f(sys.n||0)} ${t('مقطع','reaches')} · ${f(sys.L||0)} ${t('كم','km')}</td></tr>
+  </table><small style="color:#7d9194">${t('المجرى: HydroSHEDS (Lehner & Grill 2013). الاسم: ','Channel: HydroSHEDS (Lehner & Grill 2013). Name: ')}${p.ns||t('غير متوفر','not available')}. ${t('القابلية: مؤشر رصد (AHP).','Susceptibility: RASD index (AHP).')}</small></div>`;
+}
+function wadiHighlight(sid){
+  if(!wadiNet) return; wadiSel=sid;
+  wadiNet.eachLayer(l=>{ const on=sid!=null&&l.feature.properties.s===sid; l.setStyle(on?{color:'#00e5ff',weight:(WNET_W[l.feature.properties.o]||.8)+1.6,opacity:1}:wadiNetStyle(l.feature)); if(on) l.bringToFront(); });
+}
+async function loadWadiNet(){
+  if(wadiNet||wadiNetBusy) return; wadiNetBusy=true;
+  try{ const r=await fetch('data/web/wadis.json'); if(!r.ok) throw new Error(r.status); WNET=await r.json();
+    wadiNet=L.geoJSON(WNET,{renderer:L.canvas({tolerance:6}),style:wadiNetStyle,
+      onEachFeature:(ft,l)=>{ l.bindPopup(()=>wadiPopup(ft.properties),{maxWidth:320,autoPanPadding:[30,40]});
+        l.on('click',()=>wadiHighlight(ft.properties.s)); l.on('popupclose',()=>wadiHighlight(null));
+        l.on('mouseover',()=>{ if(wadiSel!==ft.properties.s) l.setStyle({color:'#00e5ff'}); });
+        l.on('mouseout',()=>{ if(wadiSel!==ft.properties.s) l.setStyle(wadiNetStyle(ft)); }); }});
+    wadiNet.addTo(wadiLayer); wadiNet.bringToBack();
+  }catch(e){ console.warn('wadi network', e); } finally{ wadiNetBusy=false; }
+}
+
+setTimeout(()=>{ const c=document.querySelector('#chips .chip[data-l="wadi"]'); if(c&&c.classList.contains('on')) loadWadiNet(); },1200);
 // historical floods & extreme rainfall
 const EVENTS = [
  {k:'fl',date:'2025-12-07',lat:21.50,lon:39.20,mm:135,ar:['عاصفة جدة 7 ديسمبر 2025','سجّل المركز الوطني للأرصاد 135 ملم على جدة، ثاني أعلى كمية في جدة خلال الأعوام الماضية. تعطلت رحلات وتجمعت المياه في الأنفاق.'],en:['Jeddah storm, 7 Dec 2025','NCM recorded 135 mm over Jeddah, the second-highest amount in the city in recent years. Flights disrupted and underpasses flooded.'],src:'NCM via Okaz (Dec 2025)'},
@@ -2246,6 +2287,7 @@ document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{ if(c.hasAtt
 function toggleLayer(k,on){
   const c=document.querySelector(`#chips .chip[data-l="${k}"]`); c.classList.toggle('on',on);
   if(LAYERS[k]){ on?LAYERS[k].addTo(map):map.removeLayer(LAYERS[k]); }
+  if(k==='wadi'&&on) loadWadiNet();
   if(k==='radar'){ if(on) startRadar(); else { stopRadar(); if(plOn) plBuild(); } }
   if(k==='fsi') toggleFSI(on);
   if(k==='geo') toggleGeo(on);
@@ -3800,7 +3842,7 @@ function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
 function rerenderAll(){ try{ const q=$('stQ'); if(q) q.placeholder=LANG==='en'?'Search stations…':'ابحث عن محطة…'; }catch(e){}
   map.closePopup(); drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); renderLive(); rainStatus(); drawChart(); renderArrive(); if(plOn) plBuild(); else drawRainField();
   cityMk.forEach((m,i)=>m.setTooltipContent(CN(CITIES[i])));
-  wadiLayer.eachLayer(l=>{ const w=WADIS[wadiLayer.getLayers().indexOf(l)]; l.setTooltipContent(LANG==='en'?w.en:w.ar); });
+  wadiLayer.eachLayer(l=>{ if(l===wadiNet||!l.setTooltipContent) return; const w=WADIS[wadiLayer.getLayers().indexOf(l)]; if(w) l.setTooltipContent(LANG==='en'?w.en:w.ar); });
   ['geo','soil'].forEach(k=>{ const c=document.querySelector(`#chips .chip[data-l="${k}"]`); if(c&&c.classList.contains('on')) toggleLayer(k,true); });
   refreshSourceLegends();
   if(curPage==='floods') renderFloodArchive(); if(curPage==='rain') drawRain(); if(curPage==='method'||curPage==='src'||curPage==='team') drawMethod(); if(curPage==='team') drawTeamPage(); if(curPage==='gis') drawGIS(); if(curPage==='research') drawResearch(); if(curPage==='atlas'){ fillAtMonth(); drawAtlas(); } if(curPage==='lab'){ $('labPanel').dataset.tab=''; drawLab(); }
