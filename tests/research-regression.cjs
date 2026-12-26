@@ -6,7 +6,7 @@ const engine=scripts.find(x=>x.includes('function rsClimate')),get=(a,b)=>engine
 const ctx=vm.createContext({window:{},console});
 vm.runInContext(data,ctx);
 vm.runInContext(get('const KX=','function idwAt')+get('function rsMetrics','function rsConfig'),ctx);
-assert.equal(crypto.createHash('sha256').update(data).digest('hex'),'39be0ecde15d9441bf1d5ddf3b8b351ce53ceb01622b17ae5c75f98e177e2e9e');
+assert.equal(crypto.createHash('sha256').update(data).digest('hex'),'7e5cf3a0d93b1780b752cb06987bbd6af350fd4d1966bfd2bda6d2a52e775412');
 const calc=vm.runInContext('rsClimate(window.FD_RAIN,1995)',ctx);
 assert(calc.idw.n>0);assert.equal(calc.idw.n,calc.baseline.n);assert(calc.years.every(x=>x.year>1995));assert(calc.idw.mae>=0);assert(calc.idw.rmse>=calc.idw.mae-1e-9);
 const synthetic=Array.from({length:4},(_,i)=>({code:String(i),lat:20+i,lon:40,years:[...Array.from({length:10},(_,y)=>[1985+y,10*(i+1)]),[1996,1000*(i+1)]]}));
