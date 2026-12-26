@@ -1278,6 +1278,13 @@ html body #p-team .tcard.sup{border-color:#b8913a!important;background:linear-gr
 html body #p-team .tcard.sup .av{background:linear-gradient(135deg,#ffe08a,#f5c84c)!important;color:#2a2108!important}
 html body #p-team .tcard.sup .tr{color:#f5c84c!important}
 html body #p-team .tcard.sup .tn{color:#ffe7a3!important}
+.wadictl{background:rgba(8,20,28,.88);border:1px solid #23404d;border-radius:10px;padding:6px 8px;color:#dfe9ea;font-size:11.5px;width:230px;box-shadow:0 2px 10px #0006}
+@media (max-width:599px),(max-height:620px){.wadictl{width:170px}.wadictl .wleg,.wadictl small{display:none}}
+.wadictl b{display:block;margin-bottom:4px}.wadictl .wseg{display:flex;gap:4px;margin-bottom:5px}
+.wadictl .wseg button{flex:1;border:1px solid #2b5566;background:#0f2530;color:#cfe3e6;border-radius:7px;padding:3px 6px;font:inherit;cursor:pointer}
+.wadictl .wseg button.on{background:#1e88e5;border-color:#1e88e5;color:#fff}
+.wadictl .wleg{display:flex;flex-wrap:wrap;gap:3px 8px;margin-bottom:3px}.wadictl .wleg span{display:inline-flex;align-items:center;gap:4px}
+.wadictl .wleg i{display:inline-block;width:14px;height:6px;border-radius:2px}.wadictl small{color:#8fa6a9}
 @media (max-height:400px){html body header{padding-top:3px!important;padding-bottom:3px!important;row-gap:3px!important;gap:4px!important}html body main{padding-top:4px!important;padding-bottom:4px!important}}
 @media (max-height:500px) and (max-width:1099px){
  html body header #projBox{display:none!important}
@@ -2184,7 +2191,17 @@ const WNET_W={5:3.4,6:2.8,7:2.2,8:1.5,9:1,10:.7};
 const WNET_C={5:'#1e88e5',6:'#2196f3',7:'#42a5f5',8:'#64b5f6',9:'#90caf9',10:'#a9d4f5'};
 const FSI_CL=()=>[t('منخفضة جداً','Very low'),t('منخفضة','Low'),t('متوسطة','Moderate'),t('عالية','High'),t('عالية جداً','Very high')];
 const FSI_CC=['#2e7d32','#9ccc65','#fdd835','#fb8c00','#e53935'];
-function wadiNetStyle(ft){ const o=ft.properties.o; return {color:WNET_C[o]||'#90caf9',weight:WNET_W[o]||.8,opacity:.9}; }
+let WADI_MODE='flow';
+function wadiNetStyle(ft){ const p=ft.properties,o=p.o; const col=WADI_MODE==='fsi'?(p.c?FSI_CC[p.c-1]:'#607d8b'):(WNET_C[o]||'#90caf9'); return {color:col,weight:(WNET_W[o]||.8)*(WADI_MODE==='fsi'?1.25:1),opacity:WADI_MODE==='fsi'?.95:.9}; }
+function setWadiMode(m){ WADI_MODE=m; if(wadiNet) wadiNet.eachLayer(l=>{ if(wadiSel!==l.feature.properties.s) l.setStyle(wadiNetStyle(l.feature)); }); wadiCtlRender(); }
+let wadiCtl=null;
+function wadiCtlRender(){ if(!wadiCtl) return; const el=wadiCtl.getContainer(); const fsi=WADI_MODE==='fsi';
+  el.innerHTML=`<div class="wadictl"><b>${t('الأودية','Wadis')}</b><div class="wseg"><button data-wm="flow" class="${fsi?'':'on'}">${t('حسب الجريان','By flow')}</button><button data-wm="fsi" class="${fsi?'on':''}">${t('حسب الخطورة','By hazard')}</button></div>`+
+  (fsi?`<div class="wleg">${FSI_CL().map((n,i)=>`<span><i style="background:${FSI_CC[i]}"></i>${n}</span>`).join('')}</div>`:`<div class="wleg"><span><i style="background:#1e88e5;height:4px"></i>${t('وادٍ رئيسي','Main wadi')}</span><span><i style="background:#90caf9;height:2px"></i>${t('رافد','Tributary')}</span></div>`)+
+  `<small>${t('اضغط على أي وادٍ لمعلوماته','Click any wadi for details')}</small></div>`;
+  el.querySelectorAll('[data-wm]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); setWadiMode(b.dataset.wm); }); }
+function wadiCtlShow(on){ if(on&&!wadiCtl){ wadiCtl=L.control({position:'bottomleft'}); wadiCtl.onAdd=()=>{ const d=L.DomUtil.create('div','leaflet-control'); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d; }; wadiCtl.addTo(map); wadiCtlRender(); }
+  if(!on&&wadiCtl){ map.removeControl(wadiCtl); wadiCtl=null; } }
 function wadiDesc(ar){ const w=WADIS.find(x=>x.ar===ar||ar&&ar.startsWith(x.ar)); return w?w.d[LANG==='en'?1:0]:''; }
 function wadiPopup(p){
   const sys=(WNET.systems||{})[p.s]||{}; const name=LANG==='en'?(p.en||''):(p.ar||'');
@@ -2215,6 +2232,7 @@ async function loadWadiNet(){
         l.on('mouseover',()=>{ if(wadiSel!==ft.properties.s) l.setStyle({color:'#00e5ff'}); });
         l.on('mouseout',()=>{ if(wadiSel!==ft.properties.s) l.setStyle(wadiNetStyle(ft)); }); }});
     wadiNet.addTo(wadiLayer); wadiNet.bringToBack();
+    const wc=document.querySelector('#chips .chip[data-l="wadi"]'); wadiCtlShow(!!(wc&&wc.classList.contains('on')));
   }catch(e){ console.warn('wadi network', e); } finally{ wadiNetBusy=false; }
 }
 
@@ -2234,6 +2252,11 @@ const EVENTS = [
  {k:'st',date:'1968-04-18',lat:21.069,lon:40.312,mm:115,ar:['الشفا والطائف — أبريل 1968','115 ملم بالشفا (TA109) و98.4 ملم بالطائف (TA206) خلال يومين متتاليين.'],en:['Al-Shafa & Taif — Apr 1968','115 mm at Al-Shafa (TA109) and 98.4 mm at Taif (TA206) on consecutive days.'],src:'MEWA TA109, TA206'}
 ];
 const flLayer = L.layerGroup().addTo(map);
+/* Sentinel-2 inundation points, Jeddah flood 24 Nov 2022 (RASD team GEE) */
+fetch('data/web/flood_points_jed_2022.json').then(r=>r.ok?r.json():null).then(d=>{ if(!d) return;
+  const g=L.layerGroup(); d.pts.forEach(([la,lo])=>L.circleMarker([la,lo],{radius:3,color:'#0d47a1',weight:1,fillColor:'#4fc3f7',fillOpacity:.9})
+    .bindPopup(()=>`<b>${t('نقطة غمر — سيل جدة 24 نوفمبر 2022','Inundation point — Jeddah flood, 24 Nov 2022')}</b><br>${t('رُصدت من Sentinel-2 (تغيّر مؤشر الماء MNDWI) بتاريخ','Detected from Sentinel-2 (MNDWI change) on')} ${d.image_date}<br>${t('دقة تقريبية','Approx. accuracy')} ${d.accuracy_m} ${t('م','m')} · ${f(d.pts.length)} ${t('نقطة في هذا الحدث','points in this event')}<br><small style="color:#7d9194">${t('استخراج فريق رصد عبر Google Earth Engine. منطقة ساحلية؛ قد تتأثر بالمسطحات الملحية.','Extracted by the RASD team in Google Earth Engine. Coastal area; may include sabkha effects.')}</small>`).addTo(g));
+  g.addTo(flLayer); }).catch(()=>{});
 const evType=e=>/MEWA/.test(e.src)&&e.k==='st'?t('سجل محطة رصد','gauge record'):/NCM/.test(e.src)?t('تقرير رسمي + أخبار','official report + news'):t('أخبار وتقارير','news / reports');
 const evAcc=e=>e.k==='st'?t('موقع المحطة (دقيق)','gauge location (exact)'):t('تقريبي على مستوى المدينة/الحي (±5 كم)','approximate, city/district level (±5 km)');
 const evMarkers = EVENTS.map(e=>L.marker([e.lat,e.lon],{icon:L.divIcon({className:'',html:`<div class="fmk ${e.k==='st'?'st':''}">${e.k==='st'?'💧':'⚠️'}</div>`,iconSize:[18,18],iconAnchor:[9,9]}),zIndexOffset:500})
@@ -2287,7 +2310,7 @@ document.querySelectorAll('#chips .chip').forEach(c=>c.onclick=()=>{ if(c.hasAtt
 function toggleLayer(k,on){
   const c=document.querySelector(`#chips .chip[data-l="${k}"]`); c.classList.toggle('on',on);
   if(LAYERS[k]){ on?LAYERS[k].addTo(map):map.removeLayer(LAYERS[k]); }
-  if(k==='wadi'&&on) loadWadiNet();
+  if(k==='wadi'){ if(on) loadWadiNet(); wadiCtlShow(on&&!!wadiNet); }
   if(k==='radar'){ if(on) startRadar(); else { stopRadar(); if(plOn) plBuild(); } }
   if(k==='fsi') toggleFSI(on);
   if(k==='geo') toggleGeo(on);
@@ -3842,7 +3865,7 @@ function drawTeamPage(){ const el=$('tgrid'); if(!el) return;
 function rerenderAll(){ try{ const q=$('stQ'); if(q) q.placeholder=LANG==='en'?'Search stations…':'ابحث عن محطة…'; }catch(e){}
   map.closePopup(); drawCredit(); applyStatic(); fsiTitle(); fillCitySel(); fillStSel(); drawFacs(); drawTimeline(); renderLive(); rainStatus(); drawChart(); renderArrive(); if(plOn) plBuild(); else drawRainField();
   cityMk.forEach((m,i)=>m.setTooltipContent(CN(CITIES[i])));
-  wadiLayer.eachLayer(l=>{ if(l===wadiNet||!l.setTooltipContent) return; const w=WADIS[wadiLayer.getLayers().indexOf(l)]; if(w) l.setTooltipContent(LANG==='en'?w.en:w.ar); });
+  try{ wadiCtlRender(); }catch(e){} wadiLayer.eachLayer(l=>{ if(l===wadiNet||!l.setTooltipContent) return; const w=WADIS[wadiLayer.getLayers().indexOf(l)]; if(w) l.setTooltipContent(LANG==='en'?w.en:w.ar); });
   ['geo','soil'].forEach(k=>{ const c=document.querySelector(`#chips .chip[data-l="${k}"]`); if(c&&c.classList.contains('on')) toggleLayer(k,true); });
   refreshSourceLegends();
   if(curPage==='floods') renderFloodArchive(); if(curPage==='rain') drawRain(); if(curPage==='method'||curPage==='src'||curPage==='team') drawMethod(); if(curPage==='team') drawTeamPage(); if(curPage==='gis') drawGIS(); if(curPage==='research') drawResearch(); if(curPage==='atlas'){ fillAtMonth(); drawAtlas(); } if(curPage==='lab'){ $('labPanel').dataset.tab=''; drawLab(); }

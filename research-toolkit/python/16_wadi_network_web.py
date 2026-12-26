@@ -43,7 +43,11 @@ for f in feats:
 sysname = {}
 # Project overrides: HydroSHEDS 'Wadi Murwani' is the Khulais system (outlet inside RASD basin 30 'Wadi Khulais';
 # Kotb et al. 1988 / KAU: Murawani drains the Khulais plain)
-OVR = {1241005: ('وادي خليص (مرواني)', 'Wadi Khulais (Murwani)', 'HydroSHEDS + RASD basin 30')}
+OVR = {1241005: ('وادي خليص (مرواني)', 'Wadi Khulais (Murwani)', 'HydroSHEDS + RASD basin 30'),
+       # Masoud et al. 2023 (Sustainability 15:2648): 41°05′–41°55′E, 19°05′–19°50′N, ~2,394 km², reaches the sea through Al-Qunfudhah
+       1254291: ('وادي قنونا', 'Wadi Qanuna', 'Masoud et al. 2023 (extent and area match)'),
+       # Uranah collects Nu'man, Ibrahim, Muhasser, Al-Sharaea, Al-Selouly and flows to the Red Sea (KAU studies); system passes 1.6 km from Arafat
+       1250430: ('وادي نعمان (عرنة)', "Wadi Na'man (Uranah)", 'KAU studies on Wadi Uranah + HydroSHEDS connectivity')}
 for k, f in sysmax.items():
     if k in OVR: sysname[k] = OVR[k]; continue
     p = f['properties']; en = p['BB_NAME'] or ''
