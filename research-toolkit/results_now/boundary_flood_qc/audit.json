@@ -1,0 +1,61 @@
+{
+  "scientific_release": false,
+  "source_hashes": {
+    "research-toolkit/data/study_area_corrected/Study_Area_Corrected.shp": "d3637af71758b9eeda9db006bf66507734c1e9a3cb1ef28ef8a1bf7db5eb23ff",
+    "research-toolkit/data/RASD_boundary.shp": "ca151c9d52a934ee6ab127f0a499dfdcb9b23e16dede3b9f179e88194801c765",
+    "data/web/flood_points_jed_2022.json": "31d4d11678638f034059d1fd5e6287a1d2392bd678ac0937c95b5d4735720b3a",
+    "data/web/wadis.json": "85cad82af85fa3e5f3c89882978240806f16dc4368e4e8203fd9e7469c9cb085"
+  },
+  "boundary": {
+    "32637": {
+      "corrected_km2": 151287.941,
+      "computation_km2": 151218.302,
+      "intersection_km2": 150882.071,
+      "corrected_only_km2": 405.869,
+      "computation_only_km2": 336.231,
+      "symmetric_difference_pct_of_corrected": 0.4905,
+      "corrected_features": 81,
+      "computation_features": 2
+    },
+    "6933": {
+      "corrected_km2": 151146.251,
+      "computation_km2": 151076.957,
+      "intersection_km2": 150740.843,
+      "corrected_only_km2": 405.408,
+      "computation_only_km2": 336.114,
+      "symmetric_difference_pct_of_corrected": 0.4906,
+      "corrected_features": 81,
+      "computation_features": 2
+    }
+  },
+  "flood_sample": {
+    "event": "JED_2022_11_24",
+    "image_date": "2022-11-25",
+    "count": 150,
+    "unique_coordinates": 150,
+    "inside_corrected": 150,
+    "inside_computation": 150,
+    "occupied_2km_blocks": 7,
+    "largest_block_count": 98,
+    "min_nearest_m": 17.55,
+    "median_nearest_m": 27.24,
+    "independent_events": 1,
+    "negative_labels": 0,
+    "independent_regional_validation_eligible": false,
+    "limitations": "Source-reported Sentinel-2 MNDWI positive candidates in one coastal event; water/sabkha and pre-event imagery checks required. Spatial blocks are descriptive, not independent events."
+  },
+  "wadi_network": {
+    "reaches": 6723,
+    "systems": 3511,
+    "fsi_class_counts": {
+      "4": 3574,
+      "5": 1375,
+      "3": 1494,
+      "2": 162,
+      "None": 117,
+      "1": 1
+    },
+    "source": "HydroSHEDS Free Flowing Rivers (Grill et al. 2019; Lehner & Grill 2013), clipped to Study_Area_Corrected.shp; names: HydroSHEDS BB_NAME, then RASD named basins"
+  },
+  "limits": "Geometry and input QC only; no modifications to original sources, factors, weights or FSI. Area changes require documented grid alignment and scientific validation."
+}
