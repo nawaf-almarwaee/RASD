@@ -78,3 +78,36 @@ window.addEventListener('online',()=>{renderMobileWeather();if(rmwLocation)rmwFe
 if('serviceWorker' in navigator&&window.isSecureContext){navigator.serviceWorker.register('./rasd-sw.js').catch(()=>{});}
 renderMobileWeather();
 })();
+
+/* Read-only GIS audit: linked directly from validation; no operational model change. */
+(function(){
+ const path='./data/gis-validation/deployed_grid_audit.json';
+ let audit=null,started=false;
+ function add(){
+   const host=document.getElementById('rsContent');
+   const active=host?.querySelector('[data-glvalidation="factors"].on');
+   const warning=active&&host.querySelector('.rs-warning');
+   if(!warning)return;
+   const tr=(a,b)=>typeof t==='function'?t(a,b):a;
+   let detail=warning.querySelector('[data-grid-audit]');
+   if(!detail){
+     detail=document.createElement('span');detail.dataset.gridAudit='1';
+     detail.style.cssText='display:block;margin-top:5px;font-size:.9em;line-height:1.4';
+     const summary=document.createElement('span');summary.dataset.gridAuditSummary='1';detail.append(summary);
+     const link=document.createElement('a');link.href=path;link.target='_blank';link.rel='noopener';link.style.cssText='color:inherit;text-decoration:underline;margin-inline-start:.5em';
+     link.textContent=tr('تفاصيل التدقيق (JSON) ↗','Audit details (JSON) ↗');detail.append(link);warning.append(detail);
+   }
+   const summary=detail.querySelector('[data-grid-audit-summary]');
+   const f=audit?.flood_event,c=audit?.coverage;
+   if(f&&c&&Number.isFinite(c.complete_pct)&&Number.isInteger(f.complete_points)&&Number.isInteger(f.unique_complete_250m_cells)){
+     const msg=tr('تدقيق 250م داخل الحدود المصححة: '+c.complete_pct.toFixed(2)+'% تغطية مشتركة؛ '+f.complete_points+' نقطة من حدث واحد في '+f.unique_complete_250m_cells+' خلايا مكتملة. ليست دقة تنبؤ.','250 m corrected-boundary audit: '+c.complete_pct.toFixed(2)+'% common coverage; '+f.complete_points+' one-event points in '+f.unique_complete_250m_cells+' complete cells. Not forecast accuracy.');
+     if(summary.textContent!==msg)summary.textContent=msg;
+   }
+   if(!started){started=true;fetch(path,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('audit unavailable');return r.json()}).then(j=>{audit=j;add()}).catch(()=>{});}
+ }
+ function init(){
+   const host=document.getElementById('rsContent');if(!host)return;
+   new MutationObserver(add).observe(host,{childList:true,subtree:true});add();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();

@@ -7,3 +7,6 @@ Basin inventory CSV/GeoJSON are derived directly from the existing 70 embedded b
 
 
 **2026-12-26 scope update:** Project owner adopted the existing analysis geometry (151,077 km²); this supersedes the earlier descriptive-area target and removes the need for a larger replacement polygon solely to match that target. Original historical source and earlier review findings remain preserved; independent scientific validation is still required. See [study-area scope decision](../../docs/STUDY_AREA_SCOPE_20261226.md).
+
+
+**Current inventory and geometry — 2026-12-28:** The current inventory has 3 adopted, 7 provisional and 60 unnamed basins (70 total). The previous counts and scope decision above are historical. The supervisor-provided `Study_Area_Corrected.shp` contains 81 features with projected area 151,287.941 km² in EPSG:32637; it is not a 202,600 km² polygon. The deployed 250 m ratings cover 92.4428% of its cell-centre mask with all ten factors present. See the [reproducible current grid audit](../gis-validation/deployed_grid_audit.json). Two HydroSHEDS reach-name overlaps are candidate evidence only, not adopted names. Original historical records remain unchanged.
