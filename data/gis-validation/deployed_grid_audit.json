@@ -1,0 +1,440 @@
+{
+  "scope": "read-only deployed 250 m ordinal-grid QA, not final scientific approval",
+  "source_ratings_sha256": "c2476dfdb3844223107ea29367997c87dea7f6b91e6242542d09524959c8ce64",
+  "boundary": {
+    "features": 81,
+    "projected_feature_area_km2": 151287.941,
+    "rasterized_center_cells": 2420580,
+    "rasterized_area_km2": 151286.25,
+    "epsg": 32637,
+    "grid_resolution_m": 250,
+    "note": "Feature areas summed; raster area is independent cell-centre approximation. Does not assert 202600 km²."
+  },
+  "coverage": {
+    "complete_cells": 2237653,
+    "missing_any": 182927,
+    "complete_pct": 92.4428,
+    "complete_outside_boundary": 2313,
+    "factors": {
+      "elev": {
+        "valid_cells": 2414059,
+        "missing_cells": 6521,
+        "coverage_pct": 99.7306,
+        "class_counts_1_to_5": [
+          122020,
+          457520,
+          1130271,
+          224150,
+          480098
+        ]
+      },
+      "slope": {
+        "valid_cells": 2414059,
+        "missing_cells": 6521,
+        "coverage_pct": 99.7306,
+        "class_counts_1_to_5": [
+          141940,
+          205536,
+          183518,
+          234163,
+          1648902
+        ]
+      },
+      "dist_stream": {
+        "valid_cells": 2414059,
+        "missing_cells": 6521,
+        "coverage_pct": 99.7306,
+        "class_counts_1_to_5": [
+          132124,
+          685081,
+          729461,
+          382735,
+          484658
+        ]
+      },
+      "drain_dens": {
+        "valid_cells": 2414059,
+        "missing_cells": 6521,
+        "coverage_pct": 99.7306,
+        "class_counts_1_to_5": [
+          1070588,
+          941297,
+          349603,
+          11908,
+          40663
+        ]
+      },
+      "rain": {
+        "valid_cells": 2413980,
+        "missing_cells": 6600,
+        "coverage_pct": 99.7273,
+        "class_counts_1_to_5": [
+          399488,
+          937427,
+          651543,
+          251645,
+          173877
+        ]
+      },
+      "twi": {
+        "valid_cells": 2414059,
+        "missing_cells": 6521,
+        "coverage_pct": 99.7306,
+        "class_counts_1_to_5": [
+          562737,
+          660388,
+          735211,
+          363384,
+          92339
+        ]
+      },
+      "lulc": {
+        "valid_cells": 2414059,
+        "missing_cells": 6521,
+        "coverage_pct": 99.7306,
+        "class_counts_1_to_5": [
+          2226,
+          113460,
+          11834,
+          2261942,
+          24597
+        ]
+      },
+      "soil": {
+        "valid_cells": 2410764,
+        "missing_cells": 9816,
+        "coverage_pct": 99.5945,
+        "class_counts_1_to_5": [
+          347580,
+          876869,
+          0,
+          1171231,
+          15084
+        ]
+      },
+      "litho": {
+        "valid_cells": 2240557,
+        "missing_cells": 180023,
+        "coverage_pct": 92.5628,
+        "class_counts_1_to_5": [
+          895878,
+          63788,
+          501806,
+          326571,
+          452514
+        ]
+      },
+      "curv": {
+        "valid_cells": 2414059,
+        "missing_cells": 6521,
+        "coverage_pct": 99.7306,
+        "class_counts_1_to_5": [
+          61594,
+          252031,
+          1727131,
+          328016,
+          45287
+        ]
+      }
+    }
+  },
+  "ordinal_score_correlations": {
+    "method": "Pearson on 1–5 ordinal reclassified ratings within common valid mask; diagnostic only, not raw-data correlation or independence proof",
+    "pairs": [
+      {
+        "a": "dist_stream",
+        "b": "drain_dens",
+        "r": 0.7327
+      },
+      {
+        "a": "slope",
+        "b": "twi",
+        "r": 0.6511
+      },
+      {
+        "a": "slope",
+        "b": "litho",
+        "r": -0.4198
+      },
+      {
+        "a": "slope",
+        "b": "soil",
+        "r": -0.4129
+      },
+      {
+        "a": "twi",
+        "b": "soil",
+        "r": -0.3804
+      },
+      {
+        "a": "twi",
+        "b": "litho",
+        "r": -0.3726
+      },
+      {
+        "a": "slope",
+        "b": "lulc",
+        "r": 0.3698
+      },
+      {
+        "a": "dist_stream",
+        "b": "twi",
+        "r": 0.3686
+      },
+      {
+        "a": "drain_dens",
+        "b": "twi",
+        "r": 0.3554
+      },
+      {
+        "a": "rain",
+        "b": "lulc",
+        "r": -0.337
+      },
+      {
+        "a": "elev",
+        "b": "rain",
+        "r": -0.3102
+      },
+      {
+        "a": "soil",
+        "b": "litho",
+        "r": 0.3034
+      },
+      {
+        "a": "slope",
+        "b": "rain",
+        "r": -0.2645
+      },
+      {
+        "a": "rain",
+        "b": "litho",
+        "r": 0.2472
+      },
+      {
+        "a": "elev",
+        "b": "litho",
+        "r": -0.2174
+      },
+      {
+        "a": "lulc",
+        "b": "soil",
+        "r": -0.1873
+      },
+      {
+        "a": "slope",
+        "b": "drain_dens",
+        "r": 0.1811
+      },
+      {
+        "a": "rain",
+        "b": "twi",
+        "r": -0.175
+      },
+      {
+        "a": "twi",
+        "b": "lulc",
+        "r": 0.175
+      },
+      {
+        "a": "drain_dens",
+        "b": "litho",
+        "r": -0.1617
+      },
+      {
+        "a": "lulc",
+        "b": "litho",
+        "r": -0.1585
+      },
+      {
+        "a": "dist_stream",
+        "b": "litho",
+        "r": -0.1569
+      },
+      {
+        "a": "slope",
+        "b": "dist_stream",
+        "r": 0.1562
+      },
+      {
+        "a": "twi",
+        "b": "curv",
+        "r": 0.1297
+      },
+      {
+        "a": "elev",
+        "b": "lulc",
+        "r": 0.1185
+      },
+      {
+        "a": "elev",
+        "b": "soil",
+        "r": 0.1164
+      },
+      {
+        "a": "drain_dens",
+        "b": "soil",
+        "r": -0.0994
+      },
+      {
+        "a": "lulc",
+        "b": "curv",
+        "r": -0.0959
+      },
+      {
+        "a": "dist_stream",
+        "b": "curv",
+        "r": 0.0727
+      },
+      {
+        "a": "rain",
+        "b": "soil",
+        "r": 0.071
+      },
+      {
+        "a": "dist_stream",
+        "b": "soil",
+        "r": -0.0564
+      },
+      {
+        "a": "elev",
+        "b": "slope",
+        "r": 0.0514
+      },
+      {
+        "a": "elev",
+        "b": "dist_stream",
+        "r": 0.0442
+      },
+      {
+        "a": "drain_dens",
+        "b": "lulc",
+        "r": 0.0371
+      },
+      {
+        "a": "drain_dens",
+        "b": "rain",
+        "r": -0.0357
+      },
+      {
+        "a": "elev",
+        "b": "twi",
+        "r": 0.0329
+      },
+      {
+        "a": "elev",
+        "b": "curv",
+        "r": 0.031
+      },
+      {
+        "a": "dist_stream",
+        "b": "rain",
+        "r": -0.0273
+      },
+      {
+        "a": "elev",
+        "b": "drain_dens",
+        "r": 0.0214
+      },
+      {
+        "a": "soil",
+        "b": "curv",
+        "r": 0.0203
+      },
+      {
+        "a": "drain_dens",
+        "b": "curv",
+        "r": 0.0163
+      },
+      {
+        "a": "rain",
+        "b": "curv",
+        "r": 0.0109
+      },
+      {
+        "a": "litho",
+        "b": "curv",
+        "r": 0.0095
+      },
+      {
+        "a": "dist_stream",
+        "b": "lulc",
+        "r": 0.0089
+      },
+      {
+        "a": "slope",
+        "b": "curv",
+        "r": -0.0029
+      }
+    ]
+  },
+  "weights": {
+    "source_total_pct": 99.99,
+    "normalized_pct": {
+      "elev": 13.671367,
+      "slope": 12.361236,
+      "dist_stream": 13.671367,
+      "drain_dens": 11.861186,
+      "rain": 11.861186,
+      "twi": 10.771077,
+      "lulc": 9.450945,
+      "soil": 7.140714,
+      "litho": 5.090509,
+      "curv": 4.120412
+    },
+    "note": "Normalization only; pairwise consistency cannot be inferred without independently supplied comparison matrix."
+  },
+  "flood_event": {
+    "event": "JED_2022_11_24",
+    "source": "Sentinel-2 MSI (MNDWI change)",
+    "total_points": 150,
+    "unique_coordinates": 150,
+    "inside_corrected_vector": 150,
+    "inside_rasterized_center_mask": 143,
+    "complete_points": 77,
+    "unique_complete_250m_cells": 9,
+    "complete_2km_blocks": 4,
+    "largest_block_points": 59,
+    "independent_events": 1,
+    "verified_negative_points_in_this_file": 0,
+    "note": "Cell-centre mask can omit coastal points inside the exact polygon. Satellite-derived candidates; clustering and one event preclude independent regional RF/AUC validation."
+  },
+  "basin_inventory": {
+    "rows": 70,
+    "columns": [
+      "gridcode",
+      "area_km2",
+      "existing_ar",
+      "existing_en",
+      "naming_status",
+      "approved_ar",
+      "approved_en"
+    ],
+    "status_counts": {
+      "provisional": 7,
+      "unnamed": 60,
+      "adopted": 3
+    }
+  },
+  "basin_name_candidates": {
+    "source": "Existing HydroSHEDS-only named reaches intersected with approximate basin polygons",
+    "minimum_overlap_km": 1,
+    "candidates": [
+      {
+        "gridcode": "81",
+        "ar": "وادي الليث",
+        "en": "Wadi al Lith",
+        "intersecting_named_reach_km": 134.698
+      },
+      {
+        "gridcode": "77",
+        "ar": "وادي الليث",
+        "en": "Wadi al Lith",
+        "intersecting_named_reach_km": 12.557
+      }
+    ],
+    "adopted_new_names": 0,
+    "note": "A named reach crossing a polygon does not establish its official basin name. Candidate evidence only; no names rewritten."
+  },
+  "preservation": "No source raster, geometry, existing FSI or published model result rewritten."
+}
