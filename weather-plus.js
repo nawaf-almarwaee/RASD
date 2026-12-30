@@ -100,7 +100,7 @@ renderMobileWeather();
    const summary=detail.querySelector('[data-grid-audit-summary]');
    const f=audit?.flood_event,c=audit?.coverage;
    if(f&&c&&Number.isFinite(c.complete_pct)&&Number.isInteger(f.complete_points)&&Number.isInteger(f.unique_complete_250m_cells)){
-     const msg=tr('تدقيق 250م داخل الحدود المصححة: '+c.complete_pct.toFixed(2)+'% تغطية مشتركة؛ '+f.complete_points+' نقطة من حدث واحد في '+f.unique_complete_250m_cells+' خلايا مكتملة. ليست دقة تنبؤ.','250 m corrected-boundary audit: '+c.complete_pct.toFixed(2)+'% common coverage; '+f.complete_points+' one-event points in '+f.unique_complete_250m_cells+' complete cells. Not forecast accuracy.');
+     const msg=tr('تدقيق 250م داخل الحدود الحسابية السابقة: '+c.complete_pct.toFixed(2)+'% تغطية مشتركة؛ '+f.complete_points+' نقطة من حدث واحد في '+f.unique_complete_250m_cells+' خلايا مكتملة. ليست دقة تنبؤ.','250 m legacy-boundary audit: '+c.complete_pct.toFixed(2)+'% common coverage; '+f.complete_points+' one-event points in '+f.unique_complete_250m_cells+' complete cells. Not forecast accuracy.');
      if(summary.textContent!==msg)summary.textContent=msg;
    }
    if(!started){started=true;fetch(path,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('audit unavailable');return r.json()}).then(j=>{audit=j;add()}).catch(()=>{});}
