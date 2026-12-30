@@ -2,10 +2,11 @@
 Input: HydroSHEDS FreeFlowingRivers reaches exported from GEE (RASD_wadi_network_export.js),
 the 70 named basins, and the GeoLab FSI grid. Usage: python 16_wadi_network_web.py <wadis.geojson>
 """
-import sys, json, base64, gzip, pathlib, numpy as np
+import sys, json, collections, base64, gzip, pathlib, numpy as np
 import shapely.geometry as sg
 from shapely.ops import transform as stx
 from pyproj import Transformer
+from shapely.ops import unary_union
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 src = json.load(open(sys.argv[1]))
 AR = {'Wadi Turabah':'وادي تربة','Wadi Ranyah':'وادي رنية','Wadi al Lith':'وادي الليث','Wadi Murwani':'وادي مرواني',
@@ -47,7 +48,11 @@ OVR = {1241005: ('وادي خليص (مرواني)', 'Wadi Khulais (Murwani)', '
        # Masoud et al. 2023 (Sustainability 15:2648): 41°05′–41°55′E, 19°05′–19°50′N, ~2,394 km², reaches the sea through Al-Qunfudhah
        1254291: ('وادي قنونا', 'Wadi Qanuna', 'Masoud et al. 2023 (extent and area match)'),
        # Uranah collects Nu'man, Ibrahim, Muhasser, Al-Sharaea, Al-Selouly and flows to the Red Sea (KAU studies); system passes 1.6 km from Arafat
-       1250430: ('وادي نعمان (عرنة)', "Wadi Na'man (Uranah)", 'KAU studies on Wadi Uranah + HydroSHEDS connectivity')}
+       1250430: ('وادي نعمان (عرنة)', "Wadi Na'man (Uranah)", 'KAU studies on Wadi Uranah + HydroSHEDS connectivity'),
+       # main stem passes 3 km from Bisha city (42.60E, 19.99N) and drains north (~42,600 km² upstream at the scope edge)
+       1229888: ('وادي بيشة', 'Wadi Bishah', 'HydroSHEDS + location (main stem through Bisha)'),
+       # main stem passes 4 km from Tabalah (42.38E, 19.97N); Tabalah is a left-bank tributary of Wadi Bishah
+       1234069: ('وادي تبالة', 'Wadi Tabalah', 'HydroSHEDS + location (main stem through Tabalah)')}
 for k, f in sysmax.items():
     if k in OVR: sysname[k] = OVR[k]; continue
     p = f['properties']; en = p['BB_NAME'] or ''
@@ -55,6 +60,55 @@ for k, f in sysmax.items():
     g = sg.shape(f['geometry']); pt = g.interpolate(0.5, normalized=True)
     for poly, ar, en2 in named:
         if poly.contains(pt): sysname[k] = (ar, en2, 'RASD basins'); break
+# Expanded-scope basins (HydroBASINS level 7) outside the 70 legacy RASD basins: named after the longest named
+# wadi system inside them, otherwise described by the nearest town (descriptive label, not a toponym)
+TOWNS = {'بيشة':(42.60,19.99),'الخرمة':(42.05,21.92),'رنية':(42.85,21.26),'تربة':(41.63,21.21),'ظلم':(42.17,22.70),
+ 'المويه':(41.75,22.43),'عفيف':(42.92,23.92),'مستورة':(38.83,23.10),'بدر':(38.79,23.78),'المسيجيد':(39.45,23.65),
+ 'السيل الكبير':(40.43,21.63),'عشيرة':(40.65,21.75),'الطائف':(40.41,21.27),'تبالة':(42.38,19.97),'سبت العلايا':(42.10,19.57),
+ 'الباحة':(41.47,20.01),'بلجرشي':(41.56,19.86),'المندق':(41.28,20.15),'العقيق':(41.65,20.27),'المخواة':(41.43,19.80),
+ 'قلوة':(41.31,19.82),'ثريبان':(41.08,19.48),'خليص':(39.32,22.15),'رابغ':(39.03,22.80),'مهد الذهب':(40.86,23.50),
+ 'صفينة':(40.56,23.17),'حاذة':(40.90,22.20),'الشفا':(40.35,21.07),'ميسان':(40.65,20.73),'أضم':(40.43,20.53),
+ 'المظيلف':(41.02,19.53),'تثليث':(43.52,19.53),'النماص':(42.12,19.12),'تنومة':(42.13,18.93),'بني عمرو':(42.05,19.03),
+ 'الحجرة':(41.07,19.95),'غامد الزناد':(41.62,19.35),'الخرمة الشمالية':(42.35,22.25),'العرضيات':(41.10,19.38),
+ 'الصفراء':(39.35,23.85),'الفريش':(39.70,23.95),'الحناكية':(40.50,24.88),'السيح':(42.75,20.55),'الحمر':(42.95,22.40)}
+legacy_u = unary_union([sg.shape(f['geometry']).buffer(0) for f in bas['features']])
+eb = json.load(open(ROOT/'research-toolkit/data/hydrosheds/RASD_basins_expanded.geojson'))['features']
+reach_geo = [(sg.shape(f['geometry']), f['properties']['BB_ID'], f['properties']['LENGTH_KM']) for f in feats]
+from shapely.strtree import STRtree
+tree = STRtree([g for g,_,_ in reach_geo])
+exp_basins = []
+for f in eb:
+    g = sg.shape(f['geometry']).buffer(0)
+    if g.is_empty or g.intersection(legacy_u).area / g.area >= 0.5: continue
+    tot = {}
+    for j in tree.query(g):
+        rg, k, L = reach_geo[j]
+        if k in sysname and g.contains(rg.interpolate(0.5, normalized=True)): tot[k] = tot.get(k, 0) + L
+    km2 = stx(to_utm, g).area / 1e6
+    if tot:
+        k = max(tot, key=tot.get); ar, en = 'حوض ' + sysname[k][0], sysname[k][1] + ' basin'; ns = 'longest named wadi inside (HydroSHEDS)'
+    else:
+        c = g.representative_point(); town = min(TOWNS, key=lambda t: (TOWNS[t][0]-c.x)**2 + (TOWNS[t][1]-c.y)**2)
+        ar, en = 'حوض قرب ' + town, 'Basin near ' + town; ns = 'descriptive (nearest town)'
+    exp_basins.append((g, ar, en, ns, round(km2), f['properties']['HYBAS_ID']))
+cnt = collections.Counter(b[1] for b in exp_basins); seen = collections.Counter()
+for i, b in enumerate(exp_basins):
+    if cnt[b[1]] > 1:
+        seen[b[1]] += 1; n = seen[b[1]]; exp_basins[i] = (b[0], f'{b[1]} ({n})', f'{b[2]} ({n})') + b[3:]
+gj = {'type':'FeatureCollection','source':'HydroBASINS level 7 (Lehner & Grill 2013) clipped to the expanded scope; only basins outside the 70 legacy RASD basins',
+      'features':[{'type':'Feature','properties':{'id':h,'ar':ar,'en':en,'ns':ns,'km2':km2},
+                   'geometry':json.loads(json.dumps(sg.mapping(g.simplify(0.004)), default=list))} for g,ar,en,ns,km2,h in exp_basins]}
+def rnd(o): return [rnd(x) for x in o] if isinstance(o,(list,tuple)) and not (len(o)==2 and isinstance(o[0],float)) else ([round(o[0],3),round(o[1],3)] if isinstance(o,(list,tuple)) else o)
+for ft in gj['features']: ft['geometry']['coordinates'] = rnd(ft['geometry']['coordinates'])
+(ROOT/'data/web/basins_expanded.json').write_text(json.dumps(gj, ensure_ascii=False, separators=(',',':')))
+print('expanded basins:', len(exp_basins), sum(1 for b in exp_basins if b[3].startswith('longest')), 'named by wadi')
+all_basins = [(poly, ar) for poly, ar, en in named] + [(g, ar.replace('حوض ', '', 1)) for g, ar, *_ in exp_basins]
+btree = STRtree([b[0] for b in all_basins])
+def basin_of(g):
+    pt = g.interpolate(0.5, normalized=True)
+    for j in btree.query(pt):
+        if all_basins[j][0].contains(pt): return all_basins[j][1]
+    return all_basins[btree.nearest(pt)][1]   # reach in a gap between basin sets: nearest basin
 out = []
 for i, f in enumerate(feats):
     p = f['properties']; g = sg.shape(f['geometry'])
@@ -68,7 +122,7 @@ for i, f in enumerate(feats):
     out.append({'type':'Feature','geometry':{'type':'MultiLineString','coordinates':coords},
       'properties':{k:v for k,v in {'s':p['BB_ID'],'o':p['RIV_ORD'],'L':round(p['LENGTH_KM'],1),'A':round(p['UPLAND_SKM']),
         'Q':round(p['DIS_AV_CMS'],3),'f':s,'c':c,'ar':nm[0] if nm else None,'en':nm[1] if nm else None,
-        'ns':nm[2] if nm else None,'bas':(AR.get(p['BAS_NAME'],p['BAS_NAME']) if p['BAS_NAME'] else None),
+        'ns':nm[2] if nm else None,'bas':(None if nm else basin_of(g)),
         'sea':int(p['BB_OCEAN'] or 0)}.items() if v is not None}})
 syst = {}
 for ft in out:

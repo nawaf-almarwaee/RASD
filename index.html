@@ -2325,7 +2325,7 @@ function toggleLayer(k,on){
   if(k==='elev') toggleElev(on);
   if(k==='radar') radarInfo(on);
   if(k==='idw') toggleIdwMain(on);
-  if(k==='basin'){ if(basinLayer){ map.removeLayer(basinLayer); basinLayer=null; } if(on) basinLayer=makeBasinLayer().addTo(map); }
+  if(k==='basin'){ if(basinLayer){ map.removeLayer(basinLayer); basinLayer=null; } if(on) basinLayer=makeBasinLayer().addTo(map); expBasins(on); }
 }
 
 
@@ -2833,6 +2833,22 @@ function basinStats(grid){ const m=basinMask(), sum=new Float64Array(BAS.feature
   atlasGrid().cells.forEach(c=>{ const k=m[c]; if(k>=0&&grid[c]>=0){ sum[k]+=grid[c]; n[k]++; } });
   return BAS.features.map((ft,k)=>{ const mean=n[k]?sum[k]/n[k]:null; return {k,mean,vol:mean==null?null:mean*ft.properties.area_km2/1000}; }); }
 let basinLayer=null, BSTAT=null;
+// v4.0 expanded-scope basins (HydroBASINS L7) outside the 70 legacy basins
+let EXPB=null, expBasinLayer=null;
+function expBasins(on){
+  if(expBasinLayer){ map.removeLayer(expBasinLayer); expBasinLayer=null; } if(!on) return;
+  const draw=()=>{ if(!basinLayer||expBasinLayer) return;
+    expBasinLayer=L.geoJSON(EXPB,{style:()=>({color:'#00897b',weight:1,opacity:.85,dashArray:'4 3',fillColor:'#26a69a',fillOpacity:.06}),
+      onEachFeature:(ft,l)=>{ const p=ft.properties; const nm=()=>LANG==='en'?p.en:p.ar;
+        l.bindTooltip(()=>`<b>${nm()}</b><br>${f(p.km2)} ${t('كم²','km²')}`,{className:'callout',sticky:true});
+        l.on('click',e=>L.popup({autoPanPadding:[30,40]}).setLatLng(e.latlng).setContent(`<div style="min-width:220px"><b style="font-size:14px">${nm()}</b>
+          <table style="font-size:12px;width:100%;margin-top:4px"><tr><td>${t('المساحة','Area')}</td><td class="num">${f(p.km2)} ${t('كم²','km²')}</td></tr>
+          <tr><td>${t('النطاق','Scope')}</td><td>${t('النطاق الموسّع (202,593 كم²)','Expanded scope (202,593 km²)')}</td></tr>
+          <tr><td>${t('مصدر الحدود','Boundary source')}</td><td>HydroBASINS L7</td></tr>
+          <tr><td>${t('التسمية','Naming')}</td><td>${p.ns.startsWith('longest')?t('أطول وادٍ مسمّى داخله','Longest named wadi inside'):t('وصفية حسب أقرب بلدة','Descriptive, nearest town')}</td></tr></table>
+          <small style="color:#7d9194">${t('مؤشر القابلية لهذا الحوض يُحسب بعد تجهيز عوامل النطاق الموسّع.','Basin susceptibility is computed once expanded-scope factors are ready.')}</small></div>`).openOn(map)); }}).addTo(map); };
+  if(EXPB) draw(); else fetch('data/web/basins_expanded.json').then(r=>r.json()).then(j=>{EXPB=j; draw();}).catch(()=>{});
+}
 function basinTip(ft,k){ if(!BSTAT) BSTAT=basinStats(meanField().grid); const b=BSTAT.at(k);
   return `<b>${BN(ft)}</b><br>${t('المساحة','Area')}: <b class="num">${f(ft.properties.area_km2)}</b> km²<br>${t('معدل الأمطار السنوي','Mean annual rainfall')}: <b class="num">${b.mean==null?'—':f(b.mean,0)}</b> mm<br>${t('حجم الأمطار السنوي','Annual rainfall volume')}: <b class="num">${b.vol==null?'—':f(b.vol,0)}</b> ${t('مليون م³','million m³')}<br><span class="m">${t('المصدر: أحواض مستخرجة من DEM بواسطة فريق المشروع','Source: DEM-derived basins by the project team')}</span>`; }
 function makeBasinLayer(opts){ return L.geoJSON(BAS,Object.assign({style:()=>({color:'#1559a8',weight:1,opacity:.8,fillColor:'#3a8ade',fillOpacity:.07}),
