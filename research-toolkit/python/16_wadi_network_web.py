@@ -9,7 +9,7 @@ from pyproj import Transformer
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 src = json.load(open(sys.argv[1]))
 AR = {'Wadi Turabah':'وادي تربة','Wadi Ranyah':'وادي رنية','Wadi al Lith':'وادي الليث','Wadi Murwani':'وادي مرواني',
-      'Wadi Yiba':'وادي يبة','Wadi Hali':'وادي حلي','Wadi al Hamd':'وادي الحمض','Wadi al Aqiq':'وادي العقيق'}
+      'Wadi Yiba':'وادي يبة','Wadi Hali':'وادي حلي','Wadi al Hamd':'وادي الحمض','Wadi al Aqiq':'وادي العقيق','Wadi Harjab':'وادي هرجاب'}
 # FSI grid
 m = json.loads((ROOT/'data/geolab/manifest.json').read_text())
 raw = b''.join(base64.b64decode((ROOT/'data/geolab'/p).read_text()) for p in m['rating_parts'])
@@ -74,7 +74,7 @@ syst = {}
 for ft in out:
     p = ft['properties']; k = p['s']; d = syst.setdefault(k, {'n':0,'L':0,'A':0})
     d['n'] += 1; d['L'] += p['L']; d['A'] = max(d['A'], p['A'])
-res = {'type':'FeatureCollection','source':'HydroSHEDS Free Flowing Rivers (Grill et al. 2019; Lehner & Grill 2013), clipped to Study_Area_Corrected.shp; names: HydroSHEDS BB_NAME, then RASD named basins',
+res = {'type':'FeatureCollection','source':'HydroSHEDS Free Flowing Rivers (Grill et al. 2019; Lehner & Grill 2013), clipped to the expanded study scope (202,593 km², supervisor basins union, 30 Dec 2026); names: HydroSHEDS BB_NAME, then RASD named basins',
        'systems':{str(k):{'n':v['n'],'L':round(v['L']),'A':round(v['A'])} for k,v in syst.items()},'features':out}
 p = ROOT/'data/web/wadis.json'; p.write_text(json.dumps(res, ensure_ascii=False, separators=(',',':')))
 print(len(out), 'reaches,', p.stat().st_size//1024, 'KB; named reaches:', sum(1 for f in out if 'ar' in f['properties']),
