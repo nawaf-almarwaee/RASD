@@ -4186,6 +4186,9 @@ async function glLoadRain(){
  const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',a)),x=>x.toString(16).padStart(2,'0')).join('');if(hash!==GLS.manifest.factors[4].raw_sha256)throw Error('Rain hash mismatch');
  const b=await new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();if(b.byteLength!==GLS.manifest.width*GLS.manifest.height*2)throw Error('Rain size mismatch');GLS.rainRaw=new DataView(b);
 }
+// v4.1 FSI classes by Jenks natural breaks (15_fsi_stats_sensitivity.py, approved 31 Dec 2026) instead of rounding
+const GL_JENKS=[2.55,2.87,3.17,3.52];
+function glJenks(v){return 1+GL_JENKS.filter(b=>v>=b).length;}
 function glRenderScore(n,p,weights){
  if(GLS.layer==='fsi')return glScenarioPixel(n,p,weights);
  if(GLS.layer==='buffer'){const r=glRating(GLS.packed,n,2,p);return r?r>=({100:5,250:4,500:3,1000:2}[GLS.buffer])?5:1:NaN;}
@@ -4222,7 +4225,7 @@ async function glRender(){
  const ctx=canvas.getContext('2d'),cw=canvas.width,ch=canvas.height,im=ctx.createImageData(cw,ch),out=im.data;
  const colors=glPalette.map(c=>[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]);
  const opacity=GLS.alpha/100,base=[16,31,46];
- for(let row=0;row<ch;row++){const yy=Math.min(h-1,Math.floor(view.y+(row+.5)*view.h/ch));for(let col=0;col<cw;col++){const xx=Math.min(w-1,Math.floor(view.x+(col+.5)*view.w/cw)),p=yy*w+xx,score=glRenderScore(n,p,weights);const cls=Number.isFinite(score)&&score>0?Math.min(5,Math.max(1,Math.round(score))):0;const c=colors[cls],i=4*(row*cw+col);for(let j=0;j<3;j++)out[i+j]=Math.round(c[j]*opacity+base[j]*(1-opacity));out[i+3]=255;}}
+ for(let row=0;row<ch;row++){const yy=Math.min(h-1,Math.floor(view.y+(row+.5)*view.h/ch));for(let col=0;col<cw;col++){const xx=Math.min(w-1,Math.floor(view.x+(col+.5)*view.w/cw)),p=yy*w+xx,score=glRenderScore(n,p,weights);const cls=Number.isFinite(score)&&score>0?(GLS.layer==='fsi'?glJenks(score):Math.min(5,Math.max(1,Math.round(score)))):0;const c=colors[cls],i=4*(row*cw+col);for(let j=0;j<3;j++)out[i+j]=Math.round(c[j]*opacity+base[j]*(1-opacity));out[i+3]=255;}}
  ctx.putImageData(im,0,0);const legend=document.getElementById('glMapLegend');if(legend)legend.innerHTML=glMapKey();
  if(GLS.zone.length===2){const [a,b]=GLS.zone;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.strokeRect((Math.min(a.x,b.x)-view.x)/view.w*cw,(Math.min(a.y,b.y)-view.y)/view.h*ch,(Math.abs(a.x-b.x)+1)/view.w*cw,(Math.abs(a.y-b.y)+1)/view.h*ch);glZoneStats();}
 
