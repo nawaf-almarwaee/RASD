@@ -1,0 +1,86 @@
+{
+  "elev": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "hand": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "slope": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "curv": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "twi": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "dist_stream": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "dist_major": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "drain_dens": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "rain": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "lulc": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "soil": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  },
+  "litho": {
+    "path": null,
+    "status": "UNREVIEWED",
+    "method_reference": null,
+    "native_resolution_m": null,
+    "pilot": true
+  }
+}

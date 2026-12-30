@@ -1,0 +1,11 @@
+{
+  "status": "UNAPPROVED_TEMPLATE",
+  "approval_reference": null,
+  "block_size_m": null,
+  "block_origin_utm37n": null,
+  "min_train_test_distance_m": null,
+  "seed": null,
+  "bootstrap_replicates": null,
+  "train_cv_folds": null,
+  "rf_parameters": null
+}

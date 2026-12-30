@@ -38,70 +38,84 @@
       "id": 1,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 2,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 3,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 4,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 5,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 6,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 7,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 8,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 9,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 10,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     },
     {
       "id": 11,
       "weights": null,
       "aggregation": null,
-      "parameters": null
+      "parameters": null,
+      "class_breaks": null
     }
   ],
   "retained_model_candidate": "AHP-GRA",
   "validation_inventory": null,
-  "spatial_block_definition": null
+  "spatial_block_definition": null,
+  "approval_reference": null,
+  "ahp_matrix": null,
+  "fuzzy_matrix": null
 }
