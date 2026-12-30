@@ -1,0 +1,278 @@
+{
+  "scope": "Project owner adopted expanded reference scope (approximately 202600 km²); derived union of supplied Basins.shp, not a replacement for legacy computation geometry or scientific approval.",
+  "basins": {
+    "features": 36207,
+    "invalid_after_projection": 43,
+    "gridcode_unique": 30586,
+    "sum_feature_area_km2_utm37n": 202593.326,
+    "union_area_km2_utm37n": 202593.293,
+    "union_area_km2_equal_area_6933": 202391.136
+  },
+  "previous_boundary": {
+    "features": 81,
+    "invalid_after_projection": 0,
+    "gridcode_unique": 0,
+    "sum_feature_area_km2_utm37n": 151287.941,
+    "union_area_km2_utm37n": 151287.941,
+    "union_area_km2_equal_area_6933": 151146.251,
+    "intersection_km2_utm37n": 151281.253,
+    "new_only_km2": 51312.04,
+    "old_only_km2": 6.688,
+    "overlap_pct_of_new": 74.6724
+  },
+  "stream_order": {
+    "size": [
+      19409,
+      19794
+    ],
+    "geotransform": [
+      38.59970944333172,
+      0.00026949458523585685,
+      0.0,
+      23.83275364533298,
+      0.0,
+      -0.00026949458523585696
+    ],
+    "epsg": "4326",
+    "nodata_metadata": null,
+    "counts": {
+      "-2147483647": 240378606,
+      "0": 137421042,
+      "1": 3412311,
+      "2": 1512898,
+      "3": 752994,
+      "4": 393620,
+      "5": 193678,
+      "6": 84141,
+      "7": 23846,
+      "8": 8610
+    },
+    "interpretation": "0 is non-stream; -2147483647 is source sentinel (not declared as NoData); ranks 1–8 actual source cells; counts confirmed against VAT. No length estimate from pixel counts."
+  },
+  "landcover_tiles": {
+    "LandCover_StudyArea_2021-0000000000-0000000000.tif": {
+      "size": [
+        8192,
+        8192
+      ],
+      "geotransform": [
+        38.83982911877687,
+        0.00026949458523585647,
+        0.0,
+        24.080149674579484,
+        0.0,
+        -0.00026949458523585647
+      ],
+      "epsg": "4326",
+      "nodata_metadata": null,
+      "counts": {
+        "0": 2309878,
+        "10": 53929,
+        "20": 701552,
+        "30": 238927,
+        "40": 165807,
+        "50": 265970,
+        "60": 61586139,
+        "80": 1778709,
+        "90": 4400,
+        "95": 3553
+      }
+    },
+    "LandCover_StudyArea_2021-0000000000-0000008192.tif": {
+      "size": [
+        7171,
+        8192
+      ],
+      "geotransform": [
+        41.04752876102901,
+        0.00026949458523585647,
+        0.0,
+        24.080149674579484,
+        0.0,
+        -0.00026949458523585647
+      ],
+      "epsg": "4326",
+      "nodata_metadata": null,
+      "counts": {
+        "0": 3770281,
+        "10": 506,
+        "20": 5716,
+        "30": 1076,
+        "40": 14730,
+        "50": 88617,
+        "60": 54863857,
+        "80": 49
+      }
+    },
+    "LandCover_StudyArea_2021-0000008192-0000000000.tif": {
+      "size": [
+        8192,
+        8192
+      ],
+      "geotransform": [
+        38.83982911877687,
+        0.00026949458523585647,
+        0.0,
+        21.872450032327347,
+        0.0,
+        -0.00026949458523585647
+      ],
+      "epsg": "4326",
+      "nodata_metadata": null,
+      "counts": {
+        "0": 9077317,
+        "10": 108178,
+        "20": 3471026,
+        "30": 1755440,
+        "40": 393416,
+        "50": 1389471,
+        "60": 35454021,
+        "80": 15450485,
+        "90": 3331,
+        "95": 6179
+      }
+    },
+    "LandCover_StudyArea_2021-0000008192-0000008192.tif": {
+      "size": [
+        7171,
+        8192
+      ],
+      "geotransform": [
+        41.04752876102901,
+        0.00026949458523585647,
+        0.0,
+        21.872450032327347,
+        0.0,
+        -0.00026949458523585647
+      ],
+      "epsg": "4326",
+      "nodata_metadata": null,
+      "counts": {
+        "0": 3089452,
+        "10": 73057,
+        "20": 1529784,
+        "30": 1407666,
+        "40": 288984,
+        "50": 264403,
+        "60": 52081943,
+        "80": 9534,
+        "90": 9
+      }
+    },
+    "LandCover_StudyArea_2021-0000016384-0000000000.tif": {
+      "size": [
+        8192,
+        2987
+      ],
+      "geotransform": [
+        38.83982911877687,
+        0.00026949458523585647,
+        0.0,
+        19.664750390075213,
+        0.0,
+        -0.00026949458523585647
+      ],
+      "epsg": "4326",
+      "nodata_metadata": null,
+      "counts": {
+        "0": 12766489,
+        "10": 295,
+        "20": 7439,
+        "30": 1455,
+        "40": 8918,
+        "50": 3236,
+        "60": 690107,
+        "80": 10986052,
+        "90": 547,
+        "95": 4966
+      }
+    },
+    "LandCover_StudyArea_2021-0000016384-0000008192.tif": {
+      "size": [
+        7171,
+        2987
+      ],
+      "geotransform": [
+        41.04752876102901,
+        0.00026949458523585647,
+        0.0,
+        19.664750390075213,
+        0.0,
+        -0.00026949458523585647
+      ],
+      "epsg": "4326",
+      "nodata_metadata": null,
+      "counts": {
+        "0": 2546480,
+        "10": 54879,
+        "20": 2365471,
+        "30": 1008585,
+        "40": 408823,
+        "50": 123498,
+        "60": 14576308,
+        "80": 335702,
+        "90": 31
+      }
+    }
+  },
+  "landcover_total_counts": {
+    "0": 33559897,
+    "10": 290844,
+    "20": 8080988,
+    "30": 4413149,
+    "40": 1280678,
+    "50": 2135195,
+    "60": 219252375,
+    "80": 28560531,
+    "90": 8318,
+    "95": 14698
+  },
+  "landcover_union_preview_250m": {
+    "inside_cells": 3241516,
+    "valid_cells": 2832255,
+    "coverage_pct": 87.3744,
+    "note": "nearest-neighbour diagnostic only; not full resolution coverage"
+  },
+  "source_archives_sha256": {
+    "B_SO_nwaf.zip": "7369ea1c8271857b1532de7cedf3eaac5b798d6941f15660bc0a88dd5dc6f82b",
+    "GEE_Exports-20261110T112917Z-1-001 2.zip": "e836be0cba05c9ba560dafa43b707c22bdb8a7a60f2c929455adfc6592042e14"
+  },
+  "source_geometry_note": "43 invalid projected geometries repaired only in derived copy; no source geometry rewritten. Source has only Id/gridcode/Shape_Leng/Shape_Area, no official names. Union is not a count of named principal basins.",
+  "preview": {
+    "bounds_lat_lon": [
+      [
+        18.49902097663267,
+        38.59970944333171
+      ],
+      [
+        23.832753645332968,
+        43.83015018511763
+      ]
+    ],
+    "resolution_m": 250,
+    "crs": "EPSG:3857",
+    "resampling": "maximum source order per display cell; orders 1–2 hidden; not a scientific length or distance raster",
+    "counts": {
+      "0": 5677670,
+      "3": 131037,
+      "4": 69571,
+      "5": 34783,
+      "6": 15205,
+      "7": 4483,
+      "8": 1543
+    }
+  },
+  "new_methodology_reference": {
+    "factors": 12,
+    "new_factors": [
+      "HAND",
+      "distance_to_major_wadis"
+    ],
+    "target_resolution_m": 30,
+    "weighting_methods": 5,
+    "aggregation_methods": 7,
+    "model_maps": 11,
+    "selected_in_supervisor_diagram": "AHP-GRA",
+    "note": "Target methodology, not accomplished validation. Pair combinations, weights, ratings and multi-event independent checks remain evidence-dependent."
+  }
+}
