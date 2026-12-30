@@ -1,0 +1,455 @@
+{
+  "date": "2026-12-31",
+  "status": "research candidates; not final FSI, not published spatial predictions",
+  "legacy_outputs_unchanged": true,
+  "source_area_vector_km2": 202593.293,
+  "source_archives": {
+    "B_SO_nwaf.zip": {
+      "bytes": 18408634,
+      "sha256": "7369ea1c8271857b1532de7cedf3eaac5b798d6941f15660bc0a88dd5dc6f82b"
+    },
+    "CHIRPS_Mean_Annual_Rainfall_1981_2025.tif": {
+      "bytes": 109486,
+      "sha256": "79f39933569dd1145c82541cb71172773d73c7181f26dc6e383793b59cf3c04f"
+    },
+    "GEE_Exports-20261110T112917Z-1-001 2.zip": {
+      "bytes": 6967459,
+      "sha256": "e836be0cba05c9ba560dafa43b707c22bdb8a7a60f2c929455adfc6592042e14"
+    },
+    "Geological_Map (1).zip": {
+      "bytes": 60020667,
+      "sha256": "03d7c02743945f1546fd24f763e23d57838aa62e3d72e3e326f93f143970b175"
+    },
+    "RASD_GIS.7z.001": {
+      "bytes": 419430400,
+      "sha256": "50a4b7a7b24faf0021f002006523f48ee91b814fdf99bb57f8f224c4cb45297a"
+    },
+    "RASD_GIS.7z.002": {
+      "bytes": 419430400,
+      "sha256": "e9e0897c39116b5d2001781bea93c1343f3f01b672bf7d3442dc45a1bfdc1c5e"
+    },
+    "RASD_GIS.7z.003": {
+      "bytes": 391612502,
+      "sha256": "c61623bea1ebae63be28cf83b111f1611f24c2921d59bb23bd19b88ad57004e1"
+    },
+    "RASD_Major_Wadis_250m_Pilot_20261230.zip": {
+      "bytes": 16390451,
+      "sha256": "e06426a8224a493eb5069a13cb2a636763166640f0277efd18476807e8732785"
+    },
+    "Soil_Map_Makkah (1).zip": {
+      "bytes": 212178,
+      "sha256": "3e3d0566968f9cd386ad0262fc3a7252e74b44f534f7670a4548fff763d4e8e3"
+    }
+  },
+  "alignment": {
+    "status": "source alignment and coverage audit, not classified susceptibility factors or final FSI",
+    "grid": {
+      "epsg": 32637,
+      "res_m": 30,
+      "shape": [
+        19640,
+        18145
+      ],
+      "geotransform": [
+        459120,
+        30,
+        0,
+        2636220,
+        0,
+        -30
+      ],
+      "study_cells": 225103741,
+      "area_km2": 202593.3669
+    },
+    "basin_rasterization": {
+      "input_features": 36207,
+      "burned_features": 36207,
+      "repaired_projected_features": 43
+    },
+    "layers": {
+      "landcover": {
+        "valid_cells": 196683098,
+        "missing_cells": 28420643,
+        "coverage_pct": 87.374424,
+        "min": 10.0,
+        "max": 95.0,
+        "category_counts": {
+          "10": 255555,
+          "20": 7401049,
+          "30": 4002115,
+          "40": 1147317,
+          "50": 1923138,
+          "60": 181732684,
+          "80": 214210,
+          "90": 5986,
+          "95": 1044
+        },
+        "method": "nearest; source categories, no suitability ratings or gap filling"
+      },
+      "rain": {
+        "valid_cells": 225095390,
+        "missing_cells": 8351,
+        "coverage_pct": 99.99629,
+        "min": 35.01831817626953,
+        "max": 251.08787536621094,
+        "mean": 100.51666039251145,
+        "method": "nearest; original coarse CHIRPS grid, not new fine-resolution observations; annual derivation unverified"
+      },
+      "soil_hsg": {
+        "valid_cells": 224838330,
+        "missing_cells": 265411,
+        "coverage_pct": 99.882094,
+        "min": 1.0,
+        "max": 4.0,
+        "category_counts": {
+          "1": 25335326,
+          "2": 90512766,
+          "3": 107941958,
+          "4": 1048280
+        },
+        "input_features": 53,
+        "burned_features": 53,
+        "method": "original geometry, exact legacy lookup; no default for unmatched units; provisional classes"
+      },
+      "lithology": {
+        "valid_cells": 187928631,
+        "missing_cells": 37175110,
+        "coverage_pct": 83.485343,
+        "min": 1.0,
+        "max": 5.0,
+        "category_counts": {
+          "1": 71541653,
+          "2": 5930242,
+          "3": 46193569,
+          "4": 27573401,
+          "5": 36689766
+        },
+        "input_features": 15184,
+        "burned_features": 11881,
+        "unmatched_features": 3303,
+        "repaired_projected_features": 14,
+        "method": "original geometry, exact legacy lookup; no default for unmatched units; provisional classes"
+      },
+      "stream_rank": {
+        "valid_cells": 13546424,
+        "missing_cells": 211557317,
+        "coverage_pct": 6.017858,
+        "min": 1.0,
+        "max": 8.0,
+        "category_counts": {
+          "1": 6955528,
+          "2": 3341411,
+          "3": 1673969,
+          "4": 877201,
+          "5": 434144,
+          "6": 189925,
+          "7": 54840,
+          "8": 19406
+        },
+        "method": "maximum mapped rank; no claim of network completeness"
+      }
+    },
+    "common_base_support": {
+      "layers": [
+        "landcover",
+        "rain",
+        "soil_hsg",
+        "lithology"
+      ],
+      "valid_cells": 162300663,
+      "coverage_pct": 72.100385,
+      "not_full_12_factor_support": true
+    }
+  },
+  "terrain": {
+    "status": "aligned raw terrain candidate factors; no FSI",
+    "resolution_m": 30.0,
+    "grid": {
+      "shape": [
+        19640,
+        18145
+      ],
+      "geotransform": [
+        459120.0,
+        30.0,
+        0.0,
+        2636220.0,
+        0.0,
+        -30.0
+      ],
+      "epsg": 32637,
+      "study_cells": 225103741
+    },
+    "method": {
+      "elevation": "bilinear FABDEM on common grid",
+      "slope": "Horn 3x3 degrees",
+      "curvature": "negative five-point Laplacian times 100 (toolkit convention)",
+      "nodata": "no gap filling; neighbour stencil with halo"
+    },
+    "layers": {
+      "elevation": {
+        "valid_cells": 225103741,
+        "coverage_pct": 100.0,
+        "min": -11.580123901367188,
+        "max": 2714.63623046875,
+        "mean": 905.7270291598243
+      },
+      "slope": {
+        "valid_cells": 225103741,
+        "coverage_pct": 100.0,
+        "min": 0.0,
+        "max": 76.45542907714844,
+        "mean": 5.291087192685473
+      },
+      "curvature": {
+        "valid_cells": 225103741,
+        "coverage_pct": 100.0,
+        "min": -21.5361328125,
+        "max": 13.94260025024414,
+        "mean": 1.0443197594415286e-05
+      }
+    }
+  },
+  "distance": {
+    "status": "candidate distances to mapped stream cell centres in bounding rectangle; not final FSI; rank threshold 5 not approved",
+    "grid": {
+      "epsg": 32637,
+      "resolution_m": 30.0,
+      "shape": [
+        19640,
+        18145
+      ],
+      "geotransform": [
+        459120.0,
+        30.0,
+        0.0,
+        2636220.0,
+        0.0,
+        -30.0
+      ]
+    },
+    "scenarios": {
+      "1": {
+        "valid_cells": 225103741,
+        "target_cells_in_study": 13546424,
+        "mean_m": 354.1572752610835,
+        "max_m": 15408.0302734375,
+        "independent_sample_n": 77,
+        "max_abs_error_m": 3.369812043274578e-05
+      },
+      "5": {
+        "valid_cells": 225103741,
+        "target_cells_in_study": 698315,
+        "mean_m": 8049.228758322086,
+        "max_m": 42223.38671875,
+        "independent_sample_n": 77,
+        "max_abs_error_m": 0.0009042052406584844
+      }
+    },
+    "monotonicity_violations": 0
+  },
+  "hydrology": {
+    "status": "experimental 90 m D8 hydrology, not final 30 m MERIT Hydro factors",
+    "epsg": 32637,
+    "resolution_m": 90,
+    "study_cells": 25011481,
+    "routing": {
+      "valid_cells": 48381307,
+      "filled_cells": 2235890,
+      "max_fill_m": 160.517,
+      "outlets": 33928,
+      "outlet_accumulation_total": 48381307,
+      "max_accumulation_cells": 17360258
+    },
+    "hand_routing_full_domain": {
+      "valid_nonnegative": 47432261,
+      "negative_raw_height": 854050,
+      "no_downstream_channel": 94996
+    },
+    "method": {
+      "HAND": "raw elevation minus first downstream channel elevation; channels accumulation >=124 cells (~1 km²); negative heights masked",
+      "TWI": "inclusive specific catchment area / tangent slope, natural logarithm; tangent floor 0.001",
+      "drain_density": "D8 link length in 990 m window, diagonal-aware; full finite neighbourhood required"
+    },
+    "layers": {
+      "hand": {
+        "valid_cells": 24331154,
+        "coverage_pct": 97.27994115982176,
+        "min": 0.0,
+        "max": 1366.5294189453125,
+        "mean": 31.28418732699827
+      },
+      "twi": {
+        "valid_cells": 25011481,
+        "coverage_pct": 100.0,
+        "min": 3.8541815280914307,
+        "max": 28.04312515258789,
+        "mean": 10.173991645965652
+      },
+      "drain_density": {
+        "valid_cells": 25011481,
+        "coverage_pct": 100.0,
+        "min": 0.0,
+        "max": 15.713483810424805,
+        "mean": 1.151018456981341
+      }
+    }
+  },
+  "lithology_candidate": {
+    "status": "experimental rule suggestions only; unmatched or conflicting remain NoData; no final approval",
+    "valid_cells": 195073792,
+    "study_cells": 225103741,
+    "coverage_pct": 86.65950691596902,
+    "feature_counts": {
+      "legacy_match": 11881,
+      "conflicting_legacy": 1890,
+      "single_rule_candidate": 1033,
+      "multiple_or_no_rule": 380
+    },
+    "geometry": {
+      "input_features": 15184,
+      "burned_features": 12914,
+      "unmatched_features": 2270,
+      "repaired_projected_features": 14
+    },
+    "unique_review_units": 89
+  },
+  "vif": {
+    "status": "exploratory 9 continuous factors, mixed resolution; not final 12 rated factor VIF",
+    "sample_resolution_m": 900,
+    "inside_sample_count": 250105,
+    "complete_samples": 243297,
+    "vif": {
+      "elev": 1.2922199964523315,
+      "slope": 2.477320909500122,
+      "curv": 1.02275812625885,
+      "hand": 2.037961959838867,
+      "twi": 1.9424481391906738,
+      "dist_stream": 1.2141050100326538,
+      "dist_major": 1.137607216835022,
+      "drain_density": 1.203148603439331,
+      "rain": 1.2886595726013184
+    },
+    "threshold": 5,
+    "requires_review": {},
+    "correlation": [
+      [
+        1.0,
+        0.13832201491560786,
+        0.019102027358027483,
+        0.18350137088074178,
+        -0.12044610665946757,
+        0.05463470594652105,
+        0.304636771967652,
+        -0.020556105657906512,
+        0.376952392050166
+      ],
+      [
+        0.13832201491560786,
+        1.0,
+        0.03266330733460464,
+        0.666501040865975,
+        -0.6101981986124869,
+        0.14594234592875574,
+        0.11529168081987856,
+        -0.13879014186656344,
+        0.3203589727014794
+      ],
+      [
+        0.019102027358027483,
+        0.032663307334604645,
+        1.0,
+        0.10095624921656454,
+        -0.09167303598598786,
+        0.02742944189680517,
+        -9.403039046309707e-05,
+        -0.003887816943188496,
+        0.0028669801053637835
+      ],
+      [
+        0.1835013708807418,
+        0.666501040865975,
+        0.10095624921656454,
+        1.0,
+        -0.4604288536203829,
+        0.31877185242484535,
+        0.12986719867123947,
+        -0.16248854061865628,
+        0.2656653012692407
+      ],
+      [
+        -0.12044610665946757,
+        -0.6101981986124869,
+        -0.09167303598598785,
+        -0.4604288536203828,
+        1.0,
+        -0.28613227898116333,
+        -0.17085132162446076,
+        0.36836952016839475,
+        -0.21669932287891785
+      ],
+      [
+        0.054634705946521055,
+        0.14594234592875574,
+        0.02742944189680517,
+        0.31877185242484535,
+        -0.2861322789811633,
+        1.0,
+        0.04335638960951121,
+        -0.22875348445762686,
+        0.017377634665109942
+      ],
+      [
+        0.304636771967652,
+        0.11529168081987856,
+        -9.403039046309706e-05,
+        0.12986719867123947,
+        -0.17085132162446076,
+        0.04335638960951121,
+        0.9999999999999998,
+        -0.11155581484663171,
+        0.07747882504687569
+      ],
+      [
+        -0.020556105657906512,
+        -0.13879014186656344,
+        -0.0038878169431884966,
+        -0.1624885406186563,
+        0.36836952016839475,
+        -0.22875348445762686,
+        -0.11155581484663171,
+        1.0,
+        -0.04157745983541126
+      ],
+      [
+        0.376952392050166,
+        0.3203589727014794,
+        0.0028669801053637835,
+        0.2656653012692407,
+        -0.21669932287891785,
+        0.01737763466510994,
+        0.07747882504687567,
+        -0.04157745983541126,
+        0.9999999999999998
+      ]
+    ],
+    "factor_order": [
+      "elev",
+      "slope",
+      "curv",
+      "hand",
+      "twi",
+      "dist_stream",
+      "dist_major",
+      "drain_density",
+      "rain"
+    ]
+  },
+  "tests": {
+    "mcda_unit_tests": 5,
+    "distance_synthetic_comparisons": 15,
+    "terrain_derivatives": "pass",
+    "hand_tracing_fixture": "pass",
+    "distance_independent_samples_per_scenario": 77
+  }
+}

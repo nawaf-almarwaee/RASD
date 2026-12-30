@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-31",
+  "scope": "main branch web reach/basin inventory and 90 m mean reach factor CSV; metadata integrity only, not area-wide pixel validation",
+  "main_ref": "9a60ab47d63acf5822e3b98f48729ba21b24fb93",
+  "csv": {
+    "rows": 12016,
+    "unique_reach_ids": 12016,
+    "duplicate_ids": 0,
+    "missing": {
+      "r_elev": 0,
+      "r_slope": 0,
+      "r_dist_stream": 0,
+      "r_drain_dens": 0,
+      "r_rain": 0,
+      "r_twi": 0,
+      "r_lulc": 0,
+      "r_curv": 0
+    },
+    "invalid": {
+      "r_elev": 0,
+      "r_slope": 0,
+      "r_dist_stream": 0,
+      "r_drain_dens": 0,
+      "r_rain": 0,
+      "r_twi": 0,
+      "r_lulc": 0,
+      "r_curv": 0
+    }
+  },
+  "web": {
+    "features": 9057,
+    "unique_basin_system_ids": 4700,
+    "repeated_system_ids_expected": true,
+    "reach_id_not_exposed_in_web": true,
+    "independent_csv_join_not_verifiable": true,
+    "legacy_score_features": 6604,
+    "calibrated_estimate_features": 2453,
+    "without_score_features": 0,
+    "invalid_class_values": 0,
+    "invalid_coordinates": 0,
+    "naming_sources": {
+      "HydroSHEDS + RASD basin 30": 28,
+      "(missing)": 7509,
+      "HydroSHEDS": 267,
+      "RASD basins": 1101,
+      "HydroSHEDS + location (main stem through Bisha)": 66,
+      "HydroSHEDS + location (main stem through Tabalah)": 34,
+      "Masoud et al. 2023 (extent and area match)": 29,
+      "KAU studies on Wadi Uranah + HydroSHEDS connectivity": 23
+    }
+  },
+  "basins": {
+    "count": 76,
+    "naming_sources": {
+      "descriptive (nearest town)": 53,
+      "longest named wadi inside (HydroSHEDS)": 23
+    }
+  },
+  "note": "A descriptive nearest-town label is not an official basin name; calibration to prior results is not independent flood-event validation.",
+  "calibration_limit": "Existing reach estimate uses regex fallback class 4 for unknown lithologies, drops unavailable soil/lithology from weighted sum, and calibrates to legacy values; retain as flagged estimate, not validated expanded raster, and do not use as reference labels."
+}
