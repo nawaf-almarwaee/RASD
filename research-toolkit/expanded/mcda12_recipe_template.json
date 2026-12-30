@@ -1,0 +1,107 @@
+{
+  "status": "UNAPPROVED_TEMPLATE",
+  "factors": [
+    "elev",
+    "hand",
+    "slope",
+    "curv",
+    "twi",
+    "dist_stream",
+    "dist_major",
+    "drain_dens",
+    "rain",
+    "lulc",
+    "soil",
+    "litho"
+  ],
+  "ratings_by_factor": {
+    "elev": null,
+    "hand": null,
+    "slope": null,
+    "curv": null,
+    "twi": null,
+    "dist_stream": null,
+    "dist_major": null,
+    "drain_dens": null,
+    "rain": null,
+    "lulc": null,
+    "soil": null,
+    "litho": null
+  },
+  "major_wadi_definition": null,
+  "hand_channel_threshold": null,
+  "density_window": null,
+  "fuzzy_scale": null,
+  "hybrid_alpha": null,
+  "model_recipes": [
+    {
+      "id": 1,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 2,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 3,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 4,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 5,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 6,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 7,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 8,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 9,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 10,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    },
+    {
+      "id": 11,
+      "weights": null,
+      "aggregation": null,
+      "parameters": null
+    }
+  ],
+  "retained_model_candidate": "AHP-GRA",
+  "validation_inventory": null,
+  "spatial_block_definition": null
+}
