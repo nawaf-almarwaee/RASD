@@ -2211,7 +2211,7 @@ function wadiDesc(ar){ const w=WADIS.find(x=>x.ar===ar||ar&&ar.startsWith(x.ar))
 function wadiPopup(p){
   const sys=(WNET.systems||{})[p.s]||{}; const name=LANG==='en'?(p.en||''):(p.ar||'');
   const title=name||(p.bas?t('رافد غير مسمّى — حوض ','Unnamed reach — basin ')+p.bas:t('وادٍ غير مسمّى','Unnamed wadi'));
-  const cl=p.c?`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${FSI_CC[p.c-1]};margin-inline-end:4px"></span>${FSI_CL()[p.c-1]} <span class="num">(${p.f})</span>`:`<span style="color:#90a4ae">${t('خارج نطاق الحساب السابق — يُحسب بعد تجهيز عوامل النطاق الموسّع','Outside the legacy grid — computed once expanded-scope factors are ready')}</span>`;
+  const cl=p.c?`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${FSI_CC[p.c-1]};margin-inline-end:4px"></span>${FSI_CL()[p.c-1]} <span class="num">(${p.f})</span>${p.fe?` <small style="color:#f0b35a" title="${t('عوامل النطاق الموسّع من Earth Engine + التربة والصخور، معايرة على 6,604 مقطع محسوب (r = 0.76، 72% نفس الفئة، 99% ضمن فئة واحدة)','Expanded-scope factors from Earth Engine + soil and lithology, calibrated on 6,604 computed reaches (r = 0.76, 72% same class, 99% within one class)')}">${t('تقديري','estimated')}</small>`:''}`:`<span style="color:#90a4ae">${t('خارج نطاق الحساب السابق — يُحسب بعد تجهيز عوامل النطاق الموسّع','Outside the legacy grid — computed once expanded-scope factors are ready')}</span>`;
   const d=name?wadiDesc(p.ar):'';
   return `<div style="min-width:230px"><b style="font-size:14px">${title}</b>${d?`<div style="margin:3px 0 6px;color:#b9c7c9">${d}</div>`:''}
   <table style="font-size:12px;border-collapse:collapse;width:100%">

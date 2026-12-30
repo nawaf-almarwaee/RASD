@@ -109,6 +109,52 @@ def basin_of(g):
     for j in btree.query(pt):
         if all_basins[j][0].contains(pt): return all_basins[j][1]
     return all_basins[btree.nearest(pt)][1]   # reach in a gap between basin sets: nearest basin
+# Expanded-scope estimate for reaches outside the legacy FSI grid: 8 factor ratings per reach from GEE
+# (RASD_wadi_factors_expanded.js) + soil (FAO DSMW) and lithology (SGS) at the reach midpoint, same AHP weights;
+# then linearly calibrated to the legacy reach FSI on the reaches that have both (see printed r).
+import pandas as pd, re
+FX = ROOT/'research-toolkit/data/hydrosheds/RASD_wadi_factors_expanded.csv'
+GX = pd.read_csv(FX).set_index('REACH_ID') if FX.exists() else None
+WT = {f['key']: f['recorded_weight_pct'] for f in m['factors']}
+soil = [(sg.shape(f['geometry']).buffer(0), {1:1,2:2,3:4,4:5}[f['properties']['hsg']]) for f in json.load(open(ROOT/'data/web/soil_dsmw.json'))['features']]
+LR = [(1, r'alluv|wadi|gravel|\bsand\b|sands\b|aeolian|eolian|dune|unconsolidated|surficial|quaternary deposit|fan deposit|terrace|colluv'),
+      (2, r'sandstone|conglomerat|limestone|dolomite|calcrete|arkos|grit|marl|coral|reef'),
+      (4, r'shale|siltstone|claystone|mudstone|\bclay|sabkh|evaporit|gypsum|schist|phyllite|slate|gneiss|amphibolite|marble|metasediment|serpentin'),
+      (3, r'basalt|harrat|lava|tuff|volcan|andesite|rhyolite|dacite|ignimbrite|pyroclast'),
+      (5, r'granit|granodior|diorit|gabbro|tonalit|syenit|monzo|trondhjem|plutonic|intrusive|batholith|pluton|quartz diorite|norite')]
+def lclass(pr):
+    t = ' | '.join(str(pr.get(k,'')) for k in ('Litho_FMLY','Gross_Lith','Main_Litho')).lower()
+    return next((c for c, pat in LR if re.search(pat, t)), 4)
+geo = []
+for gp in sorted((ROOT/'data/web').glob('geology_source_20261222_*_packed.json')):
+    d = json.loads(gzip.decompress(base64.b64decode(json.loads(gp.read_text())['data'])))
+    geo += [(sg.shape(f['geometry']).buffer(0), lclass(f['properties'])) for f in d['features']]
+stree, gtree = STRtree([a for a,_ in soil]), STRtree([a for a,_ in geo])
+def at(tree, lst, pt):
+    for j in tree.query(pt):
+        if lst[j][0].contains(pt): return lst[j][1]
+    return None
+def est_raw(f, g):
+    if GX is None or p_id(f) not in GX.index: return None
+    r = GX.loc[p_id(f)]; pt = g.interpolate(0.5, normalized=True)
+    v = {k: float(r['r_'+k]) for k in ('elev','slope','dist_stream','drain_dens','rain','twi','lulc','curv')}
+    v['soil'] = at(stree, soil, pt); v['litho'] = at(gtree, geo, pt)
+    v = {k: x for k, x in v.items() if x is not None}
+    return sum(WT[k]*x for k, x in v.items()) / sum(WT[k] for k in v)
+p_id = lambda f: f['properties']['REACH_ID']
+pairs = []
+for f in feats:
+    g = sg.shape(f['geometry'])
+    if g.is_empty: continue
+    f['_e'] = est_raw(f, g); f['_l'] = fsi_of(g)[0]
+    if f['_e'] is not None and f['_l'] is not None: pairs.append((f['_e'], f['_l']))
+if pairs:
+    E_, L_ = np.array(pairs).T; CAL = np.polyfit(E_, L_, 1); rr = np.corrcoef(E_, L_)[0,1]
+    pred = np.polyval(CAL, E_); ca = (np.digitize(pred, br[1:-1]) == np.digitize(L_, br[1:-1])).mean()
+    w1 = (abs(np.digitize(pred, br[1:-1]) - np.digitize(L_, br[1:-1])) <= 1).mean()
+    print(f'calibration on {len(pairs)} reaches: r={rr:.2f}, fit={CAL.round(3)}, same class {ca:.0%}, within one class {w1:.0%}')
+    json.dump({'n':len(pairs),'r':round(rr,3),'slope':round(CAL[0],4),'intercept':round(CAL[1],4),'same_class':round(ca,3),'within_one':round(w1,3)},
+              open(ROOT/'research-toolkit/results_now/fsi_stats_pilot151k/wadi_expanded_calibration.json','w'))
 out = []
 for i, f in enumerate(feats):
     p = f['properties']; g = sg.shape(f['geometry'])
@@ -117,11 +163,13 @@ for i, f in enumerate(feats):
     lines = [gs] if gs.geom_type=='LineString' else list(getattr(gs,'geoms',[]))
     coords = [[[round(x,3),round(y,3)] for x,y in ln.coords] for ln in lines if ln.length>0]
     if not coords: continue
-    s, c = fsi_of(g)
+    s, c = fsi_of(g); fe = None
+    if s is None and f.get('_e') is not None and pairs:
+        s = round(float(np.polyval(CAL, f['_e'])), 2); c = int(np.digitize(s, br[1:-1]) + 1); fe = 1
     nm = sysname.get(p['BB_ID'])
     out.append({'type':'Feature','geometry':{'type':'MultiLineString','coordinates':coords},
       'properties':{k:v for k,v in {'s':p['BB_ID'],'o':p['RIV_ORD'],'L':round(p['LENGTH_KM'],1),'A':round(p['UPLAND_SKM']),
-        'Q':round(p['DIS_AV_CMS'],3),'f':s,'c':c,'ar':nm[0] if nm else None,'en':nm[1] if nm else None,
+        'Q':round(p['DIS_AV_CMS'],3),'f':s,'c':c,'fe':fe,'ar':nm[0] if nm else None,'en':nm[1] if nm else None,
         'ns':nm[2] if nm else None,'bas':(None if nm else basin_of(g)),
         'sea':int(p['BB_OCEAN'] or 0)}.items() if v is not None}})
 syst = {}
