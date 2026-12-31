@@ -1,0 +1,408 @@
+[
+{
+"g": "values",
+"f": "Curvature_270m.tif",
+"d": "ArcGIS convention, negative = concave; true value = stored value x 0.02",
+"p": "rasters_270m/Curvature_270m.tif",
+"mb": 2.4
+},
+{
+"g": "values",
+"f": "Curve_number_90m.tif",
+"d": "SCS curve number; true value = stored value x 0.1",
+"p": "rasters_90m/Curve_number_90m.tif",
+"mb": 1.4
+},
+{
+"g": "values",
+"f": "Distance_large_wadis_m_270m.tif",
+"d": "distance to wadis draining 100 km2 or more, m; true value = stored value x 10",
+"p": "rasters_270m/Distance_large_wadis_m_270m.tif",
+"mb": 1.5
+},
+{
+"g": "values",
+"f": "Distance_wadis_m_270m.tif",
+"d": "distance to wadis draining 10 km2 or more, m; true value = stored value x 10",
+"p": "rasters_270m/Distance_wadis_m_270m.tif",
+"mb": 2.1
+},
+{
+"g": "values",
+"f": "Drainage_density_270m.tif",
+"d": "km/km2; true value = stored value x 0.01",
+"p": "rasters_270m/Drainage_density_270m.tif",
+"mb": 1.8
+},
+{
+"g": "values",
+"f": "Elevation_m_270m.tif",
+"d": "FABDEM, m; true value = stored value x 1",
+"p": "rasters_270m/Elevation_m_270m.tif",
+"mb": 2.2
+},
+{
+"g": "values",
+"f": "FSI_AHP_GRA_grade_270m.tif",
+"d": "grey relational grade of the retained model; true value = stored value x 0.002",
+"p": "rasters_270m/FSI_AHP_GRA_grade_270m.tif",
+"mb": 2.9
+},
+{
+"g": "values",
+"f": "HAND_m_270m.tif",
+"d": "height above nearest drainage, m; true value = stored value x 0.5",
+"p": "rasters_270m/HAND_m_270m.tif",
+"mb": 2.9
+},
+{
+"g": "values",
+"f": "P100_daily_rainfall_mm_90m.tif",
+"d": "100-year daily rainfall, mm; true value = stored value x 0.1",
+"p": "rasters_90m/P100_daily_rainfall_mm_90m.tif",
+"mb": 1.5
+},
+{
+"g": "values",
+"f": "Rainfall_mm_yr_90m.tif",
+"d": "CHIRPS 1981-2025 adjusted to the gauges, mm/yr; true value = stored value x 0.1",
+"p": "rasters_90m/Rainfall_mm_yr_90m.tif",
+"mb": 2.9
+},
+{
+"g": "values",
+"f": "Runoff_depth_100yr_mm_90m.tif",
+"d": "SCS-CN runoff depth, mm; true value = stored value x 0.1",
+"p": "rasters_90m/Runoff_depth_100yr_mm_90m.tif",
+"mb": 2.6
+},
+{
+"g": "values",
+"f": "Slope_deg_270m.tif",
+"d": "degrees; true value = stored value x 0.1",
+"p": "rasters_270m/Slope_deg_270m.tif",
+"mb": 2.7
+},
+{
+"g": "values",
+"f": "TWI_270m.tif",
+"d": "topographic wetness index; true value = stored value x 0.1",
+"p": "rasters_270m/TWI_270m.tif",
+"mb": 3.1
+},
+{
+"g": "values",
+"f": "Upstream_runoff_100yr_mm_90m.tif",
+"d": "mean runoff depth of the drained area, mm; true value = stored value x 0.1",
+"p": "rasters_90m/Upstream_runoff_100yr_mm_90m.tif",
+"mb": 2.6
+},
+{
+"g": "results",
+"f": "Agreement_11_models_90m.tif",
+"d": "number of models (0-11) giving a high or very high class; 255 = no data",
+"p": "rasters_90m/Agreement_11_models_90m.tif",
+"mb": 4.4
+},
+{
+"g": "results",
+"f": "Exposure_classes_90m.tif",
+"d": "2 cropland; 3-5 built-up by density",
+"p": "rasters_90m/Exposure_classes_90m.tif",
+"mb": 0.4
+},
+{
+"g": "models",
+"f": "FSI_AHP_CRITIC_WLC_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_AHP_CRITIC_WLC_classes_90m.tif",
+"mb": 3.5
+},
+{
+"g": "models",
+"f": "FSI_AHP_EDAS_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_AHP_EDAS_classes_90m.tif",
+"mb": 3.7
+},
+{
+"g": "models",
+"f": "FSI_AHP_GRA_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_AHP_GRA_classes_90m.tif",
+"mb": 4.1
+},
+{
+"g": "models",
+"f": "FSI_AHP_PROMETHEE_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_AHP_PROMETHEE_classes_90m.tif",
+"mb": 3.9
+},
+{
+"g": "models",
+"f": "FSI_AHP_TOPSIS_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_AHP_TOPSIS_classes_90m.tif",
+"mb": 3.7
+},
+{
+"g": "models",
+"f": "FSI_AHP_VIKOR_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_AHP_VIKOR_classes_90m.tif",
+"mb": 3.3
+},
+{
+"g": "models",
+"f": "FSI_AHP_WASPAS_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_AHP_WASPAS_classes_90m.tif",
+"mb": 3.6
+},
+{
+"g": "models",
+"f": "FSI_AHP_WLC_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_AHP_WLC_classes_90m.tif",
+"mb": 3.8
+},
+{
+"g": "models",
+"f": "FSI_CRITIC_WLC_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_CRITIC_WLC_classes_90m.tif",
+"mb": 3.7
+},
+{
+"g": "models",
+"f": "FSI_Entropy_WLC_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_Entropy_WLC_classes_90m.tif",
+"mb": 3.2
+},
+{
+"g": "models",
+"f": "FSI_FAHP_WLC_classes_90m.tif",
+"d": "classes 1 very low to 5 very high; 0 = no data",
+"p": "rasters_90m/FSI_FAHP_WLC_classes_90m.tif",
+"mb": 3.8
+},
+{
+"g": "results",
+"f": "Hazard_100yr_classes_90m.tif",
+"d": "1 very low to 5 very high",
+"p": "rasters_90m/Hazard_100yr_classes_90m.tif",
+"mb": 3.6
+},
+{
+"g": "results",
+"f": "Risk_classes_90m.tif",
+"d": "1 very low to 5 very high; 0 = no mapped asset",
+"p": "rasters_90m/Risk_classes_90m.tif",
+"mb": 0.5
+},
+{
+"g": "scores",
+"f": "Score_curv_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_curv_90m.tif",
+"mb": 4.2
+},
+{
+"g": "scores",
+"f": "Score_dd_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_dd_90m.tif",
+"mb": 17.3
+},
+{
+"g": "scores",
+"f": "Score_dist100_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_dist100_90m.tif",
+"mb": 4.9
+},
+{
+"g": "scores",
+"f": "Score_dist_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_dist_90m.tif",
+"mb": 9.3
+},
+{
+"g": "scores",
+"f": "Score_elev_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_elev_90m.tif",
+"mb": 0.5
+},
+{
+"g": "scores",
+"f": "Score_hand_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_hand_90m.tif",
+"mb": 19.7
+},
+{
+"g": "scores",
+"f": "Score_litho_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_litho_90m.tif",
+"mb": 0.7
+},
+{
+"g": "scores",
+"f": "Score_lulc_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_lulc_90m.tif",
+"mb": 0.8
+},
+{
+"g": "scores",
+"f": "Score_rain_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_rain_90m.tif",
+"mb": 0.2
+},
+{
+"g": "scores",
+"f": "Score_slope_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_slope_90m.tif",
+"mb": 21.0
+},
+{
+"g": "scores",
+"f": "Score_soil_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_soil_90m.tif",
+"mb": 0.2
+},
+{
+"g": "scores",
+"f": "Score_twi_90m.tif",
+"d": "score = value / 50 + 1; 255 = no data",
+"p": "rasters_90m/Score_twi_90m.tif",
+"mb": 22.5
+},
+{
+"g": "classes",
+"f": "Geology_groups_90m.tif",
+"d": "1 Flood basalt, harrat; 2 Sedimentary rocks; 3 Coarse surficial deposits; 4 Coral reef limestone; 5 Metavolcanic and metasedimentary rocks; 6 Mixed alluvium, sand, gravel, silt; 7 Plutonic rocks and gneiss; 8 Sabkhah and saline flats",
+"p": "rasters_90m/Geology_groups_90m.tif",
+"mb": 0.8
+},
+{
+"g": "classes",
+"f": "Soil_types_90m.tif",
+"d": "1 Calcaric Regosols; 2 Calcic Yermosols; 3 Eutric Fluvisols; 4 Gleyic Solonchaks; 5 Haplic Yermosols; 6 Lithosols; 7 Luvic Yermosols; 8 Orthic Solonchaks",
+"p": "rasters_90m/Soil_types_90m.tif",
+"mb": 0.2
+},
+{
+"g": "vectors",
+"f": "Study_area.zip",
+"d": "Limit of the study area, 202,393 km2. Polygon, 1 features. Source: Project team",
+"p": "vectors/Study_area.zip",
+"mb": 0.2
+},
+{
+"g": "vectors",
+"f": "Provinces.zip",
+"d": "Makkah and Al-Bahah provinces. Polygon, 2 features. Source: Project team",
+"p": "vectors/Provinces.zip",
+"mb": 0.3
+},
+{
+"g": "vectors",
+"f": "Main_basins.zip",
+"d": "Main drainage basins. Polygon, 13 features. Source: HydroSHEDS, FABDEM",
+"p": "vectors/Main_basins.zip",
+"mb": 0.0
+},
+{
+"g": "vectors",
+"f": "Drainage_network.zip",
+"d": "Channels with Strahler order. LineString, 131,975 features. Source: Project layer",
+"p": "vectors/Drainage_network.zip",
+"mb": 19.5
+},
+{
+"g": "vectors",
+"f": "Soils.zip",
+"d": "Dominant soil types. Polygon, 129 features. Source: FAO DSMW, 1:5,000,000",
+"p": "vectors/Soils.zip",
+"mb": 0.2
+},
+{
+"g": "vectors",
+"f": "Main_roads.zip",
+"d": "Main roads. LineString, 90 features. Source: Natural Earth, 1:10,000,000",
+"p": "vectors/Main_roads.zip",
+"mb": 0.0
+},
+{
+"g": "vectors",
+"f": "Rain_gauges.zip",
+"d": "26 gauges: mean annual rainfall, 10- and 100-year daily rainfall (GEV). Point, 26 features. Source: MEWA, 1964-2014",
+"p": "vectors/Rain_gauges.zip",
+"mb": 0.0
+},
+{
+"g": "vectors",
+"f": "Photographed_localities.zip",
+"d": "Position of the named locality, not of the camera. Point, 22 features. Source: Project inventory",
+"p": "vectors/Photographed_localities.zip",
+"mb": 0.0
+},
+{
+"g": "vectors",
+"f": "Flood_and_nonflood_points.zip",
+"d": "Validation points, Al-Lith and Jeddah. Point, 30,289 features. Source: Sentinel-1, Sentinel-2",
+"p": "vectors/Flood_and_nonflood_points.zip",
+"mb": 0.7
+},
+{
+"g": "vectors",
+"f": "Makkah_points.zip",
+"d": "Flood and non-flood points in Makkah city. Point, 9,053 features. Source: Usman et al. (2026), MIT licence",
+"p": "vectors/Makkah_points.zip",
+"mb": 0.2
+},
+{
+"g": "vectors",
+"f": "Makkah_flood_polygons.zip",
+"d": "Floods of five events, Sentinel-1. Polygon, 1,593 features. Source: Usman et al. (2026), MIT licence",
+"p": "vectors/Makkah_flood_polygons.zip",
+"mb": 0.3
+},
+{
+"g": "vectors",
+"f": "Flood_AlLith_2018.zip",
+"d": "Flooded ground, 23-24 November 2018. Polygon, 5,642 features. Source: Sentinel-1, Sentinel-2",
+"p": "vectors/Flood_AlLith_2018.zip",
+"mb": 0.4
+},
+{
+"g": "vectors",
+"f": "Flood_Jeddah_2022.zip",
+"d": "Flooded ground, 24 November 2022. Polygon, 6,981 features. Source: Sentinel-1, Sentinel-2",
+"p": "vectors/Flood_Jeddah_2022.zip",
+"mb": 0.5
+},
+{
+"g": "tables",
+"f": "RASD_tables_and_calculations.xlsx",
+"d": "All the tables of the manuscript and the calculations (Excel)",
+"p": "RASD_tables_and_calculations.xlsx",
+"mb": 0.1
+},
+{
+"g": "tables",
+"f": "Photographed_localities.csv",
+"d": "Photographed localities, WGS 84",
+"p": "Photographed_localities.csv",
+"mb": 0.0
+}
+]

@@ -9,7 +9,12 @@ Single source for the manuscript, the platform and the presentation. Research re
 | fsi_ahp_gra.webp | Retained susceptibility map (AHP-GRA), 5 classes |
 | hazard_100yr.webp, risk.webp | Hazard for the 100-year daily rainfall; risk to built-up and cultivated land |
 | agreement_11_models.webp | Number of models (0-11) giving a high or very high class |
-| landcover_esri_2021.webp, landcover_esri_2025.webp | Esri / Impact Observatory land cover |
+| landcover_landsat_1990, 2000, 2010, 2022.webp | Land cover from Landsat (GLC_FCS30D, Zhang et al., 2024) |
+| landcover_esri_2017, 2021, 2025.webp | Esri / Impact Observatory land cover |
+| layers/ | Ten other models, scores of the twelve factors, base data; names, bounds and legends in layers.json |
+| vector/ | Overlays of the map (generalised for display) |
+| tables.json, figures.json, figures/ | Tables and figures of the manuscript |
+| ../downloads/ | GeoTIFF, GeoPackage and Excel files; list in catalogue.json |
 | study_area_202393.geojson, main_basins.geojson, wadis.json | Vector layers; wadis carry the class and the grade of the retained map |
 
 ## Calculation
@@ -24,5 +29,7 @@ Single source for the manuscript, the platform and the presentation. Research re
 
 WebP layers are reduced display images (1893 × 2047 pixels); original model resolution is 30 m. The 30 m GeoTIFF files are distributed separately.
 
-## Release verification
-The reference reports 202,393 km²; the tabulated AHP–GRA class areas sum to 202,596 km². Both figures are retained as reported pending reconciliation of area calculation and raster mask. Original 30 m rasters and sample-level training records were not independently reproduced in this web release.
+## Areas
+202,393 km² is the area of the study limit on the WGS 84 ellipsoid. The class areas add up to 202,596 km² because they are counted as 30 m cells on the UTM 37N plane, where the scale factor exceeds 1 far from the central meridian (+0.1%). The area of the same polygon on that plane is 202,595 km².
+
+Original 30 m rasters and sample-level training records were not independently reproduced in this web release.

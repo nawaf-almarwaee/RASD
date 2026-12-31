@@ -1,7 +1,7 @@
 # RASD | رَصْد — Flood-susceptibility & early-warning platform for the Makkah and Al-Bahah basins
 
 **Live site:** https://nawaf-almarwaee.github.io/RASD/
-**Version:** 2.0 · Department of Geology and Geophysics, Faculty of Mining, King Abdulaziz University (Jeddah)
+**Version:** 3.0 · Department of Earth Sciences and Geophysics, The School of Mines, King Abdulaziz University (Jeddah)
 
 > ⚠️ Alerts and indices on this platform are for **research and awareness only** and do not replace official warnings from the National Center for Meteorology (NCM) or Civil Defense.
 
@@ -12,6 +12,7 @@ RASD combines a GIS/AHP flood-susceptibility framework with live multi-model rai
 | File | Description |
 |---|---|
 | `index.html` | The whole platform (single self-contained page; data embedded as JSON) |
+| `results.html`, `results-data.js` | Results of the study; reads `data/reference/` and `data/downloads/` |
 | `app.py`, `requirements.txt` | Optional Streamlit wrapper that serves `index.html` |
 | `README.md` | This file |
 | `LICENSE` | MIT licence (code) |
@@ -20,12 +21,13 @@ RASD combines a GIS/AHP flood-susceptibility framework with live multi-model rai
 | `research-toolkit/` | GEE + Python scripts for the Q1 roadmap work packages (WP1–WP9); see its README |
 
 ## Pages
+- **Flood maps** (`results.html`) — retained AHP–GRA susceptibility map, 100-year hazard, risk, agreement of the models, the eleven models, the scores of the twelve factors, base data, land cover 1990–2025 (Landsat and Esri), weights, validation, and the tables, figures and database of the manuscript.
 - **Overview** — live forecasts (Open-Meteo: best match, ECMWF, GFS, ICON, consensus), RainViewer radar + 48-h forecast player, city "risk now" index, event log, safety advice.
 - **Rainfall** — 26 MEWA gauges (1964–2013): monthly means, annual totals; return periods by GEV (L-moments) with 90 % bootstrap CIs, compared with Gumbel (moments, L-moments, MLE), GEV-MLE and LP3 using KS/AD tests; modified Mann–Kendall (TFPW) trends; CSV downloads.
 - **Historical floods** — source-report archive, 36 records, 30 photographs in original PDF, 48 references; named locations only, separate from model inputs.
 - **Rainfall atlas** — IDW (power 2, 0.04°) and climatologically aided interpolation of observed years only; Mann–Kendall trend test.
 - **Scenario lab** — storm simulator, Clausius–Clapeyron sensitivity test (not a climate projection), experimental ML rainfall interpolation (Random Forest vs IDW).
-- **Methodology** — AHP weights (CR = 0.011), sensitivity sliders, references, Q1 roadmap status, interpolation comparison (IDW vs kriging), architecture, data-sources table, citation, disclaimer, team.
+- **Methodology** — AHP weights (CR = 0.009, twelve factors), sensitivity sliders, references, Q1 roadmap status, interpolation comparison (IDW vs kriging), architecture, data-sources table, citation, disclaimer, team.
 
 ## How to run
 Open `index.html` in any modern browser, or serve the folder with any static server (e.g. GitHub Pages). An internet connection is needed for the base maps, forecasts and radar.
@@ -67,6 +69,6 @@ Department of Geology and Geophysics, Faculty of Mining, King Abdulaziz Universi
 
 ## GIS and research workspace
 - **Geospatial data**: compare the 70 existing approximate basins, export a licensed basin GeoJSON, browse layer provenance and the quality of 26 gauge records.
-- **Research & validation**: FSI readiness, manual ten-factor WLC sandbox, annual rainfall chronological experiment with regional baseline, experimental AHP sensitivity, and import-based historical alert reconciliation. The actual validated FSI and operational alert verification remain pending approved scientific inputs.
+- **Research archive** (pilot version 2.0, ten factors; superseded by the Flood maps page): FSI readiness, manual ten-factor WLC sandbox, annual rainfall chronological experiment with regional baseline, experimental AHP sensitivity, and import-based historical alert reconciliation. The actual validated FSI and operational alert verification remain pending approved scientific inputs.
 - **Research workspace**: local named revisions, reproducible configuration import/rerun, aggregate JSON/CSV/XLSX, and printable bilingual PDF with optional reference basin outline. No cloud synchronization or raw gauge export in this workspace.
 - Reproduction and acceptance checks: [Phase 1](RASD_PHASE1_REVIEW.md), [Phase 2](RASD_PHASE2_REVIEW.md), [Phases 3–4](RASD_PHASE34_REVIEW.md). Run `node tests/ui-regression.cjs` and `node tests/research-regression.cjs`; browser QA instructions are in the review notes.

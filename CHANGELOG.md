@@ -1,5 +1,12 @@
 # RASD changelog
 
+## 2026-12-31 — 3.0, database and results of the manuscript
+- Flood maps page: 41 map layers instead of 6 (eleven models, scores of the twelve factors, base data, 100-year rainfall and runoff, land cover 1990, 2000, 2010, 2022 from Landsat and 2017, 2021, 2025 from Esri) and 8 overlays (basins, wadis, gauges, photographed localities, satellite floods, provinces, roads).
+- New tabs: 41 tables (search, CSV), 29 figures, database with GeoTIFF, GeoPackage and Excel downloads.
+- Area reconciled: 202,393 km² is the ellipsoidal area; the classes add up to 202,596 km² because cells are counted on the UTM 37N plane (projection scale, +0.1%).
+- Main page: CR = 0.009 in the printed report; town levels described as taken from the AHP–GRA map; the ten-factor workspace is labelled as an archive.
+- The original Saudi Geological Survey polygons and the 30 m GeoTIFF files are not redistributed here.
+
 ## Unreleased — phases 3–4 research tooling
 - Research and validation centre, factor readiness, WLC sandbox, chronological annual rainfall experiment, weight sensitivity and historical reconciliation import.
 - Local revision workspace, reproducible JSON, CSV/XLSX and bilingual printable PDF with basin outline.

@@ -1,0 +1,39 @@
+﻿figure,caption,date,locality,lat,lon,precision,basis,kept,hvh_3km,remark
+2,Makkah City,10 Nov 2003,Makkah,21.42,39.83,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.15,
+3,"Jeddah, eastern and southeastern parts",25 Nov 2009,"Jeddah, Quwaizah (east)",21.48,39.29,District (± 2–3 km),"Known place matching the caption, map search",Yes,0.31,
+4,"Khulais and Al-Kamil, Wadi Ghuran and Wadi Sitarah",3 Jun 2010,Khulais,22.15,39.32,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.93,Date to confirm: the agency logo looks more recent than 2010
+5,"Turabah, Kara Bridge, Hadn Road and Taif Road",Early Jun 2010,"Kara, south of Turabah",21.04,41.61,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.03,
+6,"Al-Qunfudhah, Wadi Hali and Wadi Qanuna",11–13 Jul 2010,"Khamis Harb, Wadi Qanuna",19.16,41.53,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.35,Caption names several places; which one the photograph shows is not certain
+6,"Al-Qunfudhah, Wadi Hali and Wadi Qanuna",11–13 Jul 2010,Wadi Hali,18.77,41.57,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.51,Caption names several places; which one the photograph shows is not certain
+7,Jeddah and Makkah,30 Dec 2010,"Jeddah, centre",21.49,39.19,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.9,Caption names two cities
+8,Jeddah,26 Jan 2011,"Jeddah, centre",21.49,39.19,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.9,
+9,"Rabigh, Khulais and Al-Kamil, Al-Abwa and Sitarah",10 Nov 2012,Al-Abwa (Rabigh),23.11,39.07,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.36,Caption names several places; which one the photograph shows is not certain
+10,"Rabigh, Al-Abwa",17–19 Nov 2012,Al-Abwa (Rabigh),23.11,39.07,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.36,
+11,"Al-Qunfudhah, Wadi Qanuna and Khamees Harb",30 Mar 2013,"Khamis Harb, Wadi Qanuna",19.16,41.53,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.35,
+13,"Taif, Sisad",7 Jun 2014,"Taif, Sisad",21.3,40.5,District (± 2–3 km),"Known place matching the caption, map search",Yes,0.01,
+14,Jeddah,17 Nov 2015,"Jeddah, centre",21.49,39.19,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.9,
+15,"Al-Bahah: Al-Mandaq, Baljurashi, Al-Makhwah and Al-Aqiq",31 Mar–2 Apr 2016,Al-Makhwah,19.78,41.43,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.58,Caption names several places; which one the photograph shows is not certain
+15,"Al-Bahah: Al-Mandaq, Baljurashi, Al-Makhwah and Al-Aqiq",31 Mar–2 Apr 2016,Baljurashi,19.86,41.56,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.01,Caption names several places; which one the photograph shows is not certain
+15,"Al-Bahah: Al-Mandaq, Baljurashi, Al-Makhwah and Al-Aqiq",31 Mar–2 Apr 2016,Al-Mandaq,20.16,41.28,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.02,Caption names several places; which one the photograph shows is not certain
+15,"Al-Bahah: Al-Mandaq, Baljurashi, Al-Makhwah and Al-Aqiq",31 Mar–2 Apr 2016,Al-Aqiq,20.27,41.65,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.33,Caption names several places; which one the photograph shows is not certain
+16,"Taif, Al-Sail Al-Kabir and Al-Buhaitah Road",20 Apr 2016,Al-Sail Al-Kabir,21.63,40.42,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.05,
+17,"Turabah and Al-Khurmah, Wadi Ranyah",Apr 2016,Al-Khurmah,21.9,42.04,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.31,Caption names several places; which one the photograph shows is not certain
+17,"Turabah and Al-Khurmah, Wadi Ranyah",Apr 2016,Ranyah,21.26,42.84,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.82,Caption names several places; which one the photograph shows is not certain
+18,"Taif, Wadi Wajj and Al-Aqiq District",2017,"Taif, Wadi Wajj",21.26,40.4,District (± 2–3 km),"Known place matching the caption, map search",Yes,0.19,Caption names several places; which one the photograph shows is not certain
+19,Jeddah and Makkah,21 Nov 2017,"Jeddah, centre",21.49,39.19,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.9,Caption names two cities
+20,"Al-Lith, coastal road south of the governorate",4 Nov 2018,Al-Lith,20.15,40.27,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.99,
+21,"Al-Lith, Ghumayqah and southern neighbourhoods",23–24 Nov 2018,Al-Lith,20.15,40.27,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.99,Caption names several places; which one the photograph shows is not certain
+21,"Al-Lith, Ghumayqah and southern neighbourhoods",23–24 Nov 2018,Ghumayqah,20.32,40.45,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.73,Caption names several places; which one the photograph shows is not certain
+22,"Al-Qunfudhah, the city and Wadi Qanuna",31 Jul–2 Aug 2020,Al-Qunfudhah,19.13,41.08,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.98,
+23,"Adham, Wadi Adham (Al-Jafrah)",7 Jan 2021,Adham,20.42,40.86,Town or village (± 2–5 km),"Google Maps, town of Adham",No,0.43,Placed after the test; Al-Jafrah itself was not found
+24,Makkah City,27 Apr 2021,Makkah,21.42,39.83,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.15,
+25,Jeddah,24 Nov 2022,"Jeddah, centre",21.49,39.19,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.9,
+26,Makkah City,23 Dec 2022,Makkah,21.42,39.83,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.15,
+27,Jeddah and Makkah,29 Dec 2022–3 Jan 2023,"Jeddah, centre",21.49,39.19,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.9,Caption names two cities; counted in both
+27,Jeddah and Makkah,29 Dec 2022–3 Jan 2023,Makkah,21.42,39.83,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.15,Caption names two cities; counted in both
+28,"Al-Bahah, Al-Makhwah and Baljurashi",Mar 2023,Al-Makhwah,19.78,41.43,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.58,Caption names several places; which one the photograph shows is not certain
+28,"Al-Bahah, Al-Makhwah and Baljurashi",Mar 2023,Baljurashi,19.86,41.56,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.01,Caption names several places; which one the photograph shows is not certain
+29,"Al-Bahah, Al-Aqiq and Al-Makhwah (Nawan)",29–31 Mar 2024,Nawan,19.55,41.16,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.68,Caption names several places; which one the photograph shows is not certain
+29,"Al-Bahah, Al-Aqiq and Al-Makhwah (Nawan)",29–31 Mar 2024,Al-Makhwah,19.78,41.43,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.58,Caption names several places; which one the photograph shows is not certain
+29,"Al-Bahah, Al-Aqiq and Al-Makhwah (Nawan)",29–31 Mar 2024,Al-Aqiq,20.27,41.65,Town or village (± 2–5 km),"Known place matching the caption, map search",Yes,0.33,Caption names several places; which one the photograph shows is not certain
+30,Jeddah and Makkah,2–3 Sep 2024,"Jeddah, centre",21.49,39.19,City centre (± 5–10 km),"Project photo database, governorate seat",Yes,0.9,Caption names two cities
