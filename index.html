@@ -1740,10 +1740,10 @@ html body #p-ov.on[data-rmw-view=weather] #rmwWeather button:focus-visible,html 
         <button class="chip" data-l="radar" title="رادار حي (RainViewer)" id="radarChip">📡 <span data-i="lRadar">رادار حي</span></button>
         <button class="chip" data-l="idw" title="المعدل السنوي للأمطار (IDW)">🗺️ <span data-i="lIdw">المعدل السنوي</span></button>
         <button class="atlasbtn" id="goAtlas" title="أطلس الأمطار المرصودة">🕰️ <span data-i="goAtlas">الأطلس</span></button>
-        <button class="chip" data-l="geo" title="الصخور — هيئة المساحة الجيولوجية 1:250,000">🪨 <span data-i="lGeo">الصخور</span></button><button class="chip" data-l="elev" title="الارتفاعات عن سطح البحر — اضغط أي نقطة لمعرفة ارتفاعها">🏔️ <span data-i="lElev">الارتفاعات</span></button><button class="chip" data-l="soil" title="التربة — خريطة FAO العالمية DSMW">🟫 <span data-i="lSoil">التربة</span></button><button class="chip" data-l="geo_ref" title="الجيولوجيا التفصيلية — الملف المصدري"><span data-i="lGeoRef">الجيولوجيا التفصيلية</span></button><button class="chip" data-l="soil_ref" title="التربة التفصيلية — الملف المصدري"><span data-i="lSoilRef">التربة التفصيلية</span></button><button class="chip" data-l="fsi" title="AHP–GRA (30 m analysis; reduced display)" id="fsiChip">▦ <span data-i="lFsi">القابلية FSI</span></button>
+        <button class="chip" data-l="geo" title="الصخور — هيئة المساحة الجيولوجية 1:250,000">🪨 <span data-i="lGeo">الصخور</span></button><button class="chip" data-l="elev" title="الارتفاعات عن سطح البحر — اضغط أي نقطة لمعرفة ارتفاعها">🏔️ <span data-i="lElev">الارتفاعات</span></button><button class="chip" data-l="soil" title="التربة — خريطة FAO العالمية DSMW">🟫 <span data-i="lSoil">التربة</span></button><button class="chip" data-l="geo_ref" title="الجيولوجيا التفصيلية — الملف المصدري"><span data-i="lGeoRef">الجيولوجيا</span></button><button class="chip" data-l="soil_ref" title="التربة التفصيلية — الملف المصدري"><span data-i="lSoilRef">التربة التفصيلية</span></button><button class="chip" data-l="fsi" title="AHP–GRA (30 m analysis; reduced display)" id="fsiChip">▦ <span data-i="lFsi">القابلية FSI</span></button>
       </div>
       </div>
-      <div id="mapTools"><button id="sideLayers" type="button">الطبقات</button><button id="mapExpand" aria-pressed="false">⛶</button><button id="mapSaudi">المملكة</button><button id="mapStudy">نطاق الدراسة</button><button id="mapMeasure" aria-pressed="false">قياس المسافة</button><button id="mapArea" aria-pressed="false">قياس المساحة</button><button id="mapClear">مسح</button><label id="mapOpacityLabel">الشفافية <input id="mapOpacity" type="range" min="15" max="95" value="65"></label></div><div id="mapReadout" aria-live="polite"></div><div class="stage" id="stage"><div class="shadow"></div><div id="map"></div><div class="radarT" id="radarT"></div><div class="modelT" id="modelT"></div>
+      <div id="mapTools"><button id="sideLayers" type="button">الطبقات</button><button id="mapExpand" aria-pressed="false">⛶</button><button id="mapSaudi">المملكة</button><button id="mapStudy">نطاق الدراسة</button><button id="mapZoomLayer" type="button" aria-haspopup="menu" aria-expanded="false">تكبير إلى الطبقة</button><button id="mapMeasure" aria-pressed="false">قياس المسافة</button><button id="mapArea" aria-pressed="false">قياس المساحة</button><button id="mapClear">مسح</button><label id="mapOpacityLabel">الشفافية <input id="mapOpacity" type="range" min="15" max="95" value="65"></label></div><div id="mapReadout" aria-live="polite"></div><div class="stage" id="stage"><div class="shadow"></div><div id="map"></div><div class="radarT" id="radarT"></div><div class="modelT" id="modelT"></div>
         <div class="player" id="player"><button class="plb" id="plPlay" title="Play">▶</button>
           <span class="plsrc" id="plSrc">📡 <span data-i="plRd">رصد الرادار</span> ← <span data-i="plFc">توقع 48 ساعة</span> <span aria-hidden="true">◷</span></span>
           <div class="pltrack"><input type="range" id="plSlider" min="0" max="47" value="0"><div class="plticks" id="plTicks"></div></div>
@@ -2009,7 +2009,7 @@ let WX=null, sel=CITIES.findIndex(c=>c.en==='Makkah'), mode='hist', stCode='TA10
 
 /* ---------- static i18n ---------- */
 const I18N = {
- lGeoRef:["الجيولوجيا التفصيلية","Source geology"], lSoilRef:["التربة التفصيلية","Source soils"],
+ lGeoRef:["الجيولوجيا","Geology"], lSoilRef:["التربة التفصيلية","Source soils"],
  brand:['رَصْد','RASD'], navOv:['نظرة عامة','Overview'], navRain:['الأمطار','Rainfall'], navMethod:['المنهجية','Methodology'],
  lastUpd:['آخر تحديث للطقس','Weather last updated'], liveFc:['توقع مباشر','Live forecast'], gtFc:['🌧️ الأمطار','🌧️ Rain'], myLoc:['موقعي','My location'], cmpWith:['قارن مع:','Compare with:'], repSt:['تقرير المحطة','Station report'], guide:['دليل الاستخدام','User guide'], opacL:['شفافية الطبقات','Layer opacity'], lGeo:['الصخور','Lithology'], lSoil:['التربة','Soils'], lElev:['الارتفاعات','Elevation'], wtWx:['🌦️ الأحوال','🌦️ Weather'], wtEv:['📜 الأحداث','📜 Events'], gtRisk:['⚠️ الخطر','⚠️ Risk'], k1h:['أعلى أمطار خلال 24 ساعة','Max rain, next 24 h'],
  mm:['ملم','mm'], k2h:['درجة الحرارة الآن','Temperature now'], k3h:['الرطوبة النسبية','Relative humidity'], k4h:['حالة التنبيه','Alert status'],
@@ -2351,23 +2351,25 @@ const HSG_DEF=()=>[t('A رملية خشنة: تسرّب عالٍ وجريان ق
 const HSG_NM=()=>[t('A — نفاذية عالية','A — high infiltration'),t('B — متوسطة','B — moderate'),t('C — منخفضة','C — low'),t('D — جريان عالٍ','D — high runoff')];
 const SOIL_AR={'Lithosols':'ليثوسول (تربة صخرية ضحلة)','Haplic Yermosols':'يرموسول بسيطة (صحراوية)','Calcic Yermosols':'يرموسول جيرية','Luvic Yermosols':'يرموسول طينية','Orthic Solonchaks':'سولونشاك (تربة ملحية)','Gleyic Solonchaks':'سولونشاك غدقة (ملحية رطبة)','Eutric Fluvisols':'فلوفيسول (رسوبيات أودية)','Calcaric Regosols':'ريغوسول جيرية'};
 let geoLayer=null, soilLayer=null; const GJ={};
+// a polygon layer goes under the wadis and gauges but above the study area polygon, so that it keeps its clicks
+function polyBack(l){ l.bringToBack(); if(map.hasLayer(bnd)) bnd.bringToBack(); if(window.outMask) outMask.bringToBack(); }
 async function loadGJ(name){ if(GJ[name]) return GJ[name]; const r=await fetch('data/web/'+name+'.json'); if(!r.ok) throw new Error(r.status); return GJ[name]=await r.json(); }
 function legHtml(title,cols,names,note){ return `<b>${title}</b>`+cols.map((c,i)=>`<span style="display:inline-flex;align-items:center;gap:4px"><i style="width:12px;height:12px;border-radius:3px;background:${c};display:inline-block"></i>${names[i]}</span>`).join('')+(note?`<span style="opacity:.75">${note}</span>`:''); }
 async function toggleGeo(on){
   if(geoLayer){ map.removeLayer(geoLayer); geoLayer=null; } $('geoLegend').style.display=on?'flex':'none';
   if(!on) return; $('geoLegend').innerHTML=legHtml(t('الصخور — هيئة المساحة الجيولوجية 1:250,000 (5 فئات نفاذية):','Lithology — Saudi Geological Survey 1:250,000 (5 permeability classes):'),GEO_COL,GEO_NM().map((n,i)=>(i+1)+'. '+n),t('· 1 أعلى تسرّباً ← 5 أعلى جرياناً','· 1 most infiltration → 5 most runoff'));
-  try{ const gj=await loadGJ('geology_classes'); if(!document.querySelector('#chips .chip[data-l="geo"]').classList.contains('on')) return;
-    geoLayer=L.geoJSON(gj,{style:ft=>({color:'#071219',weight:.7,fillColor:GEO_COL[ft.properties.litho_cls-1],fillOpacity:GIS_OP.geo??LOP}),
-      onEachFeature:(ft,l)=>{ const p=ft.properties; l.bindPopup(()=>`<b>${GEO_NM()[p.litho_cls-1]}</b><br>${t('الفئة','Class')} ${p.litho_cls} / 5 · ${LANG==='en'?p.Litho_FMLY:(FMLY_AR[p.Litho_FMLY]||p.Litho_FMLY)}<br><span class="num">${f(p.km2)}</span> ${t('كم² ضمن هذه المجموعة','km² in this group')}<br><small>${t('المصدر: هيئة المساحة الجيولوجية السعودية','Source: Saudi Geological Survey')}</small>`); }}).addTo(map); geoLayer.bringToBack(); if(window.outMask) outMask.bringToBack();
+  try{ const gj=await loadGJ('geology_classes_full'); if(!document.querySelector('#chips .chip[data-l="geo"]').classList.contains('on')) return;
+    geoLayer=L.geoJSON(gj,{style:ft=>({color:'#071219',weight:.5,opacity:.45,fillColor:GEO_COL[ft.properties.litho_cls-1],fillOpacity:GIS_OP.geo??LOP}),
+      onEachFeature:(ft,l)=>{ const p=ft.properties; l.bindPopup(()=>`<b>${GEO_NM()[p.litho_cls-1]}</b><br>${t('الفئة','Class')} ${p.litho_cls} / 5 · ${LANG==='en'?p.Litho_FMLY:(FMLY_AR[p.Litho_FMLY]||p.Litho_FMLY)}<br><span class="num">${f(p.km2)}</span> ${t('كم² ضمن هذه المجموعة','km² in this group')}<br><small>${t('المصدر: هيئة المساحة الجيولوجية السعودية','Source: Saudi Geological Survey')}</small>`); }}).addTo(map); polyBack(geoLayer);
   gisApplyOrder();
   }catch(e){ $('geoLegend').innerHTML+=` <span style="color:#ff8a80">${t('تعذّر تحميل الطبقة','Layer failed to load')}</span>`; }
 }
 async function toggleSoil(on){
   if(soilLayer){ map.removeLayer(soilLayer); soilLayer=null; } $('soilLegend').style.display=on?'flex':'none';
   if(!on) return; $('soilLegend').innerHTML=legHtml(t('التربة — FAO DSMW، المجموعات الهيدرولوجية (USDA):','Soil — FAO DSMW, hydrologic soil groups (USDA):'),HSG_COL,HSG_DEF());
-  try{ const gj=await loadGJ('soil_dsmw'); if(!document.querySelector('#chips .chip[data-l="soil"]').classList.contains('on')) return;
+  try{ const gj=await loadGJ('soil_dsmw_full'); if(!document.querySelector('#chips .chip[data-l="soil"]').classList.contains('on')) return;
     soilLayer=L.geoJSON(gj,{style:ft=>({color:'#2a1a10',weight:.6,fillColor:HSG_COL[ft.properties.hsg-1],fillOpacity:GIS_OP.soil??LOP}),
-      onEachFeature:(ft,l)=>{ const p=ft.properties; l.bindPopup(()=>`<b>${LANG==='en'?p.soil_name:(SOIL_AR[p.soil_name]||p.soil_name)}</b><br>${t('الوحدة','Unit')} <span class="num">${p.FAOSOIL}</span> · ${t('المجموعة الهيدرولوجية','Hydrologic group')} <b>${'ABCD'[p.hsg-1]}</b><br>${t('مؤشر القوام','Texture index')} <span class="num">${p.T_index}</span> · <span class="num">${f(p.km2)}</span> ${t('كم²','km²')}<br><small>${t('المصدر: FAO — DSMW','Source: FAO DSMW')}</small>`); }}).addTo(map); soilLayer.bringToBack(); if(window.outMask) outMask.bringToBack();
+      onEachFeature:(ft,l)=>{ const p=ft.properties; l.bindPopup(()=>`<b>${LANG==='en'?p.soil_name:(SOIL_AR[p.soil_name]||p.soil_name)}</b><br>${t('الوحدة','Unit')} <span class="num">${p.FAOSOIL}</span> · ${t('المجموعة الهيدرولوجية','Hydrologic group')} <b>${'ABCD'[p.hsg-1]}</b><br>${t('مؤشر القوام','Texture index')} <span class="num">${p.T_index}</span> · <span class="num">${f(p.km2)}</span> ${t('كم²','km²')}<br><small>${t('المصدر: FAO — DSMW','Source: FAO DSMW')}</small>`); }}).addTo(map); polyBack(soilLayer);
   gisApplyOrder();
   }catch(e){ $('soilLegend').innerHTML+=` <span style="color:#ff8a80">${t('تعذّر تحميل الطبقة','Layer failed to load')}</span>`; }
 }
@@ -2379,12 +2381,14 @@ const soilCodeRows=[["Af","Ferric Acrisols","Soil unit","Acrisols",0],["Ag","Gle
 const soilCodeIndex=Object.fromEntries(soilCodeRows.map(r=>[r[0],r]));
 const soilLookupWorkbook='data/web/Soil_complete_table_legend_123_codes.xlsx';
 const sourceMeta={
- geo_ref:{legend:'geoRefLegend',title:['الجيولوجيا التفصيلية — هيئة المساحة الجيولوجية (1:250,000)','Source geology — Saudi Geological Survey (1:250,000)'],note:['عرض مرجعي مبسّط؛ 15,184 معلمًا أصليًا، وليس تصنيف نفاذية.','Generalized reference display; 15,184 source records, not permeability classes.'],
- categories:['Sedimentary surficial deposits','Sedimentary rocks','Igneous extrusive rocks','Igneous intrusive rocks','Metamorphic rocks','Polylithologic rocks','Igneous rocks (plugs)'],colors:['#e9c66d','#bf8c57','#9a75c3','#cf666b','#65a8ae','#7d9c73','#e8a4c7']},
+ geo_ref:{legend:'geoRefLegend',title:['الجيولوجيا والأعمار — هيئة المساحة الجيولوجية السعودية 1:250,000','Geology and ages — Saudi Geological Survey 1:250,000'],note:['المجموعات والألوان كما في الشكل 3 من المشروع. اضغط على أي وحدة لمعرفة اسمها وعمرها.','Groups and colours of Figure 3 of the manuscript. Click a unit for its name and age.'],
+ categories:['Mixed alluvium, sand, gravel, silt — Quaternary','Coarse surficial deposits — Quaternary','Sabkhah and saline flats — Quaternary','Coral reef limestone — Quaternary','Flood basalt, harrat — Neogene–Quaternary','Sedimentary rocks — Cretaceous–Paleogene','Metavolcanic and metasedimentary rocks — Cryogenian–Ediacaran','Plutonic rocks and gneiss — Tonian–Ediacaran'],
+ ar:['طمي ورمل وحصى وغرين — الرباعي','رواسب سطحية خشنة — الرباعي','سبخات ومسطحات ملحية — الرباعي','حجر جيري مرجاني — الرباعي','بازلت الحرّات — النيوجين–الرباعي','صخور رسوبية — الطباشيري–الباليوجين','صخور بركانية ورسوبية متحولة — الكريوجيني–الإدياكاري','صخور جوفية ونايس — التوني–الإدياكاري'],
+ colors:['#fdf6c8','#ffe34d','#5b6b7a','#00b8b8','#5e2b97','#8c510a','#2e8b3d','#e8413c']},
  soil_ref:{legend:'soilRefLegend',title:['التربة التفصيلية — FAO DSMW','Source soils — FAO DSMW'],note:['53 معلمًا، 12 وحدة، 8 أنواع سائدة؛ ليست مجموعات هيدرولوجية معتمدة.','53 records, 12 units, 8 dominant types; not approved hydrologic groups.'],
  categories:['Lithosols','Eutric Fluvisols','Calcic Yermosols','Haplic Yermosols','Gleyic Solonchaks','Calcaric Regosols','Orthic Solonchaks','Luvic Yermosols'],colors:['#9e805d','#54b7b1','#edca79','#c9a66b','#779dc6','#c2896e','#ac8bc9','#8a9e58']}
 };
-function sourceCategoryLabel(k,n){return LANG==='en'?n:k==='geo_ref'?(FMLY_AR[n]||n):({Lithosols:'ليثوسول (تربة صخرية ضحلة)','Eutric Fluvisols':'فلوفيسول يوتريك','Calcic Yermosols':'يرموسول كلسي','Haplic Yermosols':'يرموسول هابليك','Gleyic Solonchaks':'سولونتشاك غليي','Calcaric Regosols':'ريغوسول كلسي','Orthic Solonchaks':'سولونتشاك أورثيك','Luvic Yermosols':'يرموسول لوفيك'})[n]||n}
+function sourceCategoryLabel(k,n){return LANG==='en'?n:k==='geo_ref'?(sourceMeta.geo_ref.ar[sourceMeta.geo_ref.categories.indexOf(n)]||FMLY_AR[n]||n):({Lithosols:'ليثوسول (تربة صخرية ضحلة)','Eutric Fluvisols':'فلوفيسول يوتريك','Calcic Yermosols':'يرموسول كلسي','Haplic Yermosols':'يرموسول هابليك','Gleyic Solonchaks':'سولونتشاك غليي','Calcaric Regosols':'ريغوسول كلسي','Orthic Solonchaks':'سولونتشاك أورثيك','Luvic Yermosols':'يرموسول لوفيك'})[n]||n}
 function sourceLegend(k,status='ready'){
  const m=sourceMeta[k],el=$(m.legend);
  if(status==='loading'){el.innerHTML='<b>'+tt(m.title)+'</b> '+t('جارٍ تحميل الملف…','Loading source file…');return}
@@ -2406,15 +2410,16 @@ async function loadSourceMap(k){
     const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
     return JSON.parse(await new Response(stream).text());
    }));
-   return {type:'FeatureCollection',features:chunks.flatMap(x=>x.features)};
+   const features=chunks.flatMap(x=>x.features), age=await loadGJ('geology_age_groups'); features.forEach((ft,i)=>{ft.properties.age_group=sourceMeta.geo_ref.categories[age.g[i]];});
+   return {type:'FeatureCollection',features};
  })();
  try{return await sourceLoad[k]}catch(e){sourceLoad[k]=null;throw e}
 }
 function sourcePopup(k,p){
- const g=k==='geo_ref',name=g?p.Unit_Name:p.soil_name,cat=g?p.Litho_FMLY:p.soil_name;
+ const g=k==='geo_ref',name=g?p.Unit_Name:p.soil_name,cat=g?p.age_group:p.soil_name;
  const row=(ar,en,v)=>v?'<div>'+t(ar,en)+': <span dir="auto">'+gisEsc(v)+'</span></div>':'';
- return '<b>'+gisEsc(name||cat)+'</b>'+row('الفئة الجيولوجية','Lithological family',g?sourceCategoryLabel(k,cat):'')+
- (g?row('رمز الوحدة','Unit symbol',p.Unit_SYM)+row('الصخر الرئيس','Main lithology',p.Main_Litho)+row('التكوين','Formation',p.Formation)+row('الفترة','Period',p.Period)+row('عدد معالم المصدر في المجموعة','Source records in group',p.source_count):
+ return '<b>'+gisEsc(name||cat)+'</b>'+row('المجموعة والعمر','Group and age',g?sourceCategoryLabel(k,cat):'')+
+ (g?row('رمز الوحدة','Unit symbol',p.Unit_SYM)+row('الصخر الرئيس','Main lithology',p.Main_Litho)+row('التكوين','Formation',p.Formation)+row('العمر (الفترة)','Age (period)',p.Period)+row('عدد معالم المصدر في المجموعة','Source records in group',p.source_count):
  row('نوع التربة','Dominant soil',sourceCategoryLabel(k,cat))+row('رمز وحدة FAO','FAO unit',p.FAOSOIL)+row('رمز التربة السائدة','Dominant code',p.dominant)+row('المجموعة التصنيفية (FAO)','Major soil group (FAO)',soilCodeIndex[p.dominant]?.[3])+row('المساحة الجيوديسية للمعلم (كم²)','Geodesic feature area (km²)',p.km2))+
  '<small>'+tt(sourceMeta[k].note)+'</small>';
 }
@@ -2426,9 +2431,8 @@ async function toggleSourceLayer(k,on){
  try{
   const gj=await loadSourceMap(k);
   if(token!==sourceToken[k]||!chip.classList.contains('on'))return;
-  const pane='source-reference';if(!map.getPane(pane)){map.createPane(pane);map.getPane(pane).style.zIndex='390';}
-  const renderer=L.canvas({padding:.5,pane});
-  sourceMapLayers[k]=L.geoJSON(gj,{pane,renderer,style:ft=>{const cat=k==='geo_ref'?ft.properties.Litho_FMLY:ft.properties.soil_name;return {color:'#18232b',weight:.35,fillColor:m.colors[m.categories.indexOf(cat)]||'#91a0a0',fillOpacity:LOP};},onEachFeature:(ft,layer)=>layer.bindPopup(()=>sourcePopup(k,ft.properties),{maxWidth:330})}).addTo(map);
+  const renderer=map.getRenderer(bnd);
+  sourceMapLayers[k]=L.geoJSON(gj,{renderer,style:ft=>{const cat=k==='geo_ref'?ft.properties.age_group:ft.properties.soil_name;return {color:'#18232b',weight:.35,opacity:k==='geo_ref'?.3:1,fillColor:m.colors[m.categories.indexOf(cat)]||'#91a0a0',fillOpacity:LOP};},onEachFeature:(ft,layer)=>layer.bindPopup(()=>sourcePopup(k,ft.properties),{maxWidth:330})}).addTo(map);polyBack(sourceMapLayers[k]);
   sourceLegend(k);
  }catch(e){if(token!==sourceToken[k])return;sourceLegend(k,'error');chip.classList.remove('on');syncControlStates();}
 }
@@ -2451,7 +2455,7 @@ function gsRun(){ const q=$('gsQ').value.trim().toLowerCase(), box=$('gsRes'); i
 $('gsQ').addEventListener('input',gsRun); $('gsQ').addEventListener('focus',gsRun);
 document.addEventListener('click',e=>{ if(!e.target.closest('#gsWrap')) $('gsRes').style.display='none'; });
 /* ---------- overlay opacity ---------- */
-let LOP=.65; const GIS_OP={geo:null,soil:null}; let GIS_FRONT=null; $('opR').addEventListener('input',e=>{ LOP=+e.target.value/100; GIS_OP.geo=GIS_OP.soil=null; [geoLayer,soilLayer,fsiLayer,sourceMapLayers.geo_ref,sourceMapLayers.soil_ref].forEach(l=>{ if(l) { if(typeof l.setOpacity==='function') l.setOpacity(LOP); else if(typeof l.setStyle==='function') l.setStyle({fillOpacity:LOP}); } }); });
+let LOP=.65; const GIS_OP={geo:null,soil:null}; let GIS_FRONT=null; $('opR').addEventListener('input',e=>{ LOP=+e.target.value/100; GIS_OP.geo=GIS_OP.soil=null; [geoLayer,soilLayer,fsiLayer,elevDem,sourceMapLayers.geo_ref,sourceMapLayers.soil_ref].forEach(l=>{ if(l) { if(typeof l.setOpacity==='function') l.setOpacity(LOP); else if(typeof l.setStyle==='function') l.setStyle({fillOpacity:LOP}); } }); });
 function gisApplyOrder(){const l=GIS_FRONT==='geo'?geoLayer:GIS_FRONT==='soil'?soilLayer:null;if(l)l.bringToFront();}
 /* ---------- share link that keeps page, base map, layers, city and view ---------- */
 function stateHash(){ const c=map.getCenter(); const ls=[...document.querySelectorAll('#chips .chip.on')].map(x=>x.dataset.l).filter(Boolean);
@@ -2576,7 +2580,8 @@ $('tourBtn').onclick=()=>{ tourI=0; tourShow(); };
 
 
 /* ---------- elevation: click anywhere + highest points (Copernicus DEM via Open-Meteo) ---------- */
-let elevOn=false, peakLayer=null, PEAKS=null;
+let elevOn=false, peakLayer=null, PEAKS=null, elevDem=null;
+const DEM_BAR=()=>`<span style="direction:ltr;display:inline-flex;gap:7px;align-items:center">0 <i style="display:inline-block;width:150px;height:9px;border-radius:4px;background:linear-gradient(90deg,#009cf4,#01cc66,#61df79,#c1f38d,#eee990,#beac76,#8e6e5c,#a18781,#d1c4c1,#fff)"></i> 2700</span>`;
 async function elevAt(pts){ const out=[]; for(let i=0;i<pts.length;i+=100){ const c=pts.slice(i,i+100);
   const r=await fetch('https://api.open-meteo.com/v1/elevation?latitude='+c.map(p=>p[0].toFixed(3)).join(',')+'&longitude='+c.map(p=>p[1].toFixed(3)).join(','));
   if(!r.ok) throw new Error(r.status); out.push(...(await r.json()).elevation); } return out; }
@@ -2588,12 +2593,12 @@ async function findPeaks(){ if(PEAKS) return PEAKS; try{ const c=JSON.parse(loca
   const ref=[]; for(const p of pick){ const g=[]; for(let a=-0.06;a<=0.0601;a+=0.03) for(let o=-0.06;o<=0.0601;o+=0.03) g.push([p.la+a,p.lo+o]); ref.push(g); }
   const zz=await elevAt(ref.flat()); let k=0; PEAKS=ref.map(g=>{ let best=null; g.forEach(pt=>{ const v=zz[k++]; if(!best||v>best.z) best={la:pt[0],lo:pt[1],z:v}; }); return best; }).sort((a,b)=>b.z-a.z);
   try{ localStorage.setItem('rasd_peaks',JSON.stringify({v:1,p:PEAKS})); }catch(e){} return PEAKS; }
-function elevClick(e){ if(!elevOn) return; const tg=e.originalEvent&&e.originalEvent.target; if(tg&&tg.classList&&tg.classList.contains('leaflet-interactive')) return; const ll=e.latlng; const pop=L.popup().setLatLng(ll).setContent(t('جارٍ قراءة الارتفاع…','Reading elevation…')).openOn(map);
+function elevClick(e){ if(!elevOn) return; const tg=e.originalEvent&&e.originalEvent.target; if(tg&&tg.classList&&tg.tagName!=='CANVAS'&&tg.classList.contains('leaflet-interactive')) return; const ll=e.latlng; const pop=L.popup().setLatLng(ll).setContent(t('جارٍ قراءة الارتفاع…','Reading elevation…')).openOn(map);
   elevAt([[ll.lat,ll.lng]]).then(z=>pop.setContent(`<b>🏔️ ${f(z[0])} ${t('م فوق سطح البحر','m above sea level')}</b><br><span class="num">${ll.lat.toFixed(3)}°N, ${ll.lng.toFixed(3)}°E</span><br><small>${t('نموذج ارتفاع Copernicus 90 م عبر Open-Meteo','Copernicus 90 m DEM via Open-Meteo')}</small>`)).catch(()=>pop.setContent(t('تعذّرت قراءة الارتفاع','Elevation unavailable'))); }
 map.on('click',elevClick);
-async function toggleElev(on){ elevOn=on; if(peakLayer){ map.removeLayer(peakLayer); peakLayer=null; } $('elevLegend').style.display=on?'flex':'none';
+async function toggleElev(on){ elevOn=on; if(elevDem){ map.removeLayer(elevDem); elevDem=null; } if(on) elevDem=relief().addTo(map); if(peakLayer){ map.removeLayer(peakLayer); peakLayer=null; } $('elevLegend').style.display=on?'flex':'none';
   $('stage').classList.toggle('elevcur',on); if(!on) return;
-  $('elevLegend').innerHTML=`<b>${t('الارتفاعات:','Elevation:')}</b><span>▲ ${t('أعلى القمم في منطقة الدراسة','highest summits in the study area')}</span><span style="opacity:.8">${t('· اضغط أي نقطة على الخريطة لمعرفة ارتفاعها','· click anywhere on the map for its elevation')}</span>`;
+  $('elevLegend').innerHTML=`<b>${t('الارتفاع عن سطح البحر (م) — FABDEM','Elevation (m) — FABDEM')}</b>${DEM_BAR()}<span>▲ ${t('أعلى القمم في منطقة الدراسة','highest summits in the study area')}</span><span style="opacity:.8">${t('· اضغط أي نقطة على الخريطة لمعرفة ارتفاعها','· click anywhere on the map for its elevation')}</span>`;
   try{ const P=await findPeaks(); if(!elevOn) return; peakLayer=L.layerGroup(P.map((p,i)=>L.marker([p.la,p.lo],{icon:L.divIcon({className:'peak',html:`<span>▲ ${f(p.z)} ${t('م','m')}</span>`,iconSize:null}),interactive:true})
       .bindPopup(`<b>${t('قمة رقم ','Summit #')}${i+1}</b><br>${t('الارتفاع','Elevation')}: <b class="num">${f(p.z)}</b> ${t('م فوق سطح البحر','m a.s.l.')}<br><span class="num">${p.la.toFixed(3)}°N, ${p.lo.toFixed(3)}°E</span><br><small>${t('أعلى نقطة محلية في نموذج Copernicus 90 م','Local maximum on the Copernicus 90 m DEM')}</small>`))).addTo(map);
   }catch(e){ $('elevLegend').innerHTML+=` <span style="color:#ff8a80">${t('تعذّر تحميل القمم','Summits unavailable')}</span>`; } }
@@ -3924,7 +3929,7 @@ const GIS_LAYERS=[
  ['idw','متوسط الأمطار السنوي','Annual rainfall IDW',0,'derived','mm / yr','idw'],
  ['geo','الجيولوجيا (تصنيف النفاذية)','Lithology (permeability classification)',4,'reference','1–5','geo'],
  ['soil','التربة (تصنيف هيدرولوجي)','Soil groups (hydrologic classification)',2,'reference','A–D','soil'],
- ['geo_ref','الجيولوجيا التفصيلية (ملف مصدري)','Source geology (reference file)',4,'reference','1:250,000','geo_ref'],
+ ['geo_ref','الجيولوجيا والأعمار (كامل منطقة الدراسة)','Geology and ages (whole study area)',4,'reference','1:250,000','geo_ref'],
  ['soil_ref','التربة التفصيلية (ملف مصدري)','Source soils (reference file)',2,'reference','12 units','soil_ref'],
  ['elev','الارتفاعات','Elevation',7,'reference','m','elev'],
  ['wadi','الأودية','Wadis',null,'reference','—','wadi'],
@@ -4580,7 +4585,7 @@ showPage('ov'); applyHash(); window.addEventListener('hashchange',applyHash);
 setInterval(()=>{if(document.querySelector('#chips [data-l=radar].on')&&!plOn)startRadar()},10*60*1000);
 </script><script>
 (function(){const E=id=>document.getElementById(id);let measuring=false,areaMode=false,pts=[],line=L.polyline([],{color:'#5eead4',weight:4}).addTo(map),polygon=L.polygon([],{color:"#5eead4",fillOpacity:.18,interactive:false}).addTo(map);L.control.scale({imperial:false,position:'bottomleft'}).addTo(map);
-function labels(){E('mapExpand').textContent=t(document.body.classList.contains('mapExpanded')?'إغلاق ملء الشاشة':'ملء الشاشة',document.body.classList.contains('mapExpanded')?'Exit full screen':'Full screen');E('mapSaudi').textContent=t('المملكة','Saudi Arabia');E('mapStudy').textContent=t('نطاق الدراسة','Study area');E('mapMeasure').textContent=t('قياس المسافة','Measure distance');E('mapArea').textContent=t('قياس المساحة','Measure area');E('mapClear').textContent=t('مسح القياس','Clear measurement');E('mapOpacityLabel').firstChild.textContent=t('الشفافية ','Opacity ')}
+function labels(){E('mapExpand').textContent=t(document.body.classList.contains('mapExpanded')?'إغلاق ملء الشاشة':'ملء الشاشة',document.body.classList.contains('mapExpanded')?'Exit full screen':'Full screen');E('mapSaudi').textContent=t('المملكة','Saudi Arabia');E('mapStudy').textContent=t('نطاق الدراسة','Study area');E('mapZoomLayer').textContent=t('تكبير إلى الطبقة','Zoom to layer');E('mapMeasure').textContent=t('قياس المسافة','Measure distance');E('mapArea').textContent=t('قياس المساحة','Measure area');E('mapClear').textContent=t('مسح القياس','Clear measurement');E('mapOpacityLabel').firstChild.textContent=t('الشفافية ','Opacity ')}
 function expand(on){document.body.classList.toggle('mapExpanded',on);E('mapExpand').setAttribute('aria-pressed',String(on));labels();setTimeout(()=>map.invalidateSize(),100)}
 E('mapExpand').onclick=()=>expand(!document.body.classList.contains('mapExpanded'));document.addEventListener('keydown',e=>{if(e.key==='Escape')expand(false)});E('mapSaudi').onclick=()=>{map.setMinZoom(0);map.setMaxBounds(null);map.fitBounds([[16,34],[33,56]],{padding:[12,12]})};E('mapStudy').onclick=()=>{map.setMinZoom(0);map.fitBounds(HOME,{padding:[15,15]});map.setMaxBounds(HOME.pad(.25))};E('mapArea').onclick=()=>{areaMode=!areaMode;measuring=false;pts=[];line.setLatLngs([]);polygon.setLatLngs([]);E('mapMeasure').setAttribute('aria-pressed','false');E('mapArea').setAttribute('aria-pressed',String(areaMode));E('mapReadout').textContent=areaMode?t('حدد ثلاث نقاط أو أكثر حول المساحة','Tap three or more boundary points'):''};E('mapMeasure').onclick=()=>{areaMode=false;E('mapArea').setAttribute('aria-pressed','false');pts=[];polygon.setLatLngs([]);line.setLatLngs([]);measuring=!measuring;E('mapMeasure').setAttribute('aria-pressed',String(measuring));E('mapReadout').textContent=measuring?t('اضغط نقاط المسار على الخريطة','Tap route points on the map'):''};E('mapClear').onclick=()=>{pts=[];line.setLatLngs([]);polygon.setLatLngs([]);E('mapReadout').textContent=''};map.on('click',e=>{let p=e.latlng;if(areaMode){pts.push(p);polygon.setLatLngs(pts);let sum=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],r=Math.PI/180;let dl=(b.lng-a.lng)*r;dl=((dl+3*Math.PI)%(2*Math.PI))-Math.PI;sum+=dl*(Math.sin(a.lat*r)+Math.sin(b.lat*r))}E('mapReadout').textContent=pts.length<3?t('حدد ثلاث نقاط على الأقل','Select at least three points'):t('المساحة التقريبية: ','Approximate area: ')+(Math.abs(sum)*6371008.8**2/2e6).toFixed(3)+' km²';return}if(measuring){pts.push(p);line.setLatLngs(pts)}let d=pts.slice(1).reduce((sum,v,i)=>sum+map.distance(pts[i],v),0);E('mapReadout').textContent=p.lat.toFixed(5)+', '+p.lng.toFixed(5)+(measuring?' · '+(d/1000).toFixed(2)+' km':'')});E('mapOpacity').oninput=e=>{E('opR').value=e.target.value;E('opR').dispatchEvent(new Event('input',{bubbles:true}))};E('langBtn').addEventListener('click',()=>setTimeout(labels,0));const groups=[['hydro','الهيدرولوجيا','Hydrology',['st','basin','wadi','fl','idw','fsi']],['weather','الأرصاد','Weather',['radar']],['earth','علوم الأرض','Earth science',['geo','geo_ref','elev','soil','soil_ref']]];const chips=E('chips');for(const [id,ar,en,keys] of groups){const h=document.createElement('div');h.className='layer-group';h.id='lg-'+id;chips.append(h);for(const k of keys){const b=chips.querySelector('[data-l="'+k+'"]');if(b)chips.append(b)}}function groupLabels(){for(const [id,ar,en] of groups)E('lg-'+id).textContent=t(ar,en)}E('langBtn').addEventListener('click',()=>setTimeout(groupLabels,0));groupLabels();labels();
 })();
