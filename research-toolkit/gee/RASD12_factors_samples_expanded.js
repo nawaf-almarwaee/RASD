@@ -31,8 +31,10 @@ var streams = upa.gte(1);                                           // channels 
 var major = upa.gte(500);                                           // major wadis ≥ 500 km²
 var dist_stream = streams.selfMask().reproject(P90).fastDistanceTransform(256).sqrt().multiply(90).rename('dist_stream');
 var dist_major = major.selfMask().reproject(P90).fastDistanceTransform(1024).sqrt().multiply(90).rename('dist_major');
-var drain_dens = streams.unmask(0).reproject(P90).reduceNeighborhood(ee.Reducer.sum(), ee.Kernel.circle(1000, 'meters'))
-  .multiply(0.09).divide(Math.PI).rename('drain_dens');             // km of channel per km²
+// drainage density: share of channel pixels within 1 km × (0.09 km per pixel / 0.0081 km² per pixel) = km per km²
+// (31 Dec fix: the first export returned 0 everywhere with reduceNeighborhood on the reprojected boolean)
+var drain_dens = streams.unmask(0).toFloat().reproject(P90).focalMean(1000, 'circle', 'meters').reproject(P90)
+  .multiply(0.09 / 0.0081).rename('drain_dens');
 var rain = ee.ImageCollection('UCSB-CHG/CHIRPS/DAILY').filterDate('1991-01-01', '2021-01-01')
   .select('precipitation').sum().divide(30).rename('rain');         // mean annual mm
 var lulc = ee.ImageCollection('ESA/WorldCover/v200').first().rename('lulc');

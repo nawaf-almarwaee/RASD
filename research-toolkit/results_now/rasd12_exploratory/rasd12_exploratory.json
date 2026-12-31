@@ -1,0 +1,336 @@
+{
+ "status": "EXPLORATORY — unreviewed candidate labels, not an approved model",
+ "qc": {
+  "dist_major_capped_rows": 291,
+  "drain_dens_all_zero": true,
+  "soil_nearest_fill": 1090,
+  "litho_nearest_fill": 125,
+  "soil_missing": 4257,
+  "litho_missing": 0,
+  "events_used": {
+   "Coast_Aug2024": 29,
+   "East_2024-03-30": 400,
+   "Jeddah_Nov2022": 20,
+   "Lith_Nov2018a": 393,
+   "Lith_Nov2018b": 399,
+   "North_2024-03-29": 37,
+   "SouthEast_2024-03-31": 279
+  },
+  "events_dropped_lt20_flood_candidates": [
+   "East_2023-03-12",
+   "East_2023-04-22",
+   "North_2022-11-24",
+   "North_2022-11-29",
+   "SouthEast_2023-03-12",
+   "SouthEast_2023-04-22"
+  ]
+ },
+ "n_points_used": 16492,
+ "n_eval_flood": 1557,
+ "n_eval_nondetect": 1779,
+ "vif": {
+  "elev": 1.25,
+  "hand": 3.46,
+  "slope": 3.0,
+  "curv": 1.01,
+  "twi": 1.9,
+  "dist_stream": 1.32,
+  "dist_major": 1.08,
+  "drain_dens": null,
+  "rain": 1.37,
+  "lulc": 1.28,
+  "soil": 1.39,
+  "litho": 1.31
+ },
+ "weights": {
+  "AHP-draft": {
+   "elev": 0.1208,
+   "hand": 0.1105,
+   "slope": 0.1093,
+   "curv": 0.0364,
+   "twi": 0.0952,
+   "dist_stream": 0.1208,
+   "dist_major": 0.1105,
+   "drain_dens": 0.0,
+   "rain": 0.1048,
+   "lulc": 0.0835,
+   "soil": 0.0631,
+   "litho": 0.045
+  },
+  "CRITIC": {
+   "elev": 0.0866,
+   "hand": 0.1021,
+   "slope": 0.099,
+   "curv": 0.0872,
+   "twi": 0.0695,
+   "dist_stream": 0.0991,
+   "dist_major": 0.076,
+   "drain_dens": 0.0,
+   "rain": 0.0999,
+   "lulc": 0.0379,
+   "soil": 0.1037,
+   "litho": 0.1392
+  },
+  "ENTROPY": {
+   "elev": 0.0552,
+   "hand": 0.0846,
+   "slope": 0.0674,
+   "curv": 0.0672,
+   "twi": 0.0904,
+   "dist_stream": 0.1595,
+   "dist_major": 0.149,
+   "drain_dens": 0.0,
+   "rain": 0.0885,
+   "lulc": 0.0087,
+   "soil": 0.0814,
+   "litho": 0.1481
+  },
+  "HYBRID": {
+   "elev": 0.1037,
+   "hand": 0.1063,
+   "slope": 0.1041,
+   "curv": 0.0618,
+   "twi": 0.0823,
+   "dist_stream": 0.11,
+   "dist_major": 0.0932,
+   "drain_dens": 0.0,
+   "rain": 0.1024,
+   "lulc": 0.0607,
+   "soil": 0.0834,
+   "litho": 0.0921
+  }
+ },
+ "single_factor_auc": {
+  "elev": 0.719,
+  "hand": 0.678,
+  "slope": 0.693,
+  "curv": 0.527,
+  "twi": 0.647,
+  "dist_stream": 0.529,
+  "dist_major": 0.591,
+  "drain_dens": 0.5,
+  "rain": 0.588,
+  "lulc": 0.513,
+  "soil": 0.586,
+  "litho": 0.661
+ },
+ "single_factor_direction": {
+  "elev": "as rated",
+  "hand": "as rated",
+  "slope": "as rated",
+  "curv": "REVERSED",
+  "twi": "as rated",
+  "dist_stream": "as rated",
+  "dist_major": "as rated",
+  "drain_dens": "—",
+  "rain": "REVERSED",
+  "lulc": "as rated",
+  "soil": "REVERSED",
+  "litho": "REVERSED"
+ },
+ "parameters": {
+  "waspas_lambda": 0.5,
+  "vikor_v": 0.5,
+  "gra_zeta": 0.5,
+  "promethee_q": 0,
+  "promethee_p": 2
+ },
+ "models": [
+  {
+   "weights": "AHP-draft",
+   "aggregation": "WASPAS",
+   "auc": 0.705,
+   "auc_event_min": 0.462,
+   "auc_event_max": 0.882
+  },
+  {
+   "weights": "AHP-draft",
+   "aggregation": "WLC",
+   "auc": 0.699,
+   "auc_event_min": 0.456,
+   "auc_event_max": 0.885
+  },
+  {
+   "weights": "AHP-draft",
+   "aggregation": "PROMETHEE",
+   "auc": 0.696,
+   "auc_event_min": 0.44,
+   "auc_event_max": 0.896
+  },
+  {
+   "weights": "AHP-draft",
+   "aggregation": "EDAS",
+   "auc": 0.693,
+   "auc_event_min": 0.45,
+   "auc_event_max": 0.866
+  },
+  {
+   "weights": "AHP-draft",
+   "aggregation": "GRA",
+   "auc": 0.686,
+   "auc_event_min": 0.434,
+   "auc_event_max": 0.896
+  },
+  {
+   "weights": "AHP-draft",
+   "aggregation": "VIKOR",
+   "auc": 0.685,
+   "auc_event_min": 0.456,
+   "auc_event_max": 0.869
+  },
+  {
+   "weights": "AHP-draft",
+   "aggregation": "TOPSIS",
+   "auc": 0.668,
+   "auc_event_min": 0.406,
+   "auc_event_max": 0.866
+  },
+  {
+   "weights": "HYBRID",
+   "aggregation": "WASPAS",
+   "auc": 0.667,
+   "auc_event_min": 0.443,
+   "auc_event_max": 0.837
+  },
+  {
+   "weights": "HYBRID",
+   "aggregation": "WLC",
+   "auc": 0.662,
+   "auc_event_min": 0.436,
+   "auc_event_max": 0.844
+  },
+  {
+   "weights": "HYBRID",
+   "aggregation": "VIKOR",
+   "auc": 0.659,
+   "auc_event_min": 0.433,
+   "auc_event_max": 0.821
+  },
+  {
+   "weights": "HYBRID",
+   "aggregation": "PROMETHEE",
+   "auc": 0.658,
+   "auc_event_min": 0.418,
+   "auc_event_max": 0.856
+  },
+  {
+   "weights": "HYBRID",
+   "aggregation": "EDAS",
+   "auc": 0.655,
+   "auc_event_min": 0.431,
+   "auc_event_max": 0.827
+  },
+  {
+   "weights": "HYBRID",
+   "aggregation": "GRA",
+   "auc": 0.654,
+   "auc_event_min": 0.41,
+   "auc_event_max": 0.86
+  },
+  {
+   "weights": "HYBRID",
+   "aggregation": "TOPSIS",
+   "auc": 0.621,
+   "auc_event_min": 0.375,
+   "auc_event_max": 0.833
+  },
+  {
+   "weights": "CRITIC",
+   "aggregation": "WASPAS",
+   "auc": 0.61,
+   "auc_event_min": 0.422,
+   "auc_event_max": 0.759
+  },
+  {
+   "weights": "CRITIC",
+   "aggregation": "GRA",
+   "auc": 0.608,
+   "auc_event_min": 0.39,
+   "auc_event_max": 0.808
+  },
+  {
+   "weights": "CRITIC",
+   "aggregation": "WLC",
+   "auc": 0.606,
+   "auc_event_min": 0.412,
+   "auc_event_max": 0.768
+  },
+  {
+   "weights": "CRITIC",
+   "aggregation": "PROMETHEE",
+   "auc": 0.602,
+   "auc_event_min": 0.394,
+   "auc_event_max": 0.789
+  },
+  {
+   "weights": "CRITIC",
+   "aggregation": "EDAS",
+   "auc": 0.597,
+   "auc_event_min": 0.408,
+   "auc_event_max": 0.759
+  },
+  {
+   "weights": "ENTROPY",
+   "aggregation": "EDAS",
+   "auc": 0.583,
+   "auc_event_min": 0.404,
+   "auc_event_max": 0.768
+  },
+  {
+   "weights": "ENTROPY",
+   "aggregation": "WASPAS",
+   "auc": 0.581,
+   "auc_event_min": 0.403,
+   "auc_event_max": 0.754
+  },
+  {
+   "weights": "ENTROPY",
+   "aggregation": "WLC",
+   "auc": 0.575,
+   "auc_event_min": 0.393,
+   "auc_event_max": 0.759
+  },
+  {
+   "weights": "ENTROPY",
+   "aggregation": "PROMETHEE",
+   "auc": 0.575,
+   "auc_event_min": 0.376,
+   "auc_event_max": 0.783
+  },
+  {
+   "weights": "ENTROPY",
+   "aggregation": "GRA",
+   "auc": 0.573,
+   "auc_event_min": 0.373,
+   "auc_event_max": 0.773
+  },
+  {
+   "weights": "ENTROPY",
+   "aggregation": "VIKOR",
+   "auc": 0.567,
+   "auc_event_min": 0.403,
+   "auc_event_max": 0.724
+  },
+  {
+   "weights": "ENTROPY",
+   "aggregation": "TOPSIS",
+   "auc": 0.521,
+   "auc_event_min": 0.354,
+   "auc_event_max": 0.75
+  },
+  {
+   "weights": "CRITIC",
+   "aggregation": "TOPSIS",
+   "auc": 0.507,
+   "auc_event_min": 0.348,
+   "auc_event_max": 0.686
+  },
+  {
+   "weights": "CRITIC",
+   "aggregation": "VIKOR",
+   "auc": 0.416,
+   "auc_event_min": 0.187,
+   "auc_event_max": 0.509
+  }
+ ]
+}
