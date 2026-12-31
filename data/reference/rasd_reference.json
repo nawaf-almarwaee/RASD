@@ -1,12 +1,13 @@
 {
  "version": "3.0",
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "status": "Research result. Not an operational flood warning.",
  "study_area": {
   "area_km2": 202393,
   "crs": "EPSG:32637",
   "resolution_m": 30,
-  "source": "Study_Area_Corrected.shp (80 polygons), received 29 Dec 2026"
+  "source": "Study_Area_Corrected.shp (80 polygons), received 29 Dec 2026",
+  "area_note": "202,393 km2 on the ellipsoid; class areas are counted on the UTM 37N grid and add up to 202,596 km2 (+0.1%, projection scale)"
  },
  "retained_model": "AHP-GRA",
  "ahp": {
@@ -1593,50 +1594,149 @@
  "town_rule": "Level from the share of ESA built-up land in the high + very high classes (<20, 20-40, 40-60, 60-80, >=80 %). A town with a flood in the 36-record inventory never receives less than 3, because the map underestimates mountain floods.",
  "land_cover": {
   "model_factor": "ESA WorldCover 2021",
-  "change_2021_2025_esri_km2": [
-   {
-    "Class": "Rangeland (sparse shrub and grass)",
-    "2021 (km²)": 124092.0,
-    "2025 (km²)": 134829.0,
-    "Change (km²)": "+10,737",
-    "Share in 2025 (%)": 66.6
+  "note": "Landsat (GLC_FCS30D) and Esri use different class definitions: never subtract one from the other",
+  "series": {
+   "1990": {
+    "source": "GLC_FCS30D, Landsat 30 m",
+    "area_km2": {
+     "Bare ground": 194905,
+     "Shrub and grass, rangeland": 2105,
+     "Built-up": 1209,
+     "Cropland": 4160,
+     "Trees": 30,
+     "Water and wetland": 186
+    },
+    "built_up_in_windows_km2": {
+     "Jeddah": 302.2,
+     "Makkah": 100.6,
+     "Taif": 91.7,
+     "Rabigh": 15.4,
+     "Al-Lith": 8.2,
+     "Al-Qunfudhah": 1.9,
+     "Ranyah": 8.5
+    }
    },
-   {
-    "Class": "Bare ground",
-    "2021 (km²)": 71956.0,
-    "2025 (km²)": 59298.0,
-    "Change (km²)": -12659.0,
-    "Share in 2025 (%)": 29.3
+   "2000": {
+    "source": "GLC_FCS30D, Landsat 30 m",
+    "area_km2": {
+     "Bare ground": 195617,
+     "Shrub and grass, rangeland": 2412,
+     "Built-up": 1762,
+     "Cropland": 2274,
+     "Trees": 354,
+     "Water and wetland": 169
+    },
+    "built_up_in_windows_km2": {
+     "Jeddah": 643.5,
+     "Makkah": 203.0,
+     "Taif": 115.4,
+     "Rabigh": 26.8,
+     "Al-Lith": 2.6,
+     "Al-Qunfudhah": 7.7,
+     "Ranyah": 4.4
+    }
    },
-   {
-    "Class": "Built-up",
-    "2021 (km²)": 5736.0,
-    "2025 (km²)": 7087.0,
-    "Change (km²)": "+1,351",
-    "Share in 2025 (%)": 3.5
+   "2010": {
+    "source": "GLC_FCS30D, Landsat 30 m",
+    "area_km2": {
+     "Bare ground": 195244,
+     "Shrub and grass, rangeland": 2388,
+     "Built-up": 1945,
+     "Cropland": 2437,
+     "Trees": 352,
+     "Water and wetland": 221
+    },
+    "built_up_in_windows_km2": {
+     "Jeddah": 649.5,
+     "Makkah": 224.6,
+     "Taif": 127.0,
+     "Rabigh": 31.7,
+     "Al-Lith": 4.7,
+     "Al-Qunfudhah": 10.0,
+     "Ranyah": 6.9
+    }
    },
-   {
-    "Class": "Cropland",
-    "2021 (km²)": 621.0,
-    "2025 (km²)": 1153.0,
-    "Change (km²)": "+532",
-    "Share in 2025 (%)": 0.6
+   "2022": {
+    "source": "GLC_FCS30D, Landsat 30 m",
+    "area_km2": {
+     "Bare ground": 194316,
+     "Shrub and grass, rangeland": 2457,
+     "Built-up": 2266,
+     "Cropland": 2923,
+     "Trees": 419,
+     "Water and wetland": 207
+    },
+    "built_up_in_windows_km2": {
+     "Jeddah": 698.8,
+     "Makkah": 275.9,
+     "Taif": 145.0,
+     "Rabigh": 39.5,
+     "Al-Lith": 6.4,
+     "Al-Qunfudhah": 12.1,
+     "Ranyah": 8.7
+    }
    },
-   {
-    "Class": "Water and wetland",
-    "2021 (km²)": 176.0,
-    "2025 (km²)": 191.0,
-    "Change (km²)": "+15",
-    "Share in 2025 (%)": 0.1
+   "2017": {
+    "source": "Esri, Sentinel-2 10 m",
+    "area_km2": {
+     "Bare ground": 92091,
+     "Shrub and grass, rangeland": 105485,
+     "Built-up": 4435,
+     "Cropland": 383,
+     "Trees": 12,
+     "Water and wetland": 189
+    },
+    "built_up_in_windows_km2": {
+     "Jeddah": 648.1,
+     "Makkah": 344.3,
+     "Taif": 421.9,
+     "Rabigh": 40.7,
+     "Al-Lith": 5.7,
+     "Al-Qunfudhah": 8.5,
+     "Ranyah": 38.5
+    }
    },
-   {
-    "Class": "Trees",
-    "2021 (km²)": 15.0,
-    "2025 (km²)": 38.0,
-    "Change (km²)": "+23",
-    "Share in 2025 (%)": "< 0.1"
+   "2021": {
+    "source": "Esri, Sentinel-2 10 m",
+    "area_km2": {
+     "Bare ground": 71956,
+     "Shrub and grass, rangeland": 124092,
+     "Built-up": 5736,
+     "Cropland": 621,
+     "Trees": 14,
+     "Water and wetland": 176
+    },
+    "built_up_in_windows_km2": {
+     "Jeddah": 751.8,
+     "Makkah": 418.5,
+     "Taif": 461.6,
+     "Rabigh": 52.1,
+     "Al-Lith": 11.2,
+     "Al-Qunfudhah": 20.1,
+     "Ranyah": 43.8
+    }
+   },
+   "2025": {
+    "source": "Esri, Sentinel-2 10 m",
+    "area_km2": {
+     "Bare ground": 59298,
+     "Shrub and grass, rangeland": 134829,
+     "Built-up": 7087,
+     "Cropland": 1153,
+     "Trees": 38,
+     "Water and wetland": 191
+    },
+    "built_up_in_windows_km2": {
+     "Jeddah": 822.3,
+     "Makkah": 499.9,
+     "Taif": 489.6,
+     "Rabigh": 60.8,
+     "Al-Lith": 13.8,
+     "Al-Qunfudhah": 27.0,
+     "Ranyah": 55.7
+    }
    }
-  ]
+  }
  },
  "inventory": {
   "records": 36,
