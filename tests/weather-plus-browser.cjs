@@ -7,7 +7,7 @@ const base=new Date(Date.now()+3*3600e3),day=base.toISOString().slice(0,10),vali
 if(!u.searchParams.has('current')){if(count>1){gridCalls++;return r.abort()}modelCalls++;const m=u.searchParams.get('models');if(modelFail&&m==='icon_seamless')return r.abort();const v=m==='ecmwf_ifs025'?1:m==='gfs_seamless'?2:3;return r.fulfill({json:{hourly:{time,temperature_2m:hr(20+v),precipitation:hr(v/10)}},headers:{'Access-Control-Allow-Origin':'*'}})}
 if(!u.searchParams.get('current').includes('weather_code'))return r.abort();if(count===1)locCalls++;
 const arr=Array.from({length:count},(_,n)=>({current:{time:valid,temperature_2m:24+n,apparent_temperature:26+n,relative_humidity_2m:65,precipitation:0,weather_code:61,wind_speed_10m:13,wind_direction_10m:300,wind_gusts_10m:19,is_day:1,surface_pressure:1002},hourly:{time,precipitation:hr(.1),precipitation_probability:hr(60),temperature_2m:hr(25),weather_code:hr(61),is_day:hr(1),visibility:hr(10000),uv_index:hr(3)},daily:{time:daily,precipitation_sum:dy(2.4),precipitation_probability_max:dy(60),temperature_2m_max:dy(31),temperature_2m_min:dy(20),weather_code:dy(1),sunrise:dy((i,d)=>d+'T06:30'),sunset:dy((i,d)=>d+'T18:10'),uv_index_max:dy(6)}}));return r.fulfill({json:count===1?arr[0]:arr,headers:{'Access-Control-Allow-Origin':'*'}});});
-p.on('request',r=>{if(r.url().includes('/data/web/wadis.json'))wadiCalls++});
+p.on('request',r=>{if(r.url().includes('/data/web/drainage_strahler.json'))wadiCalls++});
 await p.goto(process.env.RASD_TEST_URL||'http://127.0.0.1:8494/',{waitUntil:'domcontentloaded',timeout:50000});
 await p.locator('.rmw-hour').first().waitFor({timeout:30000});await p.waitForFunction(()=>!!window.RASDWeatherPlus);
 assert.equal(await p.locator('.rmw-hour').count(),24);assert.equal(await p.locator('.rmw-day').count(),7);assert.equal(gridCalls,0);assert.equal(wadiCalls,0);
@@ -22,11 +22,11 @@ assert.equal(await p.locator('#rplusNcm').getAttribute('href'),'https://www.ncm.
 for(let size of [[390,844],[360,640],[430,932]]){await p.setViewportSize({width:size[0],height:size[1]});await p.waitForTimeout(180);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),size[0]);}
 await p.setViewportSize({width:390,height:844});await p.locator('#rplusCityReset').click();await p.locator('#rplusFavs button').first().click();await p.locator('#rplusNotify').click();await p.locator('#rplusCompare').click();await p.locator('#rplusModelOutput strong').waitFor();await p.evaluate(()=>window.scrollTo(0,0));if(process.env.RASD_SCREENSHOT)await p.screenshot({path:process.env.RASD_SCREENSHOT,fullPage:true});
 await p.locator('#rmwNav [data-rmw=map]').click();await p.locator('#stage').waitFor({state:'visible'});await p.waitForFunction(()=>!rmwWeatherActive());await p.waitForTimeout(500);assert(gridCalls>0);console.log('grid deferred until map',gridCalls);
-await p.locator('.wadictl').waitFor({state:'visible',timeout:30000});
+await p.waitForFunction(()=>typeof wadiNet!=='undefined'&&!!wadiNet);await p.locator('.rasd-legend .lg-t').click();await p.locator('.wadictl').waitFor({state:'visible',timeout:30000});
 await p.locator('.wadictl [data-wm=fsi]').click();
-assert.equal(await p.locator('.wadictl .wleg span').count(),6);
-assert(await p.locator('.wadictl .wleg').isVisible());
-assert.equal(await p.evaluate(()=>wadiNet.getLayers().length),6723);
+assert.equal(await p.locator('.wadictl .wleg.w2 span').count(),6);
+assert(await p.locator('.wadictl .wleg.w2').isVisible());
+assert.equal(await p.evaluate(()=>wadiNet.getLayers().length),3405);
 assert.equal(await p.evaluate(()=>WADI_MODE),'fsi');
 assert(await p.evaluate(()=>flLayer.getLayers().some(l=>l.getLayers&&l.getLayers().length===150)));
 console.log('mobile wadi legend, 6723 reaches and 150 flood points verified');

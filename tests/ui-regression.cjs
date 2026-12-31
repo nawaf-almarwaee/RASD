@@ -34,7 +34,7 @@ for(const lang of ['ar','en']){
  assert.equal(navButtons[0].attrs['aria-current'],'page');assert(!navButtons[1].attrs['aria-current']);
 }
 const layers=[];
-const fakeL={tileLayer:(url,options)=>({url,options}),featureGroup:items=>({items,addTo(m){m.active=this;return this;}}),control:{layers:(entries)=>({entries,addTo(){return this;},removeLayer(v){for(const k in this.entries)if(this.entries[k]===v)delete this.entries[k];},addBaseLayer(v,k){this.entries[k]=v;}})}};
+const fakeL={ImageOverlay:{extend:()=>class{constructor(url,bounds){this.url=url;this.bounds=bounds;}}},tileLayer:(url,options)=>({url,options}),featureGroup:items=>({items,addTo(m){m.active=this;return this;}}),control:{layers:(entries)=>({entries,addTo(){return this;},removeLayer(v){for(const k in this.entries)if(this.entries[k]===v)delete this.entries[k];},addBaseLayer(v,k){this.entries[k]=v;}})}};
 const mapCtx=vm.createContext({L:fakeL,m:{}});
 vm.runInContext("let LANG='ar';const t=(ar,en)=>LANG==='en'?en:ar;"+slice('const ESRI=','const map = L.map'),mapCtx);
 vm.runInContext('baseSwitch(m);',mapCtx);
@@ -45,6 +45,7 @@ vm.runInContext("LANG='en';updateBaseLabels()",mapCtx);
 assert.deepEqual(Object.keys(vm.runInContext('secondaryBases[0].control.entries',mapCtx)),['Satellite','Terrain','Hybrid']);
 assert.equal(vm.runInContext('m.active',mapCtx),initial,'language switch retains selected layer');
 assert.equal(vm.runInContext('secondaryBases[0].B.terrain.items[0].options.className',mapCtx),'rasd-terrain');
+assert.equal(vm.runInContext('secondaryBases[0].B.terrain.items[1].url',mapCtx),'data/web/dem_relief.webp');
 assert.equal(vm.runInContext('secondaryBases[0].B.hybrid.items.length',mapCtx),3);
 console.log('PASS: inline JS syntax, team rendering in AR/EN, accessible states, 3 basemap groups, localized labels and preserved active basemap.');
 
