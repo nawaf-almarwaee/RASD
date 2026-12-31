@@ -2196,7 +2196,7 @@ let wadiNet=null, wadiNetBusy=false, wadiSel=null, WNET=null;
 const WNET_W={5:3.4,6:2.8,7:2.2,8:1.5,9:1,10:.7};
 const WNET_C={5:'#1e88e5',6:'#2196f3',7:'#42a5f5',8:'#64b5f6',9:'#90caf9',10:'#a9d4f5'};
 const FSI_CL=()=>[t('منخفضة جداً','Very low'),t('منخفضة','Low'),t('متوسطة','Moderate'),t('عالية','High'),t('عالية جداً','Very high')];
-const FSI_CC=['#2e7d32','#9ccc65','#fdd835','#fb8c00','#e53935'];
+const FSI_CC=['#1A7837','#91CF60','#FFFF9B','#FC8D3C','#C81419'];  // legend of data/reference/fsi_ahp_gra.webp
 let WADI_MODE='flow';
 function wadiNetStyle(ft){ const p=ft.properties,o=p.o; const col=WADI_MODE==='fsi'?(p.c?FSI_CC[p.c-1]:'#607d8b'):(WNET_C[o]||'#90caf9'); return {color:col,weight:(WNET_W[o]||.8)*(WADI_MODE==='fsi'?1.25:1),opacity:WADI_MODE==='fsi'?.95:.9}; }
 function setWadiMode(m){ WADI_MODE=m; if(wadiNet) wadiNet.eachLayer(l=>{ if(wadiSel!==l.feature.properties.s) l.setStyle(wadiNetStyle(l.feature)); }); wadiCtlRender(); }
@@ -2223,7 +2223,7 @@ function wadiPopup(p){
   <tr><td>${t('رتبة الجريان','Discharge order')}</td><td class="num">${p.o} <small>(${t('5 أكبر ← 10 أصغر','5 largest → 10 smallest')})</small></td></tr>
   <tr><td>${t('يصب في','Drains to')}</td><td>${p.sea?t('البحر الأحمر','Red Sea'):t('حوض داخلي','Interior basin')}</td></tr>
   <tr><td>${t('شبكة هذا الوادي داخل المنطقة','This wadi system in the area')}</td><td class="num">${f(sys.n||0)} ${t('مقطع','reaches')} · ${f(sys.L||0)} ${t('كم','km')}</td></tr>
-  </table><small style="color:#7d9194">${t('المجرى: HydroSHEDS (Lehner & Grill 2013). الاسم: ','Channel: HydroSHEDS (Lehner & Grill 2013). Name: ')}${p.ns||t('غير متوفر','not available')}. ${t('القابلية: مؤشر رصد (AHP).','Susceptibility: RASD index (AHP).')}</small></div>`;
+  </table><small style="color:#7d9194">${t('المجرى: HydroSHEDS (Lehner & Grill 2013). الاسم: ','Channel: HydroSHEDS (Lehner & Grill 2013). Name: ')}${p.ns||t('غير متوفر','not available')}. ${t('القابلية: خريطة رصد المعتمدة AHP-GRA (متوسط الفئة على المقطع).','Susceptibility: retained RASD map AHP-GRA (mean class along the reach).')}</small></div>`;
 }
 function wadiHighlight(sid){
   if(!wadiNet) return; wadiSel=sid;
@@ -2326,7 +2326,7 @@ function toggleLayer(k,on){
   if(k==='elev') toggleElev(on);
   if(k==='radar') radarInfo(on);
   if(k==='idw') toggleIdwMain(on);
-  if(k==='basin'){ if(basinLayer){ map.removeLayer(basinLayer); basinLayer=null; } if(on) basinLayer=makeBasinLayer().addTo(map); }
+  if(k==='basin'){ if(basinLayer){ map.removeLayer(basinLayer); basinLayer=null; } if(on) basinLayer=makeBasinLayer().addTo(map);  expBasins(on); }
 }
 
 
@@ -2821,6 +2821,22 @@ function drawAtChart(){
 
 /* ---------- watersheds (team DEM output) ---------- */
 const BAS=window.FD_BASINS;
+// v4.0 expanded-scope basins (HydroBASINS L7) outside the 70 legacy basins
+let EXPB=null, expBasinLayer=null;
+function expBasins(on){
+  if(expBasinLayer){ map.removeLayer(expBasinLayer); expBasinLayer=null; } if(!on) return;
+  const draw=()=>{ if(!basinLayer||expBasinLayer) return;
+    expBasinLayer=L.geoJSON(EXPB,{style:()=>({color:'#00897b',weight:1,opacity:.85,dashArray:'4 3',fillColor:'#26a69a',fillOpacity:.06}),
+      onEachFeature:(ft,l)=>{ const p=ft.properties; const nm=()=>LANG==='en'?p.en:p.ar;
+        l.bindTooltip(()=>`<b>${nm()}</b><br>${f(p.km2)} ${t('كم²','km²')}`,{className:'callout',sticky:true});
+        l.on('click',e=>L.popup({autoPanPadding:[30,40]}).setLatLng(e.latlng).setContent(`<div style="min-width:220px"><b style="font-size:14px">${nm()}</b>
+          <table style="font-size:12px;width:100%;margin-top:4px"><tr><td>${t('المساحة','Area')}</td><td class="num">${f(p.km2)} ${t('كم²','km²')}</td></tr>
+          <tr><td>${t('النطاق','Scope')}</td><td>${t('منطقة الدراسة (202,393 كم²)','Study area (202,393 km²)')}</td></tr>
+          <tr><td>${t('مصدر الحدود','Boundary source')}</td><td>HydroBASINS L7</td></tr>
+          <tr><td>${t('التسمية','Naming')}</td><td>${p.ns.startsWith('longest')?t('أطول وادٍ مسمّى داخله','Longest named wadi inside'):t('وصفية حسب أقرب بلدة','Descriptive, nearest town')}</td></tr></table>
+          <small style="color:#7d9194">${t('القابلية داخل الحوض: فعّل طبقة «FSI القابلية» (خريطة AHP-GRA).','Susceptibility inside the basin: switch on the FSI layer (AHP-GRA map).')}</small></div>`).openOn(map)); }}).addTo(map); };
+  if(EXPB) draw(); else fetch('data/web/basins_expanded.json').then(r=>r.json()).then(j=>{EXPB=j; draw();}).catch(()=>{});
+}
 const BN=ft=>{ const p=ft.properties; return (LANG==='en'?(p.en?p.en+' basin (approx.)':'Basin '+p.gridcode):(p.ar?'حوض '+p.ar+' (تقريبي)':'حوض رقم '+p.gridcode)); };
 let BMASK=null;
 function basinMask(){ if(BMASK) return BMASK; const g=atlasGrid(), cv=document.createElement('canvas'); cv.width=g.W; cv.height=g.H; const cx=cv.getContext('2d'); cx.imageSmoothingEnabled=false;
