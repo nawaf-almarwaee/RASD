@@ -1,6 +1,6 @@
 """Recolour data/web/wadis.json with the RASD 3.0 retained susceptibility map (AHP-GRA, data/reference/fsi_ahp_gra.webp).
 Each reach is sampled every ~500 m; pixel colours are matched to the 5 legend colours; the reach keeps the mean class
-(f, 1-5) and its rounded class (c). Display image = 1893 x 2047 px (~2.8 km), so classes describe the reach neighbourhood."""
+(f, 1-5) and its rounded class (c). Display image = 1893 x 2047 px (~290 m per pixel), so classes describe the reach neighbourhood."""
 import json, math
 from pathlib import Path
 import numpy as np
