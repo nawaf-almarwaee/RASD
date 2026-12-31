@@ -10,3 +10,6 @@ Basin inventory CSV/GeoJSON are derived directly from the existing 70 embedded b
 
 
 **Current inventory and geometry — 2026-12-28:** The current inventory has 3 adopted, 7 provisional and 60 unnamed basins (70 total). The previous counts and scope decision above are historical. The supervisor-provided `Study_Area_Corrected.shp` contains 81 features with projected area 151,287.941 km² in EPSG:32637; it is not a 202,600 km² polygon. The deployed 250 m ratings cover 92.4428% of its cell-centre mask with all ten factors present. See the [reproducible current grid audit](../gis-validation/deployed_grid_audit.json). Two HydroSHEDS reach-name overlaps are candidate evidence only, not adopted names. Original historical records remain unchanged.
+
+
+**Basin names, 2026-12-31:** the CSV now holds a name for the 70 basins with its status: 3 adopted, 7 provisional, 6 documented (published source and matching position), 9 probable (matched by position and order, to be confirmed) and 45 descriptive (no published name found: distance from the nearest town). The approved-name columns stay for the decision of the supervisor.
