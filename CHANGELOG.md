@@ -1,5 +1,11 @@
 # RASD changelog
 
+## 2026-12-31 — 3.1, classified drainage network, map legend and relief
+- Main map: the HydroSHEDS network is replaced by the drainage network of the study (Figure 7 of the manuscript): Strahler orders 3 to 8, 3,405 streams, 47,048 km, with the limits of the 13 main basins. A click gives the order, the length, the basin and the mean AHP-GRA class.
+- Main map: one legend inside the map for every displayed layer, bottom left or bottom right depending on the free space; it can be folded or moved by hand.
+- Terrain view: shaded relief of the FABDEM (hosted here) over the Esri topographic map, instead of the OpenTopoMap server.
+- Gauges and events can be clicked again when the wadis are displayed (one shared canvas).
+
 ## 2026-12-31 — 3.0, database and results of the manuscript
 - Flood maps page: 41 map layers instead of 6 (eleven models, scores of the twelve factors, base data, 100-year rainfall and runoff, land cover 1990, 2000, 2010, 2022 from Landsat and 2017, 2021, 2025 from Esri) and 8 overlays (basins, wadis, gauges, photographed localities, satellite floods, provinces, roads).
 - New tabs: 41 tables (search, CSV), 29 figures, database with GeoTIFF, GeoPackage and Excel downloads.

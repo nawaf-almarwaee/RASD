@@ -1278,13 +1278,11 @@ html body #p-team .tcard.sup{border-color:#b8913a!important;background:linear-gr
 html body #p-team .tcard.sup .av{background:linear-gradient(135deg,#ffe08a,#f5c84c)!important;color:#2a2108!important}
 html body #p-team .tcard.sup .tr{color:#f5c84c!important}
 html body #p-team .tcard.sup .tn{color:#ffe7a3!important}
-.wadictl{background:rgba(8,20,28,.88);border:1px solid #23404d;border-radius:10px;padding:6px 8px;color:#dfe9ea;font-size:11.5px;width:230px;box-shadow:0 2px 10px #0006}
-@media (max-width:599px),(max-height:620px){.wadictl{width:155px;max-width:40vw;font-size:10px;padding:4px 5px}.wadictl .wleg{display:flex;gap:2px 5px;margin-bottom:0}.wadictl .wleg i{width:10px}.wadictl small{display:none}}
-.wadictl b{display:block;margin-bottom:4px}.wadictl .wseg{display:flex;gap:4px;margin-bottom:5px}
+.wadictl .wseg{display:flex;gap:4px;margin:3px 0 5px}
 .wadictl .wseg button{flex:1;border:1px solid #2b5566;background:#0f2530;color:#cfe3e6;border-radius:7px;padding:3px 6px;font:inherit;cursor:pointer}
-.wadictl .wseg button.on{background:#1e88e5;border-color:#1e88e5;color:#fff}
-.wadictl .wleg{display:flex;flex-wrap:wrap;gap:3px 8px;margin-bottom:3px}.wadictl .wleg span{display:inline-flex;align-items:center;gap:4px}
-.wadictl .wleg i{display:inline-block;width:14px;height:6px;border-radius:2px}.wadictl small{color:#8fa6a9}
+.wadictl .wseg button.on{background:#1f6f8b;border-color:#5fb6d0;color:#fff}
+.wadictl .wleg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px 6px;margin-bottom:3px}.wadictl .wleg.w2{grid-template-columns:1fr 1fr}.wadictl .wleg span{display:flex;align-items:center;gap:6px}
+.wadictl .wleg i{display:inline-block;width:20px;height:5px;border-radius:2px;flex:none}.wadictl .wleg i.wbas{height:0;border-top:2px dashed #f1f5f9;border-radius:0;background:none}.wadictl .wleg span:only-child{grid-column:1/-1}.wadictl small{color:#9fb6ba}
 @media (max-height:400px){html body header{padding-top:3px!important;padding-bottom:3px!important;row-gap:3px!important;gap:4px!important}html body main{padding-top:4px!important;padding-bottom:4px!important}}
 @media (max-height:500px) and (max-width:1099px){
  html body header #projBox{display:none!important}
@@ -2131,8 +2129,13 @@ const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/';
 const imagery=()=>L.tileLayer(ESRI+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri, Maxar, Earthstar Geographics',maxZoom:19,detectRetina:true,className:'rasd-imagery'});
 const labels=()=>L.tileLayer(ESRI+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{attribution:'Labels © Esri',maxZoom:19,detectRetina:true});
 const transport=()=>L.tileLayer(ESRI+'Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',{attribution:'Transportation © Esri',maxZoom:19,opacity:.9,detectRetina:true});
-const terrain=()=>L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenTopoMap © OpenStreetMap',maxZoom:15,maxNativeZoom:17,detectRetina:true,className:'rasd-terrain'});
-const mkBases=()=>({sat:L.featureGroup([imagery()]), terrain:L.featureGroup([terrain()]), hybrid:L.featureGroup([imagery(),labels(),transport()])});
+// Terrain view: shaded relief of the FABDEM used in the study, over the Esri topographic map (outside the study area and at close zoom)
+const topo=()=>L.tileLayer(ESRI+'World_Topo_Map/MapServer/tile/{z}/{y}/{x}',{attribution:'© Esri and contributors · Relief: FABDEM',maxZoom:19,detectRetina:true,className:'rasd-terrain'});
+const DemRelief=L.ImageOverlay.extend({beforeAdd(m){ if(!m.getPane('demPane')){ const p=m.createPane('demPane'); p.style.zIndex=250; p.style.pointerEvents='none'; } },
+  onAdd(m){ L.ImageOverlay.prototype.onAdd.call(this,m); this._fade(); m.on('zoomend',this._fade,this); }, onRemove(m){ m.off('zoomend',this._fade,this); L.ImageOverlay.prototype.onRemove.call(this,m); },
+  _fade(){ const z=this._map.getZoom(); this.setOpacity(z<11?1:z<13?.6:.3); }});
+const relief=()=>new DemRelief('data/web/dem_relief.webp',[[18.44334,38.58942],[23.84603,43.94662]],{pane:'demPane',interactive:false});
+const mkBases=()=>({sat:L.featureGroup([imagery()]), terrain:L.featureGroup([topo(),relief()]), hybrid:L.featureGroup([imagery(),labels(),transport()])});
 // each map gets its own layer objects (a Leaflet layer can only live on one map)
 const secondaryBases=[];
 const baseNames=()=>({sat:t('قمر صناعي','Satellite'),terrain:t('تضاريس','Terrain'),hybrid:t('هجين','Hybrid')});
@@ -2187,58 +2190,66 @@ const wadiLayer = L.layerGroup().addTo(map);
 WADIS.forEach(w=>{
   L.marker([w.lat,w.lon],{icon:L.divIcon({className:'',html:'<div class="wmk"></div>',iconSize:[12,12],iconAnchor:[6,6]})})
    .bindTooltip(()=>LANG==='en'?w.en:w.ar,{permanent:true,direction:'right',offset:[6,0],className:'wlab'})
-   .bindPopup(()=>`<b>${LANG==='en'?w.en:w.ar}</b><br>${w.d[LANG==='en'?1:0]}<br><span style="color:#7d9194;font-size:11px">${t('تسمية الوادي. اضغط على المجرى الأزرق لمعلوماته الهيدرولوجية.','Wadi label. Click the blue channel for its hydrological details.')}</span>`)
+   .bindPopup(()=>`<b>${LANG==='en'?w.en:w.ar}</b><br>${w.d[LANG==='en'?1:0]}<br><span style="color:#7d9194;font-size:11px">${t('تسمية الوادي. اضغط على المجرى لمعرفة رتبته وقابليته.','Wadi label. Click the channel for its order and susceptibility.')}</span>`)
    .addTo(wadiLayer);
 });
 
-/* ---------- v3.8: full wadi network (HydroSHEDS, clipped to the approved study area) ---------- */
-let wadiNet=null, wadiNetBusy=false, wadiSel=null, WNET=null;
-const WNET_W={5:3.4,6:2.8,7:2.2,8:1.5,9:1,10:.7};
-const WNET_C={5:'#1e88e5',6:'#2196f3',7:'#42a5f5',8:'#64b5f6',9:'#90caf9',10:'#a9d4f5'};
+/* ---------- v3.1: classified drainage network of the study (manuscript, Figure 7): Strahler orders 3 to 8 ---------- */
+let wadiNet=null, wadiNetBusy=false, wadiSel=null, WNET=null, wadiDeco=null, wadiBasins=null;
+const WNET_W={3:.7,4:1,5:1.5,6:2.2,7:3.1,8:4.2};
+const WNET_C={3:'#9ECAE1',4:'#41AB5D',5:'#FDAE61',6:'#E6550D',7:'#C51B8A',8:'#4A1486'};  // colours of Figure 7
 const FSI_CL=()=>[t('منخفضة جداً','Very low'),t('منخفضة','Low'),t('متوسطة','Moderate'),t('عالية','High'),t('عالية جداً','Very high')];
 const FSI_CC=['#1A7837','#91CF60','#FFFF9B','#FC8D3C','#C81419'];  // legend of data/reference/fsi_ahp_gra.webp
-let WADI_MODE='flow';
-function wadiNetStyle(ft){ const p=ft.properties,o=p.o; const col=WADI_MODE==='fsi'?(p.c?FSI_CC[p.c-1]:'#607d8b'):(WNET_C[o]||'#90caf9'); return {color:col,weight:(WNET_W[o]||.8)*(WADI_MODE==='fsi'?1.25:1),opacity:WADI_MODE==='fsi'?.95:.9}; }
-function setWadiMode(m){ WADI_MODE=m; if(wadiNet) wadiNet.eachLayer(l=>{ if(wadiSel!==l.feature.properties.s) l.setStyle(wadiNetStyle(l.feature)); }); wadiCtlRender(); }
-let wadiCtl=null;
-function wadiCtlRender(){ if(!wadiCtl) return; const el=wadiCtl.getContainer(); const fsi=WADI_MODE==='fsi';
-  el.innerHTML=`<div class="wadictl"><b>${t('الأودية','Wadis')}</b><div class="wseg"><button data-wm="flow" class="${fsi?'':'on'}">${t('حسب الجريان','By flow')}</button><button data-wm="fsi" class="${fsi?'on':''}">${t('حسب القابلية','By susceptibility')}</button></div>`+
-  (fsi?`<div class="wleg">${FSI_CL().map((n,i)=>`<span><i style="background:${FSI_CC[i]}"></i>${n}</span>`).join('')}<span><i style="background:#607d8b"></i>${t('غير مصنف','Unclassified')}</span></div>`:`<div class="wleg"><span><i style="background:#1e88e5;height:4px"></i>${t('وادٍ رئيسي','Main wadi')}</span><span><i style="background:#90caf9;height:2px"></i>${t('رافد','Tributary')}</span></div>`)+
-  `<small>${t('اضغط على أي وادٍ لمعلوماته','Click any wadi for details')}</small></div>`;
-  el.querySelectorAll('[data-wm]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); setWadiMode(b.dataset.wm); }); }
-function wadiCtlShow(on){ if(on&&!wadiCtl){ wadiCtl=L.control({position:'bottomleft'}); wadiCtl.onAdd=()=>{ const d=L.DomUtil.create('div','leaflet-control'); L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); return d; }; wadiCtl.addTo(map); wadiCtlRender(); }
-  if(!on&&wadiCtl){ map.removeControl(wadiCtl); wadiCtl=null; } }
-function wadiDesc(ar){ const w=WADIS.find(x=>x.ar===ar||ar&&ar.startsWith(x.ar)); return w?w.d[LANG==='en'?1:0]:''; }
+const BASIN_AR={'Al-Lith':'الليث','Bisha':'بيشة','Fatimah':'فاطمة','Ghiran–Usfan':'غران–عسفان','Hali':'حلي','Khulais–Murwani':'خليص–مرواني',"Na'man–Uranah":'نعمان–عرنة','Qanuna':'قنونا','Rabigh':'رابغ','Ranyah':'رنية','Turabah':'تربة','Yalamlam':'يلملم','Yiba':'يبه'};
+let WADI_MODE='order';
+const wadiKey=document.createElement('div'); wadiKey.className='wadictl'; wadiKey.hidden=true;  // placed in the map legend by map-legend.js
+const wadiZ=()=>{ const z=map.getZoom(); return z<8?1:z<10?1.4:1.9; }; let wadiZk=wadiZ();
+function wadiNetStyle(ft){ const p=ft.properties; const col=WADI_MODE==='fsi'?(p.c?FSI_CC[p.c-1]:'#607d8b'):WNET_C[p.o]; return {color:col,weight:WNET_W[p.o]*wadiZk,opacity:.95}; }
+const wadiBasCol=()=>map.getContainer().dataset.basemap==='terrain'?'#333333':'#f1f5f9';
+function wadiRestyle(){ if(!wadiNet) return; if(wadiBasins) wadiBasins.setStyle({color:wadiBasCol()}); wadiNet.eachLayer(l=>{ if(wadiSel!==l.feature.properties.s) l.setStyle(wadiNetStyle(l.feature)); });
+  if(wadiDeco) wadiDeco.eachLayer(l=>l.setStyle({weight:WNET_W[l.feature.properties.o]*wadiZk+1.8})); }
+function setWadiMode(m){ WADI_MODE=m; wadiRestyle(); wadiCtlRender(); }
+function wadiCtlRender(){ const fsi=WADI_MODE==='fsi', line=(c,h)=>`<i style="background:${c};height:${h}px${c==='#4A1486'?';outline:1px solid #ffffffb0':''}"></i>`;
+  wadiKey.innerHTML=`<b>${t('شبكة التصريف (رتب سترالر)','Drainage network (Strahler order)')}</b><div class="wseg"><button type="button" data-wm="order" class="${fsi?'':'on'}">${t('حسب الرتبة','By order')}</button><button type="button" data-wm="fsi" class="${fsi?'on':''}">${t('حسب القابلية','By susceptibility')}</button></div>`+
+  (fsi?`<div class="wleg w2">${FSI_CL().map((n,i)=>`<span>${line(FSI_CC[i],5)}${n}</span>`).join('')}<span>${line('#607d8b',5)}${t('غير مصنف','Unclassified')}</span></div>`:`<div class="wleg">${[3,4,5,6,7,8].map(o=>`<span>${line(WNET_C[o],Math.max(2,Math.round(WNET_W[o]+1)))}${t('رتبة','Order')} ${o}</span>`).join('')}</div>`)+
+  `<div class="wleg"><span><i class="wbas"></i>${t('حدود الأحواض الرئيسية','Main basin limits')}</span></div><small>${t('اضغط على أي وادٍ لمعلوماته','Click any wadi for details')}</small>`;
+  wadiKey.querySelectorAll('[data-wm]').forEach(b=>b.onclick=ev=>{ ev.stopPropagation(); setWadiMode(b.dataset.wm); }); }
+function wadiCtlShow(on){ wadiKey.hidden=!on; if(on) wadiCtlRender(); }
 function wadiPopup(p){
-  const sys=(WNET.systems||{})[p.s]||{}; const name=LANG==='en'?(p.en||''):(p.ar||'');
-  const title=name||(p.bas?t('رافد غير مسمّى — حوض ','Unnamed reach — basin ')+p.bas:t('وادٍ غير مسمّى','Unnamed wadi'));
+  const b=p.bas?(LANG==='en'?p.bas:(BASIN_AR[p.bas]||p.bas)):'';
   const cl=p.c?`<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${FSI_CC[p.c-1]};margin-inline-end:4px"></span>${FSI_CL()[p.c-1]} <span class="num">(${p.f})</span>`:'—';
-  const d=name?wadiDesc(p.ar):'';
-  return `<div style="min-width:230px"><b style="font-size:14px">${title}</b>${d?`<div style="margin:3px 0 6px;color:#b9c7c9">${d}</div>`:''}
+  return `<div style="min-width:230px"><b style="font-size:14px">${b?t('حوض وادي ','Wadi ')+b+(LANG==='en'?' basin':''):t('وادٍ خارج الأحواض الرئيسية','Wadi outside the main basins')}</b>
   <table style="font-size:12px;border-collapse:collapse;width:100%">
-  <tr><td>${t('قابلية السيول على المجرى','Flood susceptibility along reach')}</td><td>${cl}</td></tr>
-  <tr><td>${t('طول هذا المقطع','This reach length')}</td><td class="num">${f(p.L)} ${t('كم','km')}</td></tr>
-  <tr><td>${t('مساحة الحوض المغذي','Upstream catchment')}</td><td class="num">${f(p.A)} ${t('كم²','km²')}</td></tr>
-  <tr><td>${t('متوسط الجريان (نموذج)','Mean discharge (modelled)')}</td><td class="num">${p.Q} ${t('م³/ث','m³/s')}</td></tr>
-  <tr><td>${t('رتبة الجريان','Discharge order')}</td><td class="num">${p.o} <small>(${t('5 أكبر ← 10 أصغر','5 largest → 10 smallest')})</small></td></tr>
-  <tr><td>${t('يصب في','Drains to')}</td><td>${p.sea?t('البحر الأحمر','Red Sea'):t('حوض داخلي','Interior basin')}</td></tr>
-  <tr><td>${t('شبكة هذا الوادي داخل المنطقة','This wadi system in the area')}</td><td class="num">${f(sys.n||0)} ${t('مقطع','reaches')} · ${f(sys.L||0)} ${t('كم','km')}</td></tr>
-  </table><small style="color:#7d9194">${t('المجرى: HydroSHEDS (Lehner & Grill 2013). الاسم: ','Channel: HydroSHEDS (Lehner & Grill 2013). Name: ')}${p.ns||t('غير متوفر','not available')}. ${t('القابلية: خريطة رصد المعتمدة AHP-GRA (متوسط الفئة على المقطع).','Susceptibility: retained RASD map AHP-GRA (mean class along the reach).')}</small></div>`;
+  <tr><td>${t('رتبة سترالر','Strahler order')}</td><td><span style="display:inline-block;width:16px;height:4px;vertical-align:middle;background:${WNET_C[p.o]};margin-inline-end:4px"></span><b class="num">${p.o}</b> <small>(${t('8 أكبر رتبة','8 is the highest')})</small></td></tr>
+  <tr><td>${t('طول هذا المجرى','Length of this stream')}</td><td class="num">${f(p.L,1)} ${t('كم','km')}</td></tr>
+  <tr><td>${t('مجموع أطوال هذه الرتبة','Total length of this order')}</td><td class="num">${f(WNET.length_km[p.o])} ${t('كم','km')}</td></tr>
+  <tr><td>${t('قابلية السيول على المجرى','Flood susceptibility along the stream')}</td><td>${cl}</td></tr>
+  </table><small style="color:#7d9194">${t('المجرى: شبكة التصريف في الدراسة (الشكل 7 في المشروع). القابلية: الخريطة المعتمدة AHP–GRA، متوسط الفئة على المجرى.','Channel: drainage network of the study (Figure 7 of the manuscript). Susceptibility: retained AHP–GRA map, mean class along the stream.')}</small></div>`;
 }
 function wadiHighlight(sid){
-  if(!wadiNet) return; wadiSel=sid;
-  wadiNet.eachLayer(l=>{ const on=sid!=null&&l.feature.properties.s===sid; l.setStyle(on?{color:'#00e5ff',weight:(WNET_W[l.feature.properties.o]||.8)+1.6,opacity:1}:wadiNetStyle(l.feature)); if(on) l.bringToFront(); });
+  if(!wadiNet) return; const old=wadiSel; wadiSel=sid;
+  wadiNet.eachLayer(l=>{ const s=l.feature.properties.s; if(s===sid&&sid!=null){ l.setStyle({color:'#00e5ff',weight:WNET_W[l.feature.properties.o]*wadiZk+2,opacity:1}); } else if(s===old) l.setStyle(wadiNetStyle(l.feature)); });
 }
+// wadis above the polygon layers, gauges and events above the wadis (one canvas, so every layer keeps its clicks)
+let wadiRaf=0; function wadiFront(){ if(wadiRaf) return; wadiRaf=requestAnimationFrame(()=>{ wadiRaf=0; if(wadiNet&&map.hasLayer(wadiNet)){ wadiDeco.bringToFront(); wadiNet.bringToFront(); wadiBasins&&wadiBasins.bringToFront(); }
+  [stLayer,flLayer].forEach(g=>{ if(map.hasLayer(g)) g.eachLayer(l=>{ if(l.bringToFront&&l._map&&l instanceof L.Path) l.bringToFront(); }); }); }); }
 async function loadWadiNet(){
   if(typeof rmwWeatherActive==='function'&&rmwWeatherActive())return;
   if(wadiNet||wadiNetBusy) return; wadiNetBusy=true;
-  try{ const r=await fetch('data/web/wadis.json'); if(!r.ok) throw new Error(r.status); WNET=await r.json();
-    wadiNet=L.geoJSON(WNET,{renderer:L.canvas({tolerance:6}),style:wadiNetStyle,
-      onEachFeature:(ft,l)=>{ l.bindPopup(()=>wadiPopup(ft.properties),{maxWidth:320,autoPanPadding:[30,40]});
-        l.on('click',()=>wadiHighlight(ft.properties.s)); l.on('popupclose',()=>wadiHighlight(null));
-        l.on('mouseover',()=>{ if(wadiSel!==ft.properties.s) l.setStyle({color:'#00e5ff'}); });
-        l.on('mouseout',()=>{ if(wadiSel!==ft.properties.s) l.setStyle(wadiNetStyle(ft)); }); }});
-    wadiNet.addTo(wadiLayer); wadiNet.bringToBack();
+  try{ const [d]=await Promise.all([fetch('data/web/drainage_strahler.json').then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); })]); const bas=d.basin_limits;
+    const cv=map.getRenderer(bnd); cv.options.tolerance=4; const net=L.featureGroup(), deco=L.featureGroup();
+    d.s.forEach((a,i)=>{ let y=a[4],x=a[5]; const ll=[[y/1e4,x/1e4]]; for(let k=6;k<a.length;k+=2){ y+=a[k]; x+=a[k+1]; ll.push([y/1e4,x/1e4]); }
+      const ft={type:'Feature',properties:{s:i,o:a[0],L:a[1],f:a[2],c:a[2]?Math.max(1,Math.min(5,Math.round(a[2]))):0,bas:d.basins[a[3]]}};
+      if(a[0]>=7){ const h=L.polyline(ll,{renderer:cv,color:'#fff',opacity:.75,weight:WNET_W[a[0]]*wadiZk+1.8,interactive:false}); h.feature=ft; deco.addLayer(h); }
+      const l=L.polyline(ll,Object.assign({renderer:cv},wadiNetStyle(ft))); l.feature=ft; net.addLayer(l);
+      l.bindPopup(()=>wadiPopup(ft.properties),{maxWidth:320,autoPanPadding:[30,40]});
+      l.on('click',()=>wadiHighlight(i)); l.on('popupclose',()=>wadiHighlight(null));
+      l.on('mouseover',()=>{ if(wadiSel!==i) l.setStyle({color:'#00e5ff'}); }); l.on('mouseout',()=>{ if(wadiSel!==i) l.setStyle(wadiNetStyle(ft)); }); });
+    WNET=d; wadiNet=net; wadiDeco=deco; deco.addTo(wadiLayer); net.addTo(wadiLayer);
+    if(bas){ wadiBasins=L.geoJSON(bas,{renderer:cv,interactive:false,style:()=>({color:wadiBasCol(),weight:1.3,opacity:.9,dashArray:'6 5',fill:false})}); wadiBasins.addTo(wadiLayer); }
+    map.on('layeradd',e=>{ if(e.layer instanceof L.Path&&(e.layer.feature?.properties?.s!=null)) return; wadiFront(); }); wadiFront();
+    document.querySelectorAll('#baseSeg button').forEach(b=>b.addEventListener('click',()=>setTimeout(wadiRestyle,0)));
+    map.on('zoomend',()=>{ const k=wadiZ(); if(k!==wadiZk){ wadiZk=k; wadiRestyle(); } });
     const wc=document.querySelector('#chips .chip[data-l="wadi"]'); wadiCtlShow(!!(wc&&wc.classList.contains('on')));
   }catch(e){ console.warn('wadi network', e); } finally{ wadiNetBusy=false; }
 }
@@ -3748,7 +3759,7 @@ const SRC=[
  [['توقعات الأمطار (ECMWF، GFS، ICON)','Rain forecasts (ECMWF, GFS, ICON)'],['Open-Meteo','Open-Meteo'],['شبكة 0.5° (عيّنات)','0.5° grid (sampled)'],['مباشر، 7 أيام','Live, 7 days'],'EPSG:4326','CC BY 4.0'],
  [['أرشيف التوقعات (عاصفة 7 ديسمبر 2025)','Historical forecasts (7 Dec 2025 storm)'],['Open-Meteo Historical Forecast','Open-Meteo Historical Forecast'],['شبكة 0.5°','0.5° grid'],'2025-12-06/09','EPSG:4326','CC BY 4.0'],
  [['رادار الأمطار','Rain radar'],['RainViewer (التغطية غير متحققة)','RainViewer (coverage not independently verified)'],['بلاطات حتى مستوى 7','Tiles up to zoom 7'],['آخر ساعتين','Last 2 h'],'Web Mercator (EPSG:3857)',['مجاني للاستخدام الشخصي والتعليمي مع ذكر المصدر','Free for personal/educational use with attribution']],
- [['الخرائط الأساسية','Base maps'],['Esri (World Imagery, Boundaries &amp; Places, Transportation)؛ OpenTopoMap','Esri (World Imagery, Boundaries &amp; Places, Transportation); OpenTopoMap'],'—','—','EPSG:3857',['شروط Esri؛ OpenTopoMap: CC BY-SA','Esri terms; OpenTopoMap: CC BY-SA']],
+ [['الخرائط الأساسية','Base maps'],['Esri (World Imagery, Boundaries &amp; Places, Transportation, Topographic)؛ تضاريس FABDEM','Esri (World Imagery, Boundaries &amp; Places, Transportation, Topographic); FABDEM relief'],'—','—','EPSG:3857',['شروط Esri؛ FABDEM: CC BY-NC-SA 4.0','Esri terms; FABDEM: CC BY-NC-SA 4.0']],
  [['السيول التاريخية','Past flood events'],['المركز الوطني للأرصاد، أخبار، سجلات المحطات','NCM, news, gauge records'],['نقاط','Points'],'1968–2025','EPSG:4326',['انظر مصدر كل حدث','See each event']]
 ];
 const tt=v=>Array.isArray(v)?(LANG==='en'?v[1]:v[0]):v;
@@ -4575,6 +4586,6 @@ E('mapExpand').onclick=()=>expand(!document.body.classList.contains('mapExpanded
 })();
 </script>
 <script>(function(){const tools=document.getElementById('mapTools'),stage=document.getElementById('stage'),side=document.getElementById('sideLayers'),toggle=document.getElementById('layerToggle');if(!tools||!stage||!side||!toggle)return;stage.appendChild(tools);if(window.L){L.DomEvent.disableClickPropagation(tools);L.DomEvent.disableScrollPropagation(tools)}side.onclick=()=>toggle.click();function localize(){side.textContent=document.documentElement.lang==='en'?'Layers':'الطبقات'}document.getElementById('langBtn')?.addEventListener('click',()=>setTimeout(localize,0));localize();})();</script>
-<script>(function(){const D={"source":"Pluie_province_Makkah_2014_2026.xlsx / Annuel","stations":["Jeddah KAIA","Makkah","Mina","Arafat","Taif"],"rows":[{"year":2014,"gsod":[48.5,87.3,1,16,156.8],"coverage":[99,98,7,7,95],"chirps":[46.3,74.7,93.5,113.9,160.1]},{"year":2015,"gsod":[23.1,92.7,65.8,120.3,193.6],"coverage":[98,95,7,76,96],"chirps":[39.9,65.9,76.5,96.6,127.5]},{"year":2016,"gsod":[6.1,46.8,12.2,100.7,188.7],"coverage":[99,96,6,99,96],"chirps":[30.3,59.5,74.3,103.2,124.4]},{"year":2017,"gsod":[7.4,28.9,null,81.3,120.9],"coverage":[99,97,0,99,97],"chirps":[29.3,56.4,76.1,99.2,146.4]},{"year":2018,"gsod":[92.7,7,0,262.7,340.5],"coverage":[98,58,5,98,96],"chirps":[79.7,112.5,125.9,140,201]},{"year":2019,"gsod":[7.5,0,null,203.6,147],"coverage":[99,0,0,99,96],"chirps":[42.5,61.6,77.9,90.4,120.2]},{"year":2020,"gsod":[74.5,null,null,90.8,107.3],"coverage":[98,0,0,96,96],"chirps":[42.1,64.9,82.5,101.1,137.4]},{"year":2021,"gsod":[131.2,null,0,104.8,217.6],"coverage":[99,0,7,97,95],"chirps":[42.3,66.9,82.9,111.7,122.2]},{"year":2022,"gsod":[161.2,null,28.9,45.2,128],"coverage":[98,0,47,58,96],"chirps":[95.5,109.4,119.8,143,140]},{"year":2023,"gsod":[103.7,null,72.1,0,291.9],"coverage":[98,0,97,7,95],"chirps":[79.9,111.6,128.9,159.1,195.6]},{"year":2024,"gsod":[15.9,null,125.4,0,220.7],"coverage":[95,0,93,7,93],"chirps":[37.7,115.1,136,170.7,163.6]},{"year":2025,"gsod":[66,null,54.1,0,23],"coverage":[64,0,64,8,60],"chirps":[95.7,138,153.1,171.2,133.8]},{"year":2026,"gsod":[null,null,null,null,null],"coverage":[0,0,0,0,0],"chirps":[16.3,27.7,42.5,60.6,109]}]}, coords=[[21.679564,39.156536],[21.4333333,39.7666666],[21.4166666,39.8666666],[21.3333333,39.9666666],[21.483418,40.544334]], names=['جدة – المطار','مكة','منى','عرفات','الطائف'];function table(i){return '<b>'+names[i]+' / '+D.stations[i]+'</b><div style="max-height:230px;overflow:auto"><table><thead><tr><th>Year</th><th>GSOD mm</th><th>Coverage %</th><th>CHIRPS mm</th></tr></thead><tbody>'+D.rows.map(r=>'<tr><td>'+r.year+'</td><td>'+(r.coverage[i]>0?r.gsod[i]??'—':'—')+'</td><td>'+r.coverage[i]+'</td><td>'+(r.chirps[i]??'—')+'</td></tr>').join('')+'</tbody></table></div><small>CHIRPS 2026: Jan–Oct; GSOD partial records, no 2026 observations. Point estimates, not basin averages.</small>'}const host=document.getElementById('modernTable');const sel=document.createElement('select'),out=document.createElement('div');names.forEach((n,i)=>sel.add(new Option(n,i)));host.append(sel,out);sel.onchange=()=>out.innerHTML=table(+sel.value);sel.onchange();const group=L.layerGroup(coords.map((p,i)=>L.circleMarker(p,{radius:6,color:'#5eead4',fillColor:'#0d807c',fillOpacity:.85,weight:2}).bindPopup(()=>table(i),{maxWidth:340})));const btn=document.createElement('button');btn.className='modern-chip';btn.textContent='GSOD · CHIRPS';btn.type='button';btn.setAttribute('aria-pressed','false');btn.onclick=()=>{const on=!map.hasLayer(group);if(on)group.addTo(map);else map.removeLayer(group);btn.setAttribute('aria-pressed',String(on))};document.getElementById('chips').append(btn);})();</script><script>(function(){let seq=0;const cache=new Map();map.on('popupclose',()=>{seq++});map.on('popupopen',async e=>{const host=e.popup.getElement()?.querySelector('[data-basin-live]');if(!host)return;const token=++seq;const p=e.popup.getLatLng();host.textContent=t('جاري جلب توقعات نقطة الحوض…','Loading basin point forecast…');const key=p.lat.toFixed(3)+','+p.lng.toFixed(3);try{let j=cache.get(key);if(!j||Date.now()-j.at>600000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lng+'&hourly=precipitation&forecast_days=4&timezone=GMT',{signal:c.signal});if(!res.ok)throw Error('HTTP '+res.status);j={at:Date.now(),data:await res.json()};cache.set(key,j)}finally{clearTimeout(timer)}}if(token!==seq)return;const h=j.data.hourly,start=Math.ceil(Date.now()/3600000)*3600000;const vals=[24,48,72].map(n=>{const v=h.time.map((x,i)=>[Date.parse(x+'Z'),h.precipitation[i]]).filter(x=>x[0]>=start&&x[0]<start+n*3600000);return v.length===n&&v.every(x=>Number.isFinite(x[1]))?v.reduce((a,x)=>a+x[1],0).toFixed(1):'—'});const advisory=vals.map((v,i)=>v==='—'?'':Number(v)>=30?(i+1)*24+'h ≥ 30 mm':Number(v)>=15?(i+1)*24+'h ≥ 15 mm':'').filter(Boolean);host.innerHTML='<hr><b>'+t('تنبيه بحثي تجريبي للهطول','Experimental rainfall advisory')+'</b><br>'+(advisory.length?advisory.join(' · '):vals.includes('—')?t('بيانات غير كافية','Insufficient data'):t('لا تجاوز للعتبات التجريبية في البيانات المتاحة','No experimental threshold exceedance in available data'))+'<br><small>'+t('عتبات افتراضية غير معايرة (15 و30 مم)، وليست تصنيف خطر سيول.','Uncalibrated illustrative thresholds (15 and 30 mm), not flood risk classification.')+'</small><hr><b>'+t('توقع الهطول عند نقطة الاختيار','Rain forecast at selected point')+'</b><br>'+vals.map((v,i)=>(i+1)*24+' h: '+v+' mm').join(' · ')+'<br><small>'+t('توقع نموذجي نقطي، وليس متوسط الحوض أو إنذار سيول.','Model point forecast, not a basin average or flood warning.')+'</small>'}catch(err){if(token===seq)host.textContent=t('التوقع غير متاح حاليًا','Forecast unavailable')}})})();</script><script>map.zoomControl.setPosition('topright'); const zoomBox=map.zoomControl.getContainer(); zoomBox.parentNode.prepend(zoomBox);</script><script src="weather-plus.js" defer></script></body>
+<script>(function(){const D={"source":"Pluie_province_Makkah_2014_2026.xlsx / Annuel","stations":["Jeddah KAIA","Makkah","Mina","Arafat","Taif"],"rows":[{"year":2014,"gsod":[48.5,87.3,1,16,156.8],"coverage":[99,98,7,7,95],"chirps":[46.3,74.7,93.5,113.9,160.1]},{"year":2015,"gsod":[23.1,92.7,65.8,120.3,193.6],"coverage":[98,95,7,76,96],"chirps":[39.9,65.9,76.5,96.6,127.5]},{"year":2016,"gsod":[6.1,46.8,12.2,100.7,188.7],"coverage":[99,96,6,99,96],"chirps":[30.3,59.5,74.3,103.2,124.4]},{"year":2017,"gsod":[7.4,28.9,null,81.3,120.9],"coverage":[99,97,0,99,97],"chirps":[29.3,56.4,76.1,99.2,146.4]},{"year":2018,"gsod":[92.7,7,0,262.7,340.5],"coverage":[98,58,5,98,96],"chirps":[79.7,112.5,125.9,140,201]},{"year":2019,"gsod":[7.5,0,null,203.6,147],"coverage":[99,0,0,99,96],"chirps":[42.5,61.6,77.9,90.4,120.2]},{"year":2020,"gsod":[74.5,null,null,90.8,107.3],"coverage":[98,0,0,96,96],"chirps":[42.1,64.9,82.5,101.1,137.4]},{"year":2021,"gsod":[131.2,null,0,104.8,217.6],"coverage":[99,0,7,97,95],"chirps":[42.3,66.9,82.9,111.7,122.2]},{"year":2022,"gsod":[161.2,null,28.9,45.2,128],"coverage":[98,0,47,58,96],"chirps":[95.5,109.4,119.8,143,140]},{"year":2023,"gsod":[103.7,null,72.1,0,291.9],"coverage":[98,0,97,7,95],"chirps":[79.9,111.6,128.9,159.1,195.6]},{"year":2024,"gsod":[15.9,null,125.4,0,220.7],"coverage":[95,0,93,7,93],"chirps":[37.7,115.1,136,170.7,163.6]},{"year":2025,"gsod":[66,null,54.1,0,23],"coverage":[64,0,64,8,60],"chirps":[95.7,138,153.1,171.2,133.8]},{"year":2026,"gsod":[null,null,null,null,null],"coverage":[0,0,0,0,0],"chirps":[16.3,27.7,42.5,60.6,109]}]}, coords=[[21.679564,39.156536],[21.4333333,39.7666666],[21.4166666,39.8666666],[21.3333333,39.9666666],[21.483418,40.544334]], names=['جدة – المطار','مكة','منى','عرفات','الطائف'];function table(i){return '<b>'+names[i]+' / '+D.stations[i]+'</b><div style="max-height:230px;overflow:auto"><table><thead><tr><th>Year</th><th>GSOD mm</th><th>Coverage %</th><th>CHIRPS mm</th></tr></thead><tbody>'+D.rows.map(r=>'<tr><td>'+r.year+'</td><td>'+(r.coverage[i]>0?r.gsod[i]??'—':'—')+'</td><td>'+r.coverage[i]+'</td><td>'+(r.chirps[i]??'—')+'</td></tr>').join('')+'</tbody></table></div><small>CHIRPS 2026: Jan–Oct; GSOD partial records, no 2026 observations. Point estimates, not basin averages.</small>'}const host=document.getElementById('modernTable');const sel=document.createElement('select'),out=document.createElement('div');names.forEach((n,i)=>sel.add(new Option(n,i)));host.append(sel,out);sel.onchange=()=>out.innerHTML=table(+sel.value);sel.onchange();const group=L.layerGroup(coords.map((p,i)=>L.circleMarker(p,{radius:6,color:'#5eead4',fillColor:'#0d807c',fillOpacity:.85,weight:2}).bindPopup(()=>table(i),{maxWidth:340})));const btn=document.createElement('button');btn.className='modern-chip';btn.textContent='GSOD · CHIRPS';btn.type='button';btn.setAttribute('aria-pressed','false');btn.onclick=()=>{const on=!map.hasLayer(group);if(on)group.addTo(map);else map.removeLayer(group);btn.setAttribute('aria-pressed',String(on))};document.getElementById('chips').append(btn);})();</script><script>(function(){let seq=0;const cache=new Map();map.on('popupclose',()=>{seq++});map.on('popupopen',async e=>{const host=e.popup.getElement()?.querySelector('[data-basin-live]');if(!host)return;const token=++seq;const p=e.popup.getLatLng();host.textContent=t('جاري جلب توقعات نقطة الحوض…','Loading basin point forecast…');const key=p.lat.toFixed(3)+','+p.lng.toFixed(3);try{let j=cache.get(key);if(!j||Date.now()-j.at>600000){const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000);try{const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lng+'&hourly=precipitation&forecast_days=4&timezone=GMT',{signal:c.signal});if(!res.ok)throw Error('HTTP '+res.status);j={at:Date.now(),data:await res.json()};cache.set(key,j)}finally{clearTimeout(timer)}}if(token!==seq)return;const h=j.data.hourly,start=Math.ceil(Date.now()/3600000)*3600000;const vals=[24,48,72].map(n=>{const v=h.time.map((x,i)=>[Date.parse(x+'Z'),h.precipitation[i]]).filter(x=>x[0]>=start&&x[0]<start+n*3600000);return v.length===n&&v.every(x=>Number.isFinite(x[1]))?v.reduce((a,x)=>a+x[1],0).toFixed(1):'—'});const advisory=vals.map((v,i)=>v==='—'?'':Number(v)>=30?(i+1)*24+'h ≥ 30 mm':Number(v)>=15?(i+1)*24+'h ≥ 15 mm':'').filter(Boolean);host.innerHTML='<hr><b>'+t('تنبيه بحثي تجريبي للهطول','Experimental rainfall advisory')+'</b><br>'+(advisory.length?advisory.join(' · '):vals.includes('—')?t('بيانات غير كافية','Insufficient data'):t('لا تجاوز للعتبات التجريبية في البيانات المتاحة','No experimental threshold exceedance in available data'))+'<br><small>'+t('عتبات افتراضية غير معايرة (15 و30 مم)، وليست تصنيف خطر سيول.','Uncalibrated illustrative thresholds (15 and 30 mm), not flood risk classification.')+'</small><hr><b>'+t('توقع الهطول عند نقطة الاختيار','Rain forecast at selected point')+'</b><br>'+vals.map((v,i)=>(i+1)*24+' h: '+v+' mm').join(' · ')+'<br><small>'+t('توقع نموذجي نقطي، وليس متوسط الحوض أو إنذار سيول.','Model point forecast, not a basin average or flood warning.')+'</small>'}catch(err){if(token===seq)host.textContent=t('التوقع غير متاح حاليًا','Forecast unavailable')}})})();</script><script>map.zoomControl.setPosition('topright'); const zoomBox=map.zoomControl.getContainer(); zoomBox.parentNode.prepend(zoomBox);</script><script src="weather-plus.js" defer></script><script src="map-legend.js" defer></script></body>
 </html>
 
