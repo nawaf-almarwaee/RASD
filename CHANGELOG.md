@@ -1,5 +1,8 @@
 # RASD changelog
 
+## 2026-12-31 — 3.3, one header everywhere
+- The header (title, university, supervisor, students, last weather update, tools) stays visible on every page while scrolling, and the Flood maps page now has the same one.
+
 ## 2026-12-31 — 3.2, whole-area geology, soils and elevation
 - Lithology and Soils buttons: now cover the whole study area (202,393 km²); before, they stopped at the limit of an older area. Outside it, the five lithology classes follow the units already classified (99.7% agreement inside).
 - Geology button (formerly Source geology): eight groups with their ages, colours of Figure 3; a click gives the unit and its period. 1,190 km² (0.6%) of Mesozoic and Cenozoic sedimentary rocks are shown as sedimentary, whereas the drawn Figure 3 has them in the metavolcanic group.
