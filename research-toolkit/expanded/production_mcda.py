@@ -9,7 +9,7 @@ import mcda12 as m
 
 METHODS={"AHP","FAHP","CRITIC","ENTROPY","HYBRID"}
 AGG={"WLC","WASPAS","TOPSIS","VIKOR","EDAS","GRA","PROMETHEE"}
-def validate_recipe(r):
+def validate_recipe(r, require_class_breaks=True):
     if r.get("status")!="APPROVED" or not str(r.get("approval_reference") or "").strip():
         raise ValueError("Explicit documented expert approval required")
     if tuple(r.get("factors",[]))!=m.FACTORS:raise ValueError("factor order")
@@ -30,8 +30,9 @@ def validate_recipe(r):
     for k in ["major_wadi_definition","hand_channel_threshold","density_window","spatial_block_definition"]:
         if r.get(k) is None:raise ValueError("missing "+k)
     for v in rr:
-        b=np.asarray(v.get("class_breaks"),float)
-        if b.shape!=(4,) or not np.isfinite(b).all() or not np.all(np.diff(b)>0):raise ValueError("four explicit classification breaks required per model")
+        if require_class_breaks or v.get("class_breaks") is not None:
+            b=np.asarray(v.get("class_breaks"),float)
+            if b.shape!=(4,) or not np.isfinite(b).all() or not np.all(np.diff(b)>0):raise ValueError("four explicit classification breaks required per model")
         p=v.get("parameters")
         if not isinstance(p,dict):raise ValueError("explicit parameter object required")
         a=v["aggregation"]
@@ -126,10 +127,10 @@ def stability_variants(weight):
             if v.sum()>0:cases.append((k+"_"+tag,m.positive_weights(v)))
     return cases
 
-def run(mask_file,manifest_file,recipe_file,out_dir):
+def run(mask_file,manifest_file,recipe_file,out_dir,score_only=False):
     from osgeo import gdal,osr
     gdal.UseExceptions()
-    recipe=json.loads(Path(recipe_file).read_text());validate_recipe(recipe)
+    recipe=json.loads(Path(recipe_file).read_text());validate_recipe(recipe,require_class_breaks=not score_only)
     manifest=json.loads(Path(manifest_file).read_text());mask=gdal.Open(str(mask_file));w,h=mask.RasterXSize,mask.RasterYSize;gt=mask.GetGeoTransform();srs=mask.GetSpatialRef()
     if srs.GetAuthorityCode(None)!="32637" or gt[1]!=30 or gt[5]!=-30 or gt[2] or gt[4]:raise ValueError("require north-up EPSG:32637 30 m mask")
     bands=[];coverage={k:0 for k in m.FACTORS};unknown={k:0 for k in m.FACTORS};datasets=[]
@@ -163,6 +164,16 @@ def run(mask_file,manifest_file,recipe_file,out_dir):
     def raster(name,typ,nodata):
         ds=gdal.GetDriverByName("GTiff").Create(str(out/(name+".tif")),w,h,1,typ,options=["TILED=YES","COMPRESS=DEFLATE","BIGTIFF=IF_SAFER"])
         ds.SetGeoTransform(gt);ds.SetSpatialRef(srs);ds.GetRasterBand(1).SetNoDataValue(nodata);return ds
+    if score_only:
+        scores=[raster("score_"+str(v.v["id"]),gdal.GDT_Float32,-9999) for v in models]
+        for y,inside,arr,ok,_ in chunks():
+            x=arr[ok].astype(float)
+            for model,d in zip(models,scores):
+                a=np.full(inside.shape,-9999,np.float32);a[ok]=model.score(x);d.GetRasterBand(1).WriteArray(a,0,y)
+        for d in scores:d.FlushCache()
+        report={"status":"unclassified candidate scores only; class breaks and independent validation pending","study_cells":total,"complete_cells":st.n,"rated_coverage":coverage,"unknown_codes":unknown,"vif":st.vif,"AHP_CR":st.cr,"FAHP_modal_CR":st.fuzzy_cr,"weights":{k:v.tolist() for k,v in st.weights.items()},"recipe_sha256":hashlib.sha256(Path(recipe_file).read_bytes()).hexdigest(),"manifest_sha256":hashlib.sha256(Path(manifest_file).read_bytes()).hexdigest(),"models":[{"recipe":v.v} for v in models]}
+        (out/"audit.json").write_text(json.dumps(report,indent=2,allow_nan=False))
+        return report
     files=[(raster("score_"+str(v.v["id"]),gdal.GDT_Float32,-9999),raster("class_"+str(v.v["id"]),gdal.GDT_Byte,0)) for v in models]
     vote=raster("agreement_mode",gdal.GDT_Byte,255);agree=raster("agreement_fraction",gdal.GDT_Float32,-9999)
     counts=np.zeros((11,5),np.int64)
@@ -193,4 +204,5 @@ def run(mask_file,manifest_file,recipe_file,out_dir):
 if __name__=="__main__":
     a=argparse.ArgumentParser()
     for k in ["mask","manifest","recipe","out"]:a.add_argument("--"+k,required=True)
-    v=a.parse_args();run(v.mask,v.manifest,v.recipe,v.out)
+    a.add_argument("--score-only",action="store_true",help="produce unclassified candidate scores before class-break review")
+    v=a.parse_args();run(v.mask,v.manifest,v.recipe,v.out,v.score_only)
