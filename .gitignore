@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 research-toolkit/outputs/
 *.xlsx
+!data/downloads/RASD_tables_and_calculations.xlsx
 research-toolkit/data/geology/*
 !research-toolkit/data/geology/Geological_Map.zip
 research-toolkit/data/lithology_SGS.*
