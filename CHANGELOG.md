@@ -5,6 +5,7 @@
 - Geology button (formerly Source geology): eight groups with their ages, colours of Figure 3; a click gives the unit and its period. 1,190 km² (0.6%) of Mesozoic and Cenozoic sedimentary rocks are shown as sedimentary, whereas the drawn Figure 3 has them in the metavolcanic group.
 - Elevation button: shows the FABDEM relief with its scale; the elevation of a point can be read again inside the study area.
 - Study area button: centred between the rain banner and the timeline. New Zoom to layer button.
+- Flood maps page, Maps tab: everything fits on one screen without page scroll; the study area stays centred, with a button to centre it again.
 
 ## 2026-12-31 — 3.1, classified drainage network, map legend and relief
 - Main map: the HydroSHEDS network is replaced by the drainage network of the study (Figure 7 of the manuscript): Strahler orders 3 to 8, 3,405 streams, 47,048 km, with the limits of the 13 main basins. A click gives the order, the length, the basin and the mean AHP-GRA class.
