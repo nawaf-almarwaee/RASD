@@ -1,0 +1,1699 @@
+{
+ "version": "3.0",
+ "date": "2026-12-30",
+ "status": "Research result. Not an operational flood warning.",
+ "study_area": {
+  "area_km2": 202393,
+  "crs": "EPSG:32637",
+  "resolution_m": 30,
+  "source": "Study_Area_Corrected.shp (80 polygons), received 29 Dec 2026"
+ },
+ "retained_model": "AHP-GRA",
+ "ahp": {
+  "CR": 0.009,
+  "lambda_max": 10.12,
+  "RI": 1.49,
+  "n": 10,
+  "weights_pct": {
+   "elevation": 13.4,
+   "hand": 5.7,
+   "slope": 16.1,
+   "dist_wadi": 7.4,
+   "dist_large_wadi": 7.4,
+   "drainage_density": 8.9,
+   "rainfall": 11.9,
+   "twi": 10.9,
+   "land_cover": 6.8,
+   "soil": 5.3,
+   "lithology": 4.0,
+   "curvature": 2.0
+  },
+  "ratings": [
+   {
+    "Factor": "Elevation (m)",
+    "Weight (%)": 13.4,
+    "Score 1": "> 1,235",
+    "Score 2": "1,011–1,235",
+    "Score 3": "926–1,011",
+    "Score 4": "411–926",
+    "Score 5": "< 411"
+   },
+   {
+    "Factor": "HAND (m)",
+    "Weight (%)": 5.7,
+    "Score 1": "> 54",
+    "Score 2": "9.1–54",
+    "Score 3": "2.9–9.1",
+    "Score 4": "0.4–2.9",
+    "Score 5": "< 0.4"
+   },
+   {
+    "Factor": "Slope (°)",
+    "Weight (%)": 16.1,
+    "Score 1": "> 16.8",
+    "Score 2": "1.8–16.8",
+    "Score 3": "0.46–1.8",
+    "Score 4": "0.17–0.46",
+    "Score 5": "< 0.17"
+   },
+   {
+    "Factor": "Distance to wadis (km)",
+    "Weight (%)": 7.4,
+    "Score 1": "> 2.42",
+    "Score 2": "1.35–2.42",
+    "Score 3": "0.71–1.35",
+    "Score 4": "0.21–0.71",
+    "Score 5": "< 0.21"
+   },
+   {
+    "Factor": "Distance to large wadis (km)",
+    "Weight (%)": 7.4,
+    "Score 1": "> 7.97",
+    "Score 2": "4.41–7.97",
+    "Score 3": "2.28–4.41",
+    "Score 4": "0.64–2.28",
+    "Score 5": "< 0.64"
+   },
+   {
+    "Factor": "Drainage density (km/km²)",
+    "Weight (%)": 8.9,
+    "Score 1": "< 0.59",
+    "Score 2": "0.59–0.78",
+    "Score 3": "0.78–0.93",
+    "Score 4": "0.93–1.14",
+    "Score 5": "> 1.14"
+   },
+   {
+    "Factor": "Rainfall (mm/yr)",
+    "Weight (%)": 11.9,
+    "Score 1": "< 75",
+    "Score 2": "75–105",
+    "Score 3": "105–141",
+    "Score 4": "141–188",
+    "Score 5": "> 188"
+   },
+   {
+    "Factor": "TWI",
+    "Weight (%)": 10.9,
+    "Score 1": "< 5.4",
+    "Score 2": "5.4–8.0",
+    "Score 3": "8.0–9.7",
+    "Score 4": "9.7–12.1",
+    "Score 5": "> 12.1"
+   },
+   {
+    "Factor": "Land cover",
+    "Weight (%)": 6.8,
+    "Score 1": "Trees",
+    "Score 2": "Shrub, grass",
+    "Score 3": "Cropland, mangrove",
+    "Score 4": "Bare ground",
+    "Score 5": "Built-up, water, wetland"
+   },
+   {
+    "Factor": "Soil",
+    "Weight (%)": 5.3,
+    "Score 1": "Lithosols",
+    "Score 2": "Regosols",
+    "Score 3": "Yermosols",
+    "Score 4": "Fluvisols",
+    "Score 5": "Solonchaks"
+   },
+   {
+    "Factor": "Lithology",
+    "Weight (%)": 4.0,
+    "Score 1": "Plutonic, gneiss, metamorphic",
+    "Score 2": "Basalt, Cenozoic sediments",
+    "Score 3": "Coral limestone",
+    "Score 4": "Alluvium, coarse deposits",
+    "Score 5": "Sabkhah, saline flats"
+   },
+   {
+    "Factor": "Curvature",
+    "Weight (%)": 2.0,
+    "Score 1": "> 0.5",
+    "Score 2": "0.05 to 0.5",
+    "Score 3": "−0.05 to 0.05",
+    "Score 4": "−0.5 to −0.05",
+    "Score 5": "< −0.5"
+   }
+  ],
+  "pairwise": [
+   {
+    "": "Elevation",
+    "Elev": 1.0,
+    "Slope": 1.0,
+    "Dist": 1.0,
+    "Dens": 2.0,
+    "Rain": 2.0,
+    "TWI": 2.0,
+    "Cover": 3.0,
+    "Soil": 4.0,
+    "Lith": 5.0,
+    "Curv": 9.0
+   },
+   {
+    "": "Slope",
+    "Elev": 1.0,
+    "Slope": 1.0,
+    "Dist": 1.0,
+    "Dens": 2.0,
+    "Rain": 1.0,
+    "TWI": 2.0,
+    "Cover": 2.0,
+    "Soil": 3.0,
+    "Lith": 4.0,
+    "Curv": 8.0
+   },
+   {
+    "": "Distance to wadis",
+    "Elev": 1.0,
+    "Slope": 1.0,
+    "Dist": 1.0,
+    "Dens": 2.0,
+    "Rain": 1.0,
+    "TWI": 1.0,
+    "Cover": 2.0,
+    "Soil": 3.0,
+    "Lith": 4.0,
+    "Curv": 7.0
+   },
+   {
+    "": "Drainage density",
+    "Elev": "1/2",
+    "Slope": "1/2",
+    "Dist": "1/2",
+    "Dens": 1.0,
+    "Rain": 1.0,
+    "TWI": 1.0,
+    "Cover": 1.0,
+    "Soil": 2.0,
+    "Lith": 2.0,
+    "Curv": 4.0
+   },
+   {
+    "": "Rainfall",
+    "Elev": "1/2",
+    "Slope": 1.0,
+    "Dist": 1.0,
+    "Dens": 1.0,
+    "Rain": 1.0,
+    "TWI": 1.0,
+    "Cover": 2.0,
+    "Soil": 2.0,
+    "Lith": 3.0,
+    "Curv": 6.0
+   },
+   {
+    "": "TWI",
+    "Elev": "1/2",
+    "Slope": "1/2",
+    "Dist": 1.0,
+    "Dens": 1.0,
+    "Rain": 1.0,
+    "TWI": 1.0,
+    "Cover": 2.0,
+    "Soil": 2.0,
+    "Lith": 3.0,
+    "Curv": 5.0
+   },
+   {
+    "": "Land cover",
+    "Elev": "1/3",
+    "Slope": "1/2",
+    "Dist": "1/2",
+    "Dens": 1.0,
+    "Rain": "1/2",
+    "TWI": "1/2",
+    "Cover": 1.0,
+    "Soil": 1.0,
+    "Lith": 2.0,
+    "Curv": 3.0
+   },
+   {
+    "": "Soil",
+    "Elev": "1/4",
+    "Slope": "1/3",
+    "Dist": "1/3",
+    "Dens": "1/2",
+    "Rain": "1/2",
+    "TWI": "1/2",
+    "Cover": 1.0,
+    "Soil": 1.0,
+    "Lith": 1.0,
+    "Curv": 3.0
+   },
+   {
+    "": "Lithology",
+    "Elev": "1/5",
+    "Slope": "1/4",
+    "Dist": "1/4",
+    "Dens": "1/2",
+    "Rain": "1/3",
+    "TWI": "1/3",
+    "Cover": "1/2",
+    "Soil": 1.0,
+    "Lith": 1.0,
+    "Curv": 2.0
+   },
+   {
+    "": "Curvature",
+    "Elev": "1/9",
+    "Slope": "1/8",
+    "Dist": "1/7",
+    "Dens": "1/4",
+    "Rain": "1/6",
+    "TWI": "1/5",
+    "Cover": "1/3",
+    "Soil": "1/3",
+    "Lith": "1/2",
+    "Curv": 1.0
+   }
+  ]
+ },
+ "classes_AHP_GRA": [
+  {
+   "Class": "Very low",
+   "Study area (km²)": 37977.0,
+   "Study area (%)": 18.7,
+   "Makkah Province only (%)": 14.2
+  },
+  {
+   "Class": "Low",
+   "Study area (km²)": 55675.0,
+   "Study area (%)": 27.5,
+   "Makkah Province only (%)": 25.0
+  },
+  {
+   "Class": "Moderate",
+   "Study area (km²)": 48044.0,
+   "Study area (%)": 23.7,
+   "Makkah Province only (%)": 24.6
+  },
+  {
+   "Class": "High",
+   "Study area (km²)": 38483.0,
+   "Study area (%)": 19.0,
+   "Makkah Province only (%)": 22.4
+  },
+  {
+   "Class": "Very high",
+   "Study area (km²)": 22417.0,
+   "Study area (%)": 11.1,
+   "Makkah Province only (%)": 13.8
+  }
+ ],
+ "classes_all_models_pct": [
+  {
+   "Model": "AHP–WLC",
+   "Very low": 14.8,
+   "Low": 24.4,
+   "Moderate": 25.1,
+   "High": 21.0,
+   "Very high": 14.8,
+   "High + very high": 35.7
+  },
+  {
+   "Model": "Fuzzy AHP–WLC",
+   "Very low": 13.0,
+   "Low": 23.0,
+   "Moderate": 25.0,
+   "High": 21.8,
+   "Very high": 17.2,
+   "High + very high": 39.0
+  },
+  {
+   "Model": "CRITIC–WLC",
+   "Very low": 12.3,
+   "Low": 23.9,
+   "Moderate": 26.1,
+   "High": 21.3,
+   "Very high": 16.4,
+   "High + very high": 37.7
+  },
+  {
+   "Model": "Entropy–WLC",
+   "Very low": 17.6,
+   "Low": 26.7,
+   "Moderate": 23.0,
+   "High": 17.6,
+   "Very high": 15.1,
+   "High + very high": 32.7
+  },
+  {
+   "Model": "AHP–CRITIC–WLC",
+   "Very low": 16.1,
+   "Low": 25.3,
+   "Moderate": 24.7,
+   "High": 20.1,
+   "Very high": 13.8,
+   "High + very high": 33.9
+  },
+  {
+   "Model": "AHP–WASPAS",
+   "Very low": 13.8,
+   "Low": 22.6,
+   "Moderate": 24.2,
+   "High": 21.3,
+   "Very high": 18.1,
+   "High + very high": 39.4
+  },
+  {
+   "Model": "AHP–TOPSIS",
+   "Very low": 10.1,
+   "Low": 26.1,
+   "Moderate": 25.6,
+   "High": 22.6,
+   "Very high": 15.7,
+   "High + very high": 38.2
+  },
+  {
+   "Model": "AHP–VIKOR",
+   "Very low": 13.1,
+   "Low": 20.9,
+   "Moderate": 22.1,
+   "High": 27.6,
+   "Very high": 16.3,
+   "High + very high": 43.8
+  },
+  {
+   "Model": "AHP–EDAS",
+   "Very low": 13.4,
+   "Low": 24.0,
+   "Moderate": 25.1,
+   "High": 21.3,
+   "Very high": 16.1,
+   "High + very high": 37.4
+  },
+  {
+   "Model": "AHP–GRA",
+   "Very low": 18.7,
+   "Low": 27.5,
+   "Moderate": 23.7,
+   "High": 19.0,
+   "Very high": 11.1,
+   "High + very high": 30.1
+  },
+  {
+   "Model": "AHP–PROMETHEE",
+   "Very low": 13.1,
+   "Low": 23.2,
+   "Moderate": 24.4,
+   "High": 21.7,
+   "Very high": 17.7,
+   "High + very high": 39.3
+  }
+ ],
+ "high_very_high": {
+  "study_area_pct": 30.1,
+  "study_area_km2": 60900,
+  "makkah_province_pct": 36.2
+ },
+ "agreement": {
+  "all_eleven_pct": 24.0,
+  "all_eleven_km2": 48700,
+  "none_pct": 48.6,
+  "depends_pct": 27.4
+ },
+ "weights_all_methods_pct": {
+  "AHP": {
+   "elevation": 13.37,
+   "hand": 5.73,
+   "slope": 16.14,
+   "dist_wadi": 7.44,
+   "dist_large_wadi": 7.44,
+   "drainage_density": 8.92,
+   "rainfall": 11.95,
+   "twi": 10.93,
+   "land_cover": 6.77,
+   "soil": 5.26,
+   "lithology": 3.99,
+   "curvature": 2.05
+  },
+  "Fuzzy AHP": {
+   "elevation": 12.65,
+   "hand": 5.42,
+   "slope": 15.73,
+   "dist_wadi": 7.38,
+   "dist_large_wadi": 7.38,
+   "drainage_density": 9.41,
+   "rainfall": 12.16,
+   "twi": 11.19,
+   "land_cover": 7.2,
+   "soil": 5.51,
+   "lithology": 4.02,
+   "curvature": 1.94
+  },
+  "CRITIC": {
+   "elevation": 11.31,
+   "hand": 7.7,
+   "slope": 7.21,
+   "dist_wadi": 8.53,
+   "dist_large_wadi": 8.53,
+   "drainage_density": 8.46,
+   "rainfall": 11.37,
+   "twi": 7.56,
+   "land_cover": 3.87,
+   "soil": 8.01,
+   "lithology": 9.3,
+   "curvature": 8.13
+  },
+  "Entropy": {
+   "elevation": 10.8,
+   "hand": 7.26,
+   "slope": 7.05,
+   "dist_wadi": 7.05,
+   "dist_large_wadi": 7.08,
+   "drainage_density": 7.07,
+   "rainfall": 8.74,
+   "twi": 7.03,
+   "land_cover": 0.76,
+   "soil": 15.53,
+   "lithology": 17.2,
+   "curvature": 4.42
+  },
+  "AHP-CRITIC": {
+   "elevation": 17.7,
+   "hand": 5.16,
+   "slope": 13.61,
+   "dist_wadi": 7.43,
+   "dist_large_wadi": 7.42,
+   "drainage_density": 8.83,
+   "rainfall": 15.89,
+   "twi": 9.67,
+   "land_cover": 3.07,
+   "soil": 4.93,
+   "lithology": 4.35,
+   "curvature": 1.95
+  }
+ },
+ "class_limits": {
+  "AHP-WLC": [
+   2.2485,
+   2.6896,
+   3.1149,
+   3.5571
+  ],
+  "FAHP-WLC": [
+   2.2129,
+   2.6378,
+   3.0503,
+   3.4969
+  ],
+  "CRITIC-WLC": [
+   2.1353,
+   2.5511,
+   2.9553,
+   3.3988
+  ],
+  "Entropy-WLC": [
+   1.9915,
+   2.431,
+   2.8937,
+   3.4144
+  ],
+  "AHP-CRITIC-WLC": [
+   2.2395,
+   2.6695,
+   3.0764,
+   3.4949
+  ],
+  "AHP-WASPAS": [
+   0.4193,
+   0.5028,
+   0.585,
+   0.675
+  ],
+  "AHP-TOPSIS": [
+   0.3235,
+   0.415,
+   0.4968,
+   0.5806
+  ],
+  "AHP-VIKOR": [
+   0.2343,
+   0.3596,
+   0.4862,
+   0.6075
+  ],
+  "AHP-EDAS": [
+   0.3017,
+   0.43,
+   0.5576,
+   0.6948
+  ],
+  "AHP-GRA": [
+   0.4606,
+   0.5186,
+   0.5807,
+   0.6544
+  ],
+  "AHP-PROMETHEE": [
+   0.6739,
+   0.886,
+   1.0837,
+   1.2911
+  ]
+ },
+ "hazard": {
+  "definition": "HI = sqrt(S*R); S = AHP-GRA grade rescaled 1-5 (1st-99th percentile), R = 100-year runoff depth averaged upstream (SCS-CN) rescaled 1-5",
+  "S_limits": [
+   0.3918,
+   0.7443
+  ],
+  "R_limits_mm": [
+   43.3,
+   104.8
+  ],
+  "class_limits": [
+   2.1,
+   2.56,
+   3.01,
+   3.52
+  ],
+  "area_km2": [
+   26944,
+   52602,
+   59777,
+   43765,
+   19477
+  ],
+  "status": "Relative index for a 100-year daily rainfall; not a water depth"
+ },
+ "risk": {
+  "definition": "hazard class (1-5) x exposure class (2 cropland; 3, 4, 5 built-up land by local density, Esri 2025); vulnerability uniform",
+  "matrix": [
+   [
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   [
+    1,
+    1,
+    2,
+    2,
+    3
+   ],
+   [
+    1,
+    2,
+    3,
+    3,
+    4
+   ],
+   [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   [
+    2,
+    3,
+    4,
+    5,
+    5
+   ]
+  ],
+  "area_km2": [
+   477,
+   1326,
+   1592,
+   1826,
+   3016
+  ],
+  "assets_km2": 8238
+ },
+ "landscapes_high_very_high_pct": {
+  "coastal_plain": 78,
+  "foothills": 35,
+  "above_1000m": 12
+ },
+ "auc": [
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "AHP-WLC",
+   "auc": 0.81,
+   "lo": 0.78,
+   "hi": 0.85,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "FAHP-WLC",
+   "auc": 0.82,
+   "lo": 0.78,
+   "hi": 0.85,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "CRITIC-WLC",
+   "auc": 0.82,
+   "lo": 0.79,
+   "hi": 0.85,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "Entropy-WLC",
+   "auc": 0.83,
+   "lo": 0.8,
+   "hi": 0.86,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "AHP-CRITIC-WLC",
+   "auc": 0.82,
+   "lo": 0.78,
+   "hi": 0.85,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "AHP-WASPAS",
+   "auc": 0.82,
+   "lo": 0.79,
+   "hi": 0.85,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "AHP-TOPSIS",
+   "auc": 0.81,
+   "lo": 0.78,
+   "hi": 0.84,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "AHP-VIKOR",
+   "auc": 0.8,
+   "lo": 0.76,
+   "hi": 0.83,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "AHP-EDAS",
+   "auc": 0.82,
+   "lo": 0.79,
+   "hi": 0.85,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "AHP-GRA",
+   "auc": 0.8,
+   "lo": 0.77,
+   "hi": 0.83,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "AHP-PROMETHEE",
+   "auc": 0.81,
+   "lo": 0.78,
+   "hi": 0.84,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "Initial AHP",
+   "auc": 0.72,
+   "lo": 0.68,
+   "hi": 0.76,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "AHP-WLC",
+   "auc": 0.61,
+   "lo": 0.55,
+   "hi": 0.65,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "FAHP-WLC",
+   "auc": 0.6,
+   "lo": 0.55,
+   "hi": 0.65,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "CRITIC-WLC",
+   "auc": 0.61,
+   "lo": 0.55,
+   "hi": 0.65,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "Entropy-WLC",
+   "auc": 0.59,
+   "lo": 0.54,
+   "hi": 0.64,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "AHP-CRITIC-WLC",
+   "auc": 0.6,
+   "lo": 0.55,
+   "hi": 0.65,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "AHP-WASPAS",
+   "auc": 0.59,
+   "lo": 0.54,
+   "hi": 0.64,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "AHP-TOPSIS",
+   "auc": 0.58,
+   "lo": 0.53,
+   "hi": 0.62,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "AHP-VIKOR",
+   "auc": 0.56,
+   "lo": 0.52,
+   "hi": 0.61,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "AHP-EDAS",
+   "auc": 0.6,
+   "lo": 0.55,
+   "hi": 0.64,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "AHP-GRA",
+   "auc": 0.63,
+   "lo": 0.58,
+   "hi": 0.68,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "AHP-PROMETHEE",
+   "auc": 0.6,
+   "lo": 0.54,
+   "hi": 0.64,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "Initial AHP",
+   "auc": 0.61,
+   "lo": 0.55,
+   "hi": 0.66,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "AHP-WLC",
+   "auc": 0.91,
+   "lo": 0.8,
+   "hi": 0.96,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "FAHP-WLC",
+   "auc": 0.91,
+   "lo": 0.8,
+   "hi": 0.96,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "CRITIC-WLC",
+   "auc": 0.91,
+   "lo": 0.8,
+   "hi": 0.97,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "Entropy-WLC",
+   "auc": 0.9,
+   "lo": 0.76,
+   "hi": 0.97,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "AHP-CRITIC-WLC",
+   "auc": 0.91,
+   "lo": 0.81,
+   "hi": 0.96,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "AHP-WASPAS",
+   "auc": 0.9,
+   "lo": 0.78,
+   "hi": 0.95,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "AHP-TOPSIS",
+   "auc": 0.88,
+   "lo": 0.77,
+   "hi": 0.94,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "AHP-VIKOR",
+   "auc": 0.81,
+   "lo": 0.71,
+   "hi": 0.87,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "AHP-EDAS",
+   "auc": 0.91,
+   "lo": 0.79,
+   "hi": 0.96,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "AHP-GRA",
+   "auc": 0.93,
+   "lo": 0.85,
+   "hi": 0.97,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "AHP-PROMETHEE",
+   "auc": 0.9,
+   "lo": 0.79,
+   "hi": 0.95,
+   "n": 352
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "Initial AHP",
+   "auc": 0.87,
+   "lo": 0.79,
+   "hi": 0.91,
+   "n": 352
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "AHP-WLC",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.75,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "FAHP-WLC",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.75,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "CRITIC-WLC",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.75,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "Entropy-WLC",
+   "auc": 0.72,
+   "lo": 0.67,
+   "hi": 0.76,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "AHP-CRITIC-WLC",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.75,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "AHP-WASPAS",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.75,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "AHP-TOPSIS",
+   "auc": 0.72,
+   "lo": 0.67,
+   "hi": 0.76,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "AHP-VIKOR",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.75,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "AHP-EDAS",
+   "auc": 0.72,
+   "lo": 0.67,
+   "hi": 0.76,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "AHP-GRA",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.75,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "AHP-PROMETHEE",
+   "auc": 0.7,
+   "lo": 0.66,
+   "hi": 0.74,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "Initial AHP",
+   "auc": 0.65,
+   "lo": 0.61,
+   "hi": 0.68,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "AHP-WLC",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.74,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "FAHP-WLC",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.74,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "CRITIC-WLC",
+   "auc": 0.71,
+   "lo": 0.68,
+   "hi": 0.75,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "Entropy-WLC",
+   "auc": 0.72,
+   "lo": 0.68,
+   "hi": 0.75,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "AHP-CRITIC-WLC",
+   "auc": 0.71,
+   "lo": 0.68,
+   "hi": 0.74,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "AHP-WASPAS",
+   "auc": 0.71,
+   "lo": 0.67,
+   "hi": 0.74,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "AHP-TOPSIS",
+   "auc": 0.71,
+   "lo": 0.68,
+   "hi": 0.74,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "AHP-VIKOR",
+   "auc": 0.71,
+   "lo": 0.68,
+   "hi": 0.74,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "AHP-EDAS",
+   "auc": 0.71,
+   "lo": 0.68,
+   "hi": 0.74,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "AHP-GRA",
+   "auc": 0.71,
+   "lo": 0.68,
+   "hi": 0.74,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "AHP-PROMETHEE",
+   "auc": 0.7,
+   "lo": 0.67,
+   "hi": 0.73,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "Initial AHP",
+   "auc": 0.66,
+   "lo": 0.62,
+   "hi": 0.7,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "AHP-WLC",
+   "auc": 0.81,
+   "lo": 0.74,
+   "hi": 0.86,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "FAHP-WLC",
+   "auc": 0.8,
+   "lo": 0.74,
+   "hi": 0.86,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "CRITIC-WLC",
+   "auc": 0.8,
+   "lo": 0.74,
+   "hi": 0.85,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "Entropy-WLC",
+   "auc": 0.81,
+   "lo": 0.75,
+   "hi": 0.86,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "AHP-CRITIC-WLC",
+   "auc": 0.8,
+   "lo": 0.74,
+   "hi": 0.86,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "AHP-WASPAS",
+   "auc": 0.8,
+   "lo": 0.73,
+   "hi": 0.86,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "AHP-TOPSIS",
+   "auc": 0.82,
+   "lo": 0.75,
+   "hi": 0.87,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "AHP-VIKOR",
+   "auc": 0.81,
+   "lo": 0.74,
+   "hi": 0.86,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "AHP-EDAS",
+   "auc": 0.81,
+   "lo": 0.75,
+   "hi": 0.86,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "AHP-GRA",
+   "auc": 0.82,
+   "lo": 0.76,
+   "hi": 0.87,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "AHP-PROMETHEE",
+   "auc": 0.8,
+   "lo": 0.73,
+   "hi": 0.85,
+   "n": 660
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "Initial AHP",
+   "auc": 0.7,
+   "lo": 0.64,
+   "hi": 0.76,
+   "n": 660
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "AHP-WLC",
+   "auc": 0.56,
+   "lo": 0.49,
+   "hi": 0.64,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "FAHP-WLC",
+   "auc": 0.56,
+   "lo": 0.49,
+   "hi": 0.64,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "CRITIC-WLC",
+   "auc": 0.55,
+   "lo": 0.48,
+   "hi": 0.62,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "Entropy-WLC",
+   "auc": 0.55,
+   "lo": 0.49,
+   "hi": 0.62,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "AHP-CRITIC-WLC",
+   "auc": 0.56,
+   "lo": 0.49,
+   "hi": 0.64,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "AHP-WASPAS",
+   "auc": 0.57,
+   "lo": 0.5,
+   "hi": 0.64,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "AHP-TOPSIS",
+   "auc": 0.58,
+   "lo": 0.52,
+   "hi": 0.65,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "AHP-VIKOR",
+   "auc": 0.62,
+   "lo": 0.55,
+   "hi": 0.68,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "AHP-EDAS",
+   "auc": 0.57,
+   "lo": 0.5,
+   "hi": 0.64,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "AHP-GRA",
+   "auc": 0.56,
+   "lo": 0.47,
+   "hi": 0.64,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "AHP-PROMETHEE",
+   "auc": 0.58,
+   "lo": 0.5,
+   "hi": 0.65,
+   "n": 1053
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "Initial AHP",
+   "auc": 0.58,
+   "lo": 0.52,
+   "hi": 0.65,
+   "n": 1053
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "all",
+   "model": "Random forest",
+   "auc": 0.84,
+   "lo": 0.81,
+   "hi": 0.87,
+   "n": 4799
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "strict",
+   "model": "Random forest",
+   "auc": 0.73,
+   "lo": 0.7,
+   "hi": 0.77,
+   "n": 1079
+  },
+  {
+   "zone": "Al-Lith 2018",
+   "points": "confirmed",
+   "model": "Random forest",
+   "auc": 0.95,
+   "lo": 0.9,
+   "hi": 0.98,
+   "n": 352
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "all",
+   "model": "Random forest",
+   "auc": 0.76,
+   "lo": 0.73,
+   "hi": 0.79,
+   "n": 5965
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "strict",
+   "model": "Random forest",
+   "auc": 0.75,
+   "lo": 0.72,
+   "hi": 0.78,
+   "n": 1434
+  },
+  {
+   "zone": "Jeddah 2022",
+   "points": "confirmed",
+   "model": "Random forest",
+   "auc": 0.9,
+   "lo": 0.85,
+   "hi": 0.93,
+   "n": 660
+  },
+  {
+   "zone": "Makkah city, five events",
+   "points": "all",
+   "model": "Random forest",
+   "auc": 0.74,
+   "lo": 0.68,
+   "hi": 0.78,
+   "n": 1053
+  }
+ ],
+ "photographs": {
+  "localities": 21,
+  "mean_hvh_pct": 44.0,
+  "random_pct": 30.0,
+  "p": 0.033
+ },
+ "towns": {
+  "Al-Lith": {
+   "built_hvh_pct": 100.0,
+   "ground_hvh_pct": 97.0,
+   "level_map": 5,
+   "documented_flood": true,
+   "level_adopted": 5,
+   "hazard_hvh_pct": 100,
+   "risk_hvh_pct": 48,
+   "exposed_built_km2": 12.2
+  },
+  "Rabigh": {
+   "built_hvh_pct": 100.0,
+   "ground_hvh_pct": 95.0,
+   "level_map": 5,
+   "documented_flood": true,
+   "level_adopted": 5,
+   "hazard_hvh_pct": 6,
+   "risk_hvh_pct": 12,
+   "exposed_built_km2": 52.6
+  },
+  "Al-Qunfudhah": {
+   "built_hvh_pct": 100.0,
+   "ground_hvh_pct": 100.0,
+   "level_map": 5,
+   "documented_flood": true,
+   "level_adopted": 5,
+   "hazard_hvh_pct": 98,
+   "risk_hvh_pct": 61,
+   "exposed_built_km2": 18.6
+  },
+  "Jeddah": {
+   "built_hvh_pct": 92.0,
+   "ground_hvh_pct": 86.0,
+   "level_map": 5,
+   "documented_flood": true,
+   "level_adopted": 5,
+   "hazard_hvh_pct": 99,
+   "risk_hvh_pct": 100,
+   "exposed_built_km2": 160.1
+  },
+  "Khulais": {
+   "built_hvh_pct": 91.0,
+   "ground_hvh_pct": 65.0,
+   "level_map": 5,
+   "documented_flood": true,
+   "level_adopted": 5,
+   "hazard_hvh_pct": 11,
+   "risk_hvh_pct": 29,
+   "exposed_built_km2": 16.9
+  },
+  "Ranyah": {
+   "built_hvh_pct": 86.0,
+   "ground_hvh_pct": 46.0,
+   "level_map": 5,
+   "documented_flood": true,
+   "level_adopted": 5,
+   "hazard_hvh_pct": 44,
+   "risk_hvh_pct": 82,
+   "exposed_built_km2": 47.4
+  },
+  "Bishah": {
+   "built_hvh_pct": 71.0,
+   "ground_hvh_pct": 40.0,
+   "level_map": 4,
+   "documented_flood": false,
+   "level_adopted": 4,
+   "hazard_hvh_pct": 61,
+   "risk_hvh_pct": 84,
+   "exposed_built_km2": 120.7
+  },
+  "Makkah": {
+   "built_hvh_pct": 43.0,
+   "ground_hvh_pct": 22.0,
+   "level_map": 3,
+   "documented_flood": true,
+   "level_adopted": 4,
+   "note": "Level 4 kept: the map is close to chance inside the city (AUC 0.56), so it cannot justify lowering the level",
+   "hazard_hvh_pct": 66,
+   "risk_hvh_pct": 95,
+   "exposed_built_km2": 178.7
+  },
+  "Al-Khurmah": {
+   "built_hvh_pct": 41.0,
+   "ground_hvh_pct": 45.0,
+   "level_map": 3,
+   "documented_flood": true,
+   "level_adopted": 3,
+   "hazard_hvh_pct": 6,
+   "risk_hvh_pct": 45,
+   "exposed_built_km2": 38.1
+  },
+  "Turabah": {
+   "built_hvh_pct": 27.0,
+   "ground_hvh_pct": 20.0,
+   "level_map": 2,
+   "documented_flood": true,
+   "level_adopted": 3,
+   "hazard_hvh_pct": 10,
+   "risk_hvh_pct": 18,
+   "exposed_built_km2": 60.1
+  },
+  "Taif": {
+   "built_hvh_pct": 19.0,
+   "ground_hvh_pct": 7.0,
+   "level_map": 1,
+   "documented_flood": true,
+   "level_adopted": 3,
+   "hazard_hvh_pct": 30,
+   "risk_hvh_pct": 85,
+   "exposed_built_km2": 144.9
+  },
+  "Al-Bahah": {
+   "built_hvh_pct": 2.0,
+   "ground_hvh_pct": 2.0,
+   "level_map": 1,
+   "documented_flood": true,
+   "level_adopted": 3,
+   "hazard_hvh_pct": 17,
+   "risk_hvh_pct": 72,
+   "exposed_built_km2": 103.6
+  },
+  "Thuwal": {
+   "built_hvh_pct": 100,
+   "ground_hvh_pct": 95,
+   "level_map": 5,
+   "documented_flood": false,
+   "level_adopted": 5
+  }
+ },
+ "town_rule": "Level from the share of ESA built-up land in the high + very high classes (<20, 20-40, 40-60, 60-80, >=80 %). A town with a flood in the 36-record inventory never receives less than 3, because the map underestimates mountain floods.",
+ "land_cover": {
+  "model_factor": "ESA WorldCover 2021",
+  "change_2021_2025_esri_km2": [
+   {
+    "Class": "Rangeland (sparse shrub and grass)",
+    "2021 (km²)": 124092.0,
+    "2025 (km²)": 134829.0,
+    "Change (km²)": "+10,737",
+    "Share in 2025 (%)": 66.6
+   },
+   {
+    "Class": "Bare ground",
+    "2021 (km²)": 71956.0,
+    "2025 (km²)": 59298.0,
+    "Change (km²)": -12659.0,
+    "Share in 2025 (%)": 29.3
+   },
+   {
+    "Class": "Built-up",
+    "2021 (km²)": 5736.0,
+    "2025 (km²)": 7087.0,
+    "Change (km²)": "+1,351",
+    "Share in 2025 (%)": 3.5
+   },
+   {
+    "Class": "Cropland",
+    "2021 (km²)": 621.0,
+    "2025 (km²)": 1153.0,
+    "Change (km²)": "+532",
+    "Share in 2025 (%)": 0.6
+   },
+   {
+    "Class": "Water and wetland",
+    "2021 (km²)": 176.0,
+    "2025 (km²)": 191.0,
+    "Change (km²)": "+15",
+    "Share in 2025 (%)": 0.1
+   },
+   {
+    "Class": "Trees",
+    "2021 (km²)": 15.0,
+    "2025 (km²)": 38.0,
+    "Change (km²)": "+23",
+    "Share in 2025 (%)": "< 0.1"
+   }
+  ]
+ },
+ "inventory": {
+  "records": 36,
+  "photographs": 30,
+  "placed_localities": 21
+ },
+ "flood_nonflood_AHP_GRA": {
+  "rule": "high + very high read as flood; 8,000 non-flood points per zone",
+  "rows": [
+   {
+    "zone": "Al-Lith",
+    "points": "confirmed",
+    "n": 352,
+    "sensitivity": 0.949,
+    "specificity": 0.614,
+    "balanced_accuracy": 0.781
+   },
+   {
+    "zone": "Al-Lith",
+    "points": "all",
+    "n": 4799,
+    "sensitivity": 0.854,
+    "specificity": 0.614,
+    "balanced_accuracy": 0.734
+   },
+   {
+    "zone": "Al-Lith",
+    "points": "strict",
+    "n": 1079,
+    "sensitivity": 0.58,
+    "specificity": 0.614,
+    "balanced_accuracy": 0.597
+   },
+   {
+    "zone": "Jeddah",
+    "points": "confirmed",
+    "n": 660,
+    "sensitivity": 0.92,
+    "specificity": 0.508,
+    "balanced_accuracy": 0.714
+   },
+   {
+    "zone": "Jeddah",
+    "points": "all",
+    "n": 5965,
+    "sensitivity": 0.794,
+    "specificity": 0.508,
+    "balanced_accuracy": 0.651
+   },
+   {
+    "zone": "Jeddah",
+    "points": "strict",
+    "n": 1434,
+    "sensitivity": 0.845,
+    "specificity": 0.508,
+    "balanced_accuracy": 0.677
+   }
+  ]
+ }
+}

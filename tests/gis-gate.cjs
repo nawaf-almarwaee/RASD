@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const html=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const scripts=[...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 const data=scripts.find(x=>x.includes('window.FD_BASINS='));
-assert.equal(crypto.createHash('sha256').update(data).digest('hex'),'7e5cf3a0d93b1780b752cb06987bbd6af350fd4d1966bfd2bda6d2a52e775412');
+assert.equal(crypto.createHash('sha256').update(data).digest('hex'),'c5213ed61086c9603dfee0e2e201bb7c64fa7b1378f39b00098759206833299e');
 const eng=scripts.find(x=>x.includes('function rsWlc'));const context=vm.createContext({});
 vm.runInContext(eng.slice(eng.indexOf('function rsWlc'),eng.indexOf('function rsExtraPanel')),context);
 const factors=Array.from({length:10},(_,i)=>({factor:String(i),weight_pct:i+1}));context.factors=factors;

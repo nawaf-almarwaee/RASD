@@ -6,7 +6,7 @@ const engine=scripts.find(x=>x.includes('function rsClimate')),get=(a,b)=>engine
 const ctx=vm.createContext({window:{},console});
 vm.runInContext(data,ctx);
 vm.runInContext(get('const KX=','function idwAt')+get('function rsMetrics','function rsConfig'),ctx);
-assert.equal(crypto.createHash('sha256').update(data).digest('hex'),'7e5cf3a0d93b1780b752cb06987bbd6af350fd4d1966bfd2bda6d2a52e775412');
+assert.equal(crypto.createHash('sha256').update(data).digest('hex'),'c5213ed61086c9603dfee0e2e201bb7c64fa7b1378f39b00098759206833299e');
 const calc=vm.runInContext('rsClimate(window.FD_RAIN,1995)',ctx);
 assert(calc.idw.n>0);assert.equal(calc.idw.n,calc.baseline.n);assert(calc.years.every(x=>x.year>1995));assert(calc.idw.mae>=0);assert(calc.idw.rmse>=calc.idw.mae-1e-9);
 const synthetic=Array.from({length:4},(_,i)=>({code:String(i),lat:20+i,lon:40,years:[...Array.from({length:10},(_,y)=>[1985+y,10*(i+1)]),[1996,1000*(i+1)]]}));
@@ -16,10 +16,10 @@ synthetic[0].years[0][1]=999999;
 synthetic[1].years[10][1]=999999;
 const after=vm.runInContext("rsClimate(synthetic,1995,'0')",ctx);
 assert.deepEqual(before,after,'No held-out gauge or post-cutoff predictor leakage');
-const sens=vm.runInContext('rsSensitivity(window.FD_DATA.ahp,0,20)',ctx);
+const sens=vm.runInContext('rsSensitivity(window.FD_DATA.ahp10,0,20)',ctx);
 assert(Math.abs(sens.reduce((a,x)=>a+x.scenario,0)-100)<1e-9);
 assert(sens[0].scenario>sens[0].base);
-assert.throws(()=>vm.runInContext('rsSensitivity(window.FD_DATA.ahp.slice(0,9),0,20)',ctx));
-assert.throws(()=>vm.runInContext('rsSensitivity(window.FD_DATA.ahp,0,21)',ctx));
+assert.throws(()=>vm.runInContext('rsSensitivity(window.FD_DATA.ahp10.slice(0,9),0,20)',ctx));
+assert.throws(()=>vm.runInContext('rsSensitivity(window.FD_DATA.ahp10,0,21)',ctx));
 console.log('PASS chronological holdout, leakage guards, baseline consistency, normalized sensitivity and factor rejection',JSON.stringify({n:calc.idw.n,gauges:calc.stations,idw:calc.idw,baseline:calc.baseline}));
 

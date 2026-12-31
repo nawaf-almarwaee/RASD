@@ -1,6 +1,6 @@
 /* RASD optional offline shell. No live forecasts, GPS, radar or basemap tiles are cached here. */
 'use strict';
-const CACHE='rasd-shell-weather-plus-20261227-v2';
+const CACHE='rasd-shell-weather-plus-20261231-v3-reference';
 const ROOT=new URL('./',self.location.href);
 const FULL=p=>new URL(p,ROOT).href;
 const ASSETS=['index.html','weather-plus.js','weather-plus.css','vendor/d3.js','vendor/leaflet.js','vendor/leaflet.css','vendor/qrcode.js','vendor/images/marker-icon.png','vendor/images/marker-icon-2x.png','vendor/images/marker-shadow.png','vendor/images/layers.png','vendor/images/layers-2x.png'];
