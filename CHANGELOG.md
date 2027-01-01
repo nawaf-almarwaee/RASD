@@ -1,5 +1,9 @@
 # RASD changelog
 
+## 2027-01-01 — 3.5, dams
+- Main map and Flood maps page: the twelve dams of the project inventory, with year, capacity and a first estimate of the share of the 100-year flood that each could store (Table G3 of the manuscript). They are not part of the susceptibility calculation.
+- Tables and Excel file updated; new file Dams.csv.
+
 ## 2026-12-31 — 3.3, one header everywhere
 - The header (title, university, supervisor, students, last weather update, tools) stays visible on every page while scrolling, and the Flood maps page now has the same one.
 

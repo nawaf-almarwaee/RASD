@@ -24,6 +24,7 @@ const OV={
  basins:[['الأحواض الرئيسة','Main basins'],{color:'#ffffff',weight:1.8,dashArray:'5 4',fillOpacity:0}],
  wadis_order5up:[['الأودية (رتبة 5–8)','Wadis (order 5–8)'],f=>({color:['#fdae61','#e6550d','#c51b8a','#4a1486'][f.properties.strahler-5],weight:f.properties.strahler-3.6})],
  gauges:[['محطات الأمطار (26)','Rain gauges (26)'],'#2b8cff'],
+ dams:[['السدود (12)','Dams (12)'],'#ffffff'],
  photo_localities:[['المواقع المصورة (22)','Photographed localities (22)'],'#ffd23f'],
  floods_allith_jeddah:[['سيول الليث 2018 وجدة 2022','Floods: Al-Lith 2018, Jeddah 2022'],f=>({color:f.properties.sensor==='both sensors'?'#00e5ff':'#1400c8',weight:.6,fillOpacity:.85})],
  floods_makkah:[['سيول مكة المكرمة (5 أحداث)','Floods in Makkah (5 events)'],{color:'#e0119d',weight:.8,fillOpacity:.8}],
@@ -33,6 +34,7 @@ const BT={'Turabah':'Wadi Turabah','Ranyah':'Wadi Ranyah','Bisha':'Wadi Bishah',
 function pop(k,p){
  if(k==='basins'){const T=TB.find(x=>x.id==='4'),r=T&&T.rows.find(z=>z[0].replace('’',"'")===BT[p.name]);return '<b>'+esc(p.name)+'</b>'+(r?'<br>'+T.rows[0].slice(1).map((h,i)=>esc(h)+': '+esc(r[i+1])).join('<br>'):'')}
  if(k==='gauges')return `<b>${esc(p.name)} (${esc(p.code)})</b><br>${t('المتوسط السنوي','Annual mean')}: ${Math.round(p.mean_mm_yr)} mm<br>${t('مطر يومي، 10 سنوات','Daily rain, 10-year')}: ${p.P10_mm_day} mm<br>${t('مطر يومي، 100 سنة','Daily rain, 100-year')}: ${p.P100_mm_day} mm`;
+ if(k==='dams'){const M=t('مليون م³','million m³');return `<b>${esc(t(p.ar,p.en))}</b><br>${t('سنة الإنشاء','Year')}: ${p.year??'—'}<br>${t('السعة','Capacity')}: ${p.cap==null?'—':p.cap+' '+M}<br>${t('حجم سيل 100 سنة (تقدير)','100-year flood (estimate)')}: ${p.flood} ${M}<br>${t('الجزء الذي يمكن تخزينه','Share that could be stored')}: ${p.share==null?'—':p.share>=100?t('السيل كاملاً','whole flood'):p.share+'%'}<br><small>${t('الجدول G3','Table G3')}</small>`}
  if(k==='photo_localities')return `<b>${esc(p.locality)}</b><br>${t('الفئتان العليان ضمن 3 كم','High + very high within 3 km')}: ${p.GRA_high_pct}%<br>${t('دقة الموقع','Precision')}: ${esc(p.precision_km)} km`;
  if(k==='wadis_order5up')return t('رتبة سترالر ','Strahler order ')+p.strahler;
  return esc(p.event?p.event+' – '+p.sensor:p.event_date||p.province||p.type||'')}
