@@ -57,7 +57,9 @@
    const M=mapEl.getBoundingClientRect(); if(!M.width||!M.height) return;
    const wide=M.width>=900, small=M.width<600, base=small?Math.min(214,M.width*.56):258;
    const pl=$id('player')?.getBoundingClientRect(), over=pl&&pl.height&&pl.top<M.bottom&&pl.bottom>M.top?M.bottom-pl.top+4:0, bottom=Math.max(over,26);
-   const room=M.height-bottom-10, max=small?Math.min(room,M.height*.62):room;
+   // keep the legend header below the rain-start strip when the two share the same side, so it can always be clicked
+   const A=$id('arrive')?.getBoundingClientRect(), capA=A&&A.height&&A.bottom>M.top&&A.top<M.bottom?A.bottom-M.top+6:10;
+   const room=M.height-bottom-Math.max(10,capA), max=small?Math.min(room,M.height*.62):room;
    body.style.display=open?'':'none'; swap.style.display=small&&!open?'none':'';
    panel.classList.remove('lg-two'); panel.classList.toggle('lg-sm',small); panel.style.maxHeight='none'; panel.style.width=open?base+'px':'auto';
    let w=panel.offsetWidth, h=panel.offsetHeight; if(open&&wide&&h>max){panel.classList.add('lg-two'); panel.style.width=(w=Math.min(396,M.width*.4))+'px'; h=panel.offsetHeight;} h=Math.min(h,max); panel.style.maxHeight=max+'px';
