@@ -404,5 +404,12 @@
 "d": "Photographed localities, WGS 84",
 "p": "Photographed_localities.csv",
 "mb": 0.0
+},
+{
+"g": "tables",
+"f": "Dams.csv",
+"d": "Twelve dams: position, year, capacity and first estimate of the share of the 100-year flood stored (WGS 84)",
+"p": "Dams.csv",
+"mb": 0.0
 }
 ]

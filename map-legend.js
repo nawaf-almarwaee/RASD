@@ -44,6 +44,7 @@
    S(swap,'⇄'); swap.title=t('نقل المفتاح إلى الجهة الأخرى','Move the legend to the other side'); swap.setAttribute('aria-label',swap.title);
    S(extra,`<b>${t('رموز أخرى','Other symbols')}</b>`+pt('<svg width="14" height="8"><path d="M0 4h14" stroke="#9fd8ff" stroke-width="2.4"/></svg>',t('حدود منطقة الدراسة','Study area limit'))+
      (on('basin')?pt('<svg width="12" height="10"><rect x="1" y="1" width="10" height="8" fill="#3a8ade55" stroke="#4f9be6" stroke-width="1.4"/></svg>',t('الأحواض المائية','Drainage basins')):'')+
+     (on('dam')?pt('<svg width="14" height="12" viewBox="0 0 20 17"><path d="M6 1.5h5l6 14H2.5z" fill="#ffd166" stroke="#1b2a33"/></svg>',t('سد','Dam')):'')+
      (on('fl')?pt('⚠',t('سيل تاريخي','Past flood'))+pt('💧',t('عاصفة مطرية شديدة','Extreme rainfall event')):''));
    S(dem,`<b>${t('الارتفاع عن سطح البحر (م) — FABDEM','Elevation (m) — FABDEM')}</b>${DEM_BAR()}`);
    S(radar,`<b>${t('الرادار الحي (RainViewer)','Live radar (RainViewer)')}</b><span style="display:inline-flex;align-items:center;gap:6px">${t('ضعيف','Light')} <i style="display:inline-block;width:110px;height:7px;border-radius:5px;background:linear-gradient(90deg,#88ddee,#0099cc,#005588,#ffee00,#ff4400,#c10000)"></i> ${t('شديد','Heavy')}</span>`);
@@ -75,6 +76,8 @@
  let raf=0; const queue=()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;mo.disconnect();try{refresh();}finally{watch();}});};
  const mo=new MutationObserver(queue);
  function watch(){mo.observe(body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden','class']});['chips','rainSeg','baseSeg'].forEach(i=>$id(i)&&mo.observe($id(i),{subtree:true,attributes:true,attributeFilter:['class']}));}
+ // a popup that opens under the legend is moved beside it
+ map.on('popupopen',e=>setTimeout(()=>{ const q=e.popup.getElement()?.getBoundingClientRect(),g=panel.getBoundingClientRect(); if(!q||!g.width||q.right<g.left||q.left>g.right||q.bottom<g.top||q.top>g.bottom) return; map.panBy([side==='left'?q.left-g.right-12:q.right-g.left+12,0]); },350));
  title.onclick=()=>{open=!open;queue();}; swap.onclick=()=>{side=side==='left'?'right':'left';manual=true;queue();};
  $id('chips')?.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c&&c.classList.contains('on')&&mapEl.clientWidth>=600)open=true;queue();});
  $id('langBtn')?.addEventListener('click',()=>setTimeout(queue,60)); map.on('moveend zoomend resize',queue); window.addEventListener('resize',queue);
@@ -85,14 +88,14 @@
    const M=mapEl.getBoundingClientRect(); if(!M.width||!M.height) return; map.stop(); map.invalidateSize({animate:false,pan:false});
    const a=$id('arrive')?.getBoundingClientRect(), p=$id('player')?.getBoundingClientRect();
    const top=a&&a.height&&a.top<M.top+M.height/3&&a.bottom>M.top?a.bottom-M.top:0, bot=p&&p.height&&p.top<M.bottom&&p.bottom>M.top+M.height/2?M.bottom-p.top:0;
-   map.setMinZoom(0); map.setMaxBounds(null); map.fitBounds(B,{maxZoom:12,paddingTopLeft:[12,top+12],paddingBottomRight:[12,bot+12],animate:false}); map.setMaxBounds(HOME.pad(.6));
+   map.setMinZoom(0); map.setMaxBounds(null); map.fitBounds(B,{maxZoom:12,paddingTopLeft:[12,top+12],paddingBottomRight:[12,bot+12],animate:false}); map.setMaxBounds(HOME.pad(1.2));
    home=null;
  }
  function fitStudy(){ fitTo(HOME); home={c:map.getCenter(),z:map.getZoom()}; }
  // Zoom to layer: the displayed layers are listed when there are several
  const zb=$id('mapZoomLayer'), menu=el('div','lz-menu'); menu.hidden=true; menu.setAttribute('role','menu'); stage.append(menu);
  function boundsOf(l){ const B=L.latLngBounds([]); (function add(x){ if(!x)return; if(x.getBounds){const b=x.getBounds();if(b.isValid())B.extend(b);} else if(x.getLatLng)B.extend(x.getLatLng()); else if(x.eachLayer)x.eachLayer(add); })(l); return B.isValid()?B:null; }
- const src={st:()=>stLayer,basin:()=>basinLayer,wadi:()=>wadiNet,fl:()=>flLayer,idw:()=>idwMain,fsi:()=>fsiLayer,geo:()=>geoLayer,geo_ref:()=>sourceMapLayers.geo_ref,soil:()=>soilLayer,soil_ref:()=>sourceMapLayers.soil_ref,elev:()=>elevDem};
+ const src={st:()=>stLayer,basin:()=>basinLayer,wadi:()=>wadiNet,fl:()=>flLayer,dam:()=>damLayer,idw:()=>idwMain,fsi:()=>fsiLayer,geo:()=>geoLayer,geo_ref:()=>sourceMapLayers.geo_ref,soil:()=>soilLayer,soil_ref:()=>sourceMapLayers.soil_ref,elev:()=>elevDem};
  function shown(){ return [...document.querySelectorAll('#chips .chip.on[data-l]')].map(c=>({name:c.querySelector('[data-i]')?.textContent||c.textContent.trim(),go(){let b=null;try{b=boundsOf(src[c.dataset.l]?.());}catch(e){} fitTo(b||HOME);}})); }
  function close(){menu.hidden=true;zb.setAttribute('aria-expanded','false');}
  if(zb){ zb.onclick=e=>{ e.stopPropagation(); if(!menu.hidden)return close(); const a=shown(); if(a.length===1)return a[0].go(); menu.replaceChildren();
